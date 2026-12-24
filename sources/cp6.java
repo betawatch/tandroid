@@ -68,7 +68,7 @@ import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cp6 extends e implements tw7 {
     public static final short D0;
@@ -347,7 +347,7 @@ public final class cp6 extends e implements tw7 {
         cp6 cp6Var;
         boolean optBoolean;
         boolean optBoolean2;
-        xnd xndVar = ((kqf) ((cp9) m3aVar.a)).b;
+        xnd xndVar = ((lqf) ((cp9) m3aVar.a)).b;
         String str2 = xndVar == null ? null : xndVar.a;
         if (str2 == null) {
             zf4.b("{SAFETYNET_NULL_JWS} Resend firebase sms because JWS = null");
@@ -1102,22 +1102,22 @@ public final class cp6 extends e implements tw7 {
         this.fragmentView = this.T;
         jd jdVar = new jd(this, context, (byte) 4);
         jdVar.setFillViewport(true);
-        this.T.addView(jdVar, n6f.c(-1.0f, -1));
+        this.T.addView(jdVar, o6f.c(-1.0f, -1));
         LinearLayout linearLayout = new LinearLayout(context);
         this.Z = linearLayout;
         linearLayout.setOrientation(1);
-        jdVar.addView(this.Z, n6f.x(-1, -2, 51));
+        jdVar.addView(this.Z, o6f.x(-1, -2, 51));
         Space space = new Space(context);
         this.p0 = space;
         space.setMinimumHeight(bm.S1() ? 0 : bm.m);
         this.Z.addView(this.p0);
         bm6 bm6Var = new bm6(b2, context, this);
         this.a0 = bm6Var;
-        this.Z.addView(bm6Var, n6f.l(1.0f, -1, 0));
+        this.Z.addView(bm6Var, o6f.l(1.0f, -1, 0));
         a83 a83Var = new a83(context);
         this.c = a83Var;
         a83Var.setViewToFindFocus(this.a0);
-        this.Z.addView(this.c, n6f.o(-1, xw7.G3));
+        this.Z.addView(this.c, o6f.o(-1, xw7.G3));
         bp6 bp6Var = new bp6(this, context);
         uya[] uyaVarArr3 = this.b;
         uyaVarArr3[0] = bp6Var;
@@ -1145,7 +1145,7 @@ public final class cp6 extends e implements tw7 {
         int i4 = 0;
         while (i4 < uyaVarArr3.length) {
             uyaVarArr3[i4].setVisibility(i4 == 0 ? 0 : 8);
-            this.a0.addView(uyaVarArr3[i4], n6f.d(-1, -1.0f, 17, bm.S1() ? 26.0f : 18.0f, i4 != i3 ? 30.0f : 0.0f, bm.S1() ? 26.0f : 18.0f, 0.0f));
+            this.a0.addView(uyaVarArr3[i4], o6f.d(-1, -1.0f, 17, bm.S1() ? 26.0f : 18.0f, i4 != i3 ? 30.0f : 0.0f, bm.S1() ? 26.0f : 18.0f, 0.0f));
             i4++;
             i3 = 18;
         }
@@ -1169,7 +1169,7 @@ public final class cp6 extends e implements tw7 {
                     this.O = wt4Var;
                     wt4Var.e(zArr[0], false);
                     this.P = new on9(this.O);
-                    this.T.addView(this.O, n6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
+                    this.T.addView(this.O, o6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
                     this.O.setOnClickListener(new View.OnClickListener(this) { // from class: zl6
                         public final /* synthetic */ cp6 b;
 
@@ -1245,7 +1245,7 @@ public final class cp6 extends e implements tw7 {
                     this.V.setContentDescription(wi6.M0(2131754874, null));
                     int M = bm.M(4.0f);
                     this.V.setPadding(M, M, M, M);
-                    this.T.addView(this.V, n6f.d(32, 32.0f, 51, 16.0f, 16.0f, 0.0f, 0.0f));
+                    this.T.addView(this.V, o6f.d(32, 32.0f, 51, 16.0f, 16.0f, 0.0f, 0.0f));
                     if (this.h0 != null) {
                         TextView textView = new TextView(context);
                         this.i0 = textView;
@@ -1255,7 +1255,7 @@ public final class cp6 extends e implements tw7 {
                         this.i0.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
                         this.i0.setText(wi6.M0(2131742191, null));
                         r1c.X(this.i0, p0c.k6, null);
-                        this.T.addView(this.i0, n6f.d(-2, 30.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
+                        this.T.addView(this.i0, o6f.d(-2, 30.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
                         this.i0.setOnClickListener(new View.OnClickListener(this) { // from class: zl6
                             public final /* synthetic */ cp6 b;
 
@@ -1333,7 +1333,7 @@ public final class cp6 extends e implements tw7 {
                     });
                     this.X.setAlpha(0.0f);
                     this.X.setVisibility(8);
-                    this.T.addView(this.X, n6f.d(32, 32.0f, 53, 16.0f, 16.0f, 16.0f, 16.0f));
+                    this.T.addView(this.X, o6f.d(32, 32.0f, 53, 16.0f, 16.0f, 16.0f, 16.0f));
                     a2(false, true);
                     RadialProgressView radialProgressView = new RadialProgressView(context, null);
                     this.W = radialProgressView;
@@ -1341,14 +1341,14 @@ public final class cp6 extends e implements tw7 {
                     this.W.setAlpha(0.0f);
                     this.W.setScaleX(0.1f);
                     this.W.setScaleY(0.1f);
-                    this.T.addView(this.W, n6f.d(32, 32.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
+                    this.T.addView(this.W, o6f.d(32, 32.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
                     vfc vfcVar = new vfc(context);
                     this.N = vfcVar;
                     vfcVar.setTransformType(0);
                     this.N.setProgress(1.0f);
                     this.N.setDrawBackground(false);
                     this.O.setContentDescription(wi6.M0(2131751310, null));
-                    this.O.addView(this.N, n6f.e(56, 56, 17));
+                    this.O.addView(this.N, o6f.e(56, 56, 17));
                     this.O.a(this.N);
                     if (G1 != null) {
                     }
@@ -1376,7 +1376,7 @@ public final class cp6 extends e implements tw7 {
                 this.O = wt4Var2;
                 wt4Var2.e(zArr[0], false);
                 this.P = new on9(this.O);
-                this.T.addView(this.O, n6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
+                this.T.addView(this.O, o6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
                 this.O.setOnClickListener(new View.OnClickListener(this) { // from class: zl6
                     public final /* synthetic */ cp6 b;
 
@@ -1452,7 +1452,7 @@ public final class cp6 extends e implements tw7 {
                 this.V.setContentDescription(wi6.M0(2131754874, null));
                 int M2 = bm.M(4.0f);
                 this.V.setPadding(M2, M2, M2, M2);
-                this.T.addView(this.V, n6f.d(32, 32.0f, 51, 16.0f, 16.0f, 0.0f, 0.0f));
+                this.T.addView(this.V, o6f.d(32, 32.0f, 51, 16.0f, 16.0f, 0.0f, 0.0f));
                 if (this.h0 != null && !this.j0 && this.k0) {
                     TextView textView2 = new TextView(context);
                     this.i0 = textView2;
@@ -1462,7 +1462,7 @@ public final class cp6 extends e implements tw7 {
                     this.i0.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
                     this.i0.setText(wi6.M0(2131742191, null));
                     r1c.X(this.i0, p0c.k6, null);
-                    this.T.addView(this.i0, n6f.d(-2, 30.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
+                    this.T.addView(this.i0, o6f.d(-2, 30.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
                     this.i0.setOnClickListener(new View.OnClickListener(this) { // from class: zl6
                         public final /* synthetic */ cp6 b;
 
@@ -1540,7 +1540,7 @@ public final class cp6 extends e implements tw7 {
                 });
                 this.X.setAlpha(0.0f);
                 this.X.setVisibility(8);
-                this.T.addView(this.X, n6f.d(32, 32.0f, 53, 16.0f, 16.0f, 16.0f, 16.0f));
+                this.T.addView(this.X, o6f.d(32, 32.0f, 53, 16.0f, 16.0f, 16.0f, 16.0f));
                 a2(false, true);
                 RadialProgressView radialProgressView2 = new RadialProgressView(context, null);
                 this.W = radialProgressView2;
@@ -1548,14 +1548,14 @@ public final class cp6 extends e implements tw7 {
                 this.W.setAlpha(0.0f);
                 this.W.setScaleX(0.1f);
                 this.W.setScaleY(0.1f);
-                this.T.addView(this.W, n6f.d(32, 32.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
+                this.T.addView(this.W, o6f.d(32, 32.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
                 vfc vfcVar2 = new vfc(context);
                 this.N = vfcVar2;
                 vfcVar2.setTransformType(0);
                 this.N.setProgress(1.0f);
                 this.N.setDrawBackground(false);
                 this.O.setContentDescription(wi6.M0(2131751310, null));
-                this.O.addView(this.N, n6f.e(56, 56, 17));
+                this.O.addView(this.N, o6f.e(56, 56, 17));
                 this.O.a(this.N);
                 if (G1 != null) {
                     this.f = true;
@@ -1612,7 +1612,7 @@ public final class cp6 extends e implements tw7 {
                 this.O = wt4Var22;
                 wt4Var22.e(zArr[0], false);
                 this.P = new on9(this.O);
-                this.T.addView(this.O, n6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
+                this.T.addView(this.O, o6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
                 this.O.setOnClickListener(new View.OnClickListener(this) { // from class: zl6
                     public final /* synthetic */ cp6 b;
 
@@ -1688,7 +1688,7 @@ public final class cp6 extends e implements tw7 {
                 this.V.setContentDescription(wi6.M0(2131754874, null));
                 int M22 = bm.M(4.0f);
                 this.V.setPadding(M22, M22, M22, M22);
-                this.T.addView(this.V, n6f.d(32, 32.0f, 51, 16.0f, 16.0f, 0.0f, 0.0f));
+                this.T.addView(this.V, o6f.d(32, 32.0f, 51, 16.0f, 16.0f, 0.0f, 0.0f));
                 if (this.h0 != null) {
                 }
                 ImageView imageView222 = new ImageView(context);
@@ -1733,7 +1733,7 @@ public final class cp6 extends e implements tw7 {
                 });
                 this.X.setAlpha(0.0f);
                 this.X.setVisibility(8);
-                this.T.addView(this.X, n6f.d(32, 32.0f, 53, 16.0f, 16.0f, 16.0f, 16.0f));
+                this.T.addView(this.X, o6f.d(32, 32.0f, 53, 16.0f, 16.0f, 16.0f, 16.0f));
                 a2(false, true);
                 RadialProgressView radialProgressView22 = new RadialProgressView(context, null);
                 this.W = radialProgressView22;
@@ -1741,14 +1741,14 @@ public final class cp6 extends e implements tw7 {
                 this.W.setAlpha(0.0f);
                 this.W.setScaleX(0.1f);
                 this.W.setScaleY(0.1f);
-                this.T.addView(this.W, n6f.d(32, 32.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
+                this.T.addView(this.W, o6f.d(32, 32.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
                 vfc vfcVar22 = new vfc(context);
                 this.N = vfcVar22;
                 vfcVar22.setTransformType(0);
                 this.N.setProgress(1.0f);
                 this.N.setDrawBackground(false);
                 this.O.setContentDescription(wi6.M0(2131751310, null));
-                this.O.addView(this.N, n6f.e(56, 56, 17));
+                this.O.addView(this.N, o6f.e(56, 56, 17));
                 this.O.a(this.N);
                 if (G1 != null) {
                 }
@@ -1773,7 +1773,7 @@ public final class cp6 extends e implements tw7 {
         this.O = wt4Var222;
         wt4Var222.e(zArr[0], false);
         this.P = new on9(this.O);
-        this.T.addView(this.O, n6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
+        this.T.addView(this.O, o6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
         this.O.setOnClickListener(new View.OnClickListener(this) { // from class: zl6
             public final /* synthetic */ cp6 b;
 
@@ -1849,7 +1849,7 @@ public final class cp6 extends e implements tw7 {
         this.V.setContentDescription(wi6.M0(2131754874, null));
         int M222 = bm.M(4.0f);
         this.V.setPadding(M222, M222, M222, M222);
-        this.T.addView(this.V, n6f.d(32, 32.0f, 51, 16.0f, 16.0f, 0.0f, 0.0f));
+        this.T.addView(this.V, o6f.d(32, 32.0f, 51, 16.0f, 16.0f, 0.0f, 0.0f));
         if (this.h0 != null) {
         }
         ImageView imageView2222 = new ImageView(context);
@@ -1894,7 +1894,7 @@ public final class cp6 extends e implements tw7 {
         });
         this.X.setAlpha(0.0f);
         this.X.setVisibility(8);
-        this.T.addView(this.X, n6f.d(32, 32.0f, 53, 16.0f, 16.0f, 16.0f, 16.0f));
+        this.T.addView(this.X, o6f.d(32, 32.0f, 53, 16.0f, 16.0f, 16.0f, 16.0f));
         a2(false, true);
         RadialProgressView radialProgressView222 = new RadialProgressView(context, null);
         this.W = radialProgressView222;
@@ -1902,14 +1902,14 @@ public final class cp6 extends e implements tw7 {
         this.W.setAlpha(0.0f);
         this.W.setScaleX(0.1f);
         this.W.setScaleY(0.1f);
-        this.T.addView(this.W, n6f.d(32, 32.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
+        this.T.addView(this.W, o6f.d(32, 32.0f, 53, 0.0f, 16.0f, 16.0f, 0.0f));
         vfc vfcVar222 = new vfc(context);
         this.N = vfcVar222;
         vfcVar222.setTransformType(0);
         this.N.setProgress(1.0f);
         this.N.setDrawBackground(false);
         this.O.setContentDescription(wi6.M0(2131751310, null));
-        this.O.addView(this.N, n6f.e(56, 56, 17));
+        this.O.addView(this.N, o6f.e(56, 56, 17));
         this.O.a(this.N);
         if (G1 != null) {
         }
@@ -1946,7 +1946,7 @@ public final class cp6 extends e implements tw7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
-        return rdf.a(new b20(this, (byte) 9), p0c.A6, p0c.x6, p0c.B6, p0c.c6, p0c.J9, p0c.I9, p0c.e6, p0c.f6, p0c.C6, p0c.k7, p0c.s6, p0c.c7, p0c.k6, p0c.Fi, p0c.K9, p0c.j7, p0c.D6, p0c.S6, p0c.Q6, p0c.R6, p0c.b5, p0c.k5, p0c.d5);
+        return sdf.a(new b20(this, (byte) 9), p0c.A6, p0c.x6, p0c.B6, p0c.c6, p0c.J9, p0c.I9, p0c.e6, p0c.f6, p0c.C6, p0c.k7, p0c.s6, p0c.c7, p0c.k6, p0c.Fi, p0c.K9, p0c.j7, p0c.D6, p0c.S6, p0c.Q6, p0c.R6, p0c.b5, p0c.k5, p0c.d5);
     }
 
     @Override // org.telegram.ui.ActionBar.e

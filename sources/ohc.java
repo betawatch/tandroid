@@ -12,7 +12,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ohc implements cqc {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class ohc implements cqc {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                aic aicVar = (aic) obj3;
+                bic bicVar = (bic) obj3;
                 fc7 fc7Var = (fc7) obj2;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
                 TLRPC.Message message = fc7Var.k;
@@ -46,8 +46,8 @@ public final /* synthetic */ class ohc implements cqc {
                 if (tL_textWithEntities == null) {
                     message.summarizedOpen = false;
                 }
-                aicVar.getMessagesStorage().c2(j, fc7Var.k);
-                xw7.f(aicVar.currentAccount).k(xw7.O1, fc7Var, Boolean.TRUE);
+                bicVar.getMessagesStorage().c2(j, fc7Var.k);
+                xw7.f(bicVar.currentAccount).k(xw7.O1, fc7Var, Boolean.TRUE);
                 break;
             case 1:
                 DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;

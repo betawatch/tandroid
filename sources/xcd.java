@@ -24,7 +24,7 @@ import java.util.zip.Inflater;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xcd implements v79, cx4, uw7, frb, im9 {
     public static volatile xcd e;
@@ -282,7 +282,7 @@ public final class xcd implements v79, cx4, uw7, frb, im9 {
     @Override // cx4
     public final void m(Throwable th) {
         ((c77) this.d).c.remove((g47) this.a);
-        hdf.a((dr5) this.c);
+        idf.a((dr5) this.c);
     }
 
     @Override // frb
@@ -514,7 +514,7 @@ public final class xcd implements v79, cx4, uw7, frb, im9 {
                         } catch (RemoteException unused) {
                         }
                         if (!z) {
-                            hdf.a(dr5Var);
+                            idf.a(dr5Var);
                             return;
                         } else {
                             if (i57Var.x && i57.j(g47Var)) {
@@ -526,10 +526,10 @@ public final class xcd implements v79, cx4, uw7, frb, im9 {
                     }
                 }
             }
-            hdf.a(dr5Var);
+            idf.a(dr5Var);
         } catch (Throwable th) {
             if (0 == 0) {
-                hdf.a(dr5Var);
+                idf.a(dr5Var);
             }
             throw th;
         }
@@ -549,7 +549,7 @@ public final class xcd implements v79, cx4, uw7, frb, im9 {
 
     public final ls3 q(String str) {
         if (str == null) {
-            hed.f("input must not be null");
+            hed.e("input must not be null");
             return null;
         }
         ps3 ps3Var = new ps3((ArrayList) this.a, (qw5) this.c, (ArrayList) this.b);

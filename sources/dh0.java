@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class dh0 extends fh0 {
     public final char[] e;
@@ -9,7 +9,7 @@ public final class dh0 extends fh0 {
         super(ch0Var, (Character) null);
         this.e = new char[512];
         char[] cArr = ch0Var.b;
-        uaf.f(cArr.length == 16);
+        vaf.f(cArr.length == 16);
         for (int i = 0; i < 256; i++) {
             char[] cArr2 = this.e;
             cArr2[i] = cArr[i >>> 4];
@@ -19,7 +19,7 @@ public final class dh0 extends fh0 {
 
     @Override // fh0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
-        uaf.n(0, i, bArr.length);
+        vaf.n(0, i, bArr.length);
         for (int i2 = 0; i2 < i; i2++) {
             int i3 = bArr[i2] & 255;
             char[] cArr = this.e;

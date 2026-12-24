@@ -1,22 +1,45 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class cjf extends c4 {
-    public static final Parcelable.Creator<cjf> CREATOR = new ejf((byte) 4);
-    public final byte[] a;
-
-    public cjf(byte[] bArr) {
-        this.a = bArr;
+public final class cjf extends k65 {
+    @Override // rh0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        return queryLocalInterface instanceof the ? (the) queryLocalInterface : new the(iBinder);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.c(parcel, 1, this.a);
-        ucf.s(parcel, r);
+    @Override // rh0
+    public final vb4[] f() {
+        return vxd.c;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
+    }
+
+    @Override // rh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return false;
     }
 }

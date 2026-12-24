@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jd3 implements ku3 {
     public final List a;
@@ -30,7 +30,7 @@ public final class jd3 implements ku3 {
     public final boolean f;
     public final HashMap g;
     public final sz2 h;
-    public final klf i;
+    public final llf i;
     public final vq8 j;
     public final sl4 k;
     public final UUID l;
@@ -49,7 +49,7 @@ public final class jd3 implements ku3 {
     public gm3 y;
     public y84 z;
 
-    public jd3(UUID uuid, z84 z84Var, a57 a57Var, cq6 cq6Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, sl4 sl4Var, Looper looper, klf klfVar, vq8 vq8Var) {
+    public jd3(UUID uuid, z84 z84Var, a57 a57Var, cq6 cq6Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, sl4 sl4Var, Looper looper, llf llfVar, vq8 vq8Var) {
         this.l = uuid;
         this.c = a57Var;
         this.d = cq6Var;
@@ -66,7 +66,7 @@ public final class jd3 implements ku3 {
         this.g = hashMap;
         this.k = sl4Var;
         this.h = new sz2();
-        this.i = klfVar;
+        this.i = llfVar;
         this.j = vq8Var;
         this.p = (byte) 2;
         this.m = looper;
@@ -192,7 +192,7 @@ public final class jd3 implements ku3 {
         int i = this.q + 1;
         this.q = i;
         if (i == 1) {
-            uaf.p(this.p == 2);
+            vaf.p(this.p == 2);
             HandlerThread handlerThread = new HandlerThread("ExoPlayer:DrmRequestHandler");
             this.r = handlerThread;
             handlerThread.start();

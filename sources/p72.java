@@ -22,7 +22,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class p72 extends ViewGroup {
     public long E;
@@ -784,7 +784,7 @@ public final class p72 extends ViewGroup {
                                     n72Var3.n = y2;
                                     RectF b3 = n72Var3.b();
                                     n72Var3.o = (float) Math.sqrt(Math.pow(b3.height(), 2.0d) + Math.pow(b3.width(), 2.0d));
-                                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration((long) t7f.a(n72Var3.o * 0.3f, 250.0f, 550.0f));
+                                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration((long) u7f.a(n72Var3.o * 0.3f, 250.0f, 550.0f));
                                     duration.setInterpolator(a73.j);
                                     duration.addUpdateListener(new a02(n72Var3, (byte) 5));
                                     duration.addListener(new l91((Object) n72Var3, (byte) 20));

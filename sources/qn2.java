@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class qn2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -67,11 +67,11 @@ public final /* synthetic */ class qn2 implements Runnable {
                         imageView.setImageResource(R.drawable.menu_lightbulb);
                         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
-                        frameLayout.addView(imageView, n6f.d(24, 24.0f, 19, 12.0f, 12.0f, 12.0f, 12.0f));
+                        frameLayout.addView(imageView, o6f.d(24, 24.0f, 19, 12.0f, 12.0f, 12.0f, 12.0f));
                         TextView textView = new TextView(un2Var.getContext());
                         ho4.u(13.0f, 2131744183, 1, textView, null);
                         textView.setTextColor(-1);
-                        frameLayout.addView(textView, n6f.d(-1, -2.0f, 23, 47.0f, 8.0f, 24.0f, 8.0f));
+                        frameLayout.addView(textView, o6f.d(-1, -2.0f, 23, 47.0f, 8.0f, 24.0f, 8.0f));
                         g16 I = g16.I(un2Var.a, un2Var.b, un2Var);
                         if (un2Var.k0.n.K) {
                             wya wyaVar = new wya(un2Var.getContext(), 0);
@@ -87,7 +87,7 @@ public final /* synthetic */ class qn2 implements Runnable {
                         I.b(R.drawable.menu_camera_retake, wi6.M0(2131744292, null), new qn2(un2Var, (byte) 4), false);
                         I.b(R.drawable.msg_delete, wi6.M0(2131751554, null), new qn2(un2Var, (byte) 5), true);
                         I.o(true);
-                        I.r(frameLayout, n6f.o(xw7.w3, -2));
+                        I.r(frameLayout, o6f.o(xw7.w3, -2));
                         I.p = new vc((byte) 10);
                         I.i = (byte) 1;
                         I.m0 = true;

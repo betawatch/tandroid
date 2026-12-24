@@ -3,7 +3,7 @@
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class dya implements ky5 {
     public final or7 a = new or7();
@@ -60,7 +60,7 @@ public final class dya implements ky5 {
                     i = ayaVar.e;
                     j03 j03Var = j03.a;
                     if (i != 0) {
-                        icf.b(obj3);
+                        jcf.b(obj3);
                         ayaVar.a = aw4Var;
                         or7 or7Var = this.a;
                         ayaVar.b = or7Var;
@@ -74,13 +74,13 @@ public final class dya implements ky5 {
                                 return null;
                             }
                             Object obj4 = (mr7) ayaVar.a;
-                            icf.b(obj3);
+                            jcf.b(obj3);
                             obj2 = obj4;
                             return obj3;
                         }
                         Object obj5 = ayaVar.b;
                         aw4Var = (aw4) ayaVar.a;
-                        icf.b(obj3);
+                        jcf.b(obj3);
                         obj = obj5;
                     }
                     ayaVar.a = obj;
@@ -133,7 +133,7 @@ public final class dya implements ky5 {
                 Object obj = byaVar.c;
                 i = byaVar.e;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     or7 or7Var2 = this.a;
                     boolean e = or7Var2.e();
                     try {
@@ -166,7 +166,7 @@ public final class dya implements ky5 {
                     z = byaVar.b;
                     or7Var = byaVar.a;
                     try {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } catch (Throwable th3) {
                         th = th3;
                         if (z) {

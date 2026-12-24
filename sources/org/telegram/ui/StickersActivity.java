@@ -28,7 +28,7 @@ import org.telegram.tlgen.TLMethod_messages_toggleStickerSets;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class StickersActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public pmc a;
@@ -176,7 +176,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements tw7
         this.b = wh2Var;
         wh2Var.i1(1);
         this.a.setLayoutManager(this.b);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         return this.fragmentView;
     }
 
@@ -1544,7 +1544,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements tw7
             tLMethod_messages_reorderStickerSets.emojis = b == 5;
             int i = 0;
             while (i < this.d.size()) {
-                i = odf.c(i, 1, ((TLRPC.TL_messages_stickerSet) this.d.get(i)).set.id, tLMethod_messages_reorderStickerSets.order);
+                i = pdf.c(i, 1, ((TLRPC.TL_messages_stickerSet) this.d.get(i)).set.id, tLMethod_messages_reorderStickerSets.order);
             }
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_messages_reorderStickerSets, new mca(this, b2));
             xw7.f(this.currentAccount).k(xw7.z0, Integer.valueOf(b), Boolean.TRUE);

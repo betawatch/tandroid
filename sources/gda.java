@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import java.util.HashMap;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gda extends sz0 implements tw7 {
     public final ma4 O1;
@@ -41,16 +41,16 @@ public final class gda extends sz0 implements tw7 {
         r1c.h(p0c.b5, this.H0, frameLayout);
         int i2 = this.s0;
         frameLayout.setPadding(i2, 0, i2, 0);
-        this.b.addView(frameLayout, n6f.d(-1, -2.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(frameLayout, o6f.d(-1, -2.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
         View view = new View(getContext());
         r1c.h(p0c.X6, this.H0, view);
-        frameLayout.addView(view, n6f.a(-1.0f, 1.0f / bm.p, 55));
+        frameLayout.addView(view, o6f.a(-1.0f, 1.0f / bm.p, 55));
         l61 l61Var = new l61(this.H0, getContext(), true);
         this.P1 = l61Var;
         l61Var.i(wi6.M0(2131744279, null), false, true);
         l61Var.setEnabled(false);
         l61Var.setOnClickListener(new b09(this, wu7Var, (byte) 12));
-        frameLayout.addView(l61Var, n6f.d(-1, 48.0f, xw7.D1, 10.0f, (1.0f / bm.p) + 10.0f, 10.0f, 10.0f));
+        frameLayout.addView(l61Var, o6f.d(-1, 48.0f, xw7.D1, 10.0f, (1.0f / bm.p) + 10.0f, 10.0f, 10.0f));
         getContext();
         ma4 ma4Var = new ma4(i, false);
         this.O1 = ma4Var;

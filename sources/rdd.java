@@ -19,7 +19,7 @@ import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
 import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListener, gla {
     public final /* synthetic */ byte a;
@@ -37,61 +37,61 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void C(zja zjaVar, String str) {
-        pff pffVar;
-        ql6 ql6Var = gbf.j;
+        qff qffVar;
+        ql6 ql6Var = hbf.j;
         boolean z = false;
         ql6Var.b("onSessionResuming with sessionId = %s", str);
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        SharedPreferences sharedPreferences = gbfVar.f;
-        boolean g = gbfVar.g(str);
-        upd updVar = gbfVar.b;
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        SharedPreferences sharedPreferences = hbfVar.f;
+        boolean g = hbfVar.g(str);
+        upd updVar = hbfVar.b;
         if (g) {
             ql6Var.b("Use the existing ApplicationAnalyticsSession if it is available and valid.", new Object[0]);
-            raf.h(gbfVar.g);
+            saf.h(hbfVar.g);
         } else {
             if (sharedPreferences == null) {
-                ql6 ql6Var2 = pff.k;
+                ql6 ql6Var2 = qff.k;
             } else {
-                pffVar = new pff(updVar);
-                pffVar.i = sharedPreferences.getBoolean("is_output_switcher_enabled", false);
+                qffVar = new qff(updVar);
+                qffVar.i = sharedPreferences.getBoolean("is_output_switcher_enabled", false);
                 if (sharedPreferences.contains("application_id")) {
-                    pffVar.b = sharedPreferences.getString("application_id", "");
+                    qffVar.b = sharedPreferences.getString("application_id", "");
                     if (sharedPreferences.contains("receiver_metrics_id")) {
-                        pffVar.c = sharedPreferences.getString("receiver_metrics_id", "");
+                        qffVar.c = sharedPreferences.getString("receiver_metrics_id", "");
                         if (sharedPreferences.contains("analytics_session_id")) {
-                            pffVar.d = sharedPreferences.getLong("analytics_session_id", 0L);
+                            qffVar.d = sharedPreferences.getLong("analytics_session_id", 0L);
                             if (sharedPreferences.contains("event_sequence_number")) {
-                                pffVar.e = sharedPreferences.getInt("event_sequence_number", 0);
+                                qffVar.e = sharedPreferences.getInt("event_sequence_number", 0);
                                 if (sharedPreferences.contains("receiver_session_id")) {
-                                    pffVar.f = sharedPreferences.getString("receiver_session_id", "");
-                                    pffVar.g = sharedPreferences.getInt("device_capabilities", 0);
-                                    pffVar.h = sharedPreferences.getString("device_model_name", "");
-                                    pffVar.j = sharedPreferences.getInt("analytics_session_start_type", 0);
-                                    gbfVar.g = pffVar;
-                                    if (gbfVar.g(str)) {
+                                    qffVar.f = sharedPreferences.getString("receiver_session_id", "");
+                                    qffVar.g = sharedPreferences.getInt("device_capabilities", 0);
+                                    qffVar.h = sharedPreferences.getString("device_model_name", "");
+                                    qffVar.j = sharedPreferences.getInt("analytics_session_start_type", 0);
+                                    hbfVar.g = qffVar;
+                                    if (hbfVar.g(str)) {
                                         ql6Var.b("The restored ApplicationAnalyticsSession is not valid, create a new one.", new Object[0]);
-                                        pff pffVar2 = new pff(updVar);
-                                        pff.l++;
-                                        gbfVar.g = pffVar2;
-                                        we1 we1Var = gbfVar.h;
+                                        qff qffVar2 = new qff(updVar);
+                                        qff.l++;
+                                        hbfVar.g = qffVar2;
+                                        we1 we1Var = hbfVar.h;
                                         if (we1Var != null && we1Var.g.f) {
                                             z = true;
                                         }
-                                        pffVar2.i = z;
+                                        qffVar2.i = z;
                                         ql6 ql6Var3 = se1.l;
-                                        raf.e("Must be called from the main thread.");
+                                        saf.e("Must be called from the main thread.");
                                         se1 se1Var = se1.n;
-                                        raf.h(se1Var);
-                                        raf.e("Must be called from the main thread.");
-                                        pffVar2.b = se1Var.e.a;
-                                        pff pffVar3 = gbfVar.g;
-                                        raf.h(pffVar3);
-                                        pffVar3.f = str;
+                                        saf.h(se1Var);
+                                        saf.e("Must be called from the main thread.");
+                                        qffVar2.b = se1Var.e.a;
+                                        qff qffVar3 = hbfVar.g;
+                                        saf.h(qffVar3);
+                                        qffVar3.f = str;
                                     } else {
                                         ql6Var.b("Use the restored ApplicationAnalyticsSession if it is valid.", new Object[0]);
-                                        raf.h(gbfVar.g);
-                                        pff.l = gbfVar.g.d + 1;
+                                        saf.h(hbfVar.g);
+                                        qff.l = hbfVar.g.d + 1;
                                     }
                                 }
                             }
@@ -99,36 +99,36 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
                     }
                 }
             }
-            pffVar = null;
-            gbfVar.g = pffVar;
-            if (gbfVar.g(str)) {
+            qffVar = null;
+            hbfVar.g = qffVar;
+            if (hbfVar.g(str)) {
             }
         }
-        raf.h(gbfVar.g);
-        zmf b = gbfVar.c.b(gbfVar.g);
-        nmf m = omf.m(b.d());
+        saf.h(hbfVar.g);
+        anf b = hbfVar.c.b(hbfVar.g);
+        omf m = pmf.m(b.d());
         m.c();
-        omf.r((omf) m.b, 10);
-        b.e((omf) m.a());
-        nmf m2 = omf.m(b.d());
+        pmf.r((pmf) m.b, 10);
+        b.e((pmf) m.a());
+        omf m2 = pmf.m(b.d());
         m2.c();
-        omf.p((omf) m2.b, true);
+        pmf.p((pmf) m2.b, true);
         b.c();
-        bnf.p((bnf) b.b, (omf) m2.a());
-        gbfVar.a.a((bnf) b.a(), xw7.C3);
+        cnf.p((cnf) b.b, (pmf) m2.a());
+        hbfVar.a.a((cnf) b.a(), xw7.C3);
     }
 
     @Override // gla
     public final void D(zja zjaVar, String str) {
-        gbf.j.b("onSessionStarted with sessionId = %s", str);
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbfVar.c();
-        pff pffVar = gbfVar.g;
-        pffVar.f = str;
-        gbfVar.a.a((bnf) gbfVar.c.b(pffVar).a(), xw7.y3);
-        gbf.b(gbfVar);
-        gbfVar.e();
+        hbf.j.b("onSessionStarted with sessionId = %s", str);
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbfVar.c();
+        qff qffVar = hbfVar.g;
+        qffVar.f = str;
+        hbfVar.a.a((cnf) hbfVar.c.b(qffVar).a(), xw7.y3);
+        hbf.b(hbfVar);
+        hbfVar.e();
     }
 
     @Override // tkd
@@ -199,31 +199,31 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
                 ((hq5) jq5Var).a(obtain2, 1);
                 return;
             case 7:
-                bmf bmfVar = (bmf) ((v6e) obj).k();
+                cmf cmfVar = (cmf) ((v6e) obj).k();
                 n3e n3eVar = new n3e((TaskCompletionSource) obj2, (byte) 1);
-                Parcel R = bmfVar.R();
+                Parcel R = cmfVar.R();
                 int i3 = wzd.a;
                 R.writeInt(1);
                 ((vk6) obj3).writeToParcel(R, 0);
                 wzd.c(R, n3eVar);
                 R.writeString(null);
-                bmfVar.V(R, 63);
+                cmfVar.V(R, 63);
                 return;
             case 10:
-                ebf ebfVar = new ebf((TaskCompletionSource) obj2, b2);
-                sqd sqdVar = (sqd) ((gof) obj).k();
+                fbf fbfVar = new fbf((TaskCompletionSource) obj2, b2);
+                sqd sqdVar = (sqd) ((hof) obj).k();
                 Parcel R2 = sqdVar.R();
-                ozd.d(R2, ebfVar);
+                ozd.d(R2, fbfVar);
                 R2.writeStringArray((String[]) obj3);
                 sqdVar.W(R2, 5);
                 return;
             case 11:
-                u5f u5fVar = new u5f((TaskCompletionSource) obj2, b3);
-                the theVar = (the) ((bjf) obj).k();
+                v5f v5fVar = new v5f((TaskCompletionSource) obj2, b3);
+                the theVar = (the) ((cjf) obj).k();
                 Parcel obtain3 = Parcel.obtain();
                 obtain3.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
                 int i4 = e0e.a;
-                obtain3.writeStrongBinder(u5fVar);
+                obtain3.writeStrongBinder(v5fVar);
                 obtain3.writeInt(1);
                 ((lw5) obj3).writeToParcel(obtain3, 0);
                 theVar.a(obtain3, 1);
@@ -269,9 +269,9 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
 
     @Override // gla
     public final /* bridge */ /* synthetic */ void f(zja zjaVar, int i) {
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbf.a(gbfVar, i);
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbf.a(hbfVar, i);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:10:0x0039 A[LOOP:0: B:8:0x0033->B:10:0x0039, LOOP_END] */
@@ -313,41 +313,41 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
 
     @Override // gla
     public final void h(zja zjaVar) {
-        ql6 ql6Var = gbf.j;
+        ql6 ql6Var = hbf.j;
         ql6Var.b("onSessionStarting", new Object[0]);
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        if (gbfVar.g != null) {
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        if (hbfVar.g != null) {
             Log.w(ql6Var.a, ql6Var.d("Start a session while there's already an active session. Create a new one.", new Object[0]));
         }
-        gbfVar.d();
-        gjf gjfVar = gbfVar.c;
-        pff pffVar = gbfVar.g;
-        zmf b = gjfVar.b(pffVar);
-        if (pffVar.j == 1) {
-            nmf m = omf.m(b.d());
+        hbfVar.d();
+        hjf hjfVar = hbfVar.c;
+        qff qffVar = hbfVar.g;
+        anf b = hjfVar.b(qffVar);
+        if (qffVar.j == 1) {
+            omf m = pmf.m(b.d());
             m.c();
-            omf.r((omf) m.b, 17);
-            b.e((omf) m.a());
+            pmf.r((pmf) m.b, 17);
+            b.e((pmf) m.a());
         }
-        gbfVar.a.a((bnf) b.a(), xw7.x3);
+        hbfVar.a.a((cnf) b.a(), xw7.x3);
     }
 
     @Override // gla
     public final void j(zja zjaVar, int i) {
-        gbf.j.b("onSessionSuspended with reason = %d", Integer.valueOf(i));
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbfVar.c();
-        raf.h(gbfVar.g);
-        gbfVar.a.a(gbfVar.c.a(gbfVar.g, i), xw7.B3);
-        gbf.b(gbfVar);
-        gbfVar.e.removeCallbacks(gbfVar.d);
+        hbf.j.b("onSessionSuspended with reason = %d", Integer.valueOf(i));
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbfVar.c();
+        saf.h(hbfVar.g);
+        hbfVar.a.a(hbfVar.c.a(hbfVar.g, i), xw7.B3);
+        hbf.b(hbfVar);
+        hbfVar.e.removeCallbacks(hbfVar.d);
     }
 
     @Override // gla
     public final /* synthetic */ void k(zja zjaVar) {
-        ((gbf) this.b).h = (we1) zjaVar;
+        ((hbf) this.b).h = (we1) zjaVar;
     }
 
     @Override // lsd
@@ -367,20 +367,20 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
 
     @Override // gla
     public final void m(zja zjaVar, boolean z) {
-        gbf.j.b("onSessionResumed with wasSuspended = %b", Boolean.valueOf(z));
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbfVar.c();
-        raf.h(gbfVar.g);
-        zmf b = gbfVar.c.b(gbfVar.g);
-        nmf m = omf.m(b.d());
+        hbf.j.b("onSessionResumed with wasSuspended = %b", Boolean.valueOf(z));
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbfVar.c();
+        saf.h(hbfVar.g);
+        anf b = hbfVar.c.b(hbfVar.g);
+        omf m = pmf.m(b.d());
         m.c();
-        omf.p((omf) m.b, z);
+        pmf.p((pmf) m.b, z);
         b.c();
-        bnf.p((bnf) b.b, (omf) m.a());
-        gbfVar.a.a((bnf) b.a(), xw7.D3);
-        gbf.b(gbfVar);
-        gbfVar.e();
+        cnf.p((cnf) b.b, (pmf) m.a());
+        hbfVar.a.a((cnf) b.a(), xw7.D3);
+        hbf.b(hbfVar);
+        hbfVar.e();
     }
 
     @Override // cld
@@ -454,16 +454,16 @@ public final class rdd implements qdd, tkd, cld, pk9, lsd, ef6, OnCompleteListen
 
     @Override // gla
     public final /* bridge */ /* synthetic */ void v(zja zjaVar, int i) {
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbf.a(gbfVar, i);
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbf.a(hbfVar, i);
     }
 
     @Override // gla
     public final /* bridge */ /* synthetic */ void y(zja zjaVar, int i) {
-        gbf gbfVar = (gbf) this.b;
-        gbfVar.h = (we1) zjaVar;
-        gbf.a(gbfVar, i);
+        hbf hbfVar = (hbf) this.b;
+        hbfVar.h = (we1) zjaVar;
+        hbf.a(hbfVar, i);
     }
 
     @Override // qdd

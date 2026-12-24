@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bl6 extends e74 {
     public final tk6 s0;
@@ -23,7 +23,7 @@ public final class bl6 extends e74 {
         tk6Var.setMaxWidth(i2);
         r(i, messageMedia, mediaArea);
         tk6Var.e(0, this.u0);
-        addView(tk6Var, n6f.e(-2, -2, 51));
+        addView(tk6Var, o6f.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         k();

@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class oa7 implements e73 {
     public static final yt2 b = new yt2(new m61(new v41((byte) 14), is7.b), new m61(new v41((byte) 15), is7.c));
@@ -37,8 +37,8 @@ public final class oa7 implements e73 {
     @Override // e73
     public final boolean b(f73 f73Var, long j) {
         long j2 = f73Var.b;
-        uaf.f(j2 != -9223372036854775807L);
-        uaf.f(f73Var.c != -9223372036854775807L);
+        vaf.f(j2 != -9223372036854775807L);
+        vaf.f(f73Var.c != -9223372036854775807L);
         boolean z = j2 <= j && j < f73Var.d;
         ArrayList arrayList = this.a;
         for (int size = arrayList.size() - 1; size >= 0; size--) {

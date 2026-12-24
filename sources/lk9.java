@@ -3,7 +3,7 @@
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class lk9 extends pv5 {
     public static final lk9 h = new lk9(null, new Object[0], 0);
@@ -26,7 +26,7 @@ public final class lk9 extends pv5 {
             Objects.requireNonNull(objArr[1]);
             return new lk9(null, objArr, 1);
         }
-        uaf.m(i, objArr.length >> 1);
+        vaf.m(i, objArr.length >> 1);
         Object h2 = h(objArr, i, xv5.o(i), 0);
         if (h2 instanceof Object[]) {
             Object[] objArr2 = (Object[]) h2;

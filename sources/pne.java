@@ -17,7 +17,7 @@ public abstract class pne {
             }
             throw new IllegalStateException("Did not write as much data as expected, " + byteBuffer.remaining() + " bytes remaining.");
         } catch (IOException e) {
-            gic.h("Serializing to a byte array threw an IOException (should never happen).", e);
+            xhc.h("Serializing to a byte array threw an IOException (should never happen).", e);
         }
     }
 
@@ -109,7 +109,7 @@ public abstract class pne {
         String valueOf;
         StringBuffer stringBuffer = new StringBuffer();
         try {
-            llf.a(null, this, new StringBuffer(), stringBuffer);
+            mlf.a(null, this, new StringBuffer(), stringBuffer);
             return stringBuffer.toString();
         } catch (IllegalAccessException e) {
             valueOf = String.valueOf(e.getMessage());

@@ -9,7 +9,7 @@ import java.util.ListIterator;
 import java.util.RandomAccess;
 import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class yme extends oid implements List, RandomAccess, j$.util.List {
     public static final mme n = new mme(moe.w, 0);
@@ -21,7 +21,7 @@ public abstract class yme extends oid implements List, RandomAccess, j$.util.Lis
     @Override // java.util.List
     /* renamed from: A, reason: merged with bridge method [inline-methods] */
     public final mme listIterator(int i) {
-        ykf.b(i, size());
+        zkf.b(i, size());
         return isEmpty() ? n : new mme(this, i);
     }
 
@@ -155,7 +155,7 @@ public abstract class yme extends oid implements List, RandomAccess, j$.util.Lis
     @Override // java.util.List
     /* renamed from: y */
     public yme subList(int i, int i2) {
-        ykf.c(i, i2, size());
+        zkf.c(i, i2, size());
         int i3 = i2 - i;
         return i3 == size() ? this : i3 == 0 ? moe.w : new sme(this, i, i3);
     }

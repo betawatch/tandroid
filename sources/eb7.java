@@ -20,7 +20,7 @@ import android.graphics.drawable.NinePatchDrawable;
 import java.lang.reflect.Array;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class eb7 extends Drawable {
     public static final cp7[] T = new cp7[3];
@@ -439,7 +439,7 @@ public class eb7 extends Drawable {
                 drawableArr = drawableArr2;
                 iArr = iArr2;
                 try {
-                    drawableArr2[c][c2] = new NinePatchDrawable(createBitmap, e9f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, i).array(), new Rect(), null);
+                    drawableArr2[c][c2] = new NinePatchDrawable(createBitmap, f9f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, i).array(), new Rect(), null);
                     setBounds(rect);
                 } catch (Throwable unused) {
                 }
@@ -549,7 +549,7 @@ public class eb7 extends Drawable {
                     i = 1;
                 }
                 bitmapArr[c] = createBitmap;
-                drawableArr[c] = new NinePatchDrawable(createBitmap, e9f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, i).array(), new Rect(), null);
+                drawableArr[c] = new NinePatchDrawable(createBitmap, f9f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, i).array(), new Rect(), null);
                 z3 = true;
             } catch (Throwable unused) {
             }

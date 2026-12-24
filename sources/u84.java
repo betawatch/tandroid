@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
 import java.util.zip.CRC32;
 import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class u84 {
     public static final String[] E;
@@ -136,7 +136,7 @@ public final class u84 {
         this.f = new HashSet(r84VarArr.length);
         this.g = ByteOrder.BIG_ENDIAN;
         if (inputStream == null) {
-            hed.f("inputStream cannot be null");
+            hed.e("inputStream cannot be null");
             throw null;
         }
         this.a = null;
@@ -297,7 +297,7 @@ public final class u84 {
         String str2;
         String str3;
         if (Build.VERSION.SDK_INT < 28) {
-            gic.g("Reading EXIF from HEIF files is supported from SDK 28 and above");
+            xhc.g("Reading EXIF from HEIF files is supported from SDK 28 and above");
             return;
         }
         MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
@@ -1025,7 +1025,7 @@ public final class u84 {
     public final void o(String str) {
         boolean z2;
         if (str == null) {
-            hed.f("filename cannot be null");
+            hed.e("filename cannot be null");
             return;
         }
         FileInputStream fileInputStream = null;
@@ -1085,7 +1085,7 @@ public final class u84 {
     public final void q(InputStream inputStream) {
         boolean z2 = m;
         if (inputStream == null) {
-            hed.f("inputstream shouldn't be null");
+            hed.e("inputstream shouldn't be null");
             return;
         }
         for (int i = 0; i < I.length; i++) {
@@ -1649,7 +1649,7 @@ public final class u84 {
         if (str != null) {
             o(str);
         } else {
-            hed.f("filename cannot be null");
+            hed.e("filename cannot be null");
             throw null;
         }
     }
@@ -1662,7 +1662,7 @@ public final class u84 {
         if (file != null) {
             o(file.getAbsolutePath());
         } else {
-            hed.f("file cannot be null");
+            hed.e("file cannot be null");
             throw null;
         }
     }

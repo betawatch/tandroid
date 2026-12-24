@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class q89 extends e {
     public float E;
@@ -249,7 +249,7 @@ public final class q89 extends e {
         this.b.setOverScrollMode(0);
         bm.y3(this.b, p0c.v0(null, p0c.m8, false));
         int i = -1;
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         this.c.setOrientation(1);
         this.b.addView(this.c, new FrameLayout.LayoutParams(-1, -2));
         View.OnClickListener onClickListener = new View.OnClickListener(this) { // from class: n89
@@ -332,25 +332,25 @@ public final class q89 extends e {
             } else {
                 jd9VarArr[i2].c(wi6.M0(2131743250, null), f == this.w, false);
             }
-            this.c.addView(jd9VarArr[i2], n6f.o(-1, 50));
+            this.c.addView(jd9VarArr[i2], o6f.o(-1, 50));
             jd9VarArr[i2].setOnClickListener(onClickListener);
             i2++;
             i = -1;
         }
         aoa aoaVar = new aoa(context, (nu9) null);
         aoaVarArr[0] = aoaVar;
-        this.c.addView(aoaVar, n6f.o(i, -2));
+        this.c.addView(aoaVar, o6f.o(i, -2));
         LinearLayout linearLayout = new LinearLayout(context);
         this.d = linearLayout;
         linearLayout.setOrientation(1);
         this.d.setElevation(bm.M(1.0f));
         this.d.setOutlineProvider(null);
-        this.c.addView(this.d, n6f.o(-1, -2));
+        this.c.addView(this.d, o6f.o(-1, -2));
         this.a = new EditTextBoldCursor[5];
         int i3 = 0;
         for (int i4 = 5; i3 < i4; i4 = 5) {
             FrameLayout frameLayout2 = new FrameLayout(context);
-            this.d.addView(frameLayout2, n6f.o(-1, 64));
+            this.d.addView(frameLayout2, o6f.o(-1, 64));
             this.a[i3] = new EditTextBoldCursor(context);
             this.a[i3].setTag(Integer.valueOf(i3));
             this.a[i3].setTextSize(1, 16.0f);
@@ -406,7 +406,7 @@ public final class q89 extends e {
             EditTextBoldCursor editTextBoldCursor2 = this.a[i3];
             editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
             this.a[i3].setPadding(0, 0, 0, 0);
-            frameLayout2.addView(this.a[i3], n6f.d(-1, -1.0f, 51, 17.0f, i3 == 0 ? 12.0f : 0.0f, 17.0f, 0.0f));
+            frameLayout2.addView(this.a[i3], o6f.d(-1, -1.0f, 51, 17.0f, i3 == 0 ? 12.0f : 0.0f, 17.0f, 0.0f));
             this.a[i3].setOnEditorActionListener(new t6(this, (byte) 20));
             i3++;
         }
@@ -419,7 +419,7 @@ public final class q89 extends e {
                 wxbVar.setText(wi6.M0(2131743254, null) + "\n\n" + wi6.M0(2131743253, null));
                 wxbVarArr[i6].setVisibility(8);
             }
-            this.c.addView(wxbVarArr[i6], n6f.o(-1, -2));
+            this.c.addView(wxbVarArr[i6], o6f.o(-1, -2));
         }
         fzb fzbVar = new fzb(this.fragmentView.getContext());
         this.n = fzbVar;
@@ -500,11 +500,11 @@ public final class q89 extends e {
                 }
             }
         });
-        this.c.addView(this.n, 0, n6f.o(-1, -2));
+        this.c.addView(this.n, 0, o6f.o(-1, -2));
         this.n.setVisibility(8);
         aoa aoaVar2 = new aoa(this.fragmentView.getContext(), (nu9) null);
         aoaVarArr[2] = aoaVar2;
-        this.c.addView(aoaVar2, 1, n6f.o(-1, -2));
+        this.c.addView(aoaVar2, 1, o6f.o(-1, -2));
         aoaVarArr[2].setVisibility(8);
         fzb fzbVar2 = new fzb(context);
         this.h = fzbVar2;
@@ -515,11 +515,11 @@ public final class q89 extends e {
         r1c.j(fzbVar2, L02, M3, M4, null);
         this.h.b(wi6.M0(2131745043, null), false);
         r1c.X(this.h.getTextView(), i9, null);
-        this.c.addView(this.h, n6f.o(-1, -2));
+        this.c.addView(this.h, o6f.o(-1, -2));
         this.h.setOnClickListener(new b09(this, context, (byte) 3));
         aoa aoaVar3 = new aoa(context, (nu9) null);
         aoaVarArr[1] = aoaVar3;
-        this.c.addView(aoaVar3, n6f.o(-1, -2));
+        this.c.addView(aoaVar3, o6f.o(-1, -2));
         this.I = (ClipboardManager) context.getSystemService("clipboard");
         this.G = true;
         this.E = 1.0f;

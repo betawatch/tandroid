@@ -1,16 +1,21 @@
 // default package
 
-import java.io.DataInputStream;
+import com.google.android.gms.cast.framework.media.internal.ResourceProvider;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
 public abstract class h9f {
-    public static float[] a(DataInputStream dataInputStream) {
-        int readInt = dataInputStream.readInt();
-        float[] fArr = new float[readInt];
-        for (int i = 0; i < readInt; i++) {
-            fArr[i] = dataInputStream.readFloat();
+    public static int a(String str) {
+        try {
+            Map map = ResourceProvider.a;
+            Integer num = (Integer) ResourceProvider.class.getMethod("findResourceByName", String.class).invoke(null, str);
+            if (num != null) {
+                return num.intValue();
+            }
+        } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
         }
-        return fArr;
+        return 0;
     }
 }

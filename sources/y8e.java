@@ -2,7 +2,7 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class y8e {
     public static lg3 a(i03 i03Var, ow4 ow4Var) {
@@ -23,10 +23,10 @@ public abstract class y8e {
         long j;
         a03 context = nz2Var.getContext();
         a03 plus = !((Boolean) a03Var.fold(Boolean.FALSE, new hp2((byte) 2))).booleanValue() ? context.plus(a03Var) : ese.a(context, a03Var, false);
-        x4f.a(plus);
+        y4f.a(plus);
         if (plus == context) {
             d5a d5aVar = new d5a(nz2Var, plus);
-            return tgf.a(d5aVar, d5aVar, ow4Var);
+            return ugf.a(d5aVar, d5aVar, ow4Var);
         }
         bm2 bm2Var = bm2.b;
         if (ry5.a(plus.get(bm2Var), context.get(bm2Var))) {
@@ -34,14 +34,14 @@ public abstract class y8e {
             a03 a03Var2 = vlcVar.d;
             Object c = qwd.c(a03Var2, null);
             try {
-                return tgf.a(vlcVar, vlcVar, ow4Var);
+                return ugf.a(vlcVar, vlcVar, ow4Var);
             } finally {
                 qwd.a(a03Var2, c);
             }
         }
         cs3 cs3Var = new cs3(nz2Var, plus);
         try {
-            k88.b(l4f.a(((yg0) ow4Var).create(cs3Var, cs3Var)), emc.a);
+            k88.b(m4f.a(((yg0) ow4Var).create(cs3Var, cs3Var)), emc.a);
             do {
                 unsafe = cy.a;
                 j = cs3.f;

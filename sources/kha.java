@@ -49,7 +49,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kha implements Runnable {
     public final /* synthetic */ byte a;
@@ -101,7 +101,7 @@ public final /* synthetic */ class kha implements Runnable {
         kp6 kp6Var9 = pk7Var.U;
         kp6 kp6Var10 = pk7Var.V;
         SparseArray sparseArray = pk7Var.X;
-        aic aicVar = pk7Var.l4;
+        bic bicVar = pk7Var.l4;
         kp6 kp6Var11 = pk7Var.T;
         Long l = 0L;
         long j2 = 0;
@@ -163,8 +163,8 @@ public final /* synthetic */ class kha implements Runnable {
                         zf4.b("processDialogsUpdate new message not null");
                     }
                 }
-                if (aicVar.v(j3)) {
-                    aicVar.e(j3);
+                if (bicVar.v(j3)) {
+                    bicVar.e(j3);
                 }
                 sparseIntArray = sparseIntArray2;
                 kp6Var4 = kp6Var9;
@@ -307,8 +307,8 @@ public final /* synthetic */ class kha implements Runnable {
                             arrayList6 = arrayList2;
                         }
                     }
-                    if (aicVar.v(j3)) {
-                        aicVar.e(j3);
+                    if (bicVar.v(j3)) {
+                        bicVar.e(j3);
                     }
                     if (z2) {
                         j = 0;
@@ -367,8 +367,8 @@ public final /* synthetic */ class kha implements Runnable {
                                 kp6Var10.l(j8);
                             }
                         }
-                        if (aicVar.v(j3)) {
-                            aicVar.e(j3);
+                        if (bicVar.v(j3)) {
+                            bicVar.e(j3);
                         }
                     }
                     kp6Var4 = kp6Var13;
@@ -510,10 +510,10 @@ public final /* synthetic */ class kha implements Runnable {
                 textView.setTextSize(1, 16.0f);
                 textView.setGravity((wi6.a0 ? 5 : 3) | 48);
                 textView.setText(bm.W2(wi6.M0(2131742238, null)));
-                linearLayout.addView(textView, n6f.o(-1, -2));
+                linearLayout.addView(textView, o6f.o(-1, -2));
                 LinearLayout linearLayout2 = new LinearLayout(activity);
                 linearLayout2.setOrientation(0);
-                linearLayout.addView(linearLayout2, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                linearLayout.addView(linearLayout2, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                 ImageView imageView = new ImageView(activity);
                 imageView.setImageResource(R.drawable.list_circle);
                 imageView.setPadding(wi6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), wi6.a0 ? 0 : bm.M(11.0f), 0);
@@ -525,14 +525,14 @@ public final /* synthetic */ class kha implements Runnable {
                 textView2.setGravity((wi6.a0 ? 5 : 3) | 48);
                 textView2.setText(bm.W2(wi6.M0(2131751256, null)));
                 if (wi6.a0) {
-                    linearLayout2.addView(textView2, n6f.o(-1, -2));
-                    linearLayout2.addView(imageView, n6f.r(-2, -2, 5));
+                    linearLayout2.addView(textView2, o6f.o(-1, -2));
+                    linearLayout2.addView(imageView, o6f.r(-2, -2, 5));
                 } else {
-                    linearLayout2.addView(imageView, n6f.o(-2, -2));
-                    linearLayout2.addView(textView2, n6f.o(-1, -2));
+                    linearLayout2.addView(imageView, o6f.o(-2, -2));
+                    linearLayout2.addView(textView2, o6f.o(-1, -2));
                 }
                 LinearLayout k = xu2.k(activity, 0);
-                linearLayout.addView(k, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                linearLayout.addView(k, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                 ImageView imageView2 = new ImageView(activity);
                 imageView2.setImageResource(R.drawable.list_circle);
                 imageView2.setPadding(wi6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), wi6.a0 ? 0 : bm.M(11.0f), 0);
@@ -543,13 +543,13 @@ public final /* synthetic */ class kha implements Runnable {
                 textView3.setGravity((wi6.a0 ? 5 : 3) | 48);
                 textView3.setText(bm.W2(wi6.M0(2131751255, null)));
                 if (wi6.a0) {
-                    k.addView(textView3, n6f.o(-1, -2));
+                    k.addView(textView3, o6f.o(-1, -2));
                     i = 5;
-                    k.addView(imageView2, n6f.r(-2, -2, 5));
+                    k.addView(imageView2, o6f.r(-2, -2, 5));
                 } else {
                     i = 5;
-                    k.addView(imageView2, n6f.o(-2, -2));
-                    k.addView(textView3, n6f.o(-1, -2));
+                    k.addView(imageView2, o6f.o(-2, -2));
+                    k.addView(textView3, o6f.o(-1, -2));
                 }
                 if ("PASSWORD_MISSING".equals(tL_error.text)) {
                     alertDialog$Builder.j(wi6.M0(2131751247, null), new vj1(sk1Var));
@@ -559,7 +559,7 @@ public final /* synthetic */ class kha implements Runnable {
                     r1c.X(textView4, i3, null);
                     textView4.setTextSize(1, 16.0f);
                     nu9.q(textView4, (wi6.a0 ? i : 3) | 48, null, 2131751254);
-                    linearLayout.addView(textView4, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                    linearLayout.addView(textView4, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                     alertDialog$Builder.g(wi6.M0(2131747424, null), null);
                 }
                 twoStepVerificationActivity.showDialog(alertDialog$Builder.a);

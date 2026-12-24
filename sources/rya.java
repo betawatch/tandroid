@@ -13,7 +13,7 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class rya extends View {
     public float E;
@@ -140,7 +140,7 @@ public final class rya extends View {
             float f10 = f9 - f3;
             boolean z2 = z;
             float max = Math.max(f4, f5 - Math.abs(f10));
-            float a = t7f.a((f3 - f9) + f5, f4, f5);
+            float a = u7f.a((f3 - f9) + f5, f4, f5);
             int u0 = p0c.u0(p0c.G6, k0cVar);
             float f11 = f5;
             int u02 = p0c.u0(p0c.H6, k0cVar);
@@ -161,8 +161,8 @@ public final class rya extends View {
                 if (i18 == -1 || i4 - 1 < i18) {
                     i = i12;
                     float f14 = f10 - f11;
-                    float a2 = t7f.a(f11 - Math.abs(f14), 0.0f, f11);
-                    int M2 = (int) (i16 - (bm.M(3.0f) * t7f.a(f11 - Math.min(Math.abs(f10), Math.abs(f14)), 0.0f, f11)));
+                    float a2 = u7f.a(f11 - Math.abs(f14), 0.0f, f11);
+                    int M2 = (int) (i16 - (bm.M(3.0f) * u7f.a(f11 - Math.min(Math.abs(f10), Math.abs(f14)), 0.0f, f11)));
                     f11 = 1.0f;
                     canvas2 = canvas;
                     canvas2.drawRect((int) ((bm.M(3.0f) * a2) + i17), M - bm.M(1.0f), M2 + r2, bm.M(1.0f) + M, paint);
@@ -251,7 +251,7 @@ public final class rya extends View {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         float x = motionEvent.getX();
         float y = motionEvent.getY();
-        float a = t7f.a(((this.f / 2.0f) + (x - this.n)) / ((this.r + (this.h << 1)) + r3), 0.0f, this.G.length - 1);
+        float a = u7f.a(((this.f / 2.0f) + (x - this.n)) / ((this.r + (this.h << 1)) + r3), 0.0f, this.G.length - 1);
         boolean z = Math.abs(a - ((float) Math.round(a))) < 0.35f;
         if (z) {
             a = Math.round(a);

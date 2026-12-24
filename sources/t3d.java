@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class t3d extends gwc {
     public final /* synthetic */ ArrayList a;
@@ -33,7 +33,7 @@ public final class t3d extends gwc {
     public final void b(View view, int i, int i2) {
         FrameLayout frameLayout = (FrameLayout) view;
         frameLayout.removeAllViews();
-        frameLayout.addView(s4d.k0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, this.f, true), n6f.c(-2.0f, -1));
+        frameLayout.addView(s4d.k0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, this.f, true), o6f.c(-2.0f, -1));
     }
 
     @Override // gwc

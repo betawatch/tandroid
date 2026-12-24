@@ -4,7 +4,7 @@ import android.content.Context;
 import android.util.Log;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class VisionClearcutLogger {
     private final ll2 zza;
@@ -21,9 +21,9 @@ public class VisionClearcutLogger {
             int h = bleVar.h();
             byte[] bArr = new byte[h];
             n2f n2fVar = new n2f(h, bArr);
-            hff hffVar = hff.c;
-            hffVar.getClass();
-            zff a = hffVar.a(bleVar.getClass());
+            iff iffVar = iff.c;
+            iffVar.getClass();
+            agf a = iffVar.a(bleVar.getClass());
             dgd dgdVar = n2fVar.a;
             if (dgdVar == null) {
                 dgdVar = new dgd(n2fVar);
@@ -56,7 +56,7 @@ public class VisionClearcutLogger {
                         synchronized (t3f.class) {
                             t3fVar = t3f.b;
                             if (t3fVar == null) {
-                                t3fVar = o5f.a();
+                                t3fVar = p5f.a();
                                 t3f.b = t3fVar;
                             }
                         }
@@ -68,11 +68,11 @@ public class VisionClearcutLogger {
                         Log.e("Vision", "Would have logged:\n" + obj);
                     }
                 } catch (Exception e) {
-                    p5f.a(e, "Parsing error", new Object[0]);
+                    q5f.a(e, "Parsing error", new Object[0]);
                 }
             } catch (Exception e2) {
                 jje.a.b(e2);
-                p5f.a(e2, "Failed to log", new Object[0]);
+                q5f.a(e2, "Failed to log", new Object[0]);
             }
         } catch (IOException e3) {
             String name = ble.class.getName();

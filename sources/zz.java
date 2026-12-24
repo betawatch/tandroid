@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zz extends tbb {
     public final /* synthetic */ f00 n0;
@@ -58,7 +58,7 @@ public final class zz extends tbb {
         b00Var.addTextChangedListener(new c00(f00Var, viewArr, b));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.addView(b00Var, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        linearLayout.addView(b00Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder.b();
         alertDialog$Builder.n(linearLayout);
         deVar.a = bm.M(300.0f);

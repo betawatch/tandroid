@@ -3,7 +3,7 @@
 import android.graphics.Color;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class v7e {
     public static vm0 a(k0c k0cVar) {
@@ -188,7 +188,7 @@ public abstract class v7e {
     }
 
     public static int n(float f, int i, int i2) {
-        float a = t7f.a(f, 0.0f, 1.0f);
+        float a = u7f.a(f, 0.0f, 1.0f);
         if (a <= 0.0f) {
             return 0;
         }
@@ -199,7 +199,7 @@ public abstract class v7e {
         int green = Color.green(i);
         int blue = Color.blue(i);
         float f2 = 1.0f - a;
-        return Color.argb(t7f.b(Math.round(a * 255.0f), 0, xw7.d4), t7f.b(Math.round((Color.red(i2) - (red * f2)) / a), 0, xw7.d4), t7f.b(Math.round((Color.green(i2) - (green * f2)) / a), 0, xw7.d4), t7f.b(Math.round((Color.blue(i2) - (blue * f2)) / a), 0, xw7.d4));
+        return Color.argb(u7f.b(Math.round(a * 255.0f), 0, xw7.d4), u7f.b(Math.round((Color.red(i2) - (red * f2)) / a), 0, xw7.d4), u7f.b(Math.round((Color.green(i2) - (green * f2)) / a), 0, xw7.d4), u7f.b(Math.round((Color.blue(i2) - (blue * f2)) / a), 0, xw7.d4));
     }
 
     public static vm0 o(k0c k0cVar) {

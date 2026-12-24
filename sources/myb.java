@@ -7,7 +7,7 @@ import android.graphics.PorterDuff;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class myb extends FrameLayout {
     public final ImageView a;
@@ -23,11 +23,11 @@ public final class myb extends FrameLayout {
         r1c.W(xxaVar, p0c.d5, k0cVar);
         xxaVar.setTextSize(16);
         xxaVar.setGravity(19);
-        addView(xxaVar, n6f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         r1c.s(imageView, p0c.w6, k0cVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, n6f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
         int i = p0c.b5;
         int i2 = g0c.a;
         int v0 = p0c.v0(null, i, false);

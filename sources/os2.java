@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class os2 {
     public final String a;
@@ -41,7 +41,7 @@ public final class os2 {
         HashSet hashSet3 = new HashSet();
         hashSet.add(kb9.a(cls));
         for (Class cls2 : clsArr) {
-            vaf.a(cls2, "Null interface");
+            waf.a(cls2, "Null interface");
             hashSet.add(kb9.a(cls2));
         }
         return new os2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new ms2(obj, (byte) 0), hashSet3);

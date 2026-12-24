@@ -30,7 +30,7 @@ import java.util.Iterator;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class lz0 extends View {
     public float E;
@@ -595,10 +595,10 @@ public final class lz0 extends View {
             kz0 kz0Var3 = this.x;
             if (kz0Var3 != null) {
                 if (kz0Var3.k.i) {
-                    if (!this.I && !this.H && s7f.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > bm.e) {
+                    if (!this.I && !this.H && t7f.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > bm.e) {
                         this.I = true;
                     }
-                    if (!this.H && !this.I && s7f.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > bm.e) {
+                    if (!this.H && !this.I && t7f.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > bm.e) {
                         if (!overScroller.isFinished()) {
                             overScroller.abortAnimation();
                         }
@@ -617,10 +617,10 @@ public final class lz0 extends View {
                         }
                     }
                 } else {
-                    if (!this.y && !this.I && !this.H && s7f.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > bm.e) {
+                    if (!this.y && !this.I && !this.H && t7f.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > bm.e) {
                         this.I = true;
                     }
-                    if (!this.y && !this.H && !this.I && s7f.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > bm.e) {
+                    if (!this.y && !this.H && !this.I && t7f.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > bm.e) {
                         if (!overScroller.isFinished()) {
                             overScroller.abortAnimation();
                         }
@@ -858,7 +858,7 @@ public final class lz0 extends View {
                 r8 = obj;
             } else {
                 r8 = obj;
-                if (s7f.a(this.F, this.E, motionEvent.getX(), motionEvent.getY()) <= bm.e) {
+                if (t7f.a(this.F, this.E, motionEvent.getX(), motionEvent.getY()) <= bm.e) {
                     r8 = obj;
                     if (!this.H) {
                         r8 = obj;

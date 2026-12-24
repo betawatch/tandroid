@@ -34,7 +34,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pdb extends e implements tw7 {
     public boolean A0;
@@ -352,7 +352,7 @@ public final class pdb extends e implements tw7 {
         FrameLayout frameLayout2 = new FrameLayout(context);
         pdbVar.q0 = frameLayout2;
         frameLayout2.setOnClickListener(new f20(b));
-        pdbVar.q0.addView(pdbVar.p0, n6f.e(-1, 72, 81));
+        pdbVar.q0.addView(pdbVar.p0, o6f.e(-1, 72, 81));
         pdbVar.q0.setClipToPadding(false);
         int i2 = 0;
         while (true) {
@@ -400,19 +400,19 @@ public final class pdb extends e implements tw7 {
         }
         pdbVar.q0(pdbVar.i0.getCurrentPosition(), false);
         FrameLayout frameLayout5 = new FrameLayout(pdbVar.getParentActivity());
-        frameLayout5.addView(pdbVar.i0, n6f.g());
+        frameLayout5.addView(pdbVar.i0, o6f.g());
         View view = new View(context);
         pdbVar.l0 = view;
-        frameLayout5.addView(view, n6f.e(i, 0, 48));
+        frameLayout5.addView(view, o6f.e(i, 0, 48));
         FrameLayout frameLayout6 = new FrameLayout(context);
         pdbVar.m0 = frameLayout6;
         frameLayout6.setVisibility(4);
-        frameLayout5.addView(pdbVar.m0, n6f.g());
+        frameLayout5.addView(pdbVar.m0, o6f.g());
         frameLayout5.addView(pdbVar.simpleActionBar);
         if (pdbVar.c) {
             pdbVar.setBulletinDelegate(new a00((byte) 12));
             pdbVar.q0.setBackground(pdbVar.getBaseSimpleGlass().d(pdbVar.q0));
-            frameLayout5.addView(pdbVar.q0, n6f.e(i, -2, 80));
+            frameLayout5.addView(pdbVar.q0, o6f.e(i, -2, 80));
         }
         pdbVar.fragmentView = frameLayout5;
         pcb pcbVar = new pcb(pdbVar, context);
@@ -445,10 +445,10 @@ public final class pdb extends e implements tw7 {
         textView2.setTag(Integer.valueOf(i4));
         textView2.setText(wi6.M0(2131748445, null));
         textView2.setGravity(1);
-        pdbVar.b0.addView(pdbVar.W, n6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, 20));
-        pdbVar.b0.addView(textView, n6f.t(-2, -2, 1, 0, 0, 0, 10));
-        pdbVar.b0.addView(textView2, n6f.r(-2, -2, 1));
-        frameLayout4.addView(pdbVar.b0, n6f.d(xw7.P3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        pdbVar.b0.addView(pdbVar.W, o6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, 20));
+        pdbVar.b0.addView(textView, o6f.t(-2, -2, 1, 0, 0, 0, 10));
+        pdbVar.b0.addView(textView2, o6f.r(-2, -2, 1));
+        frameLayout4.addView(pdbVar.b0, o6f.d(xw7.P3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
         ucb ucbVar = pdbVar.X;
         if (ucbVar == null) {
             ucbVar = new ucb(pdbVar);
@@ -519,7 +519,7 @@ public final class pdb extends e implements tw7 {
         pdbVar.simpleActionBar.setBackground(null);
         pdbVar.l0.setBackground(pdbVar.getBaseSimpleGlass().b(pdbVar.l0));
         bm.F2(pdbVar.S.e);
-        frameLayout5.addView(pdbVar.S.e, n6f.e(42, 42, 53));
+        frameLayout5.addView(pdbVar.S.e, o6f.e(42, 42, 53));
         pdbVar.d0();
         pdbVar.fragmentView.setBackgroundColor(pdbVar.getThemedColor(p0c.U6));
         pdbVar.C0 = new cdb(pdbVar.X, pdbVar.U);

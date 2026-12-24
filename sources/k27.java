@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class k27 extends ArrayAdapter {
     public final float a;
@@ -26,7 +26,7 @@ public final class k27 extends ArrayAdapter {
     public k27(l27 l27Var, Context context, ArrayList arrayList) {
         super(context, 0, arrayList);
         this.b = l27Var;
-        this.a = d8f.c(context);
+        this.a = e8f.c(context);
     }
 
     @Override // android.widget.ArrayAdapter, android.widget.Adapter
@@ -52,7 +52,7 @@ public final class k27 extends ArrayAdapter {
             MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(R.id.mr_volume_slider);
             Context context = viewGroup.getContext();
             OverlayListView overlayListView = l27Var.V;
-            int b = d8f.b(context);
+            int b = e8f.b(context);
             int alpha = Color.alpha(b);
             int i3 = xw7.d4;
             if (alpha != 255) {

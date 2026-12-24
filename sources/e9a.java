@@ -24,7 +24,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class e9a extends Dialog {
     public TextView E;
@@ -87,7 +87,7 @@ public final class e9a extends Dialog {
         c9a c9aVar = new c9a(this, activity);
         this.c = c9aVar;
         c9aVar.setClipToPadding(false);
-        bm6Var.addView(c9aVar, n6f.e(-1, -1, xw7.D1));
+        bm6Var.addView(c9aVar, o6f.e(-1, -1, xw7.D1));
         b9a b9aVar = new b9a(this, b);
         WeakHashMap weakHashMap = cvc.a;
         uuc.i(bm6Var, b9aVar);
@@ -216,7 +216,7 @@ public final class e9a extends Dialog {
             this.Z = null;
             wzb wzbVar = new wzb(this.a, null);
             this.d = wzbVar;
-            bm6Var.addView(wzbVar, n6f.e(-1, -1, xw7.D1));
+            bm6Var.addView(wzbVar, o6f.e(-1, -1, xw7.D1));
             wzb wzbVar2 = this.d;
             d9a d9aVar2 = this.O;
             z8a z8aVar = new z8a(this, b);

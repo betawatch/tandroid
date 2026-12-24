@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xc5 implements rh9, l18, NativeInstance.AudioLevelsCallback, m8, o7 {
     public final /* synthetic */ byte a;
@@ -50,7 +50,7 @@ public final /* synthetic */ class xc5 implements rh9, l18, NativeInstance.Audio
                     hf9 hf9Var2 = new hf9(1, jg5Var.a, jg5Var.H0, jg5Var.getContext(), R);
                     jg5Var.z1 = hf9Var2;
                     hf9Var2.setDelegate(new of5(jg5Var));
-                    jg5Var.b.addView(jg5Var.z1, n6f.e(-2, 52, 81));
+                    jg5Var.b.addView(jg5Var.z1, o6f.e(-2, 52, 81));
                     jg5Var.z1.m(null, null, false);
                     jg5Var.v1.bringToFront();
                     jg5Var.u1.bringToFront();

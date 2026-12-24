@@ -4,7 +4,7 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class lce extends iid {
     public final nud Z() {
@@ -21,21 +21,21 @@ public final class lce extends iid {
         return nudVar;
     }
 
-    public final mff a0(o08 o08Var) {
-        mff mffVar;
+    public final nff a0(o08 o08Var) {
+        nff nffVar;
         Parcel R = R();
         xzd.c(R, o08Var);
         R.writeInt(0);
         Parcel Q = Q(R, 3);
         IBinder readStrongBinder = Q.readStrongBinder();
         if (readStrongBinder == null) {
-            mffVar = null;
+            nffVar = null;
         } else {
             IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
-            mffVar = queryLocalInterface instanceof mff ? (mff) queryLocalInterface : new mff(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
+            nffVar = queryLocalInterface instanceof nff ? (nff) queryLocalInterface : new nff(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
         }
         Q.recycle();
-        return mffVar;
+        return nffVar;
     }
 
     public final r0f b0() {

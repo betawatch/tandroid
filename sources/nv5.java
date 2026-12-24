@@ -2,7 +2,7 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class nv5 implements Serializable {
     public static final nv5 c = new nv5(0, new long[0]);
@@ -15,7 +15,7 @@ public final class nv5 implements Serializable {
     }
 
     public final long a(int i) {
-        uaf.j(i, this.b);
+        vaf.j(i, this.b);
         return this.a[i];
     }
 
@@ -41,7 +41,7 @@ public final class nv5 implements Serializable {
     public final int hashCode() {
         int i = 1;
         for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + l7f.b(this.a[i2]);
+            i = (i * 31) + m7f.b(this.a[i2]);
         }
         return i;
     }

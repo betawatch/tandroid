@@ -19,7 +19,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class sk9 {
     public static final ql6 k = new ql6("RemoteMediaClient", null);
@@ -66,7 +66,7 @@ public final class sk9 {
     public final long a() {
         long o;
         synchronized (this.a) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             o = this.c.o();
         }
         return o;
@@ -75,7 +75,7 @@ public final class sk9 {
     public final int b() {
         int i;
         synchronized (this.a) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             t77 e = e();
             i = e != null ? e.f : 0;
         }
@@ -83,7 +83,7 @@ public final class sk9 {
     }
 
     public final o17 c() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         t77 e = e();
         if (e == null) {
             return null;
@@ -98,7 +98,7 @@ public final class sk9 {
     public final MediaInfo d() {
         MediaInfo mediaInfo;
         synchronized (this.a) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             t77 t77Var = this.c.f;
             mediaInfo = t77Var == null ? null : t77Var.a;
         }
@@ -108,7 +108,7 @@ public final class sk9 {
     public final t77 e() {
         t77 t77Var;
         synchronized (this.a) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             t77Var = this.c.f;
         }
         return t77Var;
@@ -117,7 +117,7 @@ public final class sk9 {
     public final int f() {
         int i;
         synchronized (this.a) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             t77 e = e();
             i = e != null ? e.e : 1;
         }
@@ -127,7 +127,7 @@ public final class sk9 {
     public final long g() {
         long j;
         synchronized (this.a) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             t77 t77Var = this.c.f;
             MediaInfo mediaInfo = t77Var == null ? null : t77Var.a;
             j = mediaInfo != null ? mediaInfo.e : 0L;
@@ -136,35 +136,35 @@ public final class sk9 {
     }
 
     public final boolean h() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (i()) {
             return true;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         t77 e = e();
         return (e != null && e.e == 5) || m() || l() || k();
     }
 
     public final boolean i() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         t77 e = e();
         return e != null && e.e == 4;
     }
 
     public final boolean j() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         MediaInfo d = d();
         return d != null && d.b == 2;
     }
 
     public final boolean k() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         t77 e = e();
         return (e == null || e.x == 0) ? false : true;
     }
 
     public final boolean l() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         t77 e = e();
         if (e == null) {
             return false;
@@ -176,13 +176,13 @@ public final class sk9 {
     }
 
     public final boolean m() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         t77 e = e();
         return e != null && e.e == 2;
     }
 
     public final boolean n() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         t77 e = e();
         return e != null && e.I;
     }
@@ -296,7 +296,7 @@ public final class sk9 {
                                         case -1785516855:
                                             if (string2.equals("UPDATE")) {
                                                 int[] j3 = esd.j(jSONObject.getJSONArray("itemIds"));
-                                                raf.i(j3, "A list of item IDs is expected in a QUEUE UPDATE message.");
+                                                saf.i(j3, "A list of item IDs is expected in a QUEUE UPDATE message.");
                                                 JSONArray optJSONArray = jSONObject.optJSONArray("reorderItemIds");
                                                 if (optJSONArray == null) {
                                                     Iterator it7 = ((sk9) esdVar.h.b).i.iterator();
@@ -308,7 +308,7 @@ public final class sk9 {
                                                 ArrayList c2 = af1.c(j3);
                                                 int optInt2 = jSONObject.optInt("insertBefore", 0);
                                                 int[] j4 = esd.j(optJSONArray);
-                                                raf.h(j4);
+                                                saf.h(j4);
                                                 ArrayList c3 = af1.c(j4);
                                                 Iterator it8 = ((sk9) esdVar.h.b).i.iterator();
                                                 while (it8.hasNext()) {
@@ -446,14 +446,14 @@ public final class sk9 {
     }
 
     public final void p(rk9 rk9Var) {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (rk9Var != null) {
             this.i.add(rk9Var);
         }
     }
 
     public final BasePendingResult q(b47 b47Var) {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (!w()) {
             return t();
         }
@@ -463,10 +463,10 @@ public final class sk9 {
     }
 
     public final void r() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         int f = f();
         if (f == 4 || f == 2) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             if (w()) {
                 x(new cpd(this, (byte) 5));
                 return;
@@ -475,7 +475,7 @@ public final class sk9 {
                 return;
             }
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (w()) {
             x(new cpd(this, (byte) 6));
         } else {
@@ -507,7 +507,7 @@ public final class sk9 {
         if (fydVar == null) {
             return;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         String str = this.c.b;
         af1.b(str);
         synchronized (fydVar.D) {
@@ -517,7 +517,7 @@ public final class sk9 {
         b.a = new evd(fydVar, str, this);
         b.d = (char) 8413;
         fydVar.e(1, b.a());
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (w()) {
             x(new cpd(this, (byte) 0));
         } else {
@@ -532,7 +532,7 @@ public final class sk9 {
             if (fydVar2 != null) {
                 this.c.m();
                 this.e.b();
-                raf.e("Must be called from the main thread.");
+                saf.e("Must be called from the main thread.");
                 String str = this.c.b;
                 if (TextUtils.isEmpty(str)) {
                     vi6.i("Channel namespace cannot be null or empty");

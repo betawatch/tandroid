@@ -1,39 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class gif {
-    public static zhf a;
+public final class gif implements m08 {
+    public static final gif a = new gif();
 
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            djd djdVar = (djd) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", djdVar.a);
-            bundle.putLong("event_timestamp", djdVar.b);
-            arrayList2.add(bundle);
-        }
-        return arrayList2;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
     }
 
-    public static synchronized vgf b(jff jffVar) {
-        vgf vgfVar;
-        synchronized (gif.class) {
-            zhf zhfVar = a;
-            if (zhfVar == null) {
-                zhfVar = new zhf((byte) 0);
-                a = zhfVar;
-            }
-            vgfVar = (vgf) zhfVar.c(jffVar);
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return vgfVar;
+        throw null;
     }
 }

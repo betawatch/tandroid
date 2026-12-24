@@ -7,11 +7,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class TL_toncenter {
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class apiResponse extends TLObject {
         public static final int constructor = -1399980519;
         public TLRPC.TL_dataJSON response;
@@ -32,7 +32,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class onrampAvailability extends TLObject {
         public static final int constructor = -104314509;
         public boolean allowed;
@@ -78,7 +78,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class onrampBaseCurrencies extends TLObject {
         public ArrayList<String> currencies = new ArrayList<>();
 
@@ -102,7 +102,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class onrampLimits extends TLObject {
         public static final int constructor = 2078435198;
         public String base_currency;
@@ -138,7 +138,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class onrampMethodAvailability extends TLObject {
         public static final int constructor = -1631009112;
         public boolean available;
@@ -167,7 +167,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     /* loaded from: classes.dex */
     public static class onrampProviderInfo extends TLObject {
         public static final int constructor = 230847874;
@@ -211,7 +211,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class onrampQuote extends TLObject {
         public static final int constructor = 2055213545;
         public String base_amount;
@@ -262,7 +262,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class onrampSession extends TLObject {
         public static final int constructor = -773575132;
         public int expires_date;
@@ -292,7 +292,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     /* loaded from: classes.dex */
     public static class streamingUrl extends TLObject {
         public static final int constructor = 428373505;

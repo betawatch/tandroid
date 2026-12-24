@@ -5,7 +5,7 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Looper;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class v6e extends k65 {
     public final nxa F;
@@ -25,7 +25,7 @@ public final class v6e extends k65 {
             return null;
         }
         IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        return queryLocalInterface instanceof bmf ? (bmf) queryLocalInterface : new bmf(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
+        return queryLocalInterface instanceof cmf ? (cmf) queryLocalInterface : new cmf(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
     }
 
     @Override // rh0

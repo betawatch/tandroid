@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class sgb {
     public static void a(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, k0c k0cVar) {
@@ -73,7 +73,7 @@ public abstract class sgb {
         numberTextView.a(50, false);
         numberTextView.setTextColor(p0c.v0(null, p0c.v6, false));
         numberTextView.setImportantForAccessibility(2);
-        frameLayout.addView(numberTextView, n6f.d(26, 20.0f, (wi6.a0 ? 3 : 5) | 16, 0.0f, 2.0f, 4.0f, 0.0f));
+        frameLayout.addView(numberTextView, o6f.d(26, 20.0f, (wi6.a0 ? 3 : 5) | 16, 0.0f, 2.0f, 4.0f, 0.0f));
         qgbVar.addTextChangedListener(new rgb(numberTextView, qgbVar));
         if (z) {
             qgbVar.setText(stickerSet.title);

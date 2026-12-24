@@ -13,7 +13,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class mp2 extends FrameLayout {
     public final ImageView a;
@@ -32,7 +32,7 @@ public final class mp2 extends FrameLayout {
         Paint paint2 = new Paint(1);
         this.d = paint2;
         this.h = 1.0f;
-        bdf.a(this);
+        cdf.a(this);
         io ioVar = new io(false, true, true);
         this.b = ioVar;
         ioVar.u(-9866632);
@@ -50,16 +50,16 @@ public final class mp2 extends FrameLayout {
         ypbVar.invalidateSelf();
         ypbVar.f = bm.M(1.0f);
         frameLayout.setBackground(ypbVar);
-        addView(frameLayout, n6f.e(40, 40, 17));
+        addView(frameLayout, o6f.e(40, 40, 17));
         ImageView k = ho4.k(context, R.drawable.menu_comments);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(k, n6f.e(20, 20, 17));
+        frameLayout.addView(k, o6f.e(20, 20, 17));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setImageResource(R.drawable.menu_comments_arrow);
         imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, n6f.e(20, 20, 17));
+        frameLayout.addView(imageView, o6f.e(20, 20, 17));
         imageView.setPivotX(bm.M(10.27f));
         imageView.setPivotY(bm.M(9.58f));
     }

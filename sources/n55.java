@@ -16,7 +16,7 @@ import android.graphics.SweepGradient;
 import android.os.Build;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class n55 {
     public static final cy4 h = new cy4(TLObject.FLAG_22, (byte) 1);
@@ -252,7 +252,7 @@ public final class n55 {
                 int i9 = i5;
                 boolean z2 = f6.k;
                 int i10 = z2 ? f6.f + ceil : (f6.i / 2) + ceil;
-                l55 l55Var2 = new l55(new NinePatch(createBitmap, e9f.c(i9, i9 + (z ? i4 : 1), i10, i10 + (z2 ? i4 : 1), 0, 0, 0, 0, 1).array(), null), null, ceil, createBitmap.getByteCount());
+                l55 l55Var2 = new l55(new NinePatch(createBitmap, f9f.c(i9, i9 + (z ? i4 : 1), i10, i10 + (z2 ? i4 : 1), 0, 0, 0, 0, 1).array(), null), null, ceil, createBitmap.getByteCount());
                 cy4Var.put(Long.valueOf(j2), l55Var2);
                 l55Var = l55Var2;
             } else {

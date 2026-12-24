@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bg2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class bg2 implements Runnable {
                     dg2Var.b.setDelegate(new cq6(dg2Var, (byte) 17));
                     dg2Var.b.setClipChildren(false);
                     dg2Var.b.setClipToPadding(false);
-                    dg2Var.addView(dg2Var.b, n6f.e(-2, b2 + 70, 5));
+                    dg2Var.addView(dg2Var.b, o6f.e(-2, b2 + 70, 5));
                 }
                 dg2Var.c(false);
                 if (!dg2Var.b.isEnabled()) {

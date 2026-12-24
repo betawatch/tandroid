@@ -20,7 +20,7 @@ import org.telegram.tlgen.TLMethod_phone_getGroupCall;
 import org.webrtc.MediaStreamTrack;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class x0a extends eh6 implements AudioManager.OnAudioFocusChangeListener {
     public boolean O;
@@ -220,7 +220,7 @@ public final class x0a extends eh6 implements AudioManager.OnAudioFocusChangeLis
             return;
         }
         String[] strArr = {"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
-        haf.b(strArr, strArr, new gr9(this, (byte) 2));
+        iaf.b(strArr, strArr, new gr9(this, (byte) 2));
     }
 
     @Override // eh6

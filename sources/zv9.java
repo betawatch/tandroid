@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zv9 implements azb, gvb {
     public static Paint U;
@@ -525,7 +525,7 @@ public final class zv9 implements azb, gvb {
                                 ud6Var.setText(l);
                                 i.addView(ud6Var, new LinearLayout.LayoutParams(-1, -2));
                                 FrameLayout frameLayout = new FrameLayout(context);
-                                frameLayout.addView(i, n6f.c(-2.0f, -1));
+                                frameLayout.addView(i, o6f.c(-2.0f, -1));
                                 g.N = frameLayout;
                                 g.show();
                                 view2 = this.T;

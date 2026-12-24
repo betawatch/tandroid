@@ -2,7 +2,7 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kaa {
     public final /* synthetic */ byte a;
@@ -51,7 +51,7 @@ public final class kaa {
                     wec r0 = bb4Var.r0(ljcVar.d, 3);
                     is4 is4Var = (is4) list.get(i);
                     String str = is4Var.t;
-                    uaf.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
+                    vaf.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
                     String str2 = is4Var.a;
                     if (str2 == null) {
                         ljcVar.b();
@@ -76,7 +76,7 @@ public final class kaa {
                     wec r02 = bb4Var.r0(ljcVar.d, 3);
                     is4 is4Var2 = (is4) list.get(i2);
                     String str3 = is4Var2.t;
-                    uaf.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
+                    vaf.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
                     hs4 hs4Var2 = new hs4();
                     ljcVar.b();
                     hs4Var2.a = ljcVar.e;

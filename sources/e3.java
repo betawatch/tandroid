@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.RandomAccess;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class e3 extends AbstractMap {
     public final /* synthetic */ byte a;
@@ -137,13 +137,13 @@ public class e3 extends AbstractMap {
                 this.b = c3Var2;
                 return c3Var2;
             case 1:
-                zif zifVar = (zif) this.b;
-                if (zifVar != null) {
-                    return zifVar;
+                ajf ajfVar = (ajf) this.b;
+                if (ajfVar != null) {
+                    return ajfVar;
                 }
-                zif zifVar2 = new zif(this);
-                this.b = zifVar2;
-                return zifVar2;
+                ajf ajfVar2 = new ajf(this);
+                this.b = ajfVar2;
+                return ajfVar2;
             default:
                 yzf yzfVar = (yzf) this.b;
                 if (yzfVar != null) {
@@ -247,13 +247,13 @@ public class e3 extends AbstractMap {
                 return ((wq7) serializable).j();
             case 1:
                 x0g x0gVar = (x0g) serializable;
-                zif zifVar = x0gVar.a;
-                if (zifVar != null) {
-                    return zifVar;
+                ajf ajfVar = x0gVar.a;
+                if (ajfVar != null) {
+                    return ajfVar;
                 }
-                zif zifVar2 = new zif(x0gVar, x0gVar.c);
-                x0gVar.a = zifVar2;
-                return zifVar2;
+                ajf ajfVar2 = new ajf(x0gVar, x0gVar.c);
+                x0gVar.a = ajfVar2;
+                return ajfVar2;
             default:
                 oqd oqdVar = (oqd) serializable;
                 iod iodVar = oqdVar.a;

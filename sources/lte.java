@@ -6,7 +6,7 @@ import java.nio.charset.Charset;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class lte {
     public static final lte c = new lte();
@@ -86,7 +86,7 @@ public final class lte {
         char charAt16;
         Charset charset = lme.a;
         if (cls == null) {
-            hed.f("messageType");
+            hed.e("messageType");
             return null;
         }
         ConcurrentHashMap concurrentHashMap = this.b;
@@ -110,7 +110,7 @@ public final class lte {
             int i38 = ere.a;
             int[] iArr2 = nse.j;
             if (!(zzb instanceof xte)) {
-                gic.e();
+                xhc.e();
                 return null;
             }
             String str = zzb.b;

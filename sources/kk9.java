@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kk9 extends lv5 {
     public final transient Object[] c;
@@ -18,7 +18,7 @@ public final class kk9 extends lv5 {
 
     @Override // java.util.List
     public final Object get(int i) {
-        uaf.j(i, this.e);
+        vaf.j(i, this.e);
         Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
         Objects.requireNonNull(obj);
         return obj;

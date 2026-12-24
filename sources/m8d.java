@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class m8d extends lmc {
     public String E;
@@ -158,7 +158,7 @@ public final class m8d extends lmc {
                     ShapeDrawable I = p0c.I(bm.M(46.0f), getThemedColor(p0c.xi));
                     this.Y = I;
                     imageView.setImageDrawable(new jp2(I, getParentActivity().getResources().getDrawable(R.drawable.menu_gram_24).mutate()));
-                    frameLayout.addView(imageView, n6f.d(46, 46.0f, i | 16, z ? 0.0f : 11.0f, 0.0f, z ? 11.0f : 0.0f, 0.0f));
+                    frameLayout.addView(imageView, o6f.d(46, 46.0f, i | 16, z ? 0.0f : 11.0f, 0.0f, z ? 11.0f : 0.0f, 0.0f));
                     TextView textView = new TextView(getParentActivity());
                     this.G = textView;
                     ho4.u(16.0f, 2131742569, 1, textView, null);
@@ -166,7 +166,7 @@ public final class m8d extends lmc {
                     textView.setTypeface(bm.o());
                     textView.setSingleLine();
                     textView.setGravity(i);
-                    frameLayout.addView(textView, n6f.d(-1, 24.0f, 48, z ? 16.0f : 72.0f, 8.0f, z ? 72.0f : 16.0f, 0.0f));
+                    frameLayout.addView(textView, o6f.d(-1, 24.0f, 48, z ? 16.0f : 72.0f, 8.0f, z ? 72.0f : 16.0f, 0.0f));
                     TextView textView2 = new TextView(getParentActivity());
                     this.I = textView2;
                     textView2.setTextSize(1, 14.0f);
@@ -174,7 +174,7 @@ public final class m8d extends lmc {
                     this.I.setSingleLine();
                     this.I.setEllipsize(TextUtils.TruncateAt.MIDDLE);
                     this.I.setGravity(i);
-                    frameLayout.addView(this.I, n6f.d(-1, 22.0f, 48, z ? 16.0f : 72.0f, 32.0f, z ? 72.0f : 16.0f, 0.0f));
+                    frameLayout.addView(this.I, o6f.d(-1, 22.0f, 48, z ? 16.0f : 72.0f, 32.0f, z ? 72.0f : 16.0f, 0.0f));
                     frameLayout.setOnClickListener(new h8d(this, b));
                     this.H = frameLayout;
                 }
@@ -321,7 +321,7 @@ public final class m8d extends lmc {
         this.O.setGravity(16);
         this.O.setInputType(524289);
         this.O.setImeOptions(33554437);
-        lnbVar.addView(this.O, n6f.d(-1, -1.0f, xw7.D1, 8.0f, 0.0f, 52.0f, 0.0f));
+        lnbVar.addView(this.O, o6f.d(-1, -1.0f, xw7.D1, 8.0f, 0.0f, 52.0f, 0.0f));
         TextView textView = new TextView(context);
         this.P = textView;
         textView.setText(wi6.M0(2131742506, null));
@@ -337,8 +337,8 @@ public final class m8d extends lmc {
         int p12 = p0c.p1(0.18f, getThemedColor(i));
         r1c.R(textView3, p0c.h0(M, M, M, M, p1, p12, p12), r1c.K(0.1f, i), r1c.K(0.18f, i), getResourceProvider());
         this.P.setOnClickListener(new h8d(this, (byte) 2));
-        bdf.b(this.P, 0.04f, 1.2f);
-        lnbVar.addView(this.P, n6f.d(58, 32.0f, 21, 0.0f, 0.0f, 62.0f, 0.0f));
+        cdf.b(this.P, 0.04f, 1.2f);
+        lnbVar.addView(this.P, o6f.d(58, 32.0f, 21, 0.0f, 0.0f, 62.0f, 0.0f));
         byte b = 29;
         this.O.addTextChangedListener(new fn6(this, b));
         ImageView imageView = new ImageView(context);
@@ -349,7 +349,7 @@ public final class m8d extends lmc {
         r1c.R(this.Q, p0c.d0(p0c.p1(0.12f, getThemedColor(i)), 1, -1), null, r1c.K(0.12f, i), getResourceProvider());
         this.Q.setContentDescription(wi6.M0(2131742477, null));
         this.Q.setOnClickListener(new h8d(this, (byte) 3));
-        lnbVar.addView(this.Q, n6f.d(32, 40.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
+        lnbVar.addView(this.Q, o6f.d(32, 40.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
         k0(false);
         this.N = lnbVar;
         m6a m6aVar = new m6a(true);
@@ -375,8 +375,8 @@ public final class m8d extends lmc {
         if (l61Var2 != null) {
             l61Var2.setEnabled(this.y != null);
         }
-        this.W.addView(this.a0, n6f.e(-1, 48, xw7.D1));
-        ((FrameLayout) this.fragmentView).addView(this.W, n6f.e(-1, 68, 87));
+        this.W.addView(this.a0, o6f.e(-1, 48, xw7.D1));
+        ((FrameLayout) this.fragmentView).addView(this.W, o6f.e(-1, 68, 87));
         this.a.g3.O(false);
         return this.fragmentView;
     }

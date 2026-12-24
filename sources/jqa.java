@@ -29,7 +29,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jqa extends FrameLayout implements h0c, mt3 {
     public final int E;
@@ -76,9 +76,9 @@ public final class jqa extends FrameLayout implements h0c, mt3 {
         this.a = imageView;
         boolean z = wi6.a0;
         if (i == 1) {
-            addView(imageView, n6f.d(42, 42.0f, (z ? 5 : 3) | 48, z ? 0.0f : 15.0f, 12.0f, z ? 15.0f : 0.0f, 0.0f));
+            addView(imageView, o6f.d(42, 42.0f, (z ? 5 : 3) | 48, z ? 0.0f : 15.0f, 12.0f, z ? 15.0f : 0.0f, 0.0f));
         } else {
-            addView(imageView, n6f.d(40, 40.0f, (z ? 5 : 3) | 48, z ? 0.0f : 12.0f, 8.0f, z ? 12.0f : 0.0f, 0.0f));
+            addView(imageView, o6f.d(40, 40.0f, (z ? 5 : 3) | 48, z ? 0.0f : 12.0f, 8.0f, z ? 12.0f : 0.0f, 0.0f));
         }
         TextView textView = new TextView(context);
         this.d = textView;
@@ -92,18 +92,18 @@ public final class jqa extends FrameLayout implements h0c, mt3 {
         textView.setImportantForAccessibility(2);
         boolean z2 = wi6.a0;
         if (i == 1) {
-            addView(textView, n6f.d(32, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 20.0f, 28.0f, z2 ? 20.0f : 0.0f, 0.0f));
+            addView(textView, o6f.d(32, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 20.0f, 28.0f, z2 ? 20.0f : 0.0f, 0.0f));
         } else {
-            addView(textView, n6f.d(32, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 16.0f, 22.0f, z2 ? 16.0f : 0.0f, 0.0f));
+            addView(textView, o6f.d(32, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 16.0f, 22.0f, z2 ? 16.0f : 0.0f, 0.0f));
         }
         vc0 vc0Var = new vc0((byte) 9, context, this);
         this.b = vc0Var;
         vc0Var.setRoundRadius(bm.M(4.0f));
         boolean z3 = wi6.a0;
         if (i == 1) {
-            addView(vc0Var, n6f.d(42, 42.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 16.0f, 12.0f, z3 ? 16.0f : 0.0f, 0.0f));
+            addView(vc0Var, o6f.d(42, 42.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 16.0f, 12.0f, z3 ? 16.0f : 0.0f, 0.0f));
         } else {
-            addView(vc0Var, n6f.d(40, 40.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 12.0f, 8.0f, z3 ? 12.0f : 0.0f, 0.0f));
+            addView(vc0Var, o6f.d(40, 40.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 12.0f, 8.0f, z3 ? 12.0f : 0.0f, 0.0f));
         }
         TextView textView2 = new TextView(context);
         this.c = textView2;
@@ -116,23 +116,23 @@ public final class jqa extends FrameLayout implements h0c, mt3 {
             textView2.setMaxLines(1);
             textView2.setSingleLine(true);
             boolean z4 = wi6.a0;
-            addView(textView2, n6f.d(-1, -2.0f, (z4 ? 5 : 3) | 48, z4 ? 8.0f : 72.0f, 9.0f, z4 ? 72.0f : 8.0f, 0.0f));
+            addView(textView2, o6f.d(-1, -2.0f, (z4 ? 5 : 3) | 48, z4 ? 8.0f : 72.0f, 9.0f, z4 ? 72.0f : 8.0f, 0.0f));
             f = 14.0f;
         } else if (i == 2) {
             LinearLayout i4 = nu9.i(context, 0);
             boolean z5 = wi6.a0;
-            addView(i4, n6f.d(-1, -2.0f, (z5 ? 5 : 3) | 48, z5 ? 16.0f : 72.0f, 5.0f, z5 ? 72.0f : 16.0f, 0.0f));
+            addView(i4, o6f.d(-1, -2.0f, (z5 ? 5 : 3) | 48, z5 ? 16.0f : 72.0f, 5.0f, z5 ? 72.0f : 16.0f, 0.0f));
             TextView textView3 = new TextView(context);
             this.r = textView3;
             r1c.X(textView3, p0c.u6, k0cVar);
             textView3.setTextSize(1, 14.0f);
             f = 14.0f;
             if (wi6.a0) {
-                i4.addView(textView3, n6f.l(0.0f, -2, -2));
-                i4.addView(textView2, n6f.m(1.0f, -2, -2, 0, 4, 0));
+                i4.addView(textView3, o6f.l(0.0f, -2, -2));
+                i4.addView(textView2, o6f.m(1.0f, -2, -2, 0, 4, 0));
             } else {
-                i4.addView(textView2, n6f.l(1.0f, -2, -2));
-                i4.addView(textView3, n6f.m(0.0f, -2, -2, 4, 0, 0));
+                i4.addView(textView2, o6f.l(1.0f, -2, -2));
+                i4.addView(textView3, o6f.m(0.0f, -2, -2, 4, 0, 0));
             }
             textView2.setMaxLines(2);
             TextView textView4 = new TextView(context);
@@ -145,13 +145,13 @@ public final class jqa extends FrameLayout implements h0c, mt3 {
             textView4.setGravity((wi6.a0 ? 5 : 3) | 16);
             textView4.setTextSize(1, 13.0f);
             boolean z6 = wi6.a0;
-            addView(textView4, n6f.d(-1, -2.0f, (z6 ? 5 : 3) | 48, z6 ? 8.0f : 72.0f, 30.0f, z6 ? 72.0f : 8.0f, 0.0f));
+            addView(textView4, o6f.d(-1, -2.0f, (z6 ? 5 : 3) | 48, z6 ? 8.0f : 72.0f, 30.0f, z6 ? 72.0f : 8.0f, 0.0f));
             textView4.setVisibility(8);
         } else {
             f = 14.0f;
             textView2.setMaxLines(1);
             boolean z7 = wi6.a0;
-            addView(textView2, n6f.d(-1, -2.0f, (z7 ? 5 : 3) | 48, z7 ? 8.0f : 72.0f, 5.0f, z7 ? 72.0f : 8.0f, 0.0f));
+            addView(textView2, o6f.d(-1, -2.0f, (z7 ? 5 : 3) | 48, z7 ? 8.0f : 72.0f, 5.0f, z7 ? 72.0f : 8.0f, 0.0f));
         }
         cd9 cd9Var = new cd9(R.raw.download_arrow, bm.M(f), bm.M(f), true, null);
         this.L = cd9Var;
@@ -163,9 +163,9 @@ public final class jqa extends FrameLayout implements h0c, mt3 {
         r1c.s(fd9Var, i5, k0cVar, PorterDuff.Mode.SRC_IN);
         boolean z8 = wi6.a0;
         if (i == 1) {
-            addView(fd9Var, n6f.d(14, 14.0f, (z8 ? 5 : 3) | 48, z8 ? 8.0f : 70.0f, 37.0f, z8 ? 72.0f : 8.0f, 0.0f));
+            addView(fd9Var, o6f.d(14, 14.0f, (z8 ? 5 : 3) | 48, z8 ? 8.0f : 70.0f, 37.0f, z8 ? 72.0f : 8.0f, 0.0f));
         } else {
-            addView(fd9Var, n6f.d(14, 14.0f, (z8 ? 5 : 3) | 48, z8 ? 8.0f : 70.0f, 33.0f, z8 ? 72.0f : 8.0f, 0.0f));
+            addView(fd9Var, o6f.d(14, 14.0f, (z8 ? 5 : 3) | 48, z8 ? 8.0f : 70.0f, 33.0f, z8 ? 72.0f : 8.0f, 0.0f));
         }
         an anVar = new an(context);
         this.e = anVar;
@@ -179,17 +179,17 @@ public final class jqa extends FrameLayout implements h0c, mt3 {
         if (i == 1) {
             anVar.setTextSize(1, 13.0f);
             boolean z9 = wi6.a0;
-            addView(anVar, n6f.d(-1, -2.0f, (z9 ? 5 : 3) | 48, z9 ? 8.0f : 72.0f, 34.0f, z9 ? 72.0f : 8.0f, 0.0f));
+            addView(anVar, o6f.d(-1, -2.0f, (z9 ? 5 : 3) | 48, z9 ? 8.0f : 72.0f, 34.0f, z9 ? 72.0f : 8.0f, 0.0f));
         } else {
             anVar.setTextSize(1, 13.0f);
             boolean z10 = wi6.a0;
-            addView(anVar, n6f.d(-1, -2.0f, (z10 ? 5 : 3) | 48, z10 ? 8.0f : 72.0f, 30.0f, z10 ? 72.0f : 8.0f, 0.0f));
+            addView(anVar, o6f.d(-1, -2.0f, (z10 ? 5 : 3) | 48, z10 ? 8.0f : 72.0f, 30.0f, z10 ? 72.0f : 8.0f, 0.0f));
         }
         sb6 sb6Var = new sb6(context);
         this.h = sb6Var;
         sb6Var.setProgressColor(p0c.u0(i5, k0cVar));
         boolean z11 = wi6.a0;
-        addView(sb6Var, n6f.d(-1, 2.0f, (z11 ? 5 : 3) | 48, z11 ? 0.0f : 72.0f, 54.0f, z11 ? 72.0f : 0.0f, 0.0f));
+        addView(sb6Var, o6f.d(-1, 2.0f, (z11 ? 5 : 3) | 48, z11 ? 0.0f : 72.0f, 54.0f, z11 ? 72.0f : 0.0f, 0.0f));
         yi2 yi2Var = new yi2(21, k0cVar, context);
         this.n = yi2Var;
         yi2Var.setVisibility(4);
@@ -198,9 +198,9 @@ public final class jqa extends FrameLayout implements h0c, mt3 {
         yi2Var.setDrawBackgroundAsArc(2);
         boolean z12 = wi6.a0;
         if (i == 1) {
-            addView(yi2Var, n6f.d(24, 24.0f, (z12 ? 5 : 3) | 48, z12 ? 0.0f : 38.0f, 36.0f, z12 ? 38.0f : 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, (z12 ? 5 : 3) | 48, z12 ? 0.0f : 38.0f, 36.0f, z12 ? 38.0f : 0.0f, 0.0f));
         } else {
-            addView(yi2Var, n6f.d(24, 24.0f, (z12 ? 5 : 3) | 48, z12 ? 0.0f : 33.0f, 28.0f, z12 ? 33.0f : 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, (z12 ? 5 : 3) | 48, z12 ? 0.0f : 33.0f, 28.0f, z12 ? 33.0f : 0.0f, 0.0f));
         }
         if (i == 2) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(".");

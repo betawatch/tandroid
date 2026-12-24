@@ -34,7 +34,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadialProgressView;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFocusChangeListener {
     public String E;
@@ -113,7 +113,7 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
         paint.setColor(-16777216);
         om8 om8Var = new om8((byte) 1, activity, this);
         this.c = om8Var;
-        addView(om8Var, n6f.e(-1, -1, 17));
+        addView(om8Var, o6f.e(-1, -1, 17));
         cd8 cd8Var = new cd8(activity, activity);
         this.b = cd8Var;
         final ztb ztbVar = new ztb(this, (byte) 28);
@@ -160,7 +160,7 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
             imageView.setVisibility(4);
             h.addView(imageView);
         } else {
-            om8Var.addView(textureView, n6f.e(-1, -1, 17));
+            om8Var.addView(textureView, o6f.e(-1, -1, 17));
         }
         ctc ctcVar = new ctc();
         this.a = ctcVar;
@@ -171,17 +171,17 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
         if (h != null) {
             h.addView(pcdVar);
         } else {
-            addView(pcdVar, n6f.c(-1.0f, -1));
+            addView(pcdVar, o6f.c(-1.0f, -1));
         }
         RadialProgressView radialProgressView = new RadialProgressView(activity, null);
         this.b0 = radialProgressView;
         radialProgressView.setProgressColor(-1);
-        addView(radialProgressView, n6f.e(48, 48, 17));
+        addView(radialProgressView, o6f.e(48, 48, 17));
         ImageView imageView2 = new ImageView(activity);
         this.c0 = imageView2;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView2.setScaleType(scaleType);
-        pcdVar.addView(imageView2, n6f.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 5.0f));
+        pcdVar.addView(imageView2, o6f.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 5.0f));
         imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: lcd
             public final /* synthetic */ tcd b;
 
@@ -236,7 +236,7 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
                                     if (viewGroup2 != null) {
                                         viewGroup2.removeView(om8Var2);
                                     }
-                                    tcdVar.addView(om8Var2, 0, n6f.e(-1, -1, 17));
+                                    tcdVar.addView(om8Var2, 0, o6f.e(-1, -1, 17));
                                     om8Var2.measure(View.MeasureSpec.makeMeasureSpec(tcdVar.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(tcdVar.getMeasuredHeight() - bm.M(10.0f), TLObject.FLAG_30));
                                 }
                                 Bitmap bitmap = tcdVar.h;
@@ -279,7 +279,7 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
         ImageView imageView3 = new ImageView(activity);
         this.d0 = imageView3;
         imageView3.setScaleType(scaleType);
-        pcdVar.addView(imageView3, n6f.e(48, 48, 17));
+        pcdVar.addView(imageView3, o6f.e(48, 48, 17));
         imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: lcd
             public final /* synthetic */ tcd b;
 
@@ -334,7 +334,7 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
                                     if (viewGroup2 != null) {
                                         viewGroup2.removeView(om8Var2);
                                     }
-                                    tcdVar.addView(om8Var2, 0, n6f.e(-1, -1, 17));
+                                    tcdVar.addView(om8Var2, 0, o6f.e(-1, -1, 17));
                                     om8Var2.measure(View.MeasureSpec.makeMeasureSpec(tcdVar.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(tcdVar.getMeasuredHeight() - bm.M(10.0f), TLObject.FLAG_30));
                                 }
                                 Bitmap bitmap = tcdVar.h;
@@ -378,7 +378,7 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
             ImageView imageView4 = new ImageView(activity);
             this.e0 = imageView4;
             imageView4.setScaleType(scaleType);
-            pcdVar.addView(imageView4, n6f.e(56, 48, 53));
+            pcdVar.addView(imageView4, o6f.e(56, 48, 53));
             final byte b3 = 2;
             imageView4.setOnClickListener(new View.OnClickListener(this) { // from class: lcd
                 public final /* synthetic */ tcd b;
@@ -434,7 +434,7 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
                                         if (viewGroup2 != null) {
                                             viewGroup2.removeView(om8Var2);
                                         }
-                                        tcdVar.addView(om8Var2, 0, n6f.e(-1, -1, 17));
+                                        tcdVar.addView(om8Var2, 0, o6f.e(-1, -1, 17));
                                         om8Var2.measure(View.MeasureSpec.makeMeasureSpec(tcdVar.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(tcdVar.getMeasuredHeight() - bm.M(10.0f), TLObject.FLAG_30));
                                     }
                                     Bitmap bitmap = tcdVar.h;
@@ -1351,10 +1351,10 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
         imageView.setVisibility(0);
         if (this.U) {
             imageView.setImageResource(R.drawable.ic_outfullscreen);
-            imageView.setLayoutParams(n6f.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 1.0f));
+            imageView.setLayoutParams(o6f.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 1.0f));
         } else {
             imageView.setImageResource(R.drawable.ic_gofullscreen);
-            imageView.setLayoutParams(n6f.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 5.0f));
+            imageView.setLayoutParams(o6f.d(56, 56.0f, 85, 0.0f, 0.0f, 0.0f, 5.0f));
         }
     }
 
@@ -1431,9 +1431,9 @@ public final class tcd extends ViewGroup implements atc, AudioManager.OnAudioFoc
         imageView.setImageResource(this.V ? R.drawable.ic_goinline : R.drawable.ic_outinline);
         imageView.setVisibility(this.a.d != null ? 0 : 8);
         if (this.V) {
-            imageView.setLayoutParams(n6f.e(40, 40, 53));
+            imageView.setLayoutParams(o6f.e(40, 40, 53));
         } else {
-            imageView.setLayoutParams(n6f.e(56, 50, 53));
+            imageView.setLayoutParams(o6f.e(56, 50, 53));
         }
     }
 

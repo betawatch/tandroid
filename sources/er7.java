@@ -6,7 +6,7 @@ import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.MusicPlayerService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class er7 extends n47 {
     public final /* synthetic */ byte g;
@@ -105,7 +105,7 @@ public final class er7 extends n47 {
                 mzf.v.b("onSkipToNext", new Object[0]);
                 sk9 sk9Var = ((mzf) this.h).n;
                 if (sk9Var != null) {
-                    raf.e("Must be called from the main thread.");
+                    saf.e("Must be called from the main thread.");
                     if (!sk9Var.w()) {
                         sk9.t();
                         break;
@@ -132,7 +132,7 @@ public final class er7 extends n47 {
                 mzf.v.b("onSkipToPrevious", new Object[0]);
                 sk9 sk9Var = ((mzf) this.h).n;
                 if (sk9Var != null) {
-                    raf.e("Must be called from the main thread.");
+                    saf.e("Must be called from the main thread.");
                     if (!sk9Var.w()) {
                         sk9.t();
                         break;

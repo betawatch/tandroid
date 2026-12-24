@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_getMyStickers;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bz2 implements Runnable {
     public final /* synthetic */ fz2 a;
@@ -214,7 +214,7 @@ public final class bz2 implements Runnable {
                 f1cVar.setOnItemClickListener(new u(this, (byte) 16));
                 frameLayout.addView(c8Var);
                 linearLayout.addView(frameLayout);
-                linearLayout.addView(new l8(fz2Var.z.getContext(), fz2Var.c0), n6f.o(-1, 8));
+                linearLayout.addView(new l8(fz2Var.z.getContext(), fz2Var.c0), o6f.o(-1, 8));
                 hi hiVar = new hi(this, arrayList2, f1cVar, linearLayout, actionBarPopupWindow$ActionBarPopupWindowLayout3, (byte) 7);
                 for (int i7 = 0; i7 < arrayList.size(); i7++) {
                     c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout3, ((Integer) arrayList3.get(i7)).intValue(), (CharSequence) arrayList.get(i7), false, fz2Var.c0);
@@ -228,7 +228,7 @@ public final class bz2 implements Runnable {
                 hx5 hx5Var2 = fz2Var.q;
                 int i8 = hx5Var2.d + hx5Var2.b;
                 int min3 = ((int) (Math.min(fz2Var.z.getWidth(), fz2Var.z.getHeight() - i8) / 1.8f)) / 2;
-                fz2Var.z.addView(actionBarPopupWindow$ActionBarPopupWindowLayout3, n6f.d(-2, -2.0f, 49, 0.0f, (bm.M(84.0f) + ((int) ((fz2Var.e + Math.max(r0 + min3, ((fz2Var.z.getHeight() - i8) - fz2Var.I) / 2)) + min3))) / bm.p, 0.0f, 0.0f));
+                fz2Var.z.addView(actionBarPopupWindow$ActionBarPopupWindowLayout3, o6f.d(-2, -2.0f, 49, 0.0f, (bm.M(84.0f) + ((int) ((fz2Var.e + Math.max(r0 + min3, ((fz2Var.z.getHeight() - i8) - fz2Var.I) / 2)) + min3))) / bm.p, 0.0f, 0.0f));
                 fz2Var.L = actionBarPopupWindow$ActionBarPopupWindowLayout3;
                 actionBarPopupWindow$ActionBarPopupWindowLayout3.setTranslationY(-bm.M(12.0f));
                 fz2Var.L.setAlpha(0.0f);
@@ -250,8 +250,8 @@ public final class bz2 implements Runnable {
                     fz2Var.P.setMiniBubblesOffset(-bm.M(14.0f));
                     FrameLayout frameLayout2 = new FrameLayout(fz2Var.z.getContext());
                     fz2Var.Q = frameLayout2;
-                    frameLayout2.addView(fz2Var.P, n6f.d(-2, 116.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
-                    fz2Var.z.addView(fz2Var.Q, n6f.d(-2, -2.0f, 1, 0.0f, 100.0f, 0.0f, 0.0f));
+                    frameLayout2.addView(fz2Var.P, o6f.d(-2, 116.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
+                    fz2Var.z.addView(fz2Var.Q, o6f.d(-2, -2.0f, 1, 0.0f, 100.0f, 0.0f, 0.0f));
                 }
                 fz2Var.P.setSelectedEmojis(fz2Var.o);
                 fz2Var.P.setDelegate(new ry2(fz2Var));
@@ -559,7 +559,7 @@ public final class bz2 implements Runnable {
                         if (fz2Var.O == null) {
                             bv8 bv8Var = new bv8(fz2Var.z.getContext(), fz2Var.c0);
                             fz2Var.O = bv8Var;
-                            fz2Var.z.addView(bv8Var, n6f.c(-1.0f, -1));
+                            fz2Var.z.addView(bv8Var, o6f.c(-1.0f, -1));
                             fz2Var.O.setOnClickListener(new sy2(fz2Var, b2));
                             z2 = true;
                             fz2Var.O.b.y.setOnClickListener(new sy2(fz2Var, 1 == true ? 1 : 0));

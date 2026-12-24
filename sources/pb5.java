@@ -42,7 +42,7 @@ import org.telegram.tlgen.TLMethod_wallet_tonConnectSubmitResponse;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class pb5 {
     public final int a;
@@ -116,8 +116,8 @@ public final class pb5 {
         r1c.j(k, d0, null, M, k0cVar);
         int i5 = p0c.A6;
         r1c.s(k, i5, k0cVar, PorterDuff.Mode.SRC_IN);
-        bdf.a(k);
-        frameLayout.addView(k, n6f.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
+        cdf.a(k);
+        frameLayout.addView(k, o6f.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         mf0Var.setRoundRadius(bm.M(38.0f));
         if (z2) {
@@ -130,8 +130,8 @@ public final class pb5 {
                 z = z2;
                 inputtonconnectoauthsessionArr = inputtonconnectoauthsessionArr2;
                 mf0Var.q(gu5.p(vbd.c(webDocument)), "76_76", null, tonconnectsession.manifest);
-                frameLayout.addView(mf0Var, n6f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
-                i3.addView(frameLayout, n6f.o(-1, -2));
+                frameLayout.addView(mf0Var, o6f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
+                i3.addView(frameLayout, o6f.o(-1, -2));
                 TextView textView2 = new TextView(context);
                 textView2.setTypeface(bm.o());
                 textView2.setTextSize(1, 20.0f);
@@ -147,10 +147,10 @@ public final class pb5 {
                     textView2.setText(wi6.V(null, null, 2131742631, moc.r(tL_urlAuthResultRequest.bot)));
                 }
                 r1c.X(textView2, i5, k0cVar);
-                i3.addView(textView2, n6f.t(-2, -2, 49, 36, 16, 36, 0));
+                i3.addView(textView2, o6f.t(-2, -2, 49, 36, 16, 36, 0));
                 L0 = !z ? tL_urlAuthResultRequest.domain : bm.L0(kb5Var.b, false);
                 if (!TextUtils.isEmpty(L0)) {
-                    i3.addView(g(context, L0, k0cVar), n6f.t(-2, -2, 49, 36, 6, 36, 0));
+                    i3.addView(g(context, L0, k0cVar), o6f.t(-2, -2, 49, 36, 6, 36, 0));
                 }
                 TextView textView3 = new TextView(context);
                 textView3.setTextSize(1, 14.0f);
@@ -161,9 +161,9 @@ public final class pb5 {
                         M0 = wi6.M0(2131742634, null);
                         textView3.setText(M0);
                         r1c.X(textView3, i5, k0cVar);
-                        i3.addView(textView3, n6f.t(-2, -2, 49, 36, 16, 36, 28));
+                        i3.addView(textView3, o6f.t(-2, -2, 49, 36, 16, 36, 28));
                         FrameLayout frameLayout2 = new FrameLayout(context);
-                        i3.addView(frameLayout2, n6f.k(0.0f, -12.0f, 0.0f, -12.0f, -1, -2));
+                        i3.addView(frameLayout2, o6f.k(0.0f, -12.0f, 0.0f, -12.0f, -1, -2));
                         f5dVar = new f5d(context, R.drawable.wallet_card_qr, 46);
                         f5dVar.m(F);
                         isAttachedToWindow = f5dVar.isAttachedToWindow();
@@ -187,19 +187,19 @@ public final class pb5 {
                         textView4.setTextSize(1, 14.0f);
                         nu9.q(textView4, 17, null, 2131742633);
                         r1c.X(textView4, p0c.t6, k0cVar);
-                        i3.addView(textView4, n6f.t(-2, -2, 49, 36, 16, 36, 28));
+                        i3.addView(textView4, o6f.t(-2, -2, 49, 36, 16, 36, 28));
                         LinearLayout linearLayout = new LinearLayout(context);
                         linearLayout.setOrientation(0);
                         linearLayout.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-                        i3.addView(linearLayout, n6f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
+                        i3.addView(linearLayout, o6f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
                         final l61 l61Var = new l61(k0cVar, context, true);
                         l61Var.setRoundRadius(24);
                         l61Var.e();
                         l61Var.setText(wi6.M0(2131742651, null));
-                        linearLayout.addView(l61Var, n6f.m(1.0f, 0, 44, 0, 6, 0));
+                        linearLayout.addView(l61Var, o6f.m(1.0f, 0, 44, 0, 6, 0));
                         final l61 i7 = m0c.i(24, k0cVar, context, true);
                         i7.setText(wi6.M0(2131742635, null));
-                        linearLayout.addView(i7, n6f.m(1.0f, 0, 44, 6, 0, 0));
+                        linearLayout.addView(i7, o6f.m(1.0f, 0, 44, 6, 0, 0));
                         final ct7 ct7Var = new ct7(context, i3, k0cVar);
                         ct7Var.x0 = new ib5(i7);
                         final boolean z3 = z;
@@ -291,9 +291,9 @@ public final class pb5 {
                 M0 = wi6.M0(2131742632, null);
                 textView3.setText(M0);
                 r1c.X(textView3, i5, k0cVar);
-                i3.addView(textView3, n6f.t(-2, -2, 49, 36, 16, 36, 28));
+                i3.addView(textView3, o6f.t(-2, -2, 49, 36, 16, 36, 28));
                 FrameLayout frameLayout22 = new FrameLayout(context);
-                i3.addView(frameLayout22, n6f.k(0.0f, -12.0f, 0.0f, -12.0f, -1, -2));
+                i3.addView(frameLayout22, o6f.k(0.0f, -12.0f, 0.0f, -12.0f, -1, -2));
                 f5dVar = new f5d(context, R.drawable.wallet_card_qr, 46);
                 f5dVar.m(F);
                 isAttachedToWindow = f5dVar.isAttachedToWindow();
@@ -311,19 +311,19 @@ public final class pb5 {
                 textView42.setTextSize(1, 14.0f);
                 nu9.q(textView42, 17, null, 2131742633);
                 r1c.X(textView42, p0c.t6, k0cVar);
-                i3.addView(textView42, n6f.t(-2, -2, 49, 36, 16, 36, 28));
+                i3.addView(textView42, o6f.t(-2, -2, 49, 36, 16, 36, 28));
                 LinearLayout linearLayout2 = new LinearLayout(context);
                 linearLayout2.setOrientation(0);
                 linearLayout2.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-                i3.addView(linearLayout2, n6f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
+                i3.addView(linearLayout2, o6f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
                 final l61 l61Var2 = new l61(k0cVar, context, true);
                 l61Var2.setRoundRadius(24);
                 l61Var2.e();
                 l61Var2.setText(wi6.M0(2131742651, null));
-                linearLayout2.addView(l61Var2, n6f.m(1.0f, 0, 44, 0, 6, 0));
+                linearLayout2.addView(l61Var2, o6f.m(1.0f, 0, 44, 0, 6, 0));
                 final l61 i72 = m0c.i(24, k0cVar, context, true);
                 i72.setText(wi6.M0(2131742635, null));
-                linearLayout2.addView(i72, n6f.m(1.0f, 0, 44, 6, 0, 0));
+                linearLayout2.addView(i72, o6f.m(1.0f, 0, 44, 6, 0, 0));
                 final ct7 ct7Var2 = new ct7(context, i3, k0cVar);
                 ct7Var2.x0 = new ib5(i72);
                 final boolean z32 = z;
@@ -414,8 +414,8 @@ public final class pb5 {
         }
         z = z2;
         inputtonconnectoauthsessionArr = inputtonconnectoauthsessionArr2;
-        frameLayout.addView(mf0Var, n6f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
-        i3.addView(frameLayout, n6f.o(-1, -2));
+        frameLayout.addView(mf0Var, o6f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
+        i3.addView(frameLayout, o6f.o(-1, -2));
         TextView textView22 = new TextView(context);
         textView22.setTypeface(bm.o());
         textView22.setTextSize(1, 20.0f);
@@ -423,7 +423,7 @@ public final class pb5 {
         if (z) {
         }
         r1c.X(textView22, i5, k0cVar);
-        i3.addView(textView22, n6f.t(-2, -2, 49, 36, 16, 36, 0));
+        i3.addView(textView22, o6f.t(-2, -2, 49, 36, 16, 36, 0));
         if (!z) {
         }
         if (!TextUtils.isEmpty(L0)) {
@@ -436,9 +436,9 @@ public final class pb5 {
         M0 = wi6.M0(2131742632, null);
         textView32.setText(M0);
         r1c.X(textView32, i5, k0cVar);
-        i3.addView(textView32, n6f.t(-2, -2, 49, 36, 16, 36, 28));
+        i3.addView(textView32, o6f.t(-2, -2, 49, 36, 16, 36, 28));
         FrameLayout frameLayout222 = new FrameLayout(context);
-        i3.addView(frameLayout222, n6f.k(0.0f, -12.0f, 0.0f, -12.0f, -1, -2));
+        i3.addView(frameLayout222, o6f.k(0.0f, -12.0f, 0.0f, -12.0f, -1, -2));
         f5dVar = new f5d(context, R.drawable.wallet_card_qr, 46);
         f5dVar.m(F);
         isAttachedToWindow = f5dVar.isAttachedToWindow();
@@ -455,19 +455,19 @@ public final class pb5 {
         textView422.setTextSize(1, 14.0f);
         nu9.q(textView422, 17, null, 2131742633);
         r1c.X(textView422, p0c.t6, k0cVar);
-        i3.addView(textView422, n6f.t(-2, -2, 49, 36, 16, 36, 28));
+        i3.addView(textView422, o6f.t(-2, -2, 49, 36, 16, 36, 28));
         LinearLayout linearLayout22 = new LinearLayout(context);
         linearLayout22.setOrientation(0);
         linearLayout22.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        i3.addView(linearLayout22, n6f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
+        i3.addView(linearLayout22, o6f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
         final l61 l61Var22 = new l61(k0cVar, context, true);
         l61Var22.setRoundRadius(24);
         l61Var22.e();
         l61Var22.setText(wi6.M0(2131742651, null));
-        linearLayout22.addView(l61Var22, n6f.m(1.0f, 0, 44, 0, 6, 0));
+        linearLayout22.addView(l61Var22, o6f.m(1.0f, 0, 44, 0, 6, 0));
         final l61 i722 = m0c.i(24, k0cVar, context, true);
         i722.setText(wi6.M0(2131742635, null));
-        linearLayout22.addView(i722, n6f.m(1.0f, 0, 44, 6, 0, 0));
+        linearLayout22.addView(i722, o6f.m(1.0f, 0, 44, 6, 0, 0));
         final ct7 ct7Var22 = new ct7(context, i3, k0cVar);
         ct7Var22.x0 = new ib5(i722);
         final boolean z322 = z;
@@ -566,7 +566,7 @@ public final class pb5 {
         r1c.j(i, Z, M2, null, k0cVar);
         jm5 jm5Var = new jm5(context, k0cVar);
         jm5Var.setText(str);
-        i.addView(jm5Var, n6f.o(-1, -2));
+        i.addView(jm5Var, o6f.o(-1, -2));
         return i;
     }
 
@@ -682,7 +682,7 @@ public final class pb5 {
         imageView.setBackground(gradientDrawable);
         imageView.setImageResource(R.drawable.mini_gram_24);
         imageView.setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
-        linearLayout.addView(imageView, n6f.q(46, 46, 0.0f, 16, 0, 0, 12, 0));
+        linearLayout.addView(imageView, o6f.q(46, 46, 0.0f, 16, 0, 0, 12, 0));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
         linearLayout2.setGravity(48);
@@ -693,7 +693,7 @@ public final class pb5 {
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
         textView.setText(charSequence);
-        LinearLayout.LayoutParams o = n6f.o(-1, -2);
+        LinearLayout.LayoutParams o = o6f.o(-1, -2);
         o.weight = 0.0f;
         linearLayout2.addView(textView, o);
         if (!TextUtils.isEmpty(charSequence2)) {
@@ -703,7 +703,7 @@ public final class pb5 {
             textView2.setSingleLine(true);
             textView2.setEllipsize(TextUtils.TruncateAt.END);
             textView2.setText(charSequence2);
-            linearLayout2.addView(textView2, n6f.k(0.0f, 3.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout2.addView(textView2, o6f.k(0.0f, 3.0f, 0.0f, 0.0f, -1, -2));
         }
         if (!TextUtils.isEmpty(str)) {
             TextView textView3 = new TextView(context);
@@ -716,9 +716,9 @@ public final class pb5 {
             r1c.X(textView3, i, k0cVar);
             textView3.setMaxLines(2);
             textView3.setText(str);
-            linearLayout2.addView(textView3, n6f.k(0.0f, 6.0f, 0.0f, 0.0f, -2, -2));
+            linearLayout2.addView(textView3, o6f.k(0.0f, 6.0f, 0.0f, 0.0f, -2, -2));
         }
-        linearLayout.addView(linearLayout2, n6f.p(0, -2, 1.0f, 16));
+        linearLayout.addView(linearLayout2, o6f.p(0, -2, 1.0f, 16));
         if (!TextUtils.isEmpty(spannableStringBuilder)) {
             TextView textView4 = new TextView(context);
             textView4.setTypeface(bm.o());
@@ -729,7 +729,7 @@ public final class pb5 {
                 i = p0c.dk;
             }
             r1c.X(textView4, i, k0cVar);
-            linearLayout.addView(textView4, n6f.q(-2, -2, 0.0f, 16, 8, 0, 0, 0));
+            linearLayout.addView(textView4, o6f.q(-2, -2, 0.0f, 16, 8, 0, 0, 0));
         }
         return linearLayout;
     }

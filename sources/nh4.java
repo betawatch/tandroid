@@ -3,7 +3,7 @@
 import java.io.FileOutputStream;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class nh4 extends jg4 {
     /* JADX WARN: Removed duplicated region for block: B:26:0x0032  */
@@ -25,7 +25,7 @@ public final class nh4 extends jg4 {
                 i = mh4Var.e;
                 emc emcVar = emc.a;
                 if (i != 0) {
-                    icf.b(obj2);
+                    jcf.b(obj2);
                     if (this.c.get()) {
                         cub.b("This scope has already been closed.");
                         return null;
@@ -57,7 +57,7 @@ public final class nh4 extends jg4 {
                     fileOutputStream2 = mh4Var.b;
                     fileOutputStream = mh4Var.a;
                     try {
-                        icf.b(obj2);
+                        jcf.b(obj2);
                     } catch (Throwable th2) {
                         th = th2;
                         try {

@@ -1,90 +1,114 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.media.AudioRecordingConfiguration;
+import com.google.firebase.datatransport.TransportRegistrar;
+import java.io.InputStream;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TurnCustomizer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class xhc extends TLObject {
-    public TLRPC.TL_textWithEntities a;
-    public ArrayList b = new ArrayList();
-    public TLRPC.TL_textWithEntities c;
+public final /* synthetic */ class xhc implements Vector.TLDeserializer, jic, ct2, NativeLifecycleLock.NativeDisposer, kz4, vd, v9d {
+    public final /* synthetic */ byte a;
 
-    public static xhc a(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        xhc xhcVar = new xhc();
-        xhcVar.a = poll.question;
-        for (int i = 0; i < poll.answers.size(); i++) {
-            TLRPC.PollAnswer pollAnswer = poll.answers.get(i);
-            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-            tL_pollAnswer.text = pollAnswer.text;
-            tL_pollAnswer.option = pollAnswer.option;
-            xhcVar.b.add(tL_pollAnswer);
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
-            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            xhcVar.c = tL_textWithEntities;
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            tL_textWithEntities.text = pollResults2.solution;
-            tL_textWithEntities.entities = pollResults2.solution_entities;
-        }
-        return xhcVar;
+    public /* synthetic */ xhc(byte b) {
+        this.a = b;
     }
 
-    public static boolean b(fc7 fc7Var, xhc xhcVar) {
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll;
-        TLRPC.Poll poll;
-        TLRPC.MessageMedia q1 = fc7.q1(fc7Var);
-        if (!(q1 instanceof TLRPC.TL_messageMediaPoll) || (poll = (tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) q1).poll) == null) {
-            return true;
-        }
-        if ((poll.question != null) != (xhcVar.a != null)) {
-            return false;
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        return (pollResults != null && pollResults.solution != null) == (xhcVar.c != null) && poll.answers.size() == xhcVar.b.size();
+    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration b(Object obj) {
+        return (AudioRecordingConfiguration) obj;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if ((readInt32 & 1) != 0) {
-            this.a = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((readInt32 & 2) != 0) {
-            this.b = Vector.deserialize(inputSerializedData, new cub((byte) 29), z);
-        }
-        if ((readInt32 & 4) != 0) {
-            this.c = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public static /* synthetic */ void e() {
+        throw new ClassCastException();
+    }
+
+    public static /* synthetic */ void f(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static /* synthetic */ void g(String str) {
+        throw new UnsupportedOperationException(str);
+    }
+
+    public static /* synthetic */ void h(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static /* synthetic */ void i(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static /* synthetic */ void l(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    @Override // ct2
+    public final Object K(ko2 ko2Var) {
+        fic lambda$getComponents$0;
+        fic lambda$getComponents$1;
+        fic lambda$getComponents$2;
+        switch (this.a) {
+            case 2:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(ko2Var);
+                return lambda$getComponents$0;
+            case 3:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(ko2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(ko2Var);
+                return lambda$getComponents$2;
         }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(613759672);
-        int i = this.a != null ? 1 : 0;
-        ArrayList arrayList = this.b;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            i |= 2;
+    @Override // v9d
+    public final InputStream a() {
+        return a.b.getResources().openRawResource(R.raw.default_pattern);
+    }
+
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+            default:
+                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
         }
-        if (this.c != null) {
-            i |= 4;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        TurnCustomizer.lambda$dispose$0(j);
+    }
+
+    @Override // kz4
+    public final Object k(Object obj) {
+        int i = wmc.T1;
+        return 0;
+    }
+
+    @Override // vd
+    public final void u(de deVar, int i) {
+        switch (this.a) {
+            case 17:
+                deVar.dismiss();
+                break;
+            default:
+                deVar.dismiss();
+                break;
         }
-        outputSerializedData.writeInt32(i);
-        if ((i & 1) != 0) {
-            this.a.serializeToStream(outputSerializedData);
-        }
-        if ((i & 2) != 0) {
-            Vector.serialize(outputSerializedData, this.b);
-        }
-        if ((i & 4) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+    }
+
+    @Override // jic
+    public final void c(Exception exc) {
     }
 }

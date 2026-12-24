@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class od7 extends FrameLayout implements tw7, h0c {
     public static final ld7 n;
@@ -55,13 +55,13 @@ public final class od7 extends FrameLayout implements tw7, h0c {
         r1c.X(textView, p0c.s6, null);
         textView.setGravity(wi6.a0 ? 5 : 3);
         if (wi6.a0) {
-            addView(mf0Var, n6f.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
-            addView(xxaVar, n6f.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
-            addView(textView, n6f.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
+            addView(mf0Var, o6f.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+            addView(xxaVar, o6f.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
+            addView(textView, o6f.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
         } else {
-            addView(mf0Var, n6f.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
-            addView(xxaVar, n6f.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
-            addView(textView, n6f.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
+            addView(mf0Var, o6f.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
+            addView(xxaVar, o6f.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
+            addView(textView, o6f.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
         }
     }
 

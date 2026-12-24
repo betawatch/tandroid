@@ -23,7 +23,7 @@ import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class jmc extends oa {
     public wg0 F;
@@ -400,7 +400,7 @@ public class jmc extends oa {
                             View view2 = G.c;
                             if (view2 != null) {
                                 bm.F2(view2);
-                                hj9Var.addView(G.c, n6f.c(-1.0f, -1));
+                                hj9Var.addView(G.c, o6f.c(-1.0f, -1));
                                 break;
                             }
                         }
@@ -416,7 +416,7 @@ public class jmc extends oa {
                             View view3 = G.c;
                             if (view3 != null) {
                                 bm.F2(view3);
-                                frameLayout.addView(G.c, (i4 == -1 || i4 == -4) ? n6f.c(G.A, -1) : n6f.c(-2.0f, -2));
+                                frameLayout.addView(G.c, (i4 == -1 || i4 == -4) ? o6f.c(G.A, -1) : o6f.c(-2.0f, -2));
                                 break;
                             }
                         }
@@ -430,7 +430,7 @@ public class jmc extends oa {
                             View view4 = G.c;
                             if (view4 != null) {
                                 bm.F2(view4);
-                                fmcVar.addView(G.c, n6f.c(-1.0f, -1));
+                                fmcVar.addView(G.c, o6f.c(-1.0f, -1));
                                 break;
                             }
                         }
@@ -1245,7 +1245,7 @@ public class jmc extends oa {
                     textView.setEllipsize(truncateAt);
                     textView.setGravity((wi6.a0 ? 5 : 3) | 16);
                     boolean z2 = wi6.a0;
-                    wi3Var.addView(textView, n6f.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 61.0f : 23.0f, 0.0f, z2 ? 23.0f : 61.0f, 0.0f));
+                    wi3Var.addView(textView, o6f.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 61.0f : 23.0f, 0.0f, z2 ? 23.0f : 61.0f, 0.0f));
                     TextView textView2 = new TextView(context);
                     wi3Var.c = textView2;
                     r1c.X(textView2, p0c.C6, null);
@@ -1254,12 +1254,12 @@ public class jmc extends oa {
                     textView2.setEllipsize(truncateAt);
                     textView2.setGravity((wi6.a0 ? 3 : 5) | 16);
                     textView2.setVisibility(8);
-                    wi3Var.addView(textView2, n6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, 23.0f, 0.0f, 23.0f, 0.0f));
+                    wi3Var.addView(textView2, o6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, 23.0f, 0.0f, 23.0f, 0.0f));
                     RadioButton radioButton = new RadioButton(context);
                     wi3Var.d = radioButton;
                     radioButton.setSize(bm.M(20.0f));
                     r1c.O(radioButton, p0c.a7, p0c.b7, null);
-                    wi3Var.addView(radioButton, n6f.d(22, 22.0f, (wi6.a0 ? 3 : 5) | 48, 20.0f, 15.0f, 20.0f, 0.0f));
+                    wi3Var.addView(radioButton, o6f.d(22, 22.0f, (wi6.a0 ? 3 : 5) | 48, 20.0f, 15.0f, 20.0f, 0.0f));
                     wi3Var.b();
                     wi3Var.setHorizontalPadding(21);
                     jm5Var = wi3Var;

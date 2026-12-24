@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class tg6 extends FrameLayout {
     public final qg6 a;
@@ -17,20 +17,20 @@ public final class tg6 extends FrameLayout {
 
     public tg6(Context context) {
         super(context);
-        bdf.a(this);
+        cdf.a(this);
         qg6 qg6Var = new qg6(this, context);
         this.a = qg6Var;
         qg6Var.setOrientation(0);
-        addView(qg6Var, n6f.d(-2, -2.0f, xw7.D1, 0.0f, 0.0f, 6.0f, 0.0f));
+        addView(qg6Var, o6f.d(-2, -2.0f, xw7.D1, 0.0f, 0.0f, 6.0f, 0.0f));
         this.c = new ad0((k0c) null);
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(11.0f));
-        qg6Var.addView(mf0Var, n6f.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
+        qg6Var.addView(mf0Var, o6f.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setVisibility(8);
-        qg6Var.addView(imageView, n6f.t(18, 18, 19, 0, 0, 3, 0));
+        qg6Var.addView(imageView, o6f.t(18, 18, 19, 0, 0, 3, 0));
         rg6 rg6Var = new rg6(context);
         this.e = rg6Var;
         rg6Var.setLines(1);
@@ -38,7 +38,7 @@ public final class tg6 extends FrameLayout {
         rg6Var.setTextColor(-1);
         rg6Var.setTextSize(1, 14.0f);
         rg6Var.setTypeface(bm.o());
-        qg6Var.addView(rg6Var, n6f.t(-2, -2, 16, 0, 0, 7, 0));
+        qg6Var.addView(rg6Var, o6f.t(-2, -2, 16, 0, 0, 7, 0));
     }
 
     public void set(vg6 vg6Var) {

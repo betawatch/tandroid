@@ -20,7 +20,7 @@ import java.util.Locale;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class yb2 extends LinearLayout implements h0c {
     public static final /* synthetic */ int J = 0;
@@ -66,15 +66,15 @@ public class yb2 extends LinearLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.h = mf0Var;
         mf0Var.getImageReceiver().S0 = true;
-        frameLayout.addView(this.h, n6f.c(112.0f, xw7.w1));
-        bdf.a(this.h);
+        frameLayout.addView(this.h, o6f.c(112.0f, xw7.w1));
+        cdf.a(this.h);
         mf0 mf0Var2 = new mf0(context);
         this.n = mf0Var2;
         mf0Var2.getImageReceiver().S0 = true;
-        frameLayout.addView(this.n, n6f.c(112.0f, xw7.w1));
+        frameLayout.addView(this.n, o6f.c(112.0f, xw7.w1));
         this.n.setVisibility(8);
         this.n.setAlpha(0.0f);
-        bdf.a(this.n);
+        cdf.a(this.n);
         e();
         updateColors();
         String M0 = wi6.M0(2131747790, null);
@@ -191,7 +191,7 @@ public class yb2 extends LinearLayout implements h0c {
                 vb2 vb2Var2 = this.y;
                 int M = bm.M(15.0f);
                 vb2Var2.setBackground(p0c.h0(M, M, M, M, 503316480, 855638016, 855638016));
-                bdf.a(this.y);
+                cdf.a(this.y);
             }
             this.y.setText(str);
             r1c.X(this.y, i, k0cVar);
@@ -249,14 +249,14 @@ public class yb2 extends LinearLayout implements h0c {
     public final void e() {
         removeAllViews();
         if (!this.E) {
-            addView(this.b, n6f.t(-2, -2, 1, 20, 6, 20, 6));
-            addView(this.c, n6f.t(-2, -2, 1, 20, 6, 20, 6));
-            addView(this.f, n6f.t(xw7.w1, xw7.w1, 1, 16, 10, 16, 16));
+            addView(this.b, o6f.t(-2, -2, 1, 20, 6, 20, 6));
+            addView(this.c, o6f.t(-2, -2, 1, 20, 6, 20, 6));
+            addView(this.f, o6f.t(xw7.w1, xw7.w1, 1, 16, 10, 16, 16));
             return;
         }
-        addView(this.w, n6f.t(78, 78, 49, 20, 9, 20, 9));
+        addView(this.w, o6f.t(78, 78, 49, 20, 9, 20, 9));
         boolean P3 = pk7.u1(this.e).P3();
-        addView(this.x, n6f.t(-2, -2, 49, 20, 0, 20, P3 ? 13 : 9));
+        addView(this.x, o6f.t(-2, -2, 49, 20, 0, 20, P3 ? 13 : 9));
         if (P3) {
             return;
         }
@@ -264,7 +264,7 @@ public class yb2 extends LinearLayout implements h0c {
         if ((vb2Var == null || TextUtils.isEmpty(vb2Var.getText())) && this.F) {
             return;
         }
-        addView(this.y, n6f.t(-2, 30, 49, 20, 2, 20, 13));
+        addView(this.y, o6f.t(-2, 30, 49, 20, 2, 20, 13));
     }
 
     @Override // android.view.ViewGroup, android.view.View

@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class fec extends FrameLayout implements h0c {
     public boolean E;
@@ -55,11 +55,11 @@ public final class fec extends FrameLayout implements h0c {
         this.d = ud6Var;
         ud6Var.setTextSize(1, 14.0f);
         ud6Var.setTypeface(bm.o());
-        addView(ud6Var, n6f.d(-2, -2.0f, 19, 11.0f, 0.0f, 11.0f, 0.0f));
-        bdf.a(ud6Var);
+        addView(ud6Var, o6f.d(-2, -2.0f, 19, 11.0f, 0.0f, 11.0f, 0.0f));
+        cdf.a(ud6Var);
         ImageView imageView = new ImageView(context);
         this.h = imageView;
-        addView(imageView, n6f.e(34, 34, 17));
+        addView(imageView, o6f.e(34, 34, 17));
         io ioVar = new io(false, false, false);
         this.e = ioVar;
         ioVar.w(bm.M(11.0f));
@@ -68,8 +68,8 @@ public final class fec extends FrameLayout implements h0c {
         ioVar.b = 17;
         es1 es1Var = new es1(this, context, k0cVar);
         this.f = es1Var;
-        addView(es1Var, n6f.d(-2, -2.0f, 21, 4.66f, 0.0f, 11.0f, 0.0f));
-        bdf.a(es1Var);
+        addView(es1Var, o6f.d(-2, -2.0f, 21, 4.66f, 0.0f, 11.0f, 0.0f));
+        cdf.a(es1Var);
         h();
     }
 

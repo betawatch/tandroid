@@ -28,7 +28,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class dx9 extends FrameLayout implements h0c, pyb {
     public ax9 E;
@@ -90,12 +90,12 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
         w8Var.setSingleLine(true);
         w8Var.setIncludeFontPadding(false);
         w8Var.setTextSize(1, 16.0f);
-        linearLayout.addView(w8Var, n6f.o(18, -2));
+        linearLayout.addView(w8Var, o6f.o(18, -2));
         g19 g19Var = new g19(context, k0cVar);
         this.e = g19Var;
         g19Var.setVisibility(8);
         g19Var.setOnClickListener(new vw9(this, b2));
-        linearLayout.addView(g19Var, n6f.o(18, -2));
+        linearLayout.addView(g19Var, o6f.o(18, -2));
         wq9 wq9Var = new wq9(context, k0cVar);
         this.f = wq9Var;
         wq9Var.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
@@ -137,8 +137,8 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
             }
         });
         wq9Var.setOnFocusChangeListener(new yt0(this, (byte) 17));
-        linearLayout.addView(wq9Var, n6f.l(1.0f, 0, -2));
-        addView(linearLayout, n6f.e(-1, -2, 51));
+        linearLayout.addView(wq9Var, o6f.l(1.0f, 0, -2));
+        addView(linearLayout, o6f.e(-1, -2, 51));
         wq9 wq9Var2 = new wq9(context, k0cVar);
         this.h = wq9Var2;
         wq9Var2.setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(1.0f));
@@ -182,7 +182,7 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
             }
         });
         wq9Var2.setVisibility(8);
-        addView(wq9Var2, n6f.e(-1, -2, 51));
+        addView(wq9Var2, o6f.e(-1, -2, 51));
         I();
     }
 
@@ -695,7 +695,7 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
         }
         yl9 yl9Var = this.K;
         if (yl9Var != null) {
-            lcf.a(yl9Var, k0cVar);
+            mcf.a(yl9Var, k0cVar);
         }
     }
 
@@ -721,17 +721,17 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
             int i = p0c.c6;
             r1c.R(linearLayout3, p0c.W(p0c.u0(i, this.a), bm.M(3.0f), bm.M(3.0f)), null, r1c.M(i), this.a);
             this.s.setPadding(bm.M(6.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
-            addView(this.s, n6f.d(-2, -2.0f, 53, 0.0f, -15.0f, -5.0f, 0.0f));
+            addView(this.s, o6f.d(-2, -2.0f, 53, 0.0f, -15.0f, -5.0f, 0.0f));
             TextView textView = new TextView(getContext());
             this.w = textView;
             byte b = 1;
             textView.setTextSize(1, 12.0f);
             this.w.setGravity(17);
-            this.s.addView(this.w, n6f.t(-2, -2, 16, 0, 0, 0, 0));
+            this.s.addView(this.w, o6f.t(-2, -2, 16, 0, 0, 0, 0));
             ImageView imageView = new ImageView(getContext());
             this.x = imageView;
             imageView.setImageResource(R.drawable.arrows_select);
-            this.s.addView(this.x, n6f.s(16, 16, 16, 0.0f, 0.66f, 0.0f, 0.0f));
+            this.s.addView(this.x, o6f.s(16, 16, 16, 0.0f, 0.66f, 0.0f, 0.0f));
             mx8 mx8Var = wm2.a;
             synchronized (mx8Var.a) {
                 if (!mx8Var.f) {
@@ -967,8 +967,8 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
                         wq9Var.setTypeface(null);
                     }
                     wq9Var.setAccentHint(false);
-                    c = lcf.c(vl0Var);
-                    int d = lcf.d(vl0Var);
+                    c = mcf.c(vl0Var);
+                    int d = mcf.d(vl0Var);
                     if (c <= 0 || d > 0) {
                         z2 = vl0Var.b instanceof TL_iv.pageBlockPreformatted;
                         int paddingTop = getPaddingTop();
@@ -1045,8 +1045,8 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
             }
         }
         f2 = 24.0f;
-        c = lcf.c(vl0Var);
-        int d2 = lcf.d(vl0Var);
+        c = mcf.c(vl0Var);
+        int d2 = mcf.d(vl0Var);
         if (c <= 0) {
         }
         z2 = vl0Var.b instanceof TL_iv.pageBlockPreformatted;
@@ -1103,8 +1103,8 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
             TL_iv.PageBlock pageBlock = vl0Var.b;
             if (pageBlock instanceof TL_iv.pageBlockPreformatted) {
                 paint.setColor(p0c.u0(p0c.gl, k0cVar));
-                int c = lcf.c(this.y);
-                int d = lcf.d(this.y);
+                int c = mcf.c(this.y);
+                int d = mcf.d(this.y);
                 int width = getWidth();
                 if (c > 0 || d > 0) {
                     int M = bm.M(16.0f) + c;
@@ -1129,7 +1129,7 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
                         yl9 yl9Var = new yl9(this);
                         this.K = yl9Var;
                         yl9Var.a(null, null, null, this.a, 1);
-                        lcf.a(this.K, k0cVar);
+                        mcf.a(this.K, k0cVar);
                     }
                     RectF rectF = bm.P;
                     rectF.set(bm.M(16.0f), bm.M(8.0f), getWidth() - bm.M(16.0f), getHeight() - bm.M(8.0f));
@@ -1144,7 +1144,7 @@ public final class dx9 extends FrameLayout implements h0c, pyb {
                             yl9 yl9Var2 = new yl9(this);
                             this.K = yl9Var2;
                             yl9Var2.a(null, null, null, this.a, 1);
-                            lcf.a(this.K, k0cVar);
+                            mcf.a(this.K, k0cVar);
                         }
                         if (this.L == null) {
                             Drawable mutate = getContext().getResources().getDrawable(R.drawable.mini_quote).mutate();

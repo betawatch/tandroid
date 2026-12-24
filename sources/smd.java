@@ -12,7 +12,7 @@ import com.google.android.gms.common.api.internal.BasePendingResult;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import org.json.JSONException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class smd extends hid {
     public final /* synthetic */ byte b = 1;
@@ -24,7 +24,7 @@ public final class smd extends hid {
     }
 
     public final void T() {
-        if (!sgf.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
+        if (!tgf.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
             throw new SecurityException(ho4.n(Binder.getCallingUid(), "Calling UID ", " is not Google Play services."));
         }
     }
@@ -43,7 +43,7 @@ public final class smd extends hid {
                 Status status = (Status) and.a(parcel, Status.CREATOR);
                 si0 si0Var = (si0) and.a(parcel, si0.CREATOR);
                 and.b(parcel);
-                nef.a(status, si0Var, (TaskCompletionSource) obj);
+                oef.a(status, si0Var, (TaskCompletionSource) obj);
                 return true;
             default:
                 RevocationBoundService revocationBoundService = (RevocationBoundService) obj;
@@ -77,7 +77,7 @@ public final class smd extends hid {
                         } else if (e3 == null) {
                             vi0 vi0Var = xmd.c;
                             Status status2 = new Status(4, null, null, null);
-                            raf.a("Status code must not be SUCCESS", !status2.b());
+                            saf.a("Status code must not be SUCCESS", !status2.b());
                             basePendingResult = new qld(status2);
                             basePendingResult.a(status2);
                         } else {

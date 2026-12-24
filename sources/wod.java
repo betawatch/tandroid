@@ -9,7 +9,7 @@ import com.google.android.gms.cast.CastDevice;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wod extends hid {
     public final /* synthetic */ byte b = 3;
@@ -93,7 +93,7 @@ public final class wod extends hid {
                         break;
                     case 5:
                         we1 we1Var2 = (we1) zjaVar;
-                        raf.e("Must be called from the main thread.");
+                        saf.e("Must be called from the main thread.");
                         sk9 sk9Var = we1Var2.j;
                         long g = sk9Var == null ? 0L : sk9Var.g() - we1Var2.j.a();
                         parcel2.writeNoException();

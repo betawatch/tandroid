@@ -11,7 +11,7 @@ import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vz5 extends ai9 {
     public final /* synthetic */ a06 c;
@@ -459,7 +459,7 @@ public final class vz5 extends ai9 {
                 textView.setTextSize(1, 14.0f);
                 r1c.X(textView, p0c.s6, null);
                 textView.setGravity(1);
-                wz5Var.addView(textView, n6f.d(-1, -2.0f, 16, 60.0f, 0.0f, 60.0f, 0.0f));
+                wz5Var.addView(textView, o6f.d(-1, -2.0f, 16, 60.0f, 0.0f, 60.0f, 0.0f));
                 view2 = wz5Var;
                 break;
             case 9:

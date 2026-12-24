@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jz3 extends kz3 implements tw7 {
     public final cv b;
@@ -39,13 +39,13 @@ public final class jz3 extends kz3 implements tw7 {
         cvVar.setOnTouchListener(new h8(this, uVar, (byte) 3));
         cvVar.setOnItemClickListener(uVar);
         cvVar.setOnScrollListener(new zq2(this, (byte) 7));
-        addView(cvVar, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 58.0f, 0.0f, 40.0f));
+        addView(cvVar, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 58.0f, 0.0f, 40.0f));
         int i = b04.y1;
         uz3 uz3Var = new uz3(context, b04Var.H0);
         this.d = uz3Var;
         uz3Var.x = new ka2(this, b);
         uz3Var.a(2, false);
-        addView(uz3Var, n6f.e(-1, -2, 48));
+        addView(uz3Var, o6f.e(-1, -2, 48));
     }
 
     @Override // kz3

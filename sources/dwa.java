@@ -5,7 +5,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class dwa extends c4 {
     public static final Parcelable.Creator<dwa> CREATOR = new fkd((byte) 24);
@@ -20,7 +20,7 @@ public final class dwa extends c4 {
     public final v89 r;
 
     public dwa(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, v89 v89Var) {
-        raf.h(str);
+        saf.h(str);
         this.a = str;
         this.b = str2;
         this.c = str3;
@@ -37,7 +37,7 @@ public final class dwa extends c4 {
             return false;
         }
         dwa dwaVar = (dwa) obj;
-        return o9f.a(this.a, dwaVar.a) && o9f.a(this.b, dwaVar.b) && o9f.a(this.c, dwaVar.c) && o9f.a(this.d, dwaVar.d) && o9f.a(this.e, dwaVar.e) && o9f.a(this.f, dwaVar.f) && o9f.a(this.h, dwaVar.h) && o9f.a(this.n, dwaVar.n) && o9f.a(this.r, dwaVar.r);
+        return p9f.a(this.a, dwaVar.a) && p9f.a(this.b, dwaVar.b) && p9f.a(this.c, dwaVar.c) && p9f.a(this.d, dwaVar.d) && p9f.a(this.e, dwaVar.e) && p9f.a(this.f, dwaVar.f) && p9f.a(this.h, dwaVar.h) && p9f.a(this.n, dwaVar.n) && p9f.a(this.r, dwaVar.r);
     }
 
     public final int hashCode() {
@@ -46,16 +46,16 @@ public final class dwa extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 1, this.a);
-        ucf.l(parcel, 2, this.b);
-        ucf.l(parcel, 3, this.c);
-        ucf.l(parcel, 4, this.d);
-        ucf.k(parcel, 5, this.e, i);
-        ucf.l(parcel, 6, this.f);
-        ucf.l(parcel, 7, this.h);
-        ucf.l(parcel, 8, this.n);
-        ucf.k(parcel, 9, this.r, i);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 1, this.a);
+        vcf.l(parcel, 2, this.b);
+        vcf.l(parcel, 3, this.c);
+        vcf.l(parcel, 4, this.d);
+        vcf.k(parcel, 5, this.e, i);
+        vcf.l(parcel, 6, this.f);
+        vcf.l(parcel, 7, this.h);
+        vcf.l(parcel, 8, this.n);
+        vcf.k(parcel, 9, this.r, i);
+        vcf.s(parcel, r);
     }
 }

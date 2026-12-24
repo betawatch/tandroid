@@ -4,7 +4,7 @@ import j$.util.Objects;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ps5 implements nn7 {
     public final int a;
@@ -15,7 +15,7 @@ public final class ps5 implements nn7 {
     public final int f;
 
     public ps5(int i, String str, String str2, String str3, boolean z, int i2) {
-        uaf.f(i2 == -1 || i2 > 0);
+        vaf.f(i2 == -1 || i2 > 0);
         this.a = i;
         this.b = str;
         this.c = str2;

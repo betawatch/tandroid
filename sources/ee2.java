@@ -34,7 +34,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ee2 {
     public int A;
@@ -1403,7 +1403,7 @@ public final class ee2 {
                         if (z5) {
                             f30 = (f6 - f30) / f9;
                         }
-                        ud0Var.setAlpha((int) (t7f.a(f30, 0.0f, f6) * 255.0f));
+                        ud0Var.setAlpha((int) (u7f.a(f30, 0.0f, f6) * 255.0f));
                     } else {
                         this.I.setAlpha(xw7.d4);
                     }
@@ -1656,7 +1656,7 @@ public final class ee2 {
                                 }
                                 boolean z11 = wd2Var.i || wd2Var.k || ((poll = yd2Var.m5) != null && poll.quiz && wd2Var.l && (yd2Var.Z4 || yd2Var.a5 || yd2Var.b5 || (this.x && (!this.v || this.w))));
                                 int i54 = wd2Var.f;
-                                String format = String.format("%d%%", Integer.valueOf(t7f.b((int) Math.ceil(((wd2Var.d - i54) * this.r) + i54), 0, 100)));
+                                String format = String.format("%d%%", Integer.valueOf(u7f.b((int) Math.ceil(((wd2Var.d - i54) * this.r) + i54), 0, 100)));
                                 float ceil2 = (-bm.M(6.5f)) - ((int) Math.ceil(p0c.G2.measureText(format)));
                                 float M19 = bm.M(14.0f);
                                 if (!z11 || (staticLayout = wd2Var.p) == null) {
@@ -2314,14 +2314,14 @@ public final class ee2 {
         boolean z15;
         boolean z16;
         TLRPC.Message message;
-        xhc xhcVar;
+        yhc yhcVar;
         TLRPC.PollResults pollResults;
         CharSequence ellipsize;
         io ioVar;
         int currentTime;
         int i15;
         TLRPC.Message message2;
-        xhc xhcVar2;
+        yhc yhcVar2;
         TLRPC.TL_textWithEntities tL_textWithEntities2;
         String L02;
         TLRPC.TL_textWithEntities tL_textWithEntities3;
@@ -2451,7 +2451,7 @@ public final class ee2 {
             z6 = true;
         }
         String str = L0;
-        if (fc7Var2.M2 && (message2 = fc7Var2.k) != null && (xhcVar2 = message2.translatedPoll) != null && (tL_textWithEntities2 = xhcVar2.a) != null) {
+        if (fc7Var2.M2 && (message2 = fc7Var2.k) != null && (yhcVar2 = message2.translatedPoll) != null && (tL_textWithEntities2 = yhcVar2.a) != null) {
             tL_textWithEntities = tL_textWithEntities2;
         }
         this.s = false;
@@ -2716,10 +2716,10 @@ public final class ee2 {
                 int i33 = size4;
                 fc7 fc7Var4 = yd2Var.T5;
                 int i34 = i30;
-                if (!fc7Var4.M2 || (message = fc7Var4.k) == null || (xhcVar = message.translatedPoll) == null) {
+                if (!fc7Var4.M2 || (message = fc7Var4.k) == null || (yhcVar = message.translatedPoll) == null) {
                     i8 = i31;
                 } else {
-                    ArrayList arrayList11 = xhcVar.b;
+                    ArrayList arrayList11 = yhcVar.b;
                     int size5 = arrayList11.size();
                     i8 = i31;
                     int i35 = 0;
@@ -2873,7 +2873,7 @@ public final class ee2 {
                             wd2Var5.l = pollAnswerVoters.correct;
                             if ((yd2Var.Z4 || yd2Var.a5 || yd2Var.b5 || (this.x && (!this.v || this.w))) && (i13 = tL_messageMediaPoll3.results.total_voters) > 0) {
                                 f3 = f5;
-                                float a = t7f.a(i46 / i13, f3, f4) * 100.0f;
+                                float a = u7f.a(i46 / i13, f3, f4) * 100.0f;
                                 i14 = (int) a;
                                 wd2Var5.d = i14;
                                 wd2Var5.e = a - i14;

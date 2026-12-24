@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tp7 implements dy3 {
     public final m88 a;
@@ -103,7 +103,7 @@ public final class tp7 implements dy3 {
                 int i4 = this.i + min2;
                 this.i = i4;
                 if (i4 >= this.m) {
-                    uaf.p(this.n != -9223372036854775807L);
+                    vaf.p(this.n != -9223372036854775807L);
                     this.f.a(this.n, 1, this.m, 0, null);
                     this.n += this.l;
                     this.i = 0;

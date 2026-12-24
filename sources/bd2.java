@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.WeakHashMap;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class bd2 extends qe3 {
     public static final a73 V = new a73(0.19919472913616398d, 0.010644531250000006d, 0.27920937042459737d, 0.91025390625d);

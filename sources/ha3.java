@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ha3 {
     public final /* synthetic */ mr7 a;
@@ -54,7 +54,7 @@ public final class ha3 {
                     i = ga3Var.n;
                     j03 j03Var = j03.a;
                     if (i != 0) {
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         ga3Var.a = o93Var;
                         mr7 mr7Var3 = this.a;
                         ga3Var.b = mr7Var3;
@@ -78,7 +78,7 @@ public final class ha3 {
                                 mj9Var2 = (mj9) ga3Var.b;
                                 mr7Var = (mr7) ga3Var.a;
                                 try {
-                                    icf.b(obj2);
+                                    jcf.b(obj2);
                                     mj9Var2.a = obj;
                                     Object obj3 = mj9Var2.a;
                                     ((or7) mr7Var).f(null);
@@ -93,7 +93,7 @@ public final class ha3 {
                             mj9Var2 = (mj9) ga3Var.b;
                             mr7Var2 = (mr7) ga3Var.a;
                             try {
-                                icf.b(obj2);
+                                jcf.b(obj2);
                                 if (!ry5.a(obj2, mj9Var2.a)) {
                                     mr7Var = mr7Var2;
                                     Object obj32 = mj9Var2.a;
@@ -125,7 +125,7 @@ public final class ha3 {
                         jj9Var = (jj9) ga3Var.c;
                         ?? r4 = (mr7) ga3Var.b;
                         ow4 ow4Var2 = (ow4) ga3Var.a;
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         mj9Var = mj9Var3;
                         ow4Var = ow4Var2;
                         or7Var = r4;

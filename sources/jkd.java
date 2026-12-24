@@ -4,7 +4,7 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.util.Log;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jkd extends ukd {
     public final /* synthetic */ byte b = 0;
@@ -44,7 +44,7 @@ public final class jkd extends ukd {
                         }
                     } else {
                         pmd pmdVar = gmdVar.c;
-                        raf.h(pmdVar);
+                        saf.h(pmdVar);
                         kv2 kv2Var2 = pmdVar.c;
                         if (!kv2Var2.d()) {
                             Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(kv2Var2)), new Exception());
@@ -60,7 +60,7 @@ public final class jkd extends ukd {
                                 IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
                                 mxfVar = queryLocalInterface instanceof tp5 ? (tp5) queryLocalInterface : new mxf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
                             }
-                            raf.h(mxfVar);
+                            saf.h(mxfVar);
                             nkdVar.F = mxfVar;
                             nkdVar.G = pmdVar.d;
                             nkdVar.H = pmdVar.e;

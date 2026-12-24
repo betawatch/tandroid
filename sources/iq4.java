@@ -33,7 +33,7 @@ import java.util.LinkedList;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class iq4 {
     public static final up4 p = new up4();
@@ -188,7 +188,7 @@ public final class iq4 {
                             imageView.setColorFilter(new PorterDuffColorFilter(p0c.p1(0.4f, i2), PorterDuff.Mode.SRC_IN));
                         }
                         imageView.setVisibility(8);
-                        linearLayout.addView(imageView, n6f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                        linearLayout.addView(imageView, o6f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
                         if (menuItem != null) {
                             e(linearLayout, menuItem, this.j != null);
                         }
@@ -206,7 +206,7 @@ public final class iq4 {
                 if (i5 != 2) {
                 }
                 imageView.setVisibility(8);
-                linearLayout.addView(imageView, n6f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                linearLayout.addView(imageView, o6f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
                 if (menuItem != null) {
                 }
                 return linearLayout;
@@ -234,7 +234,7 @@ public final class iq4 {
         if (i5 != 2) {
         }
         imageView.setVisibility(8);
-        linearLayout.addView(imageView, n6f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+        linearLayout.addView(imageView, o6f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
         if (menuItem != null) {
         }
         return linearLayout;

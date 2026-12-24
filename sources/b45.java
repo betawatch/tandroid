@@ -11,7 +11,7 @@ import java.util.Date;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class b45 extends wnc {
     public final TextView c0;
@@ -31,11 +31,11 @@ public final class b45 extends wnc {
         this.c0.setTypeface(bm.o());
         this.c0.setTextSize(12.0f);
         this.c0.setGravity(17);
-        this.d0.addView(this.c0, n6f.c(22.0f, -2));
+        this.d0.addView(this.c0, o6f.c(22.0f, -2));
         this.d0.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         FrameLayout frameLayout = this.d0;
         boolean z = wi6.a0;
-        addView(frameLayout, n6f.d(-2, -2.0f, (z ? 3 : 5) | 48, z ? 9 : 0, 9.0f, z ? 0 : 9, 0.0f));
+        addView(frameLayout, o6f.d(-2, -2.0f, (z ? 3 : 5) | 48, z ? 9 : 0, 9.0f, z ? 0 : 9, 0.0f));
     }
 
     private void setAvatarColorByMonths(int i) {

@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gl0 extends rxa {
     public final Context r;
@@ -33,8 +33,8 @@ public final class gl0 extends rxa {
         el0 el0Var = (el0) kc3Var;
         ByteBuffer byteBuffer = ic3Var.c;
         byteBuffer.getClass();
-        uaf.p(byteBuffer.hasArray());
-        uaf.f(byteBuffer.arrayOffset() == 0);
+        vaf.p(byteBuffer.hasArray());
+        vaf.f(byteBuffer.arrayOffset() == 0);
         try {
             int i = this.s;
             if (i == -1) {

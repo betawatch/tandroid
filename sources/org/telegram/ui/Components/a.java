@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class a extends FrameLayout {
     public final Paint a;
@@ -713,7 +713,7 @@ public final class a extends FrameLayout {
                             } else {
                                 chatActivityEnterView2.j5 = true;
                                 l lVar4 = chatActivityEnterView2.D2;
-                                if (lVar4 != null && pk7.e1().getInt("voicepausehint", 0) <= 3 && !ihf.a()) {
+                                if (lVar4 != null && pk7.e1().getInt("voicepausehint", 0) <= 3 && !jhf.a()) {
                                     lVar4.f();
                                     d02 d02Var = new d02(lVar4.getContext());
                                     lVar4.a = d02Var;
@@ -722,7 +722,7 @@ public final class a extends FrameLayout {
                                     lVar4.a.n(15.0f, 8.0f, 8.0f, 8.0f);
                                     lVar4.a.u(wi6.M0(2131742986, null));
                                     pk7.e1().edit().putInt("voicepausehint", pk7.e1().getInt("voicepausehint", 0) + 1).apply();
-                                    lVar4.addView(lVar4.a, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 54.0f, 58.0f));
+                                    lVar4.addView(lVar4.a, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 54.0f, 58.0f));
                                     d02 d02Var2 = lVar4.a;
                                     d02Var2.r0 = new yz1(lVar4, d02Var2, (byte) 2);
                                     d02Var2.x();

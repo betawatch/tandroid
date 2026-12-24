@@ -1,111 +1,25 @@
 // default package
 
-import android.media.AudioRecordingConfiguration;
-import com.google.firebase.datatransport.TransportRegistrar;
-import java.io.InputStream;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.TurnCustomizer;
+import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gic implements jic, ct2, NativeLifecycleLock.NativeDisposer, kz4, Vector.TLDeserializer, vd, v9d {
-    public final /* synthetic */ byte a;
+public final class gic implements fic {
+    public final Set a;
+    public final cc0 b;
+    public final iic c;
 
-    public /* synthetic */ gic(byte b) {
-        this.a = b;
+    public gic(Set set, cc0 cc0Var, iic iicVar) {
+        this.a = set;
+        this.b = cc0Var;
+        this.c = iicVar;
     }
 
-    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration b(Object obj) {
-        return (AudioRecordingConfiguration) obj;
-    }
-
-    public static /* synthetic */ void e() {
-        throw new ClassCastException();
-    }
-
-    public static /* synthetic */ void f(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    public static /* synthetic */ void g(String str) {
-        throw new UnsupportedOperationException(str);
-    }
-
-    public static /* synthetic */ void h(String str, Throwable th) {
-        throw new RuntimeException(str, th);
-    }
-
-    public static /* synthetic */ void i(StringBuilder sb, Object obj) {
-        sb.append(obj);
-        throw new IllegalStateException(sb.toString());
-    }
-
-    public static /* synthetic */ void l(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    @Override // ct2
-    public final Object K(ko2 ko2Var) {
-        eic lambda$getComponents$0;
-        eic lambda$getComponents$1;
-        eic lambda$getComponents$2;
-        switch (this.a) {
-            case 1:
-                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(ko2Var);
-                return lambda$getComponents$0;
-            case 2:
-                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(ko2Var);
-                return lambda$getComponents$1;
-            default:
-                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(ko2Var);
-                return lambda$getComponents$2;
+    public final hic a(String str, m64 m64Var, xfc xfcVar) {
+        Set set = this.a;
+        if (set.contains(m64Var)) {
+            return new hic(this.b, str, m64Var, xfcVar, this.c);
         }
-    }
-
-    @Override // v9d
-    public final InputStream a() {
-        return a.b.getResources().openRawResource(R.raw.default_pattern);
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 10:
-                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
-            default:
-                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        TurnCustomizer.lambda$dispose$0(j);
-    }
-
-    @Override // kz4
-    public final Object k(Object obj) {
-        int i = wmc.T1;
-        return 0;
-    }
-
-    @Override // vd
-    public final void u(de deVar, int i) {
-        switch (this.a) {
-            case 16:
-                deVar.dismiss();
-                break;
-            default:
-                deVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // jic
-    public final void c(Exception exc) {
+        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", m64Var, set));
     }
 }

@@ -41,7 +41,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class tpa extends ry0 implements tw7 {
     public static final /* synthetic */ int P2 = 0;
@@ -303,7 +303,7 @@ public class tpa extends ry0 implements tw7 {
         if (this.Y1 && this.f2[1] != null) {
             hpa hpaVar = new hpa(this, context);
             this.N1 = hpaVar;
-            frameLayout.addView(hpaVar, n6f.d(-1, 36.0f, 51, 0.0f, 11.0f, 0.0f, 0.0f));
+            frameLayout.addView(hpaVar, o6f.d(-1, 36.0f, 51, 0.0f, 11.0f, 0.0f, 0.0f));
         }
         ou4 ou4Var = new ou4(context, this.H0);
         this.p2 = ou4Var;
@@ -313,7 +313,7 @@ public class tpa extends ry0 implements tw7 {
         n7Var.setHint(wi6.M0(2131745024, null));
         n7Var.setOnEditorActionListener(new t6(this, (byte) 25));
         ou4Var.setCloseButtonOnClickListener(new poa(this, b4));
-        frameLayout.addView(ou4Var, n6f.d(-1, 40.0f, 83, 11.0f, 7.0f, 11.0f, 11.0f));
+        frameLayout.addView(ou4Var, o6f.d(-1, 40.0f, 83, 11.0f, 7.0f, 11.0f, 11.0f));
         a aVar = new a(context, null);
         this.q2 = aVar;
         aVar.setOccupyStatusBar(false);
@@ -325,7 +325,7 @@ public class tpa extends ry0 implements tw7 {
         r1c.l(aVar, 3, p0c.o8, null);
         aVar.setActionBarMenuOnItemClick(new ey8(this, (byte) 16));
         aVar.setVisibility(8);
-        frameLayout.addView(aVar, n6f.e(-1, 58, 83));
+        frameLayout.addView(aVar, o6f.e(-1, 58, 83));
         bi9 bi9Var = new bi9(context, this.H0);
         this.v1 = bi9Var;
         jc5 jc5Var = new jc5(4);
@@ -501,7 +501,7 @@ public class tpa extends ry0 implements tw7 {
             }
         });
         bi9Var.setVisibility(8);
-        this.b.addView(bi9Var, n6f.e(-1, -1, 51));
+        this.b.addView(bi9Var, o6f.e(-1, -1, 51));
         uoa uoaVar3 = new uoa(this, context, this.H0, b4);
         this.w1 = uoaVar3;
         uoaVar3.setSelectorDrawableColor(0);
@@ -518,7 +518,7 @@ public class tpa extends ry0 implements tw7 {
         uoaVar3.setVerticalScrollBarEnabled(false);
         uoaVar3.setOverScrollMode(2);
         uoaVar3.i(new ej3(b));
-        this.b.addView(uoaVar3, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(uoaVar3, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         mpa mpaVar = new mpa(this, context);
         this.B1 = mpaVar;
         uoaVar3.setAdapter(mpaVar);
@@ -870,11 +870,11 @@ public class tpa extends ry0 implements tw7 {
         uoaVar4.setHideIfEmpty(false);
         uoaVar4.X1 = true;
         uoaVar4.Y1 = false;
-        this.b.addView(tebVar, n6f.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
-        this.b.addView(uoaVar4, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(tebVar, o6f.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+        this.b.addView(uoaVar4, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         g19 g19Var = new g19((byte) 6, context, this);
         this.o1 = g19Var;
-        this.b.addView(g19Var, n6f.e(-1, xw7.W4, 80));
+        this.b.addView(g19Var, o6f.e(-1, xw7.W4, 80));
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, bm.i1(), 51);
         layoutParams.topMargin = bm.M((!this.Y1 || this.f2[1] == null) ? 58.0f : 111.0f);
         this.J1[0] = new View(context);
@@ -884,7 +884,7 @@ public class tpa extends ry0 implements tw7 {
         this.J1[0].setAlpha(0.0f);
         this.J1[0].setTag(1);
         this.b.addView(this.J1[0], layoutParams);
-        this.b.addView(frameLayout, n6f.e(-1, (!this.Y1 || this.f2[1] == null) ? 58 : xw7.v1, 51));
+        this.b.addView(frameLayout, o6f.e(-1, (!this.Y1 || this.f2[1] == null) ? 58 : xw7.v1, 51));
         FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-1, bm.i1(), 83);
         layoutParams2.bottomMargin = bm.M(48.0f);
         this.J1[1] = new View(context);
@@ -898,13 +898,13 @@ public class tpa extends ry0 implements tw7 {
                 f2 = 9.0f;
                 FrameLayout frameLayout3 = new FrameLayout(context);
                 this.p1 = frameLayout3;
-                frameLayout2.addView(frameLayout3, n6f.d(-1, -1.0f, xw7.D1, -2.0f, 0.0f, -2.0f, 0.0f));
+                frameLayout2.addView(frameLayout3, o6f.d(-1, -1.0f, xw7.D1, -2.0f, 0.0f, -2.0f, 0.0f));
                 LinearLayout linearLayout2 = new LinearLayout(context);
                 linearLayout2.setOrientation(0);
-                frameLayout3.addView(linearLayout2, n6f.e(-1, -1, xw7.D1));
+                frameLayout3.addView(linearLayout2, o6f.e(-1, -1, xw7.D1));
                 LinearLayout linearLayout3 = new LinearLayout(context);
                 linearLayout3.setOrientation(0);
-                bdf.b(linearLayout3, 0.015f, 1.2f);
+                cdf.b(linearLayout3, 0.015f, 1.2f);
                 linearLayout3.setOnClickListener(new noa(this, (byte) 4));
                 xxa xxaVar = new xxa(context);
                 this.q1 = xxaVar;
@@ -912,7 +912,7 @@ public class tpa extends ry0 implements tw7 {
                 r1c.W(xxaVar, p0c.Cl, this.H0);
                 xxaVar.setEllipsizeByGradient(true);
                 R0();
-                linearLayout3.addView(xxaVar, n6f.q(-1, 20, 1.0f, 23, 16, 0, 16, 0));
+                linearLayout3.addView(xxaVar, o6f.q(-1, 20, 1.0f, 23, 16, 0, 16, 0));
                 TextView textView = new TextView(context);
                 textView.setTextSize(1, 14.0f);
                 r1c.X(textView, p0c.A6, this.H0);
@@ -927,10 +927,10 @@ public class tpa extends ry0 implements tw7 {
                 textView.setBackground(W);
                 uoaVar2 = uoaVar4;
                 r1c.j(textView, W, null, M3, k0cVar2);
-                linearLayout3.addView(textView, n6f.q(-2, 28, 0.0f, 21, 0, 0, 7, 0));
+                linearLayout3.addView(textView, o6f.q(-2, 28, 0.0f, 21, 0, 0, 7, 0));
                 textView.setOnClickListener(new noa(this, (byte) 5));
-                bdf.a(textView);
-                this.b.addView(frameLayout2, n6f.e(-1, 58, 83));
+                cdf.a(textView);
+                this.b.addView(frameLayout2, o6f.e(-1, 58, 83));
                 ArrayList arrayList2 = this.E1;
                 if (arrayList2 != null && arrayList2.size() > 0 && ((fc7) this.E1.get(0)).k != null && ((fc7) this.E1.get(0)).k.forwards > 0) {
                     final fc7 fc7Var3 = (fc7) this.E1.get(0);
@@ -981,31 +981,31 @@ public class tpa extends ry0 implements tw7 {
                         k0c k0cVar3 = this.H0;
                         linearLayout.setBackground(W2);
                         r1c.j(linearLayout, W2, null, M4, k0cVar3);
-                        bdf.a(linearLayout);
+                        cdf.a(linearLayout);
                         ImageView imageView = new ImageView(context);
                         imageView.setImageResource(R.drawable.mini_stats_shares);
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
                         int i12 = p0c.El;
                         r1c.s(imageView, i12, this.H0, PorterDuff.Mode.SRC_IN);
                         uoaVar = uoaVar3;
-                        linearLayout.addView(imageView, n6f.p(-2, -2, 0.0f, 16));
+                        linearLayout.addView(imageView, o6f.p(-2, -2, 0.0f, 16));
                         TextView textView2 = new TextView(context);
                         r1c.X(textView2, i12, this.H0);
                         textView2.setTextSize(1, 15.0f);
                         textView2.setGravity(17);
                         textView2.setText(wi6.E(fc7Var3.k.forwards, ','));
-                        linearLayout.addView(textView2, n6f.q(-2, -2, 0.0f, 16, 4, -1, 0, 0));
+                        linearLayout.addView(textView2, o6f.q(-2, -2, 0.0f, 16, 4, -1, 0, 0));
                         i2 = 8;
-                        linearLayout2.addView(linearLayout3, n6f.q(-1, 42, 1.0f, 23, 11, 0, i2, 0));
+                        linearLayout2.addView(linearLayout3, o6f.q(-1, 42, 1.0f, 23, 11, 0, i2, 0));
                         if (linearLayout != null) {
-                            linearLayout2.addView(linearLayout, n6f.q(-2, -2, 0.0f, 16, 0, 5, 8, 0));
+                            linearLayout2.addView(linearLayout, o6f.q(-2, -2, 0.0f, 16, 0, 5, 8, 0));
                         }
                     }
                 }
                 uoaVar = uoaVar3;
                 linearLayout = null;
                 i2 = 11;
-                linearLayout2.addView(linearLayout3, n6f.q(-1, 42, 1.0f, 23, 11, 0, i2, 0));
+                linearLayout2.addView(linearLayout3, o6f.q(-1, 42, 1.0f, 23, 11, 0, i2, 0));
                 if (linearLayout != null) {
                 }
             } else {
@@ -1016,7 +1016,7 @@ public class tpa extends ry0 implements tw7 {
                 this.m1 = frameLayout4;
                 FrameLayout frameLayout5 = new FrameLayout(context);
                 this.p1 = frameLayout5;
-                frameLayout4.addView(frameLayout5, n6f.d(-1, -1.0f, xw7.D1, -2.0f, 0.0f, -2.0f, 0.0f));
+                frameLayout4.addView(frameLayout5, o6f.d(-1, -1.0f, xw7.D1, -2.0f, 0.0f, -2.0f, 0.0f));
                 TextView textView3 = new TextView(context);
                 int i13 = p0c.c6;
                 tx9 W3 = p0c.W(p0c.u0(i13, this.H0), 20, 20);
@@ -1035,8 +1035,8 @@ public class tpa extends ry0 implements tw7 {
                     textView3.setText(wi6.M0(2131742860, null).toUpperCase());
                 }
                 textView3.setOnClickListener(new noa(this, (byte) 6));
-                frameLayout5.addView(textView3, n6f.e(-1, -1, xw7.D1));
-                this.b.addView(frameLayout4, n6f.e(-1, 58, 87));
+                frameLayout5.addView(textView3, o6f.e(-1, -1, xw7.D1));
+                this.b.addView(frameLayout4, o6f.e(-1, 58, 87));
                 ArrayList arrayList3 = this.E1;
                 if (arrayList3 != null && arrayList3.size() > 0 && ((fc7) this.E1.get(0)).k != null && ((fc7) this.E1.get(0)).k.forwards > 0) {
                     final fc7 fc7Var4 = (fc7) this.E1.get(0);
@@ -1050,7 +1050,7 @@ public class tpa extends ry0 implements tw7 {
                         k0c k0cVar5 = this.H0;
                         linearLayout4.setBackground(W4);
                         r1c.j(linearLayout4, W4, null, M6, k0cVar5);
-                        frameLayout5.addView(linearLayout4, n6f.e(-2, -1, 21));
+                        frameLayout5.addView(linearLayout4, o6f.e(-2, -1, 21));
                         final byte b9 = 1;
                         linearLayout4.setOnClickListener(new View.OnClickListener(this) { // from class: toa
                             public final /* synthetic */ tpa b;
@@ -1093,14 +1093,14 @@ public class tpa extends ry0 implements tw7 {
                         ImageView imageView2 = new ImageView(context);
                         imageView2.setImageResource(R.drawable.share_arrow);
                         r1c.s(imageView2, this.Y1 ? p0c.Yg : p0c.h5, this.H0, PorterDuff.Mode.MULTIPLY);
-                        linearLayout4.addView(imageView2, n6f.t(-2, -1, 16, 20, 0, 0, 0));
+                        linearLayout4.addView(imageView2, o6f.t(-2, -1, 16, 20, 0, 0, 0));
                         TextView textView4 = new TextView(context);
                         textView4.setText(String.format("%d", Integer.valueOf(fc7Var4.k.forwards)));
                         textView4.setTextSize(1, 14.0f);
                         r1c.X(textView4, this.Y1 ? p0c.Yg : p0c.h5, this.H0);
                         textView4.setGravity(16);
                         textView4.setTypeface(bm.o());
-                        linearLayout4.addView(textView4, n6f.t(-2, -1, 16, 8, 0, 20, 0));
+                        linearLayout4.addView(textView4, o6f.t(-2, -1, 16, 8, 0, 20, 0));
                     }
                 }
             }
@@ -1113,16 +1113,16 @@ public class tpa extends ry0 implements tw7 {
         }
         FrameLayout frameLayout6 = new FrameLayout(context);
         this.r1 = frameLayout6;
-        this.b.addView(frameLayout6, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, this.p1 != null ? 48.0f : 0.0f));
+        this.b.addView(frameLayout6, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, this.p1 != null ? 48.0f : 0.0f));
         FrameLayout frameLayout7 = new FrameLayout(context);
         this.s1 = frameLayout7;
-        this.b.addView(frameLayout7, n6f.d(-1, -2.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(frameLayout7, o6f.d(-1, -2.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
         xoa xoaVar = new xoa(this, context, (byte) 0);
         this.i1 = xoaVar;
         xoaVar.setWillNotDraw(false);
         xoaVar.setAlpha(0.0f);
         xoaVar.setVisibility(4);
-        this.b.addView(xoaVar, n6f.d(-1, -2.0f, 83, -2.0f, 0.0f, -2.0f, 0.0f));
+        this.b.addView(xoaVar, o6f.d(-1, -2.0f, 83, -2.0f, 0.0f, -2.0f, 0.0f));
         xoaVar.setOnTouchListener(new s52((byte) 20));
         iy0 iy0Var = this.c;
         boolean z6 = bm.B(p0c.u0(p0c.b5, this.H0)) > 0.721f;
@@ -1140,7 +1140,7 @@ public class tpa extends ry0 implements tw7 {
         yoaVar.setHint(wi6.M0(2131745046, null));
         yoaVar.v();
         yoaVar.setPadding(0, 0, bm.M(84.0f), 0);
-        xoaVar.addView(yoaVar, n6f.e(-1, -2, 51));
+        xoaVar.addView(yoaVar, o6f.e(-1, -2, 51));
         xoaVar.setClipChildren(false);
         xoaVar.setClipToPadding(false);
         yoaVar.setClipChildren(false);
@@ -1153,7 +1153,7 @@ public class tpa extends ry0 implements tw7 {
         xoaVar2.setScaleX(0.2f);
         xoaVar2.setScaleY(0.2f);
         xoaVar2.setAlpha(0.0f);
-        this.b.addView(xoaVar2, n6f.e(xw7.u1, 50, 85));
+        this.b.addView(xoaVar2, o6f.e(xw7.u1, 50, 85));
         xk3 xk3Var = new xk3(this, context, this.H0);
         this.k1 = xk3Var;
         int M7 = bm.M(52.0f);
@@ -1165,7 +1165,7 @@ public class tpa extends ry0 implements tw7 {
         xk3Var.P = M9;
         xk3Var.Q = M10;
         xk3Var.t0 = true;
-        xoaVar2.addView(xk3Var, n6f.g());
+        xoaVar2.addView(xk3Var, o6f.g());
         xk3Var.setOnClickListener(new noa(this, (byte) 0));
         xk3Var.setOnLongClickListener(new yt(this, (byte) 16));
         this.a2.setTextSize(bm.M(12.0f));
@@ -1191,21 +1191,21 @@ public class tpa extends ry0 implements tw7 {
             yi2Var.setDrawUnchecked(true);
             yi2Var.a(false, false);
             yi2Var.setDrawBackgroundAsArc(10);
-            linearLayout5.addView(yi2Var, n6f.t(26, 26, 16, 0, 0, 0, 0));
+            linearLayout5.addView(yi2Var, o6f.t(26, 26, 16, 0, 0, 0, 0));
             TextView textView5 = new TextView(context);
             r1c.X(textView5, i8, this.H0);
             textView5.setTextSize(1, 14.0f);
             textView5.setText(wi6.Z(2131743055, bm.h0(num.intValue(), false, false)));
-            linearLayout5.addView(textView5, n6f.t(-2, -2, 16, 9, 0, 0, 0));
-            bdf.b(linearLayout5, 0.025f, 1.5f);
+            linearLayout5.addView(textView5, o6f.t(-2, -2, 16, 9, 0, 0, 0));
+            cdf.b(linearLayout5, 0.025f, 1.5f);
             linearLayout5.setOnClickListener(new noa(this, (byte) 1));
-            frameLayout8.addView(linearLayout5, n6f.e(-2, -2, 17));
+            frameLayout8.addView(linearLayout5, o6f.e(-2, -2, 17));
             if (this.m1 == null) {
                 View view2 = new View(context);
                 r1c.h(p0c.X6, this.H0, view2);
-                frameLayout8.addView(view2, n6f.a(-1.0f, this.Y1 ? 0.66f : 1.0f / bm.p, 55));
+                frameLayout8.addView(view2, o6f.a(-1.0f, this.Y1 ? 0.66f : 1.0f / bm.p, 55));
             }
-            this.b.addView(frameLayout8, n6f.e(-1, 58, 83));
+            this.b.addView(frameLayout8, o6f.e(-1, 58, 83));
             if (this.m1 == null) {
                 frameLayout8.setAlpha(0.0f);
                 frameLayout8.setVisibility(4);

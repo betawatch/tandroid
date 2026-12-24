@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class yg0 implements nz2, k03, Serializable {
     private final nz2 completion;
@@ -85,7 +85,7 @@ public abstract class yg0 implements nz2, k03, Serializable {
     }
 
     public Object invokeSuspend(Object obj) {
-        icf.b(obj);
+        jcf.b(obj);
         return emc.a;
     }
 

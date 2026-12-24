@@ -22,7 +22,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class w41 implements y97, tud {
     public static final b31 f = new b31();
@@ -71,7 +71,7 @@ public final class w41 implements y97, tud {
         Context context2 = null;
         builder.setWhen(notification.when).setSmallIcon(notification.icon, notification.iconLevel).setContent(notification.contentView).setTicker(notification.tickerText, null).setVibrate(notification.vibrate).setLights(notification.ledARGB, notification.ledOnMS, notification.ledOffMS).setOngoing((notification.flags & 2) != 0).setOnlyAlertOnce((notification.flags & 8) != 0).setAutoCancel((notification.flags & 16) != 0).setDefaults(notification.defaults).setContentTitle(kx7Var.e).setContentText(kx7Var.f).setContentInfo(null).setContentIntent(kx7Var.g).setDeleteIntent(notification.deleteIntent).setFullScreenIntent(null, (notification.flags & 128) != 0).setNumber(kx7Var.i).setProgress(kx7Var.n, kx7Var.o, kx7Var.p);
         IconCompat iconCompat = kx7Var.h;
-        builder.setLargeIcon(iconCompat == null ? null : d4f.a(iconCompat, context));
+        builder.setLargeIcon(iconCompat == null ? null : e4f.a(iconCompat, context));
         builder.setSubText(kx7Var.m).setUsesChronometer(false).setPriority(kx7Var.j);
         ArrayList arrayList6 = kx7Var.b;
         int size = arrayList6.size();
@@ -90,7 +90,7 @@ public final class w41 implements y97, tud {
             Bundle bundle = zw7Var.a;
             ArrayList arrayList7 = arrayList6;
             int i5 = size;
-            Notification.Action.Builder builder2 = new Notification.Action.Builder(a != null ? d4f.a(a, context2) : context2, zw7Var.h, zw7Var.i);
+            Notification.Action.Builder builder2 = new Notification.Action.Builder(a != null ? e4f.a(a, context2) : context2, zw7Var.h, zw7Var.i);
             qk9[] qk9VarArr = zw7Var.c;
             if (qk9VarArr != null) {
                 RemoteInput[] a2 = qk9.a(qk9VarArr);
@@ -362,7 +362,7 @@ public final class w41 implements y97, tud {
             throw new fo7("Waiting for the image labeling module to be downloaded. Please wait.", 14);
         }
         Bitmap bitmap = fx5Var.a;
-        raf.h(bitmap);
+        saf.h(bitmap);
         int i = fx5Var.d;
         int i2 = fx5Var.b;
         int i3 = fx5Var.c;
@@ -375,16 +375,16 @@ public final class w41 implements y97, tud {
         }
         try {
             h6e h6eVar = (h6e) this.e;
-            raf.h(h6eVar);
+            saf.h(h6eVar);
             o08 o08Var = new o08(createBitmap);
             Parcel R = h6eVar.R();
             int i4 = a0e.a;
             R.writeStrongBinder(o08Var);
             R.writeInt(1);
-            int r = ucf.r(R, 20293);
-            ucf.q(R, 2, 4);
+            int r = vcf.r(R, 20293);
+            vcf.q(R, 2, 4);
             R.writeInt(-1);
-            ucf.s(R, r);
+            vcf.s(R, r);
             Parcel T = h6eVar.T(R, 1);
             fve[] fveVarArr = (fve[]) T.createTypedArray(fve.CREATOR);
             T.recycle();
@@ -540,7 +540,7 @@ public final class w41 implements y97, tud {
                     IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator");
                     jceVar = queryLocalInterface instanceof cpe ? (cpe) queryLocalInterface : new jce(b, "com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator", (byte) 7);
                 }
-                h6e Z = ((jce) jceVar).Z(new o08(context), (s5f) this.c);
+                h6e Z = ((jce) jceVar).Z(new o08(context), (t5f) this.c);
                 this.e = Z;
                 if (Z != null || this.a) {
                     return;
@@ -580,7 +580,7 @@ public final class w41 implements y97, tud {
     public w41(Context context, it5 it5Var) {
         this.b = context;
         Locale.getDefault().getLanguage().equals(Locale.ENGLISH.getLanguage());
-        this.c = new s5f(1, -1, it5Var.a, 1);
+        this.c = new t5f(1, -1, it5Var.a, 1);
         p65.b.getClass();
         this.d = i75.a(context) >= 200400000 ? "com.google.android.gms.vision.ica" : "com.google.android.gms.vision.dynamite";
     }

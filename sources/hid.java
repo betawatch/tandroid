@@ -10,7 +10,7 @@ import android.util.Log;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class hid extends Binder implements IInterface {
     public final /* synthetic */ byte a;
@@ -117,7 +117,7 @@ public abstract class hid extends Binder implements IInterface {
                         Log.i(vi0Var2.b, vi0Var2.b("Verification support info received.", new Object[0]));
                         vi0Var2.a("result: " + createFromParcel3, new Object[0]);
                     }
-                    nef.a(createFromParcel2, createFromParcel3, bkdVar.b);
+                    oef.a(createFromParcel2, createFromParcel3, bkdVar.b);
                     return true;
                 }
                 if (i == 4) {
@@ -256,7 +256,7 @@ public abstract class hid extends Binder implements IInterface {
                         status.getClass();
                         switch (b) {
                             case 1:
-                                nef.a(status, wg8Var, taskCompletionSource);
+                                oef.a(status, wg8Var, taskCompletionSource);
                                 return true;
                             default:
                                 throw new UnsupportedOperationException();
@@ -298,7 +298,7 @@ public abstract class hid extends Binder implements IInterface {
                         status7.getClass();
                         switch (b) {
                             case 0:
-                                nef.a(status7, m33Var, taskCompletionSource);
+                                oef.a(status7, m33Var, taskCompletionSource);
                                 return true;
                             default:
                                 throw new UnsupportedOperationException();
@@ -374,9 +374,9 @@ public abstract class hid extends Binder implements IInterface {
                 } else if (super.onTransact(i, parcel, parcel2, i2)) {
                     return true;
                 }
-                gsf gsfVar = (gsf) this;
+                hsf hsfVar = (hsf) this;
                 if (i == 1) {
-                    gsfVar.b.a(new kqf((Status) f0e.a(parcel, Status.CREATOR), (xnd) f0e.a(parcel, xnd.CREATOR)));
+                    hsfVar.b.a(new lqf((Status) f0e.a(parcel, Status.CREATOR), (xnd) f0e.a(parcel, xnd.CREATOR)));
                     return true;
                 }
                 if (i == 2) {

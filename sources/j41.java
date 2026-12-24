@@ -24,7 +24,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class j41 {
     public final e a;
@@ -851,7 +851,7 @@ public final class j41 {
         ud6Var.setEllipsize(TextUtils.TruncateAt.END);
         ud6Var.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
         g31Var.b.setVisibility(8);
-        g31Var.addView(ud6Var, n6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        g31Var.addView(ud6Var, o6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
         int i3 = p0c.qj;
         g31Var.setTextColor(g31Var.getThemedColor(i3));
         if (fc7.L4(document)) {
@@ -1094,7 +1094,7 @@ public final class j41 {
             i31Var.setButton(z31Var);
         }
         i31Var.setTextColor(p0c.u0(p0c.qj, k0cVar));
-        i31Var.addView(i31Var.b, n6f.i(-2.0f, -2.0f, 8388627, 56.0f, 2.0f, 8.0f, 0.0f));
+        i31Var.addView(i31Var.b, o6f.i(-2.0f, -2.0f, 8388627, 56.0f, 2.0f, 8.0f, 0.0f));
         return b(i31Var, 2750);
     }
 

@@ -2,7 +2,7 @@
 
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class u41 implements bb4 {
     public static final b31 s = new b31();
@@ -89,7 +89,7 @@ public final class u41 implements bb4 {
         SparseArray sparseArray = this.d;
         s41 s41Var = (s41) sparseArray.get(i);
         if (s41Var == null) {
-            uaf.p(this.r == null);
+            vaf.p(this.r == null);
             s41Var = new s41(i, i2, i2 == this.b ? this.c : null);
             vj2 vj2Var = this.f;
             long j = this.h;

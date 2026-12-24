@@ -8,7 +8,7 @@ import android.content.pm.ResolveInfo;
 import android.util.Log;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class b0g {
     public final Context a;
@@ -37,7 +37,7 @@ public final class b0g {
             Log.e("Metadata", "Google Play services missing or without correct permission.");
             return 0;
         }
-        if (!maf.a()) {
+        if (!naf.a()) {
             Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
             intent.setPackage("com.google.android.gms");
             List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
@@ -53,7 +53,7 @@ public final class b0g {
             return r2;
         }
         Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
-        r2 = true == maf.a() ? (byte) 2 : (byte) 1;
+        r2 = true == naf.a() ? (byte) 2 : (byte) 1;
         this.c = r2;
         return r2;
     }

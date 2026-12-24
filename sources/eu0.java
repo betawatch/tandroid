@@ -7,7 +7,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tlgen.TLMethod_payments_getStarsTransactions;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class eu0 extends FrameLayout {
     public final int a;
@@ -45,7 +45,7 @@ public final class eu0 extends FrameLayout {
         pmcVar.setCaptureSectionsDecoratorAllowed(true);
         pmcVar.setClipToPadding(false);
         pmcVar.setOverScrollMode(0);
-        addView(pmcVar, n6f.c(-1.0f, -1));
+        addView(pmcVar, o6f.c(-1.0f, -1));
         x45Var = ((e) fu0Var).glassEngine;
         x45Var.b(pmcVar);
         pmcVar.l(new y(this, (byte) 8));

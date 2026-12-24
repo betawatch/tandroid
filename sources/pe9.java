@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_getMessageReactionsList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pe9 extends FrameLayout {
     public ne9 E;
@@ -73,13 +73,13 @@ public final class pe9 extends FrameLayout {
         he9Var.l(new je9(this, cc6Var));
         he9Var.setVerticalScrollBarEnabled(true);
         he9Var.setAlpha(0.0f);
-        addView(he9Var, n6f.c(-1.0f, -1));
+        addView(he9Var, o6f.c(-1.0f, -1));
         ke9 ke9Var = new ke9(this, context, k0cVar);
         this.h = ke9Var;
         ke9Var.e(p0c.A8, p0c.c6, -1);
         ke9Var.setIsSingleCell(true);
         ke9Var.setItemsCount(this.a);
-        addView(ke9Var, n6f.c(-1.0f, -1));
+        addView(ke9Var, o6f.c(-1.0f, -1));
         if (reaction != null && (reaction instanceof TLRPC.TL_reactionCustomEmoji) && !pk7.u1(i).P3()) {
             arrayList.clear();
             arrayList.add(vf9.d(reaction));

@@ -5,7 +5,7 @@ import android.graphics.RectF;
 import android.opengl.Matrix;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class g5b {
     public final h5b a;
@@ -113,7 +113,7 @@ public final class g5b {
                 rectF.bottom = rectF.top + l5bVar.getHeight();
                 bm.F2(l5bVar);
                 int childCount = h5bVar.getChildCount();
-                h5bVar.addView(l5bVar, n6f.e(64, 64, 17));
+                h5bVar.addView(l5bVar, o6f.e(64, 64, 17));
                 h5bVar.w.add(Integer.valueOf(i3));
                 h5bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
                 h5bVar.y.put(Integer.valueOf(childCount), rectF);

@@ -23,7 +23,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class i15 extends ry0 {
     public static final Object N1 = new Object();
@@ -103,7 +103,7 @@ public final class i15 extends ry0 {
         textView.setTypeface(bm.o());
         textView.setTextColor(u0);
         textView.setText(str);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(activity);
         this.s1 = textView2;
         textView2.setTextSize(1, 14.0f);
@@ -116,7 +116,7 @@ public final class i15 extends ry0 {
         int p1 = p0c.p1(0.06f, u0);
         int p12 = p0c.p1(0.12f, u0);
         textView2.setBackground(p0c.h0(M3, M3, M3, M3, p1, p12, p12));
-        bdf.a(textView2);
+        cdf.a(textView2);
         final byte b = 0;
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: w05
             public final /* synthetic */ i15 b;
@@ -144,15 +144,15 @@ public final class i15 extends ry0 {
                 }
             }
         });
-        frameLayout.addView(textView2, n6f.d(-2, 28.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
-        k.addView(frameLayout, n6f.o(-1, 56));
+        frameLayout.addView(textView2, o6f.d(-2, 28.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
+        k.addView(frameLayout, o6f.o(-1, 56));
         FrameLayout frameLayout2 = new FrameLayout(activity);
         frameLayout2.setBackground(p0c.Z(bm.M(20.0f), p0c.p1(0.06f, u0)));
         ImageView imageView = new ImageView(activity);
         imageView.setImageResource(R.drawable.outline_search_1_24);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setColorFilter(new PorterDuffColorFilter(p0c.u0(i2, k0cVar), PorterDuff.Mode.SRC_IN));
-        frameLayout2.addView(imageView, n6f.d(24, 24.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout2.addView(imageView, o6f.d(24, 24.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(activity);
         editTextBoldCursor.setBackground(null);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
@@ -167,8 +167,8 @@ public final class i15 extends ry0 {
         editTextBoldCursor.setCursorSize(bm.M(18.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.addTextChangedListener(new d7(this, (byte) 24));
-        frameLayout2.addView(editTextBoldCursor, n6f.d(-1, -1.0f, xw7.D1, 48.0f, 0.0f, 12.0f, 0.0f));
-        k.addView(frameLayout2, n6f.k(14.0f, 0.0f, 14.0f, 3.0f, -1, 40));
+        frameLayout2.addView(editTextBoldCursor, o6f.d(-1, -1.0f, xw7.D1, 48.0f, 0.0f, 12.0f, 0.0f));
+        k.addView(frameLayout2, o6f.k(14.0f, 0.0f, 14.0f, 3.0f, -1, 40));
         cv cvVar = new cv(this, activity, k0cVar, (byte) 23);
         this.q1 = cvVar;
         cc6 cc6Var = new cc6();
@@ -183,8 +183,8 @@ public final class i15 extends ry0 {
         cvVar.setItemAnimator(new z05(this));
         cvVar.l(new zq2(this, (byte) 14));
         cvVar.setOnItemClickListener(new wk4(this, (byte) 3));
-        kdVar.addView(cvVar, n6f.c(-1.0f, -1));
-        kdVar.addView(k, n6f.e(-1, -2, 48));
+        kdVar.addView(cvVar, o6f.c(-1.0f, -1));
+        kdVar.addView(k, o6f.e(-1, -2, 48));
         k.setTranslationY(this.I1);
         TextView textView3 = new TextView(activity);
         this.t1 = textView3;
@@ -193,12 +193,12 @@ public final class i15 extends ry0 {
         textView3.setGravity(17);
         textView3.setText(wi6.M0(2131747764, null));
         textView3.setVisibility(8);
-        kdVar.addView(textView3, n6f.d(-1, -2.0f, 48, 24.0f, 180.0f, 24.0f, 0.0f));
+        kdVar.addView(textView3, o6f.d(-1, -2.0f, 48, 24.0f, 180.0f, 24.0f, 0.0f));
         textView3.setTranslationY(this.I1);
         View view = new View(activity);
         this.B1 = view;
         view.setBackground(new GradientDrawable(orientation, new int[]{u03 & 16777215, u03, u03}));
-        kdVar.addView(view, n6f.e(-1, 84, 80));
+        kdVar.addView(view, o6f.e(-1, 84, 80));
         final byte b2 = 1;
         l61 l61Var = new l61(k0cVar, activity, true);
         l61Var.setRoundRadius(24);
@@ -230,7 +230,7 @@ public final class i15 extends ry0 {
                 }
             }
         });
-        kdVar.addView(l61Var, n6f.d(-1, 48.0f, 80, 14.0f, 0.0f, 14.0f, 14.0f));
+        kdVar.addView(l61Var, o6f.d(-1, 48.0f, 80, 14.0f, 0.0f, 14.0f, 14.0f));
         kdVar.setTag(R.id.bulletin_delegate_tag, new dz(l61Var, (byte) 11));
         this.N = kdVar;
         F0(false);

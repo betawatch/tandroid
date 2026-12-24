@@ -35,7 +35,7 @@ import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ys8 implements vpc {
     public final /* synthetic */ byte a;
@@ -937,10 +937,10 @@ public final /* synthetic */ class ys8 implements vpc {
                             FrameLayout frameLayout = new FrameLayout(lm9Var.getContext());
                             lm9Var.r = frameLayout;
                             r1c.h(p0c.b5, mm9Var.H0, frameLayout);
-                            lm9Var.r.addView(lm9Var.s, n6f.d(-1, 48.0f, xw7.D1, 12.0f, 12.0f, 12.0f, 12.0f));
+                            lm9Var.r.addView(lm9Var.s, o6f.d(-1, 48.0f, xw7.D1, 12.0f, 12.0f, 12.0f, 12.0f));
                             View view = new View(lm9Var.getContext());
                             r1c.h(p0c.X6, mm9Var.H0, view);
-                            lm9Var.r.addView(view, n6f.a(-1.0f, 1.0f / bm.p, 48));
+                            lm9Var.r.addView(view, o6f.a(-1.0f, 1.0f / bm.p, 48));
                         }
                         lm9Var.s.setEnabled(lm9Var.d.optional || !TextUtils.isEmpty(lm9Var.n.getText()));
                         lm9Var.s.setOnClickListener(new aw8(lm9Var, (byte) 11));
@@ -964,7 +964,7 @@ public final /* synthetic */ class ys8 implements vpc {
                         ud6Var.setText(bm.L2(wi6.M0(2131745823, null), mm9Var.H0, null));
                         r1c.X(ud6Var, p0c.u6, mm9Var.H0);
                         ud6Var.setGravity(17);
-                        frameLayout2.addView(ud6Var, n6f.d(-1, -2.0f, 17, 16.0f, 16.0f, 16.0f, 16.0f));
+                        frameLayout2.addView(ud6Var, o6f.d(-1, -2.0f, 17, 16.0f, 16.0f, 16.0f, 16.0f));
                         ykc k4 = ykc.k(frameLayout2);
                         k4.d = -3;
                         arrayList12.add(k4);

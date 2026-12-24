@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicMarkableReference;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eyb implements Runnable {
     public final /* synthetic */ byte a;
@@ -334,8 +334,8 @@ public final /* synthetic */ class eyb implements Runnable {
                 ((bt1) this.b).c.presentFragment(new yo9());
                 return;
             case 20:
-                aic aicVar = (aic) this.b;
-                pk7 pk7Var = aicVar.n;
+                bic bicVar = (bic) this.b;
+                pk7 pk7Var = bicVar.n;
                 String string = pk7Var.a4.getString("translating_dialog_languages2", null);
                 if (string != null) {
                     for (String str : string.split(";")) {
@@ -359,13 +359,13 @@ public final /* synthetic */ class eyb implements Runnable {
                                     str3 = null;
                                 }
                                 if (str2 != null) {
-                                    aicVar.e.put(Long.valueOf(parseLong), str2);
-                                    if (!aicVar.w(str2)) {
-                                        aicVar.a.put(parseLong, Boolean.valueOf(!z4));
-                                        aicVar.b.add(Long.valueOf(parseLong));
+                                    bicVar.e.put(Long.valueOf(parseLong), str2);
+                                    if (!bicVar.w(str2)) {
+                                        bicVar.a.put(parseLong, Boolean.valueOf(!z4));
+                                        bicVar.b.add(Long.valueOf(parseLong));
                                     }
                                     if (str3 != null) {
-                                        aicVar.d.put(Long.valueOf(parseLong), str3);
+                                        bicVar.d.put(Long.valueOf(parseLong), str3);
                                     }
                                 }
                             }
@@ -376,7 +376,7 @@ public final /* synthetic */ class eyb implements Runnable {
                         Iterator<String> it = stringSet.iterator();
                         while (it.hasNext()) {
                             try {
-                                aicVar.h.add(Long.valueOf(Long.parseLong(it.next())));
+                                bicVar.h.add(Long.valueOf(Long.parseLong(it.next())));
                             } catch (Exception e4) {
                                 zf4.g(e4, true);
                             }

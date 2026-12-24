@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qhc implements cqc {
     public final /* synthetic */ byte a;
@@ -44,7 +44,7 @@ public final /* synthetic */ class qhc implements cqc {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                aic aicVar = (aic) obj4;
+                bic bicVar = (bic) obj4;
                 fc7 fc7Var = (fc7) obj3;
                 String str = (String) obj2;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
@@ -54,8 +54,8 @@ public final /* synthetic */ class qhc implements cqc {
                 if (tL_textWithEntities == null) {
                     message.summarizedOpen = false;
                 }
-                aicVar.getMessagesStorage().c2(j, fc7Var.k);
-                xw7.f(aicVar.currentAccount).k(xw7.O1, fc7Var, Boolean.TRUE);
+                bicVar.getMessagesStorage().c2(j, fc7Var.k);
+                xw7.f(bicVar.currentAccount).k(xw7.O1, fc7Var, Boolean.TRUE);
                 break;
             case 1:
                 ((eb2) obj4).g0((de) obj3, (TL_stories.TL_premium_boostsStatus) obj2, this.b, (fi1) obj);

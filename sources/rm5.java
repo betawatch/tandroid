@@ -15,7 +15,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rm5 {
     public static final mu8 b = new mu8("fire-global");
@@ -52,7 +52,7 @@ public final class rm5 {
         if (d2 == null) {
             return;
         }
-        HashSet hashSet = new HashSet((Collection) t4f.a(ir7Var, d2, new HashSet()));
+        HashSet hashSet = new HashSet((Collection) u4f.a(ir7Var, d2, new HashSet()));
         hashSet.remove(str);
         if (!hashSet.isEmpty()) {
             ir7Var.d(d2, hashSet);

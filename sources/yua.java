@@ -2,7 +2,7 @@
 
 import android.util.Log;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class yua extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -57,13 +57,13 @@ public final class yua extends lsb implements ow4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return emcVar;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 a57 a57Var = new a57(cvaVar.e.getData(), new xua(cvaVar, null), r2 == true ? 1 : 0, (byte) 29);
                 pa3 pa3Var = new pa3(cvaVar, (byte) 2);
                 this.b = true;
@@ -72,7 +72,7 @@ public final class yua extends lsb implements ow4 {
                 boolean z2 = this.b;
                 try {
                     if (!z2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         ea3 ea3Var = cvaVar.e;
                         ava avaVar = new ava(cvaVar, nz2Var, b2);
                         this.b = true;
@@ -84,7 +84,7 @@ public final class yua extends lsb implements ow4 {
                             cub.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        icf.b(obj);
+                        jcf.b(obj);
                     }
                     return emcVar;
                 } catch (Exception e) {

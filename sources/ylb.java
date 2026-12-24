@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class ylb extends ScrollView implements h0c {
     public final gn E;
@@ -70,7 +70,7 @@ public abstract class ylb extends ScrollView implements h0c {
         bm.y3(this, p0c.v0(null, p0c.X5, false));
         wda wdaVar = new wda(this, context);
         this.d = wdaVar;
-        addView(wdaVar, n6f.c(-2.0f, -1));
+        addView(wdaVar, o6f.c(-2.0f, -1));
         n7 n7Var = new n7((byte) 8, context, this);
         this.b = n7Var;
         if (Build.VERSION.SDK_INT >= 25) {

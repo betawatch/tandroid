@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class zw3 extends EditTextBoldCursor implements hq4 {
     public static final int[] e2 = {1, 2, 4, 8, 16, 256, TLObject.FLAG_14, 32768};
@@ -214,25 +214,25 @@ public class zw3 extends EditTextBoldCursor implements hq4 {
         FrameLayout frameLayout = new FrameLayout(context);
         ej ejVar = new ej(context, uz7Var2, uz7Var, uz7Var3, uz7Var4);
         ejVar.setOrientation(1);
-        frameLayout.addView(ejVar, n6f.c(-1.0f, -1));
+        frameLayout.addView(ejVar, o6f.c(-1.0f, -1));
         FrameLayout frameLayout2 = new FrameLayout(context);
-        ejVar.addView(frameLayout2, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+        ejVar.addView(frameLayout2, o6f.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
         textView.setText(wi6.M0(2131745928, null));
         textView.setTextColor(i3);
         xu2.r(textView, 1, 20.0f);
-        frameLayout2.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout2.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new s8((byte) 11));
         h7 h7Var = new h7(context, dxbVar2, uz7Var4);
         h7Var.setOrientation(0);
         h7Var.setWeightSum(1.0f);
-        ejVar.addView(h7Var, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        ejVar.addView(h7Var, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
         l61 l61Var = new l61(k0cVar, context, true);
         rh rhVar = new rh(l61Var, uz7Var, uz7Var2, uz7Var3, uz7Var4);
-        h7Var.addView(uz7Var, n6f.l(0.2f, 0, xw7.s4));
-        h7Var.addView(uz7Var2, n6f.l(0.4f, 0, xw7.s4));
-        h7Var.addView(uz7Var3, n6f.l(0.2f, 0, xw7.s4));
-        h7Var.addView(uz7Var4, n6f.l(0.2f, 0, xw7.s4));
+        h7Var.addView(uz7Var, o6f.l(0.2f, 0, xw7.s4));
+        h7Var.addView(uz7Var2, o6f.l(0.4f, 0, xw7.s4));
+        h7Var.addView(uz7Var3, o6f.l(0.2f, 0, xw7.s4));
+        h7Var.addView(uz7Var4, o6f.l(0.2f, 0, xw7.s4));
         uz7Var.setOnValueChangedListener(rhVar);
         uz7Var2.setOnValueChangedListener(rhVar);
         uz7Var3.setOnValueChangedListener(rhVar);
@@ -240,7 +240,7 @@ public class zw3 extends EditTextBoldCursor implements hq4 {
         boolean[] zArr = {true};
         l61Var.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         l61Var.f();
-        ejVar.addView(l61Var, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+        ejVar.addView(l61Var, o6f.t(-1, 48, 83, 16, 15, 16, 16));
         l61Var.setOnClickListener(new sh(zArr, uz7Var, uz7Var2, uz7Var3, uz7Var4, yu3Var, new int[1], mndVar));
         ry0 ry0Var = (ry0) obj;
         ry0Var.N = frameLayout;
@@ -369,13 +369,13 @@ public class zw3 extends EditTextBoldCursor implements hq4 {
         n1c K = r1c.K(0.1f, i4);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, K, k0cVar);
-        ahcVar.k1.addView(imageView, n6f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
-        bdf.b(imageView, 0.1f, 1.5f);
+        ahcVar.k1.addView(imageView, o6f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
+        cdf.b(imageView, 0.1f, 1.5f);
         imageView.setOnClickListener(new sgc(ahcVar, b));
         String D0 = qgc.D0();
         ahcVar.W1 = D0;
         if (D0 == null) {
-            ahcVar.W1 = aic.j();
+            ahcVar.W1 = bic.j();
         }
         ahcVar.B1 = false;
         ahcVar.A1 = bm.M(12.0f);
@@ -388,13 +388,13 @@ public class zw3 extends EditTextBoldCursor implements hq4 {
         l61Var.setRoundRadius(24);
         ahcVar.Q1 = l61Var;
         l61Var.setText(wi6.M0(2131747424, null));
-        FrameLayout.LayoutParams d = n6f.d(-1, 48.0f, xw7.D1, 12.0f, 6.0f, 12.0f, 12.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, 48.0f, xw7.D1, 12.0f, 6.0f, 12.0f, 12.0f);
         int i6 = d.leftMargin;
         int i7 = ahcVar.s0;
         d.leftMargin = i6 + i7;
         d.rightMargin += i7;
         frameLayout.addView(l61Var, d);
-        ahcVar.b.addView(frameLayout, n6f.e(-1, -2, 80));
+        ahcVar.b.addView(frameLayout, o6f.e(-1, -2, 80));
         int i8 = ahcVar.s0;
         int M = bm.M(66.0f);
         bi9 bi9Var = ahcVar.j1;
@@ -410,7 +410,7 @@ public class zw3 extends EditTextBoldCursor implements hq4 {
         bi9Var.setItemAnimator(qe3Var);
         ahcVar.a2.O(false);
         ahcVar.R1 = subSequence;
-        e6f.b(subSequence.toString(), new ztb(ahcVar, (byte) 8), new cub((byte) 28), false);
+        f6f.b(subSequence.toString(), new ztb(ahcVar, (byte) 8), new cub((byte) 29), false);
         ahcVar.U1 = new uw3(this, i3, selectionEnd);
         ahcVar.show();
         setSelection(i3, selectionEnd);
@@ -446,7 +446,7 @@ public class zw3 extends EditTextBoldCursor implements hq4 {
         cu0Var.setPadding(0, 0, 0, 0);
         r1c.C(cu0Var, p0c.fg, k0cVar);
         r1c.l(cu0Var, 36, p0c.gg, k0cVar);
-        frameLayout.addView(cu0Var, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(cu0Var, o6f.e(-1, -1, xw7.D1));
         TextView textView = new TextView(getContext());
         textView.setTextSize(1, 12.0f);
         textView.setTypeface(bm.o());
@@ -464,8 +464,8 @@ public class zw3 extends EditTextBoldCursor implements hq4 {
         n1c K2 = r1c.K(0.15f, i);
         textView.setBackground(h0);
         r1c.j(textView, h0, K, K2, k0cVar);
-        bdf.b(textView, 0.1f, 1.5f);
-        frameLayout.addView(textView, n6f.d(-2, 26.0f, 21, 0.0f, 0.0f, 24.0f, 3.0f));
+        cdf.b(textView, 0.1f, 1.5f);
+        frameLayout.addView(textView, o6f.d(-2, 26.0f, 21, 0.0f, 0.0f, 24.0f, 3.0f));
         textView.setVisibility(z ? 0 : 8);
         oi7 oi7Var = new oi7((Object) this, z, (Object) cu0Var, (Object) str4, (Object) textView, (byte) 10);
         textView.setOnClickListener(new c0(this, cu0Var, oi7Var, (byte) 27));

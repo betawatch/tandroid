@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ir0 extends zg0 {
     public static volatile ir0[] b = new ir0[4];
@@ -67,7 +67,7 @@ public final class ir0 extends zg0 {
         }
         TLRPC.User Z1 = getMessagesController().Z1(Long.valueOf(j2));
         if (!z) {
-            if (ndf.b(this.currentAccount, j2) || getMessagesController().V3.contains(Long.valueOf(j2))) {
+            if (odf.b(this.currentAccount, j2) || getMessagesController().V3.contains(Long.valueOf(j2))) {
                 c(j, j2, j3, true);
                 return;
             } else {

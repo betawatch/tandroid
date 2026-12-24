@@ -5,7 +5,7 @@ import android.text.SpannableStringBuilder;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class a0b extends SpannableStringBuilder {
     public final Class a;
@@ -14,7 +14,7 @@ public final class a0b extends SpannableStringBuilder {
     public a0b(Class cls, CharSequence charSequence) {
         super(charSequence);
         this.b = new ArrayList();
-        waf.a(cls, "watcherClass cannot be null");
+        xaf.a(cls, "watcherClass cannot be null");
         this.a = cls;
     }
 
@@ -284,7 +284,7 @@ public final class a0b extends SpannableStringBuilder {
     public a0b(Class cls, a0b a0bVar, int i, int i2) {
         super(a0bVar, i, i2);
         this.b = new ArrayList();
-        waf.a(cls, "watcherClass cannot be null");
+        xaf.a(cls, "watcherClass cannot be null");
         this.a = cls;
     }
 }

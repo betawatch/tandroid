@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class eze {
     public static final /* synthetic */ int a = 0;
@@ -81,7 +81,7 @@ public abstract class eze {
                         if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
                             throw new zye(i6, length);
                         }
-                        tsf.g(charAt2, i7);
+                        v3f.h(charAt2, i7);
                         return 0;
                     }
                     int i8 = i6 + 1;
@@ -151,7 +151,7 @@ public abstract class eze {
         if (i2 >= length) {
             return i2;
         }
-        tsf.e(i2 + 4294967296L);
+        v3f.f(i2 + 4294967296L);
         return 0;
     }
 

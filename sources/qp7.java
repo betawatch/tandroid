@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qp7 implements za4 {
     public boolean A;
@@ -740,8 +740,8 @@ public final class qp7 implements za4 {
                             this.q = 0;
                         }
                     } else if (i40 == 1835296868 || i40 == 1836476516 || i40 == 1751411826 || i40 == 1937011556 || i40 == 1937011827 || i40 == 1937011571 || i40 == 1668576371 || i40 == 1701606260 || i40 == 1937011555 || i40 == 1937011578 || i40 == 1937013298 || i40 == 1937007471 || i40 == 1668232756 || i40 == 1953196132 || i40 == 1718909296 || i40 == 1969517665 || i40 == 1801812339 || i40 == 1768715124 || i40 == 1667785072) {
-                        uaf.p(i39 == 8);
-                        uaf.p(this.p <= 2147483647L);
+                        vaf.p(i39 == 8);
+                        vaf.p(this.p <= 2147483647L);
                         m88 m88Var10 = new m88((int) this.p);
                         System.arraycopy(m88Var9.a, 0, m88Var10.a, 0, 8);
                         this.r = m88Var10;
@@ -1026,7 +1026,7 @@ public final class qp7 implements za4 {
                 if (this.A) {
                     boolean z5 = arrayList.size() == j4.size() ? 1 : i;
                     Locale locale = Locale.US;
-                    uaf.o("The number of auxiliary track types from metadata (" + arrayList.size() + ") is not same as the number of auxiliary tracks (" + j4.size() + ")", z5);
+                    vaf.o("The number of auxiliary track types from metadata (" + arrayList.size() + ") is not same as the number of auxiliary tracks (" + j4.size() + ")", z5);
                 }
                 ArrayList arrayList10 = new ArrayList();
                 int size2 = j4.size();
@@ -1056,7 +1056,7 @@ public final class qp7 implements za4 {
                     arrayList9 = arrayList5;
                 }
                 arrayList2 = arrayList9;
-                String a = o8f.a(j4);
+                String a = p8f.a(j4);
                 int i21 = -1;
                 int i22 = i;
                 int i23 = i22;
@@ -1123,7 +1123,7 @@ public final class qp7 implements za4 {
                                 pp7Var = pp7Var3;
                             } else {
                                 int min = Math.min(z7 ? xecVar3.b : iArr.length, 20);
-                                uaf.p(j6 != -9223372036854775807L ? 1 : i);
+                                vaf.p(j6 != -9223372036854775807L ? 1 : i);
                                 i3 = i22;
                                 pp7Var = pp7Var3;
                                 long min2 = Math.min(j6, 10000000L);
@@ -1173,7 +1173,7 @@ public final class qp7 implements za4 {
                                     pn7VarArr[1] = pn7Var6;
                                     pn7VarArr[2] = pn7Var3;
                                     pn7VarArr[3] = pn7Var4;
-                                    n8f.f(i26, pn7Var, a2, pn7Var7, pn7VarArr);
+                                    o8f.f(i26, pn7Var, a2, pn7Var7, pn7VarArr);
                                     a2.r = yn7.n(str);
                                     is4Var = new is4(a2);
                                     i5 = (!Objects.equals(str2, "audio/mpeg") || nkc.f(str2)) ? 1 : i;
@@ -1230,7 +1230,7 @@ public final class qp7 implements za4 {
                             pn7VarArr2[1] = pn7Var6;
                             pn7VarArr2[2] = pn7Var3;
                             pn7VarArr2[3] = pn7Var4;
-                            n8f.f(i26, pn7Var, a2, pn7Var72, pn7VarArr2);
+                            o8f.f(i26, pn7Var, a2, pn7Var72, pn7VarArr2);
                             a2.r = yn7.n(str);
                             is4Var = new is4(a2);
                             if (Objects.equals(str2, "audio/mpeg")) {

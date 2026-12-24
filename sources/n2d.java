@@ -17,7 +17,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class n2d {
     public static volatile ScheduledExecutorService n;
@@ -45,7 +45,7 @@ public final class n2d {
         this.i = gpe.a;
         this.k = new HashMap();
         this.l = new AtomicInteger(0);
-        raf.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
+        saf.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
         context.getApplicationContext();
         WorkSource workSource = null;
         this.h = null;
@@ -169,7 +169,7 @@ public final class n2d {
             return;
         }
         arrayList.get(0).getClass();
-        gic.e();
+        xhc.e();
     }
 
     public final void e() {

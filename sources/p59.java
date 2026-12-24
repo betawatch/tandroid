@@ -12,7 +12,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class p59 extends LinearLayout implements h0c {
     public final k0c a;
@@ -41,13 +41,13 @@ public final class p59 extends LinearLayout implements h0c {
         r1c.X(textView, i, k0cVar);
         textView.setTextSize(1, 16.0f);
         boolean z = wi6.a0;
-        addView(textView, n6f.t(-1, -2, 55, z ? 70 : 18, 10, z ? 18 : 70, 4));
+        addView(textView, o6f.t(-1, -2, 55, z ? 70 : 18, 10, z ? 18 : 70, 4));
         TextView textView2 = new TextView(context);
         textView2.setGravity(wi6.a0 ? 5 : 3);
         vu8.y(textView2, p0c.t6, k0cVar, null, 2131752664);
         textView2.setTextSize(1, 13.0f);
         boolean z2 = wi6.a0;
-        addView(textView2, n6f.t(-1, -2, 55, z2 ? 70 : 18, 0, z2 ? 18 : 70, 8));
+        addView(textView2, o6f.t(-1, -2, 55, z2 ? 70 : 18, 0, z2 ? 18 : 70, 8));
         setWillNotDraw(false);
     }
 

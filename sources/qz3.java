@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class qz3 extends kz3 {
     public final fz3 b;
@@ -44,15 +44,15 @@ public final class qz3 extends kz3 {
         qe3Var.g = (short) 160;
         qe3Var.i = a73.g;
         fz3Var.setItemAnimator(qe3Var);
-        addView(fz3Var, n6f.c(-1.0f, -1));
+        addView(fz3Var, o6f.c(-1.0f, -1));
         int i = b04.y1;
         uz3 uz3Var = new uz3(context, b04Var.H0);
         this.f = uz3Var;
         uz3Var.x = new ka2(this, b);
-        addView(uz3Var, n6f.e(-1, -2, 48));
+        addView(uz3Var, o6f.e(-1, -2, 48));
         mz3 mz3Var = new mz3(this, context, b04Var.H0);
         this.e = mz3Var;
-        addView(mz3Var, n6f.c(36.0f, -1));
+        addView(mz3Var, o6f.c(36.0f, -1));
     }
 
     @Override // kz3

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class qwd {
     public static final kf3 a = new kf3("NO_THREAD_ELEMENTS", (byte) 2);
@@ -12,7 +12,7 @@ public abstract class qwd {
         if (obj != a) {
             if (!(obj instanceof a4c)) {
                 a03Var.fold(null, c).getClass();
-                gic.e();
+                xhc.e();
                 return;
             }
             wz2[] wz2VarArr = ((a4c) obj).b;
@@ -41,7 +41,7 @@ public abstract class qwd {
         if (obj instanceof Integer) {
             return a03Var.fold(new a4c(((Number) obj).intValue(), a03Var), d);
         }
-        gic.e();
+        xhc.e();
         return null;
     }
 }

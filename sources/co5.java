@@ -3,7 +3,7 @@
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class co5 extends ho5 {
     public final byte d;
@@ -50,14 +50,14 @@ public final class co5 extends ho5 {
         this.w = lv5.q(list4);
         this.x = zn5Var;
         if (!list3.isEmpty()) {
-            xn5 xn5Var = (xn5) s4f.b(list3);
+            xn5 xn5Var = (xn5) t4f.b(list3);
             j6 = xn5Var.e + xn5Var.c;
             this.u = j6;
         } else if (list2.isEmpty()) {
             this.u = 0L;
             j6 = 0;
         } else {
-            zn5 zn5Var2 = (zn5) s4f.b(list2);
+            zn5 zn5Var2 = (zn5) t4f.b(list2);
             j6 = zn5Var2.e + zn5Var2.c;
             this.u = j6;
         }

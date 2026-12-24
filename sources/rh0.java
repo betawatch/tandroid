@@ -22,12 +22,12 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class rh0 {
     public static final vb4[] D = new vb4[0];
     public boolean A;
-    public volatile z5f B;
+    public volatile a6f B;
     public final AtomicInteger C;
     public int a;
     public long b;
@@ -38,7 +38,7 @@ public abstract class rh0 {
     public oy g;
     public final Context h;
     public final Looper i;
-    public final lsf j;
+    public final msf j;
     public final vud k;
     public final Object l;
     public final Object m;
@@ -57,7 +57,7 @@ public abstract class rh0 {
     public kv2 z;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public rh0(Context context, Looper looper, lsf lsfVar, int i, k59 k59Var, rdd rddVar, String str) {
+    public rh0(Context context, Looper looper, msf msfVar, int i, k59 k59Var, rdd rddVar, String str) {
         Object obj = o65.d;
         this.f = null;
         this.l = new Object();
@@ -68,12 +68,12 @@ public abstract class rh0 {
         this.A = false;
         this.B = null;
         this.C = new AtomicInteger(0);
-        raf.i(context, "Context must not be null");
+        saf.i(context, "Context must not be null");
         this.h = context;
-        raf.i(looper, "Looper must not be null");
+        saf.i(looper, "Looper must not be null");
         this.i = looper;
-        raf.i(lsfVar, "Supervisor must not be null");
-        this.j = lsfVar;
+        saf.i(msfVar, "Supervisor must not be null");
+        this.j = msfVar;
         this.k = new vud(this, looper);
         this.v = i;
         this.t = k59Var;
@@ -84,7 +84,7 @@ public abstract class rh0 {
     /* JADX WARN: Multi-variable type inference failed */
     public final void A(int i, IInterface iInterface) {
         oy oyVar;
-        raf.b((i == 4) == (iInterface != null));
+        saf.b((i == 4) == (iInterface != null));
         synchronized (this.l) {
             this.s = i;
             this.p = iInterface;
@@ -92,14 +92,14 @@ public abstract class rh0 {
             if (i == 1) {
                 qce qceVar = this.r;
                 if (qceVar != null) {
-                    lsf lsfVar = this.j;
+                    msf msfVar = this.j;
                     String str = (String) this.g.c;
-                    raf.h(str);
+                    saf.h(str);
                     String str2 = (String) this.g.d;
                     if (this.w == null) {
                         this.h.getClass();
                     }
-                    lsfVar.c(str, str2, qceVar, this.g.b);
+                    msfVar.c(str, str2, qceVar, this.g.b);
                     this.r = null;
                 }
             } else if (i == 2 || i == 3) {
@@ -113,14 +113,14 @@ public abstract class rh0 {
                     sb.append(" on ");
                     sb.append(str4);
                     Log.e("GmsClient", sb.toString());
-                    lsf lsfVar2 = this.j;
+                    msf msfVar2 = this.j;
                     String str5 = (String) this.g.c;
-                    raf.h(str5);
+                    saf.h(str5);
                     String str6 = (String) this.g.d;
                     if (this.w == null) {
                         this.h.getClass();
                     }
-                    lsfVar2.c(str5, str6, qceVar2, this.g.b);
+                    msfVar2.c(str5, str6, qceVar2, this.g.b);
                     this.C.incrementAndGet();
                 }
                 qce qceVar3 = new qce(this, this.C.get());
@@ -132,15 +132,15 @@ public abstract class rh0 {
                 if (p && i() < 17895000) {
                     throw new IllegalStateException("Internal Error, the minimum apk version of this BaseGmsClient is too low to support dynamic lookup. Start service action: ".concat(String.valueOf((String) this.g.c)));
                 }
-                lsf lsfVar3 = this.j;
+                msf msfVar3 = this.j;
                 String str7 = (String) this.g.c;
-                raf.h(str7);
+                saf.h(str7);
                 String str8 = (String) this.g.d;
                 String str9 = this.w;
                 if (str9 == null) {
                     str9 = this.h.getClass().getName();
                 }
-                kv2 b = lsfVar3.b(new zlf(str7, str8, this.g.b), qceVar3, str9);
+                kv2 b = msfVar3.b(new amf(str7, str8, this.g.b), qceVar3, str9);
                 if (!b.d()) {
                     oy oyVar2 = this.g;
                     String str10 = (String) oyVar2.c;
@@ -165,7 +165,7 @@ public abstract class rh0 {
                     vudVar.sendMessage(vudVar.obtainMessage(7, i3, -1, ipeVar));
                 }
             } else if (i == 4) {
-                raf.h(iInterface);
+                saf.h(iInterface);
                 IInterface iInterface2 = iInterface;
                 this.c = System.currentTimeMillis();
             }
@@ -173,7 +173,7 @@ public abstract class rh0 {
     }
 
     public void a(ph0 ph0Var) {
-        raf.i(ph0Var, "Connection progress callbacks cannot be null.");
+        saf.i(ph0Var, "Connection progress callbacks cannot be null.");
         this.o = ph0Var;
         A(2, null);
     }
@@ -381,7 +381,7 @@ public abstract class rh0 {
                 throw new IllegalStateException("Not connected. Call connect() and wait for onConnected() to be called.");
             }
             IInterface iInterface2 = this.p;
-            raf.i(iInterface2, "Client is connected but service is null");
+            saf.i(iInterface2, "Client is connected but service is null");
             iInterface = iInterface2;
         }
         return iInterface;

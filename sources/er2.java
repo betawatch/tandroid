@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class er2 extends FrameLayout {
     public a a;
@@ -23,7 +23,7 @@ public abstract class er2 extends FrameLayout {
         this.c = frameLayout;
         frameLayout.setPadding(0, 0, 0, 0);
         frameLayout.setClipToPadding(true);
-        addView(frameLayout, n6f.e(-1, -1, xw7.D1));
+        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
         j02 j02Var = new j02(getContext());
         this.b = j02Var;
         j02Var.setupColorKey(p0c.U6);
@@ -31,7 +31,7 @@ public abstract class er2 extends FrameLayout {
         j02Var.setFadeHeightBottom(bm.M(24.0f));
         j02Var.setFadeZoneTop(bm.M(64.0f) + bm.m);
         j02Var.a.b(-bm.M(20.0f), false);
-        frameLayout.addView(j02Var, n6f.g());
+        frameLayout.addView(j02Var, o6f.g());
     }
 
     public final void a() {

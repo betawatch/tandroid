@@ -21,7 +21,7 @@ import java.util.Collections;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class z17 extends dq {
     public TextView E;
@@ -48,10 +48,10 @@ public final class z17 extends dq {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public z17(Context context) {
-        super(r3, r1 == 0 ? d8f.e(r3) : r1);
+        super(r3, r1 == 0 ? e8f.e(r3) : r1);
         byte b = 0;
-        ContextThemeWrapper a = d8f.a(context, false);
-        int g = d8f.g(a, R.attr.mediaRouteTheme);
+        ContextThemeWrapper a = e8f.a(context, false);
+        int g = e8f.g(a, R.attr.mediaRouteTheme);
         this.n = m37.c;
         this.N = new d1(this, (byte) 7);
         this.f = u37.d(getContext());
@@ -256,7 +256,7 @@ public final class z17 extends dq {
                 listView.setAdapter((ListAdapter) this.J);
                 this.I.setOnItemClickListener(this.J);
                 this.I.setEmptyView(findViewById(android.R.id.empty));
-                getWindow().setLayout(c8f.a(getContext()), -2);
+                getWindow().setLayout(d8f.a(getContext()), -2);
                 getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
             }
         }
@@ -269,7 +269,7 @@ public final class z17 extends dq {
         listView2.setAdapter((ListAdapter) this.J);
         this.I.setOnItemClickListener(this.J);
         this.I.setEmptyView(findViewById(android.R.id.empty));
-        getWindow().setLayout(c8f.a(getContext()), -2);
+        getWindow().setLayout(d8f.a(getContext()), -2);
         getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
     }
 

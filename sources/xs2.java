@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class xs2 extends Activity implements ma6, p46 {
     public final oa6 a = new oa6(this);
@@ -18,7 +18,7 @@ public abstract class xs2 extends Activity implements ma6, p46 {
         if (cvc.d(decorView, keyEvent)) {
             return true;
         }
-        return l5f.a(this, decorView, this, keyEvent);
+        return m5f.a(this, decorView, this, keyEvent);
     }
 
     @Override // android.app.Activity, android.view.Window.Callback

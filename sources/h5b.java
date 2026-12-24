@@ -11,7 +11,7 @@ import java.lang.reflect.Array;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class h5b extends FrameLayout {
     public static final /* synthetic */ int K = 0;
@@ -58,7 +58,7 @@ public final class h5b extends FrameLayout {
         android.opengl.Matrix.setIdentityM(fArr, 0);
         this.a = viewArr;
         for (View view : viewArr) {
-            addView(view, n6f.e(xw7.s1, xw7.s1, 17));
+            addView(view, o6f.e(xw7.s1, xw7.s1, 17));
         }
     }
 
@@ -351,7 +351,7 @@ public final class h5b extends FrameLayout {
         }
         bm.F2(frameLayout);
         int childCount = getChildCount();
-        addView(frameLayout, n6f.e(64, 64, 17));
+        addView(frameLayout, o6f.e(64, 64, 17));
         this.w.add(Integer.valueOf(i));
         this.x.put(Integer.valueOf(childCount), Integer.valueOf(i));
     }

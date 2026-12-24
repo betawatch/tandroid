@@ -66,7 +66,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class o extends up5 implements tw7 {
     public static Paint A1;
@@ -1877,7 +1877,7 @@ public final class o extends up5 implements tw7 {
                         aybVar.a = imageReceiver;
                         imageReceiver.K0 = true;
                         if (z3) {
-                            imageReceiver.h1 = new cub((byte) 19);
+                            imageReceiver.h1 = new cub((byte) 20);
                         }
                         imageReceiver.X(gu5.b(a), str2, gu5.c(uf4.y(a.thumbs, 90, false, null, false), a), str2, null, -1L, null, webPage, 1);
                         spannableStringBuilder8.setSpan(aybVar, 0, spannableStringBuilder8.length(), 33);
@@ -2216,7 +2216,7 @@ public final class o extends up5 implements tw7 {
                 bm.F2(this.g0);
                 pxVar.d = this.g0;
                 pxVar.A();
-                pxVar.c.addView(this.g0, n6f.c(-1.0f, -1));
+                pxVar.c.addView(this.g0, o6f.c(-1.0f, -1));
             }
         } else if (this.W) {
             this.f0.flags &= -17;
@@ -2437,7 +2437,7 @@ public final class o extends up5 implements tw7 {
                     acVar.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
                     linearLayout.addView(acVar, new LinearLayout.LayoutParams(-1, bm.M(48.0f) + 1));
                     view.setTag("bottomSheet");
-                    linearLayout.addView(view, n6f.k(0.0f, 7.0f, 0.0f, 0.0f, -1, -2));
+                    linearLayout.addView(view, o6f.k(0.0f, 7.0f, 0.0f, 0.0f, -1, -2));
                     bzb m = this.R0.m(this.M);
                     k9a k9aVar = new k9a(this, this.M, linearLayout, b2);
                     j.x0 = new qu(this, b);
@@ -2642,7 +2642,7 @@ public final class o extends up5 implements tw7 {
         this.g0.setFocusable(false);
         a aVar = new a(this, activity);
         this.h0 = aVar;
-        this.g0.addView(aVar, n6f.e(-1, -1, 51));
+        this.g0.addView(aVar, o6f.e(-1, -1, 51));
         if (this.L == null) {
             this.g0.setFitsSystemWindows(true);
             this.h0.setOnApplyWindowInsetsListener(new tt(b));
@@ -2651,13 +2651,13 @@ public final class o extends up5 implements tw7 {
         this.Q = frameLayout;
         frameLayout.setBackgroundColor(-16777216);
         this.Q.setVisibility(4);
-        this.g0.addView(this.Q, n6f.c(-1.0f, -1));
+        this.g0.addView(this.Q, o6f.c(-1.0f, -1));
         gy gyVar = new gy(activity);
         this.S = gyVar;
         gyVar.setVisibility(0);
         this.S.setBackgroundColor(-16777216);
         byte b3 = 17;
-        this.Q.addView(this.S, n6f.e(-1, -1, 17));
+        this.Q.addView(this.S, o6f.e(-1, -1, 17));
         this.R = new TextureView(activity);
         byte b4 = 2;
         this.v0 = new m[2];
@@ -2671,12 +2671,12 @@ public final class o extends up5 implements tw7 {
             m mVar = new m(this, activity);
             mVarArr[i] = mVar;
             mVar.setVisibility(i == 0 ? 0 : 8);
-            this.h0.addView(mVar, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.h0.addView(mVar, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
             mVar.b.setOnItemLongClickListener(new wt(this));
             mVar.b.setOnItemClickListener(new o(this, mVar, b5));
             i++;
         }
-        this.h0.addView(new FrameLayout(activity), n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.h0.addView(new FrameLayout(activity), o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
         this.x0.setColor(-16777216);
         this.y0.setColor(-16777216);
         this.B0.setColor(-14408666);
@@ -2684,7 +2684,7 @@ public final class o extends up5 implements tw7 {
         tu tuVar = new tu(this, activity);
         this.i0 = tuVar;
         tuVar.f0 = this.L != null;
-        this.h0.addView(tuVar, n6f.e(-1, -2, 48));
+        this.h0.addView(tuVar, o6f.e(-1, -2, 48));
         this.i0.setOnClickListener(new t(this, activity, b3));
         this.i0.c0.addTextChangedListener(new d7(this, b2));
         ib ibVar = new ib(activity);
@@ -2692,7 +2692,7 @@ public final class o extends up5 implements tw7 {
         ibVar.setOpenProgress(0.0f);
         byte b6 = 3;
         this.j0.x.l(new y(this, b6));
-        this.h0.addView(this.j0, n6f.c(-1.0f, -1));
+        this.h0.addView(this.j0, o6f.c(-1.0f, -1));
         this.k0 = new xt(this, b);
         this.i0.M.setOnClickListener(new vt(this, b4));
         this.i0.M.setOnLongClickListener(new yt(this, b));
@@ -2708,7 +2708,7 @@ public final class o extends up5 implements tw7 {
         this.r0.setFocusableInTouchMode(true);
         this.r0.setClickable(true);
         this.r0.setPadding(0, bm.M(3.0f), 0, 0);
-        this.h0.addView(this.r0, n6f.e(-1, 51, 80));
+        this.h0.addView(this.r0, o6f.e(-1, 51, 80));
         new r46(this.g0, false, new ut(this, b));
         ImageView imageView = new ImageView(this.M);
         this.s0 = imageView;
@@ -2722,7 +2722,7 @@ public final class o extends up5 implements tw7 {
         ImageView imageView3 = this.s0;
         int i3 = p0c.t8;
         r1c.R(imageView3, p0c.d0(p0c.v0(null, i3, false), 1, -1), null, r1c.M(i3), null);
-        this.r0.addView(this.s0, n6f.d(48, 48.0f, 53, 0.0f, 0.0f, 48.0f, 0.0f));
+        this.r0.addView(this.s0, o6f.d(48, 48.0f, 53, 0.0f, 0.0f, 48.0f, 0.0f));
         this.s0.setOnClickListener(new vt(this, b));
         this.s0.setContentDescription(wi6.M0(2131754774, null));
         ImageView imageView4 = new ImageView(this.M);
@@ -2731,7 +2731,7 @@ public final class o extends up5 implements tw7 {
         this.t0.setImageResource(R.drawable.msg_go_down);
         r1c.s(this.t0, i2, null, mode);
         r1c.R(this.t0, p0c.d0(p0c.v0(null, i3, false), 1, -1), null, r1c.M(i3), null);
-        this.r0.addView(this.t0, n6f.d(48, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.r0.addView(this.t0, o6f.d(48, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
         this.t0.setOnClickListener(new vt(this, b2));
         this.t0.setContentDescription(wi6.M0(2131754773, null));
         jo joVar = new jo(this.M, true, true, true);
@@ -2743,7 +2743,7 @@ public final class o extends up5 implements tw7 {
         this.u0.setTypeface(bm.o());
         this.u0.setGravity(3);
         this.u0.getDrawable().N = bm.q.x;
-        this.r0.addView(this.u0, n6f.d(-2, -2.0f, 19, 18.0f, 0.0f, 108.0f, 0.0f));
+        this.r0.addView(this.u0, o6f.d(-2, -2.0f, 19, 18.0f, 0.0f, 108.0f, 0.0f));
         WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
         this.f0 = layoutParams;
         layoutParams.height = -1;

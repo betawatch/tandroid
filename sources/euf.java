@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class euf extends rk9 {
     public final /* synthetic */ byte a;
@@ -84,14 +84,14 @@ public final class euf extends rk9 {
                 rdd rddVar = ((we1) this.b).l;
                 if (rddVar != null) {
                     o0g K = ((ko2) rddVar.b).K();
-                    pqf pqfVar = new pqf(str);
-                    pqfVar.b = j;
-                    pqfVar.c = i;
-                    pqfVar.d = j2;
-                    pqfVar.e = j3;
-                    osf osfVar = new osf(pqfVar);
-                    osfVar.f = K.h;
-                    K.d.add(osfVar);
+                    qqf qqfVar = new qqf(str);
+                    qqfVar.b = j;
+                    qqfVar.c = i;
+                    qqfVar.d = j2;
+                    qqfVar.e = j3;
+                    psf psfVar = new psf(qqfVar);
+                    psfVar.f = K.h;
+                    K.d.add(psfVar);
                     break;
                 }
                 break;

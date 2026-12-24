@@ -5,7 +5,7 @@ import java.nio.charset.Charset;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class zwf implements Iterable, Serializable {
     public static final zwf c = new zwf(gyf.b);
@@ -49,7 +49,7 @@ public class zwf implements Iterable, Serializable {
             if (i == 0 || i2 == 0 || i == i2) {
                 int j = j();
                 if (j > zwfVar.j()) {
-                    tsf.b(j, j());
+                    v3f.b(j, j());
                     return false;
                 }
                 if (j > zwfVar.j()) {
@@ -108,13 +108,13 @@ public class zwf implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int j = j();
         if (j() <= 50) {
-            concat = dpf.a(this);
+            concat = epf.a(this);
         } else {
             k(j());
             byte[] bArr = this.b;
             vwf vwfVar = new vwf(bArr);
             k(bArr.length);
-            concat = dpf.a(vwfVar).concat("...");
+            concat = epf.a(vwfVar).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class scf implements m08 {
-    public static final scf a = new scf();
+public final class scf {
+    public final gkf a;
+    public final hcf b;
+    public final wbf c;
+    public final egf d;
+    public final tff e;
+    public final r8e f;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ scf(eq eqVar) {
+        this.a = (gkf) eqVar.a;
+        this.b = (hcf) eqVar.b;
+        this.c = (wbf) eqVar.c;
+        this.d = (egf) eqVar.d;
+        this.e = (tff) eqVar.e;
+        this.f = (r8e) eqVar.f;
     }
 }

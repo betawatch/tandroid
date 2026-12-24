@@ -9,7 +9,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class dt6 implements pw5 {
     public static final Pattern j = Pattern.compile("^[!\"#\\$%&'\\(\\)\\*\\+,\\-\\./:;<=>\\?@\\[\\\\\\]\\^_`\\{\\|\\}~\\p{Pc}\\p{Pd}\\p{Pe}\\p{Pf}\\p{Pi}\\p{Po}\\p{Ps}]");
@@ -227,7 +227,7 @@ public final class dt6 implements pw5 {
         if (jq6Var2 == jq6Var3) {
             return;
         }
-        i4f.b(jq6Var2, jq6Var3);
+        j4f.b(jq6Var2, jq6Var3);
     }
 
     public final String c(Pattern pattern) {
@@ -303,7 +303,7 @@ public final class dt6 implements pw5 {
                         gh3Var5 = gh3Var6;
                     }
                     if (exbVar2 != exbVar && (jq6Var = (jq6) exbVar2.f) != exbVar) {
-                        i4f.b(jq6Var, (jq6) exbVar.e);
+                        j4f.b(jq6Var, (jq6) exbVar.e);
                     }
                     hh3Var.a(exbVar2, exbVar, i);
                     if (gh3Var4.g == 0) {

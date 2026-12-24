@@ -6,10 +6,10 @@ import android.os.Message;
 import j$.util.Objects;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class lyb extends ei0 implements Handler.Callback {
-    public final kif K;
+    public final lif K;
     public final ic3 L;
     public e73 M;
     public final wh8 N;
@@ -43,7 +43,7 @@ public final class lyb extends ei0 implements Handler.Callback {
         }
         this.V = handler;
         this.N = wh8Var;
-        this.K = new kif((byte) 16);
+        this.K = new lif((byte) 16);
         this.L = new ic3(1, 0);
         this.X = new fn4((byte) 3, false);
         this.c0 = -9223372036854775807L;
@@ -340,7 +340,7 @@ public final class lyb extends ei0 implements Handler.Callback {
         if (z) {
             return;
         }
-        cub.b(ydf.a("Legacy decoding is disabled, can't handle %s samples (expected %s).", str, "application/x-media3-cues"));
+        cub.b(zdf.a("Legacy decoding is disabled, can't handle %s samples (expected %s).", str, "application/x-media3-cues"));
     }
 
     public final void L() {
@@ -366,7 +366,7 @@ public final class lyb extends ei0 implements Handler.Callback {
     }
 
     public final long N(long j) {
-        uaf.p(j != -9223372036854775807L);
+        vaf.p(j != -9223372036854775807L);
         return j - this.w;
     }
 

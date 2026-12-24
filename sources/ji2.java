@@ -35,7 +35,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ji2 extends e implements tw7 {
     public int A0;
@@ -1032,10 +1032,10 @@ public final class ji2 extends e implements tw7 {
         int i3 = p0c.A8;
         int i4 = p0c.c6;
         po4Var3.e(i3, i4, i4);
-        frameLayout2.addView(this.C1, n6f.d(-1, -1.0f, 0, 12.0f, 30.0f, 12.0f, 0.0f));
+        frameLayout2.addView(this.C1, o6f.d(-1, -1.0f, 0, 12.0f, 30.0f, 12.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.D1 = radialProgressView;
-        frameLayout2.addView(radialProgressView, n6f.e(-2, -2, 17));
+        frameLayout2.addView(radialProgressView, o6f.e(-2, -2, 17));
         this.C1.setVisibility(8);
         this.D1.setVisibility(8);
         teb tebVar = new teb(context, frameLayout2, 1, null);
@@ -1067,8 +1067,8 @@ public final class ji2 extends e implements tw7 {
         this.a = fi2Var;
         cvVar3.setAdapter(fi2Var);
         this.c.setVerticalScrollbarPosition(wi6.a0 ? (byte) 1 : (byte) 2);
-        frameLayout.addView(this.c, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.c, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         this.c.setOnItemClickListener(new mh2(this, b2));
         this.c.setOnItemLongClickListener(new mh2(this, (byte) 4));
         if (this.f != null) {
@@ -1076,7 +1076,7 @@ public final class ji2 extends e implements tw7 {
         }
         UndoView undoView = new UndoView(context);
         this.h = undoView;
-        frameLayout.addView(undoView, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        frameLayout.addView(undoView, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         G0();
         this.c.setEmptyView(this.b);
         cv cvVar4 = this.c;

@@ -39,7 +39,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class sa9 extends e {
     public boolean E;
@@ -389,7 +389,7 @@ public class sa9 extends e {
         this.f = new FrameLayout(context);
         hb9 hb9Var = new hb9(context, this.currentAccount, ua9Var2.a, ua9Var2.b, ua9Var2.c, new en4((Object) this, (byte) 26));
         this.d = hb9Var;
-        this.f.addView(hb9Var, n6f.c(-1.0f, -1));
+        this.f.addView(hb9Var, o6f.c(-1.0f, -1));
         this.d.setImmediateOnOpen(this.E);
         this.d.setRevealOpening(true);
         if (this.H) {
@@ -496,7 +496,7 @@ public class sa9 extends e {
                 viewGroup.removeView(a45Var.m2);
                 lab labVar2 = new lab(a45Var.getContext(), xw7.Y3, 2);
                 a45Var.m2 = labVar2;
-                viewGroup.addView(labVar2, indexOfChild, n6f.c(-1.0f, -1));
+                viewGroup.addView(labVar2, indexOfChild, o6f.c(-1.0f, -1));
             }
             ud6 ud6Var = a45Var.n2;
             if (ud6Var != null) {
@@ -528,7 +528,7 @@ public class sa9 extends e {
         ka9Var.setButtonLabel(wi6.M0(2131746062, null));
         ka9 ka9Var2 = this.G;
         ka9Var2.setOnGallery(new d09(this, ka9Var2, (byte) 22));
-        this.f.addView(this.G, n6f.c(-1.0f, -1));
+        this.f.addView(this.G, o6f.c(-1.0f, -1));
     }
 
     public final void g0(float f, float f2, boolean z) {
@@ -558,7 +558,7 @@ public class sa9 extends e {
             this.d.setOnPicksChanged(new oa9(this, (byte) 1));
             this.y.setOutlineProvider(this.h.getOutlineProvider());
             this.y.setClipToOutline(true);
-            this.f.addView(this.h, n6f.e(-1, -1, 48));
+            this.f.addView(this.h, o6f.e(-1, -1, 48));
             c0();
             this.f.post(new oa9(this, (byte) 2));
         }
@@ -568,7 +568,7 @@ public class sa9 extends e {
         int i2 = layoutParams.leftMargin;
         int i3 = layoutParams.rightMargin;
         if (this.y.getParent() == null) {
-            this.f.addView(this.y, n6f.e(-1, -1, 48));
+            this.f.addView(this.y, o6f.e(-1, -1, 48));
         }
         FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.y.getLayoutParams();
         if (layoutParams2.height != i || layoutParams2.leftMargin != i2 || layoutParams2.rightMargin != i3) {

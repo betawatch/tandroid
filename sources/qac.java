@@ -13,7 +13,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class qac {
     public final /* synthetic */ byte a;
@@ -111,7 +111,7 @@ public final class qac {
                 dc9Var.setPadding(bm.M(8.0f), 0, bm.M(12.0f), 0);
                 dc9Var.setBackground(p0c.W(p0c.u0(p0c.c6, k0cVar), 0, 0));
                 dc9Var.setOnClickListener(new p25(this, dx9Var, dq9Var, (byte) 18));
-                ((LinearLayout) this.e).addView(dc9Var, n6f.o(-1, 48));
+                ((LinearLayout) this.e).addView(dc9Var, o6f.o(-1, 48));
             }
         }
     }
@@ -219,7 +219,7 @@ public final class qac {
             in5Var.n(9.0f, 5.0f, 9.0f, 6.0f);
             this.d = in5Var;
             in5Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-            ((ViewGroup) this.b).addView((in5) this.d, n6f.e(-1, 48, 55));
+            ((ViewGroup) this.b).addView((in5) this.d, o6f.e(-1, 48, 55));
         }
         sb.setLength(0);
         a(j);
@@ -260,7 +260,7 @@ public final class qac {
             in5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
             this.e = in5Var;
             in5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-            ((ViewGroup) this.b).addView((in5) this.e, n6f.e(-1, 48, 55));
+            ((ViewGroup) this.b).addView((in5) this.e, o6f.e(-1, 48, 55));
         }
         ((in5) this.e).v(str, false);
         view.getLocationInWindow(iArr2);
@@ -302,7 +302,7 @@ public final class qac {
         d.h0 = true;
         d.s = (short) 0;
         d.t = false;
-        d.r((LinearLayout) this.e, n6f.o(xw7.w3, -2));
+        d.r((LinearLayout) this.e, o6f.o(xw7.w3, -2));
         d.p0 = bm.M(240.0f);
         d.i = (byte) 3;
         d.d0(-bm.M(12.0f), 0.0f);

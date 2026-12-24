@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wka {
     public static final vka Companion = new vka();
@@ -11,7 +11,7 @@ public final class wka {
 
     public /* synthetic */ wka(int i, String str, String str2, int i2, long j) {
         if (15 != (i & 15)) {
-            paf.a(i, 15, uka.a.d());
+            qaf.a(i, 15, uka.a.d());
             throw null;
         }
         this.a = str;

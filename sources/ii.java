@@ -32,7 +32,7 @@ import org.telegram.ui.f0;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ii implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -384,7 +384,7 @@ public final /* synthetic */ class ii implements DialogInterface.OnClickListener
                         StringBuilder sb3 = new StringBuilder();
                         int[] iArr = p0c.Zl;
                         for (int i10 = 0; i10 < iArr.length; i10++) {
-                            sb3.append(xef.c(i10));
+                            sb3.append(yef.c(i10));
                             sb3.append("=");
                             sb3.append(iArr[i10]);
                             sb3.append("\n");

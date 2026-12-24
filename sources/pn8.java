@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pn8 extends FrameLayout implements tw7 {
     public final FrameLayout a;
@@ -31,13 +31,13 @@ public final class pn8 extends FrameLayout implements tw7 {
         FrameLayout frameLayout = new FrameLayout(activity);
         this.a = frameLayout;
         frameLayout.setPadding(bm.M(56.0f), 0, 0, 0);
-        addView(frameLayout, n6f.e(-1, -1, xw7.D1));
+        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
         b6 b6Var = new b6(activity, (byte) 25);
         this.b = b6Var;
         b6Var.setPivotX(bm.M(16.0f));
         b6Var.setPadding(bm.M(16.0f), 0, 0, 0);
         b6Var.setClipToPadding(false);
-        frameLayout.addView(b6Var, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(b6Var, o6f.e(-1, -1, xw7.D1));
         this.c = new xxa[2];
         for (int i = 0; i < 2; i++) {
             this.c[i] = new xxa(activity);
@@ -47,7 +47,7 @@ public final class pn8 extends FrameLayout implements tw7 {
             this.c[i].setTypeface(bm.o());
             this.c[i].setDrawablePadding(bm.M(4.0f));
             this.c[i].setScrollNonFitText(true);
-            this.b.addView(this.c[i], n6f.e(-1, -2, 19));
+            this.b.addView(this.c[i], o6f.e(-1, -2, 19));
         }
         jo joVar = new jo(activity, true, false, false);
         this.d = joVar;
@@ -58,7 +58,7 @@ public final class pn8 extends FrameLayout implements tw7 {
         joVar.setEllipsizeByGradient(true);
         joVar.setImportantForAccessibility(1);
         joVar.setAccessibilityLiveRegion(1);
-        this.a.addView(joVar, n6f.d(-1, 20.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f));
+        this.a.addView(joVar, o6f.d(-1, 20.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f));
     }
 
     public final void a(CharSequence charSequence, boolean z) {

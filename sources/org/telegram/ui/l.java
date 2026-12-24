@@ -4,7 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class l extends vw0 {
     public final /* synthetic */ m U0;
@@ -23,7 +23,7 @@ public final class l extends vw0 {
                 fx fxVar = mVar.e;
                 zw zwVar = new zw(mVar.getContext());
                 mVar.r = zwVar;
-                fxVar.addView(zwVar, n6f.c(-1.0f, -1));
+                fxVar.addView(zwVar, o6f.c(-1.0f, -1));
                 mVar.r.h.setOnClickListener(new k1(mVar, (byte) 12));
                 bm.X3(mVar.r, mVar.n, 1.0f, true, false);
             }

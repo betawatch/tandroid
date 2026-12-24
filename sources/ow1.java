@@ -9,7 +9,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ow1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -96,7 +96,7 @@ public final /* synthetic */ class ow1 implements Runnable {
                 break;
             case 4:
                 int i6 = ChatActivityEnterView.V7;
-                if (chatActivityEnterView.m0 != null && !ndf.b(chatActivityEnterView.R, chatActivityEnterView.F3)) {
+                if (chatActivityEnterView.m0 != null && !odf.b(chatActivityEnterView.R, chatActivityEnterView.F3)) {
                     chatActivityEnterView.m0.setOpened(false);
                     break;
                 }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uk2 implements sk2, e46, c46 {
     public static final Map b;
@@ -70,11 +70,11 @@ public final class uk2 implements sk2, e46, c46 {
     }
 
     public final boolean equals(Object obj) {
-        return (obj instanceof uk2) && e5f.a(this).equals(e5f.a((uk2) obj));
+        return (obj instanceof uk2) && f5f.a(this).equals(f5f.a((uk2) obj));
     }
 
     public final int hashCode() {
-        return e5f.a(this).hashCode();
+        return f5f.a(this).hashCode();
     }
 
     public final String toString() {

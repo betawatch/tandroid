@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class v89 extends c4 {
     public static final Parcelable.Creator<v89> CREATOR = new ynd(24);
@@ -20,11 +20,11 @@ public final class v89 extends c4 {
     public v89(String str, String str2, byte[] bArr, k60 k60Var, j60 j60Var, l60 l60Var, h60 h60Var, String str3) {
         ste o = bArr == null ? null : ste.o(bArr.length, bArr);
         boolean z = false;
-        raf.a("Must provide a response object.", (k60Var != null && j60Var == null && l60Var == null) || (k60Var == null && j60Var != null && l60Var == null) || (k60Var == null && j60Var == null && l60Var != null));
+        saf.a("Must provide a response object.", (k60Var != null && j60Var == null && l60Var == null) || (k60Var == null && j60Var != null && l60Var == null) || (k60Var == null && j60Var == null && l60Var != null));
         if (l60Var != null || (str != null && o != null)) {
             z = true;
         }
-        raf.a("Must provide id and rawId if not an error response.", z);
+        saf.a("Must provide id and rawId if not an error response.", z);
         this.a = str;
         this.b = str2;
         this.c = o;
@@ -40,7 +40,7 @@ public final class v89 extends c4 {
             return false;
         }
         v89 v89Var = (v89) obj;
-        return o9f.a(this.a, v89Var.a) && o9f.a(this.b, v89Var.b) && o9f.a(this.c, v89Var.c) && o9f.a(this.d, v89Var.d) && o9f.a(this.e, v89Var.e) && o9f.a(this.f, v89Var.f) && o9f.a(this.h, v89Var.h) && o9f.a(this.n, v89Var.n);
+        return p9f.a(this.a, v89Var.a) && p9f.a(this.b, v89Var.b) && p9f.a(this.c, v89Var.c) && p9f.a(this.d, v89Var.d) && p9f.a(this.e, v89Var.e) && p9f.a(this.f, v89Var.f) && p9f.a(this.h, v89Var.h) && p9f.a(this.n, v89Var.n);
     }
 
     public final int hashCode() {

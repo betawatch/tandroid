@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class sda extends FrameLayout implements h0c {
     public int a;
@@ -32,7 +32,7 @@ public class sda extends FrameLayout implements h0c {
         int i = p0c.d5;
         r1c.X(textView, i, k0cVar);
         boolean z = wi6.a0;
-        addView(textView, n6f.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         pe0 pe0Var = new pe0(false);
@@ -43,7 +43,7 @@ public class sda extends FrameLayout implements h0c {
         pe0Var.a(u0);
         pe0Var.b(p0c.u0(i, k0cVar));
         pe0Var.k = 220.0f;
-        addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
         imageView.setOnClickListener(new aw8(this, (byte) 26));
     }
 
@@ -72,7 +72,7 @@ public class sda extends FrameLayout implements h0c {
     public void setCloseImageVisible(boolean z) {
         this.c.setVisibility(z ? 0 : 8);
         boolean z2 = wi6.a0;
-        this.d.setLayoutParams(n6f.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
+        this.d.setLayoutParams(o6f.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
     }
 
     public void setOnCloseClickListener(Runnable runnable) {

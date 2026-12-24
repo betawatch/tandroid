@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wt4 extends FrameLayout implements nb4, h0c {
     public int E;
@@ -42,14 +42,14 @@ public final class wt4 extends FrameLayout implements nb4, h0c {
         fd9 fd9Var = new fd9(context);
         this.c = fd9Var;
         fd9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(fd9Var, n6f.c(-1.0f, -1));
+        addView(fd9Var, o6f.c(-1.0f, -1));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.d = radialProgressView;
         radialProgressView.setSize(bm.M(18.0f));
         radialProgressView.setStrokeWidth(2.0f);
-        addView(radialProgressView, n6f.c(-1.0f, -1));
+        addView(radialProgressView, o6f.c(-1.0f, -1));
         d(radialProgressView, 0.0f);
-        bdf.a(this);
+        cdf.a(this);
         if (z) {
             tc1 tc1Var = new tc1(p0c.b5, null);
             this.s = tc1Var;
@@ -73,11 +73,11 @@ public final class wt4 extends FrameLayout implements nb4, h0c {
     }
 
     public static FrameLayout.LayoutParams b() {
-        return n6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+        return o6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f);
     }
 
     public static FrameLayout.LayoutParams c() {
-        return n6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f);
+        return o6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f);
     }
 
     public static void d(View view, float f) {

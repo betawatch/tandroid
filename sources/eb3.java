@@ -3,7 +3,7 @@
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class eb3 implements ea3 {
     public final zg4 a;
@@ -60,7 +60,7 @@ public final class eb3 implements ea3 {
                     Object obj = ra3Var.c;
                     i = ra3Var.e;
                     if (i != 0) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         ra3Var.a = this;
                         or7Var = this.e;
                         ra3Var.b = or7Var;
@@ -77,7 +77,7 @@ public final class eb3 implements ea3 {
                         }
                         or7 or7Var2 = ra3Var.b;
                         eb3 eb3Var = ra3Var.a;
-                        icf.b(obj);
+                        jcf.b(obj);
                         or7Var = or7Var2;
                         this = eb3Var;
                     }
@@ -191,7 +191,7 @@ public final class eb3 implements ea3 {
                                 es2 es2Var3 = sa3Var.c;
                                 eb3 eb3Var = sa3Var.b;
                                 ua7 ua7Var2 = (ua7) sa3Var.a;
-                                icf.b(r11);
+                                jcf.b(r11);
                                 es2Var = es2Var3;
                                 r9 = eb3Var;
                                 ua7Var = ua7Var2;
@@ -201,7 +201,7 @@ public final class eb3 implements ea3 {
                             }
                         }
                         this = (ds2) sa3Var.a;
-                        icf.b(r11);
+                        jcf.b(r11);
                     } catch (Throwable th2) {
                         th = th2;
                         r11 = new ap9(th);
@@ -220,7 +220,7 @@ public final class eb3 implements ea3 {
                     }
                     return emc.a;
                 }
-                icf.b(r11);
+                jcf.b(r11);
                 r11 = ua7Var.b;
                 try {
                     acb P = this.h.P();
@@ -308,7 +308,7 @@ public final class eb3 implements ea3 {
                     i = ta3Var.e;
                     nz2 nz2Var = null;
                     if (i != 0) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         ta3Var.a = this;
                         or7Var = this.e;
                         ta3Var.b = or7Var;
@@ -325,7 +325,7 @@ public final class eb3 implements ea3 {
                         }
                         or7 or7Var2 = ta3Var.b;
                         eb3 eb3Var = ta3Var.a;
-                        icf.b(obj);
+                        jcf.b(obj);
                         or7Var = or7Var2;
                         this = eb3Var;
                     }
@@ -390,7 +390,7 @@ public final class eb3 implements ea3 {
                     i = va3Var.e;
                     j03 j03Var = j03.a;
                     if (i != 0) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         ky5 c = c();
                         va3Var.a = this;
                         va3Var.e = 1;
@@ -404,7 +404,7 @@ public final class eb3 implements ea3 {
                             i2 = va3Var.b;
                             eb3Var = va3Var.a;
                             try {
-                                icf.b(obj);
+                                jcf.b(obj);
                                 return emc.a;
                             } catch (Throwable th2) {
                                 th = th2;
@@ -413,7 +413,7 @@ public final class eb3 implements ea3 {
                             }
                         }
                         this = va3Var.a;
-                        icf.b(obj);
+                        jcf.b(obj);
                     }
                     intValue = ((Number) obj).intValue();
                     yja yjaVar = this.i;
@@ -471,7 +471,7 @@ public final class eb3 implements ea3 {
                 nz2 nz2Var2 = null;
                 j03Var = j03.a;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     acb P = this.h.P();
                     if (P instanceof klc) {
                         cub.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
@@ -493,7 +493,7 @@ public final class eb3 implements ea3 {
                 if (i != 1) {
                     if (i == 2) {
                         eb3Var2 = wa3Var.a;
-                        icf.b(obj);
+                        jcf.b(obj);
                         z78Var = (z78) obj;
                         acb acbVar2 = (acb) z78Var.a;
                         if (((Boolean) z78Var.b).booleanValue()) {
@@ -505,7 +505,7 @@ public final class eb3 implements ea3 {
                         return null;
                     }
                     eb3Var2 = wa3Var.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                     z78Var = (z78) obj;
                     acb acbVar22 = (acb) z78Var.a;
                     if (((Boolean) z78Var.b).booleanValue()) {
@@ -516,7 +516,7 @@ public final class eb3 implements ea3 {
                 z = wa3Var.c;
                 acbVar = wa3Var.b;
                 eb3Var = wa3Var.a;
-                icf.b(obj);
+                jcf.b(obj);
                 int intValue = ((Number) obj).intValue();
                 z2 = acbVar instanceof a93;
                 int i3 = !z2 ? acbVar.a : -1;
@@ -639,7 +639,7 @@ public final class eb3 implements ea3 {
                 j03 j03Var = j03.a;
                 switch (i) {
                     case 0:
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         int i4 = 3;
                         if (!z) {
                             ky5 c2 = c();
@@ -659,7 +659,7 @@ public final class eb3 implements ea3 {
                     case 1:
                         z = za3Var.e;
                         this = (eb3) za3Var.a;
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         int hashCode = obj2 != null ? obj2.hashCode() : 0;
                         ky5 c3 = this.c();
                         za3Var.a = this;
@@ -682,7 +682,7 @@ public final class eb3 implements ea3 {
                         obj = za3Var.b;
                         eb3Var2 = (eb3) za3Var.a;
                         try {
-                            icf.b(obj2);
+                            jcf.b(obj2);
                             return new a93(i2, ((Number) obj2).intValue(), obj);
                         } catch (n03 e) {
                             e = e;
@@ -727,7 +727,7 @@ public final class eb3 implements ea3 {
                     case 3:
                         z = za3Var.e;
                         this = (eb3) za3Var.a;
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         int intValue = ((Number) obj2).intValue();
                         ky5 c4 = this.c();
                         ya3 ya3Var = new ya3(this, intValue, nz2Var, b);
@@ -738,7 +738,7 @@ public final class eb3 implements ea3 {
                         break;
                     case 4:
                         boolean z3 = za3Var.e;
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         return (a93) obj2;
                     case 5:
                         z2 = za3Var.e;
@@ -746,7 +746,7 @@ public final class eb3 implements ea3 {
                         mj9Var = (mj9) za3Var.c;
                         n03Var = (n03) za3Var.b;
                         eb3Var = (eb3) za3Var.a;
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         mj9Var2.a = obj2;
                         kj9 kj9Var22 = new kj9();
                         ab3 ab3Var2 = new ab3(mj9Var, eb3Var, kj9Var22, (nz2) null);
@@ -773,7 +773,7 @@ public final class eb3 implements ea3 {
                         mj9Var3 = (mj9) za3Var.b;
                         n03Var2 = (n03) za3Var.a;
                         try {
-                            icf.b(obj2);
+                            jcf.b(obj2);
                             Object obj32 = mj9Var3.a;
                             return new a93(obj32 != null ? obj32.hashCode() : 0, kj9Var.a, obj32);
                         } catch (Throwable th2) {
@@ -814,7 +814,7 @@ public final class eb3 implements ea3 {
                 Object obj2 = cb3Var.b;
                 i = cb3Var.d;
                 if (i != 0) {
-                    icf.b(obj2);
+                    jcf.b(obj2);
                     kj9 kj9Var2 = new kj9();
                     ch4 ch4Var = (ch4) this.j.getValue();
                     db3 db3Var = new db3(kj9Var2, this, obj, z, null);
@@ -832,7 +832,7 @@ public final class eb3 implements ea3 {
                         return null;
                     }
                     kj9Var = cb3Var.a;
-                    icf.b(obj2);
+                    jcf.b(obj2);
                 }
                 return new Integer(kj9Var.a);
             }

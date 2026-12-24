@@ -29,7 +29,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gxf implements ct2, rja, xfc, v61, q88, drb, qu3, wsc, zhd, im0, c2b, rd2, zg8 {
     public static gxf b;
@@ -103,8 +103,8 @@ public final class gxf implements ct2, rja, xfc, v61, q88, drb, qu3, wsc, zhd, i
             vb4 vb4Var = null;
             i5eVar.b.j().b = null;
             if (z) {
-                z5f z5fVar = v6eVar.B;
-                vb4[] vb4VarArr = z5fVar == null ? null : z5fVar.b;
+                a6f a6fVar = v6eVar.B;
+                vb4[] vb4VarArr = a6fVar == null ? null : a6fVar.b;
                 if (vb4VarArr != null) {
                     int length = vb4VarArr.length;
                     int i = 0;
@@ -120,37 +120,37 @@ public final class gxf implements ct2, rja, xfc, v61, q88, drb, qu3, wsc, zhd, i
                         i++;
                     }
                     if (vb4Var != null && vb4Var.b() >= 1) {
-                        bmf bmfVar = (bmf) v6eVar.k();
+                        cmf cmfVar = (cmf) v6eVar.k();
                         h3e h3eVar = new h3e(Boolean.TRUE, taskCompletionSource);
-                        Parcel R = bmfVar.R();
+                        Parcel R = cmfVar.R();
                         int i2 = wzd.a;
                         R.writeInt(1);
-                        int r2 = ucf.r(R, 20293);
-                        ucf.q(R, 1, 4);
+                        int r2 = vcf.r(R, 20293);
+                        vcf.q(R, 1, 4);
                         R.writeInt(2);
-                        ucf.f(R, 3, i5eVar);
-                        ucf.s(R, r2);
+                        vcf.f(R, 3, i5eVar);
+                        vcf.s(R, r2);
                         wzd.c(R, h3eVar);
-                        bmfVar.V(R, 89);
+                        cmfVar.V(R, 89);
                     }
                 }
-                bmf bmfVar2 = (bmf) v6eVar.k();
+                cmf cmfVar2 = (cmf) v6eVar.k();
                 t3e t3eVar = new t3e(taskCompletionSource);
                 int i3 = i5e.c;
                 IInterface queryLocalInterface = i5eVar.queryLocalInterface("com.google.android.gms.location.ILocationCallback");
-                IInterface mqfVar = queryLocalInterface instanceof duf ? (duf) queryLocalInterface : new mqf(i5eVar, "com.google.android.gms.location.ILocationCallback", (byte) 5);
+                IInterface nqfVar = queryLocalInterface instanceof duf ? (duf) queryLocalInterface : new nqf(i5eVar, "com.google.android.gms.location.ILocationCallback", (byte) 5);
                 IInterface queryLocalInterface2 = t3eVar.queryLocalInterface("com.google.android.gms.location.internal.IFusedLocationProviderCallback");
-                IInterface y0fVar = queryLocalInterface2 instanceof ibf ? (ibf) queryLocalInterface2 : new y0f(t3eVar, "com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 5);
-                Parcel R2 = bmfVar2.R();
+                IInterface y0fVar = queryLocalInterface2 instanceof jbf ? (jbf) queryLocalInterface2 : new y0f(t3eVar, "com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 5);
+                Parcel R2 = cmfVar2.R();
                 int i4 = wzd.a;
                 R2.writeInt(1);
-                int r3 = ucf.r(R2, 20293);
-                ucf.q(R2, 1, 4);
+                int r3 = vcf.r(R2, 20293);
+                vcf.q(R2, 1, 4);
                 R2.writeInt(2);
-                ucf.f(R2, 5, mqfVar.asBinder());
-                ucf.f(R2, 6, y0fVar.asBinder());
-                ucf.s(R2, r3);
-                bmfVar2.V(R2, 59);
+                vcf.f(R2, 5, nqfVar.asBinder());
+                vcf.f(R2, 6, y0fVar.asBinder());
+                vcf.s(R2, r3);
+                cmfVar2.V(R2, 59);
             } else {
                 taskCompletionSource.setResult(Boolean.TRUE);
             }
@@ -890,7 +890,7 @@ public final class gxf implements ct2, rja, xfc, v61, q88, drb, qu3, wsc, zhd, i
         if (enumMap.containsKey(h64Var3)) {
             String obj = enumMap.get(h64Var3).toString();
             if (obj == null) {
-                hed.f("Name is null");
+                hed.e("Name is null");
             } else if (!obj.equals("AUTO")) {
                 if (obj.equals("TEXT")) {
                     i = 2;
@@ -904,7 +904,7 @@ public final class gxf implements ct2, rja, xfc, v61, q88, drb, qu3, wsc, zhd, i
                 h64Var = h64.f;
                 if (enumMap.containsKey(h64Var)) {
                     enumMap.get(h64Var).getClass();
-                    gic.e();
+                    xhc.e();
                     return null;
                 }
                 h64 h64Var4 = h64.c;

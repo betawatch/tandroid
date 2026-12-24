@@ -14,7 +14,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class f64 extends LinearLayout implements h0c {
     public final k0c a;
@@ -56,21 +56,21 @@ public final class f64 extends LinearLayout implements h0c {
         while (i3 < i) {
             FrameLayout frameLayout = new FrameLayout(context);
             frameLayout.setClipChildren(r5);
-            bdf.b(frameLayout, 0.05f, 1.25f);
+            cdf.b(frameLayout, 0.05f, 1.25f);
             frameLayout.setOnClickListener(new w0(this, i3, (byte) 6));
-            addView(frameLayout, n6f.p(r5, i2, 1.0f, xw7.D1));
+            addView(frameLayout, o6f.p(r5, i2, 1.0f, xw7.D1));
             this.b[i3] = frameLayout;
             mf0 mf0Var = new mf0(context);
             mf0Var.setImageDrawable(new cd9(y[i3], bm.M(160.0f), bm.M(160.0f)));
-            frameLayout.addView(mf0Var, n6f.d(xw7.p2, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
+            frameLayout.addView(mf0Var, o6f.d(xw7.p2, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
             this.c[i3] = mf0Var;
             FrameLayout frameLayout2 = new FrameLayout(context);
-            TextView b = sef.b(context, 14.0f, p0c.t6, true, null);
+            TextView b = tef.b(context, 14.0f, p0c.t6, true, null);
             int[] iArr = E;
             b.setText(wi6.M0(iArr[i3], null));
             b.setSingleLine();
             b.setPadding(bm.M(10.0f), r5, bm.M(10.0f), r5);
-            frameLayout2.addView(b, n6f.e(-2, -2, 17));
+            frameLayout2.addView(b, o6f.e(-2, -2, 17));
             FrameLayout frameLayout3 = new FrameLayout(context);
             frameLayout3.setPadding(bm.M(10.0f), r5, bm.M(10.0f), r5);
             int M = bm.M(13.0f);
@@ -79,12 +79,12 @@ public final class f64 extends LinearLayout implements h0c {
             n1c M2 = r1c.M(i4);
             frameLayout3.setBackground(Z);
             r1c.j(frameLayout3, Z, M2, null, k0cVar);
-            frameLayout2.addView(frameLayout3, n6f.e(-2, 26, 17));
-            TextView b2 = sef.b(context, 14.0f, p0c.a6, true, null);
+            frameLayout2.addView(frameLayout3, o6f.e(-2, 26, 17));
+            TextView b2 = tef.b(context, 14.0f, p0c.a6, true, null);
             b2.setText(wi6.M0(iArr[i3], null));
             b2.setSingleLine();
-            frameLayout3.addView(b2, n6f.e(-2, -2, 17));
-            frameLayout.addView(frameLayout2, n6f.e(-2, 26, 49));
+            frameLayout3.addView(b2, o6f.e(-2, -2, 17));
+            frameLayout.addView(frameLayout2, o6f.e(-2, 26, 49));
             this.d[i3] = frameLayout2;
             this.e[i3] = frameLayout3;
             i3++;

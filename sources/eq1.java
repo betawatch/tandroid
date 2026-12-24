@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eq1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -86,7 +86,7 @@ public final /* synthetic */ class eq1 implements Runnable {
                 zv1Var.presentFragment(f0);
                 break;
             case 6:
-                FrameLayout.LayoutParams e = n6f.e(-1, -2, 87);
+                FrameLayout.LayoutParams e = o6f.e(-1, -2, 87);
                 e.bottomMargin = zv1Var.b0.getMeasuredHeight();
                 zv1Var.n1.addView(zv1Var.O1, e);
                 zv1Var.O1.setTranslationY(-bm.n);

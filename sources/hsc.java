@@ -27,7 +27,7 @@ import org.telegram.ui.VoIPPermissionActivity;
 import org.webrtc.SurfaceTextureHelper;
 import org.webrtc.VideoFileRenderer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class hsc implements Runnable {
     public final /* synthetic */ byte a;
@@ -236,7 +236,7 @@ public final /* synthetic */ class hsc implements Runnable {
                     i++;
                 }
                 for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                    uycVar.addView((View) arrayList3.get(i3), n6f.t(-2, -2, 1, 4, 0, 0, 4));
+                    uycVar.addView((View) arrayList3.get(i3), o6f.t(-2, -2, 1, 4, 0, 0, 4));
                 }
                 for (int i4 = 0; i4 < arrayList2.size(); i4++) {
                     uycVar.removeView((View) arrayList2.get(i4));

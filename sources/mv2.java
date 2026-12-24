@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mv2 extends c4 {
     public static final Parcelable.Creator<mv2> CREATOR = new t0f((byte) 24);
@@ -25,16 +25,16 @@ public final class mv2 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.q(parcel, 2, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.c ? 1 : 0);
-        ucf.g(parcel, 4, this.d);
-        ucf.q(parcel, 5, 4);
+        vcf.g(parcel, 4, this.d);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.e);
-        ucf.g(parcel, 6, this.f);
-        ucf.s(parcel, r);
+        vcf.g(parcel, 6, this.f);
+        vcf.s(parcel, r);
     }
 }

@@ -32,7 +32,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class eu9 extends sp9 implements h0c, pyb, cq9 {
     public static Paint n0;
@@ -99,7 +99,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
         f(0, bm.M(6.0f), 0, bm.M(4.0f));
         bq9 bq9Var = new bq9(context, k0cVar, new wh8(this, (byte) 11));
         this.w = bq9Var;
-        addView(bq9Var.a, n6f.e(-2, -2, 51));
+        addView(bq9Var.a, o6f.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         if (z && i >= 31) {
@@ -111,12 +111,12 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
         ImageView g = g();
         this.x = g;
         g.setImageResource(R.drawable.iv_media_add);
-        addView(g, n6f.d(32, 32.0f, 53, 12.0f, 12.0f, 12.0f, 12.0f));
+        addView(g, o6f.d(32, 32.0f, 53, 12.0f, 12.0f, 12.0f, 12.0f));
         g.setOnClickListener(new bu9(this, b));
         ImageView g2 = g();
         this.y = g2;
         g2.setVisibility(8);
-        addView(g2, n6f.d(32, 32.0f, 53, 12.0f, 12.0f, 66.0f, 12.0f));
+        addView(g2, o6f.d(32, 32.0f, 53, 12.0f, 12.0f, 66.0f, 12.0f));
         g2.setOnClickListener(new bu9(this, (byte) 2));
         updateColors();
     }
@@ -266,7 +266,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
             qm0Var.s(bm.M(16.0f));
             this.M.put(imageView, qm0Var);
         }
-        bdf.a(imageView);
+        cdf.a(imageView);
         this.L.add(imageView);
         return imageView;
     }
@@ -619,7 +619,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
         int i5 = i3 - i;
         int max = Math.max(0, (i5 - paddingLeft) - paddingRight);
         int i6 = i5 - paddingRight;
-        int M = lcf.b(this.a) > 0 ? bm.M(16.0f) : 0;
+        int M = mcf.b(this.a) > 0 ? bm.M(16.0f) : 0;
         this.w.g(paddingLeft - M, paddingRight - M, i5, getPaddingTop() + this.Q);
         int M2 = bm.M(6.0f);
         int i7 = i6 - M2;
@@ -916,7 +916,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
                         }
                     }
                 }
-                int M3 = lcf.b(this.a) <= 0 ? bm.M(16.0f) : 0;
+                int M3 = mcf.b(this.a) <= 0 ? bm.M(16.0f) : 0;
                 setMeasuredDimension(size2, getPaddingBottom() + getPaddingTop() + this.Q + this.w.h(i4 - M3, i5 - M3, size2));
                 this.x.measure(View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
                 this.y.measure(View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
@@ -988,7 +988,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
         size = arrayList3.size();
         if (size != 0) {
         }
-        if (lcf.b(this.a) <= 0) {
+        if (mcf.b(this.a) <= 0) {
         }
         setMeasuredDimension(size2, getPaddingBottom() + getPaddingTop() + this.Q + this.w.h(i4 - M3, i5 - M3, size2));
         this.x.measure(View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
@@ -1199,7 +1199,7 @@ public final class eu9 extends sp9 implements h0c, pyb, cq9 {
             ImageView g = g();
             g.setImageResource(R.drawable.iv_media_dots);
             g.setOnClickListener(new bu9(this, objArr == true ? 1 : 0));
-            addView(g, n6f.e(32, 32, 51));
+            addView(g, o6f.e(32, 32, 51));
             arrayList2.add(g);
         }
         this.x.bringToFront();

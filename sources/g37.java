@@ -32,7 +32,7 @@ import java.util.HashMap;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class g37 extends dq {
     public static final /* synthetic */ int k0 = 0;
@@ -86,9 +86,9 @@ public final class g37 extends dq {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public g37(Context context) {
-        super(r2, r0 == 0 ? d8f.e(r2) : r0);
-        ContextThemeWrapper a = d8f.a(context, false);
-        int g = d8f.g(a, R.attr.mediaRouteTheme);
+        super(r2, r0 == 0 ? e8f.e(r2) : r0);
+        ContextThemeWrapper a = e8f.a(context, false);
+        int g = e8f.g(a, R.attr.mediaRouteTheme);
         this.n = m37.c;
         this.s = new ArrayList();
         this.w = new ArrayList();
@@ -198,7 +198,7 @@ public final class g37 extends dq {
 
     public final void j() {
         Context context = this.E;
-        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : c8f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : d8f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
         this.e0 = null;
         this.f0 = null;
         f();
@@ -345,7 +345,7 @@ public final class g37 extends dq {
         setContentView(R.layout.mr_cast_dialog);
         View decorView = getWindow().getDecorView();
         Context context = this.E;
-        decorView.setBackgroundColor(context.getColor(d8f.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
+        decorView.setBackgroundColor(context.getColor(e8f.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
         ImageButton imageButton = (ImageButton) findViewById(R.id.mr_cast_close_button);
         this.S = imageButton;
         imageButton.setColorFilter(-1);

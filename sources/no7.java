@@ -17,7 +17,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class no7 implements Callable {
     public final /* synthetic */ byte a;
@@ -202,31 +202,31 @@ public final class no7 implements Callable {
                                         p0f s = h1f.s();
                                         s.b();
                                         h1f.r((h1f) s.b, 6);
-                                        x9f r = faf.r();
+                                        y9f r = gaf.r();
                                         r.c(false);
                                         r.d();
                                         if (a2 != null) {
                                             long longValue = a2.longValue();
                                             r.b();
-                                            faf.p((faf) r.b, longValue);
+                                            gaf.p((gaf) r.b, longValue);
                                         }
                                         ej0 ej0Var3 = bwdVar.d;
                                         s.b();
-                                        h1f.q((h1f) s.b, (faf) r.a());
+                                        h1f.q((h1f) s.b, (gaf) r.a());
                                         ej0Var3.i((h1f) s.a());
                                     } else {
-                                        q8f p = b9f.p();
+                                        r8f p = c9f.p();
                                         o1f s2 = h2f.s();
                                         s2.b();
                                         h2f.r((h2f) s2.b, 0);
                                         p.b();
-                                        b9f.n((b9f) p.b, (h2f) s2.a());
+                                        c9f.n((c9f) p.b, (h2f) s2.a());
                                         if (a2 != null) {
                                             long longValue2 = a2.longValue();
                                             p.b();
-                                            b9f.o((b9f) p.b, longValue2);
+                                            c9f.o((c9f) p.b, longValue2);
                                         }
-                                        bwdVar.d.h.I((b9f) p.a());
+                                        bwdVar.d.h.I((c9f) p.a());
                                     }
                                 } catch (Throwable th2) {
                                     d0e.i("BillingClient", "Unable to log.", th2);
@@ -240,11 +240,11 @@ public final class no7 implements Callable {
             case 4:
                 return ((Context) this.b).getSharedPreferences("google_sdk_flags", 0);
             case 5:
-                return z96.c.a(((vgf) this.b).g);
+                return z96.c.a(((wgf) this.b).g);
             case 6:
-                return z96.c.a(((hkf) this.b).g);
+                return z96.c.a(((ikf) this.b).g);
             case 7:
-                return z96.c.a(((cnf) this.b).g);
+                return z96.c.a(((dnf) this.b).g);
             case 8:
                 return z96.c.a(((jwf) this.b).a);
             default:

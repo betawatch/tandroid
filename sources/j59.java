@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class j59 extends LinearLayout {
     public boolean E;
@@ -66,12 +66,12 @@ public abstract class j59 extends LinearLayout {
                 this.b = textView;
                 textView.setGravity(wi6.a0 ? 5 : 3);
                 textView.setTextSize(1, 16.0f);
-                y19Var.addView(textView, n6f.i(-1.0f, -2.0f, 8388659, 0.0f, 9.33f, 0.0f, 0.0f));
+                y19Var.addView(textView, o6f.i(-1.0f, -2.0f, 8388659, 0.0f, 9.33f, 0.0f, 0.0f));
                 this.h[i] = new TextView(context);
                 this.h[i].setGravity(wi6.a0 ? 5 : 3);
                 this.h[i].setTextSize(1, 13.0f);
                 r1c.X(this.h[i], p0c.t6, k0cVar);
-                y19Var.addView(this.h[i], n6f.i(-2.0f, -2.0f, 8388659, 0.0f, 33.0f, 0.0f, 10.0f));
+                y19Var.addView(this.h[i], o6f.i(-2.0f, -2.0f, 8388659, 0.0f, 33.0f, 0.0f, 10.0f));
                 LinearLayout linearLayout = new LinearLayout(context);
                 this.w = linearLayout;
                 linearLayout.setOrientation(1);
@@ -82,14 +82,14 @@ public abstract class j59 extends LinearLayout {
                     this.n[i][i3].setTextSize(1, 14.0f);
                     r1c.X(this.n[i][i3], p0c.t6, k0cVar);
                     this.n[i][i3].setGravity(wi6.a0 ? 3 : 5);
-                    this.s.addView(this.n[i][i3], n6f.i(-1.0f, -1.0f, xw7.D1, 0.0f, 0.0f, 20.0f, 0.0f));
+                    this.s.addView(this.n[i][i3], o6f.i(-1.0f, -1.0f, xw7.D1, 0.0f, 0.0f, 20.0f, 0.0f));
                 }
                 for (int i4 = 0; i4 < 2; i4++) {
                     this.c[i4] = new TextView(context);
                     this.c[i4].setTextSize(1, 14.0f);
                     r1c.X(this.c[i4], p0c.t6, k0cVar);
                     this.c[i4].setGravity(wi6.a0 ? 3 : 5);
-                    this.s.addView(this.c[i4], n6f.i(-1.0f, -1.0f, xw7.D1, 0.0f, 0.0f, 20.0f, 0.0f));
+                    this.s.addView(this.c[i4], o6f.i(-1.0f, -1.0f, xw7.D1, 0.0f, 0.0f, 20.0f, 0.0f));
                 }
                 ImageView imageView = new ImageView(context);
                 this.d = imageView;
@@ -98,8 +98,8 @@ public abstract class j59 extends LinearLayout {
                 imageView.setScaleY(0.6f);
                 imageView.setImageResource(R.drawable.arrow_more);
                 r1c.s(imageView, p0c.t6, k0cVar, PorterDuff.Mode.SRC_IN);
-                this.s.addView(imageView, n6f.h(20.0f, 20.0f, 8388629));
-                this.w.addView(this.s, new LinearLayout.LayoutParams(n6f.z(-1.0f), n6f.z(-1.0f), Gravity.getAbsoluteGravity(xw7.D1, wi6.a0 ? 1 : 0)));
+                this.s.addView(imageView, o6f.h(20.0f, 20.0f, 8388629));
+                this.w.addView(this.s, new LinearLayout.LayoutParams(o6f.z(-1.0f), o6f.z(-1.0f), Gravity.getAbsoluteGravity(xw7.D1, wi6.a0 ? 1 : 0)));
                 ol2 ol2Var = new ol2(context);
                 this.r = ol2Var;
                 ol2Var.getDrawable().M = true;
@@ -116,13 +116,13 @@ public abstract class j59 extends LinearLayout {
                 ol2Var.setTextColor(p0c.u0(i5, k0cVar));
                 ol2Var.getDrawable().B = 0.6f;
                 ol2Var.setVisibility(8);
-                this.w.addView(ol2Var, n6f.u(-1.0f, 17.0f, 8388613, 0.0f, 4.0f, 18.0f, 0.0f));
+                this.w.addView(ol2Var, o6f.u(-1.0f, 17.0f, 8388613, 0.0f, 4.0f, 18.0f, 0.0f));
                 FrameLayout frameLayout = new FrameLayout(context);
                 this.e = frameLayout;
-                frameLayout.addView(this.w, n6f.i(-1.0f, -2.0f, 8388693, 0.0f, 0.0f, 0.0f, 0.0f));
-                y19Var.addView(frameLayout, n6f.i(-1.0f, -2.0f, 8388693, 0.0f, 0.0f, 0.0f, 12.0f));
+                frameLayout.addView(this.w, o6f.i(-1.0f, -2.0f, 8388693, 0.0f, 0.0f, 0.0f, 0.0f));
+                y19Var.addView(frameLayout, o6f.i(-1.0f, -2.0f, 8388693, 0.0f, 0.0f, 0.0f, 12.0f));
                 this.f[i] = y19Var;
-                addView(y19Var, n6f.i(-1.0f, -2.0f, 51, 18.0f, 0.0f, 8.0f, 0.0f));
+                addView(y19Var, o6f.i(-1.0f, -2.0f, 51, 18.0f, 0.0f, 8.0f, 0.0f));
             } else {
                 ViewGroup i6 = nu9.i(context, 0);
                 this.h[i] = new TextView(context);
@@ -136,17 +136,17 @@ public abstract class j59 extends LinearLayout {
                     this.n[i][i7].setTextSize(1, 14.0f);
                     r1c.X(this.n[i][i7], p0c.t6, k0cVar);
                     this.n[i][i7].setGravity(wi6.a0 ? 3 : 5);
-                    frameLayout2.addView(this.n[i][i7], n6f.e(-1, -1, xw7.D1));
+                    frameLayout2.addView(this.n[i][i7], o6f.e(-1, -1, xw7.D1));
                 }
                 if (wi6.a0) {
-                    i6.addView(frameLayout2, n6f.r(-2, -1, 51));
-                    i6.addView(this.h[i], n6f.r(-1, -1, 53));
+                    i6.addView(frameLayout2, o6f.r(-2, -1, 51));
+                    i6.addView(this.h[i], o6f.r(-1, -1, 53));
                 } else {
-                    i6.addView(this.h[i], n6f.r(-2, -1, 51));
-                    i6.addView(frameLayout2, n6f.r(-1, -1, 53));
+                    i6.addView(this.h[i], o6f.r(-2, -1, 51));
+                    i6.addView(frameLayout2, o6f.r(-1, -1, 53));
                 }
                 this.f[i] = i6;
-                addView(i6, n6f.u(-1.0f, -2.0f, 51, 18.0f, i == 1 ? 1.0f : 11.66f, 28.0f, i == 6 ? 16.66f : 0.0f));
+                addView(i6, o6f.u(-1.0f, -2.0f, 51, 18.0f, i == 1 ? 1.0f : 11.66f, 28.0f, i == 6 ? 16.66f : 0.0f));
             }
             i++;
         }

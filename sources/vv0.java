@@ -18,7 +18,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vv0 extends e {
     public final /* synthetic */ byte a;
@@ -34,7 +34,7 @@ public final class vv0 extends e {
     public static void a0(LinearLayout linearLayout, TextView textView, TextView textView2, float f) {
         int i = textView != null ? textView.getPaint().getFontMetricsInt().descent : 0;
         int i2 = -textView2.getPaint().getFontMetricsInt().ascent;
-        LinearLayout.LayoutParams r = n6f.r(-2, -2, 1);
+        LinearLayout.LayoutParams r = o6f.r(-2, -2, 1);
         r.topMargin = (Math.round(bm.O(f)) - i) - i2;
         linearLayout.addView(textView2, r);
     }
@@ -97,7 +97,7 @@ public final class vv0 extends e {
                     e87Var.m.addView(c, -1, -1);
                     teb a2 = e87Var.a();
                     e87Var.n = a2;
-                    e87Var.m.addView(a2, n6f.c(-1.0f, -1));
+                    e87Var.m.addView(a2, o6f.c(-1.0f, -1));
                     eVar.getParentActivity();
                     cc6 cc6Var = new cc6();
                     bi9 bi9Var = new bi9(eVar.getParentActivity(), null);
@@ -138,7 +138,7 @@ public final class vv0 extends e {
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
                 linearLayout.setGravity(1);
-                linearLayout.addView(new l9a(context), n6f.r(72, 80, 1));
+                linearLayout.addView(new l9a(context), o6f.r(72, 80, 1));
                 TextView b0 = b0(20, context, true);
                 b0.setText(wi6.M0(2131745268, null));
                 a0(linearLayout, null, b0, 41.8f);
@@ -155,13 +155,13 @@ public final class vv0 extends e {
                 b05.setText(wi6.M0(2131745270, null));
                 a0(linearLayout, b04, b05, 35.0f);
                 FrameLayout frameLayout3 = new FrameLayout(context);
-                frameLayout3.addView(linearLayout, n6f.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
-                k9aVar.addView(frameLayout3, n6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 64.0f));
+                frameLayout3.addView(linearLayout, o6f.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+                k9aVar.addView(frameLayout3, o6f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 64.0f));
                 l61 l61Var = new l61(getResourceProvider(), context, true);
                 l61Var.f();
                 l61Var.i(wi6.M0(2131745272, null), false, true);
                 l61Var.setOnClickListener(new aw8(this, (byte) 24));
-                k9aVar.addView(l61Var, n6f.d(-1, 48.0f, 80, 22.0f, 0.0f, 22.0f, 16.0f));
+                k9aVar.addView(l61Var, o6f.d(-1, 48.0f, 80, 22.0f, 0.0f, 22.0f, 16.0f));
                 gh9 gh9Var = new gh9((Object) k9aVar, (byte) 26);
                 WeakHashMap weakHashMap = cvc.a;
                 uuc.i(k9aVar, gh9Var);

@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dg implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -103,14 +103,14 @@ public final /* synthetic */ class dg implements View.OnClickListener {
                 k0c k0cVar = mo8Var.r;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 0, k0cVar, activity);
                 t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_arrow_back, wi6.M0(2131753742, null), false, mo8Var.r).setOnClickListener(new v17(mo8Var, (byte) 23));
-                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(activity, k0cVar), n6f.o(-1, 8));
+                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(activity, k0cVar), o6f.o(-1, 8));
                 for (int i3 = 0; i3 < arrayList2.size(); i3++) {
                     View view2 = (View) arrayList2.get(i3);
                     Runnable runnable = (Runnable) arrayList3.get(i3);
                     view2.setBackground(p0c.d0(p0c.p1(0.12f, p0c.u0(p0c.y8, k0cVar)), 2, -1));
                     view2.setMinimumWidth(bm.M(220.0f));
                     view2.setOnClickListener(new lo8(mo8Var, runnable, (byte) 1));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(view2, n6f.o(-1, 44));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(view2, o6f.o(-1, 44));
                 }
                 actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(actionBarPopupWindow$ActionBarPopupWindowLayout.b(actionBarPopupWindow$ActionBarPopupWindowLayout2));
                 break;

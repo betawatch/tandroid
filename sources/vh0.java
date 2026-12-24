@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class vh0 extends FrameLayout implements z48 {
     public final k0c a;
@@ -23,7 +23,7 @@ public abstract class vh0 extends FrameLayout implements z48 {
         this.c = cc6Var;
         bi9Var.setLayoutManager(cc6Var);
         bi9Var.setClipToPadding(false);
-        addView(bi9Var, n6f.c(-1.0f, -1));
+        addView(bi9Var, o6f.c(-1.0f, -1));
     }
 
     public gi9 a() {

@@ -3,7 +3,7 @@
 import j$.util.Collection;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class vv5 extends fv5 implements Collection, java.util.Collection {
     public static final /* synthetic */ int d = 0;
@@ -44,7 +44,7 @@ public abstract class vv5 extends fv5 implements Collection, java.util.Collectio
 
     @Override // java.util.Collection
     public final int hashCode() {
-        return jdf.c(o());
+        return kdf.c(o());
     }
 
     @Override // fv5

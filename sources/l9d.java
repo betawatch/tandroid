@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.CheckBox;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class l9d extends FrameLayout implements h0c {
     public final vc0 a;
@@ -40,21 +40,21 @@ public final class l9d extends FrameLayout implements h0c {
         setWillNotDraw(false);
         vc0 vc0Var = new vc0((byte) 11, context, this);
         this.a = vc0Var;
-        addView(vc0Var, n6f.e(-1, -1, 51));
+        addView(vc0Var, o6f.e(-1, -1, 51));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setImageResource(R.drawable.ic_gallery_background);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.e(-1, -1, 51));
+        addView(imageView, o6f.e(-1, -1, 51));
         View view = new View(context);
         this.d = view;
         view.setBackgroundDrawable(p0c.L0(false));
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
         CheckBox checkBox = new CheckBox(context, R.drawable.round_check2);
         this.c = checkBox;
         checkBox.setVisibility(4);
         checkBox.c(p0c.v0(null, p0c.c7, false), p0c.v0(null, p0c.e7, false));
-        addView(checkBox, n6f.d(22, 22.0f, 53, 0.0f, 2.0f, 2.0f, 0.0f));
+        addView(checkBox, o6f.d(22, 22.0f, 53, 0.0f, 2.0f, 2.0f, 0.0f));
     }
 
     public final void a(Object obj, Object obj2) {

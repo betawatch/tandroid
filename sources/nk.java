@@ -3,7 +3,7 @@
 import android.content.Context;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class nk {
     public volatile Object a;
@@ -11,9 +11,9 @@ public final class nk {
     public volatile Object c;
 
     public nk(d48 d48Var) {
-        kif kifVar = new kif((byte) 18);
+        lif lifVar = new lif((byte) 18);
         nm5 nm5Var = new nm5((byte) 28);
-        this.c = kifVar;
+        this.c = lifVar;
         this.b = new ArrayList();
         this.a = nm5Var;
         d48Var.a(new vg(this));

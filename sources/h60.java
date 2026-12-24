@@ -6,7 +6,7 @@ import java.util.Arrays;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class h60 extends c4 {
     public static final Parcelable.Creator<h60> CREATOR = new nzd(7);
@@ -51,7 +51,7 @@ public final class h60 extends c4 {
             }
             return jSONObject;
         } catch (JSONException e2) {
-            gic.h("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
+            xhc.h("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
             return null;
         }
     }
@@ -61,7 +61,7 @@ public final class h60 extends c4 {
             return false;
         }
         h60 h60Var = (h60) obj;
-        return o9f.a(this.a, h60Var.a) && o9f.a(this.b, h60Var.b) && o9f.a(this.c, h60Var.c) && o9f.a(this.d, h60Var.d) && o9f.a(this.e, h60Var.e);
+        return p9f.a(this.a, h60Var.a) && p9f.a(this.b, h60Var.b) && p9f.a(this.c, h60Var.c) && p9f.a(this.d, h60Var.d) && p9f.a(this.e, h60Var.e);
     }
 
     public final int hashCode() {
@@ -74,12 +74,12 @@ public final class h60 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.k(parcel, 2, this.b, i);
-        ucf.k(parcel, 3, this.c, i);
-        ucf.k(parcel, 4, this.d, i);
-        ucf.l(parcel, 5, this.e);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.k(parcel, 2, this.b, i);
+        vcf.k(parcel, 3, this.c, i);
+        vcf.k(parcel, 4, this.d, i);
+        vcf.l(parcel, 5, this.e);
+        vcf.s(parcel, r);
     }
 }

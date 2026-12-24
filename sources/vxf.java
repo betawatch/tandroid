@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class vxf implements fzf {
     public static final vxf b = new vxf(0);
@@ -21,7 +21,7 @@ public final class vxf implements fzf {
                 try {
                     return (uzf) xxf.k(cls.asSubclass(xxf.class)).h(3, null);
                 } catch (Exception e) {
-                    gic.h("Unable to get message info for ".concat(cls.getName()), e);
+                    xhc.h("Unable to get message info for ".concat(cls.getName()), e);
                     return null;
                 }
             default:

@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class CrashlyticsRegistrar implements ComponentRegistrar {
     public static final /* synthetic */ int d = 0;
@@ -41,6 +41,6 @@ public class CrashlyticsRegistrar implements ComponentRegistrar {
         b.a(new ih3(0, 2, ym4.class));
         b.f = new uv2(this, (byte) 4);
         b.c(2);
-        return Arrays.asList(b.b(), z6f.a("fire-cls", "20.1.1"));
+        return Arrays.asList(b.b(), a7f.a("fire-cls", "20.1.1"));
     }
 }

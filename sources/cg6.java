@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cg6 extends LinearLayout {
     public final ArrayList a;
@@ -87,7 +87,7 @@ public final class cg6 extends LinearLayout {
             bg6Var.x = spannableStringBuilder.length();
             bg6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
             arrayList.add(bg6Var);
-            addView(bg6Var, n6f.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
+            addView(bg6Var, o6f.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
             while (arrayList.size() > 3) {
                 View view = (bg6) arrayList.get(0);
                 arrayList.remove(view);

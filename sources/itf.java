@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class itf extends xxf {
     private static final itf zzb;
     private int zzd;
-    private dmf zze;
+    private emf zze;
 
     static {
         itf itfVar = new itf();
@@ -26,7 +26,7 @@ public final class itf extends xxf {
             return new itf();
         }
         if (i2 == 4) {
-            return new xrf(zzb);
+            return new yrf(zzb);
         }
         if (i2 != 5) {
             return null;

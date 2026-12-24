@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
-public final class xhf implements m08 {
-    public static final xhf a = new xhf();
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes2.dex */
+public abstract class xhf {
+    public abstract void a();
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+    public boolean b() {
+        return false;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public abstract boolean c();
+
+    public abstract void e(boolean z);
+
+    public abstract void f();
+
+    public abstract void g();
+
+    public void d() {
     }
 }

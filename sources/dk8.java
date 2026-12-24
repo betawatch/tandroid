@@ -13,7 +13,7 @@ import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class dk8 extends e74 {
     public final gn A0;
@@ -50,7 +50,7 @@ public final class dk8 extends e74 {
         this.x0 = jyaVar;
         bm6 bm6Var = new bm6(this, context);
         this.B0 = bm6Var;
-        addView(bm6Var, n6f.c(-1.0f, -1));
+        addView(bm6Var, o6f.c(-1.0f, -1));
         a73 a73Var = a73.h;
         this.w0 = new gn(bm6Var, 0L, 500L, a73Var);
         this.A0 = new gn(bm6Var, 0L, 350L, a73Var);
@@ -192,7 +192,7 @@ public final class dk8 extends e74 {
         }
         r10 r10Var = new r10();
         r10Var.a = true;
-        p6e a = eef.a(new rqb(r10Var));
+        p6e a = fef.a(new rqb(r10Var));
         this.D0 = true;
         a.d(fx5.a(this.y0, bitmap)).addOnSuccessListener(new e78(this, (byte) 8)).addOnFailureListener(new if8((Object) this, (Object) bitmap, (byte) 4));
     }
@@ -224,7 +224,7 @@ public final class dk8 extends e74 {
         this.x0 = jyaVar;
         bm6 bm6Var = new bm6(this, context);
         this.B0 = bm6Var;
-        addView(bm6Var, n6f.c(-1.0f, -1));
+        addView(bm6Var, o6f.c(-1.0f, -1));
         a73 a73Var = a73.h;
         this.w0 = new gn(bm6Var, 0L, 500L, a73Var);
         this.A0 = new gn(bm6Var, 0L, 350L, a73Var);

@@ -11,13 +11,13 @@ import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class BasePendingResult<R extends cp9> {
     public static final qb4 n = new qb4((byte) 3);
     public final ci0 b;
     public final WeakReference c;
-    public mof f;
+    public nof f;
     public cp9 h;
     public Status i;
     public volatile boolean j;
@@ -96,23 +96,23 @@ public abstract class BasePendingResult<R extends cp9> {
                 return;
             }
             g();
-            raf.j("Results have already been set", !g());
-            raf.j("Result has already been consumed", !this.j);
+            saf.j("Results have already been set", !g());
+            saf.j("Result has already been consumed", !this.j);
             k(cp9Var);
         }
     }
 
-    public final void i(mof mofVar) {
+    public final void i(nof nofVar) {
         synchronized (this.a) {
-            raf.j("Result has already been consumed.", !this.j);
+            saf.j("Result has already been consumed.", !this.j);
             if (f()) {
                 return;
             }
             if (g()) {
                 ci0 ci0Var = this.b;
-                ci0Var.sendMessage(ci0Var.obtainMessage(1, new Pair(mofVar, j())));
+                ci0Var.sendMessage(ci0Var.obtainMessage(1, new Pair(nofVar, j())));
             } else {
-                this.f = mofVar;
+                this.f = nofVar;
             }
         }
     }
@@ -120,8 +120,8 @@ public abstract class BasePendingResult<R extends cp9> {
     public final cp9 j() {
         cp9 cp9Var;
         synchronized (this.a) {
-            raf.j("Result has already been consumed.", !this.j);
-            raf.j("Result is not ready.", g());
+            saf.j("Result has already been consumed.", !this.j);
+            saf.j("Result is not ready.", g());
             cp9Var = this.h;
             this.h = null;
             this.f = null;
@@ -131,7 +131,7 @@ public abstract class BasePendingResult<R extends cp9> {
         if (oldVar != null) {
             ((Set) oldVar.a.b).remove(this);
         }
-        raf.h(cp9Var);
+        saf.h(cp9Var);
         return cp9Var;
     }
 
@@ -142,11 +142,11 @@ public abstract class BasePendingResult<R extends cp9> {
         if (this.k) {
             this.f = null;
         } else {
-            mof mofVar = this.f;
-            if (mofVar != null) {
+            nof nofVar = this.f;
+            if (nofVar != null) {
                 ci0 ci0Var = this.b;
                 ci0Var.removeMessages(2);
-                ci0Var.sendMessage(ci0Var.obtainMessage(1, new Pair(mofVar, j())));
+                ci0Var.sendMessage(ci0Var.obtainMessage(1, new Pair(nofVar, j())));
             }
         }
         ArrayList arrayList = this.e;

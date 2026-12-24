@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public class b04 extends ry0 implements tw7 {
     public static int y1 = 1;
@@ -50,7 +50,7 @@ public class b04 extends ry0 implements tw7 {
         this.l1 = ks1Var;
         ks1Var.b = z ? 0 : y1;
         ks1Var.setAdapter(new az3(this, z, context));
-        this.b.addView(ks1Var, n6f.e(-1, -1, 87));
+        this.b.addView(ks1Var, o6f.e(-1, -1, 87));
         new r46(this.b, false, new xy3(this, b2));
         if (!z) {
             a04 a04Var = new a04(context);
@@ -58,7 +58,7 @@ public class b04 extends ry0 implements tw7 {
             a04Var.H = new xy3(this, b);
             a04Var.G = ks1Var.b;
             a04Var.invalidate();
-            this.b.addView(a04Var, n6f.e(-1, -2, 87));
+            this.b.addView(a04Var, o6f.e(-1, -2, 87));
         }
         xw7.f(this.a).b(this, xw7.z0);
         xw7.f(this.a).b(this, xw7.D0);

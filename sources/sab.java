@@ -13,7 +13,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class sab extends FrameLayout {
     public final k0c a;
@@ -39,13 +39,13 @@ public final class sab extends FrameLayout {
         this.d = textView;
         vu8.w(textView, 1, 15.0f);
         r1c.X(textView, p0c.A6, k0cVar);
-        addView(textView, n6f.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, o6f.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
         jo joVar = new jo(context, false, false, false);
         this.e = joVar;
         joVar.setTextSize(bm.M(15.0f));
         r1c.U(joVar, p0c.t6, k0cVar);
         joVar.setGravity(wi6.a0 ? 3 : 5);
-        addView(joVar, n6f.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+        addView(joVar, o6f.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
     }
 
     @Override // android.view.View

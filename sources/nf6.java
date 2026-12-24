@@ -8,7 +8,7 @@ import java.util.HashSet;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class nf6 {
     public static int a = 198684;
@@ -165,7 +165,7 @@ public abstract class nf6 {
             if (intExtra < 0 || intExtra2 <= 0) {
                 return;
             }
-            int b2 = t7f.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
+            int b2 = u7f.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
             l = SystemClock.elapsedRealtime();
             if (k != b2) {
                 k = b2;

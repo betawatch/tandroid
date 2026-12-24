@@ -9,7 +9,7 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ls0 extends FrameLayout {
     public static final /* synthetic */ int H = 0;
@@ -58,7 +58,7 @@ public final class ls0 extends FrameLayout {
         fs0Var.setClipToPadding(false);
         fs0Var.setSectionsType(2);
         fs0Var.setLayoutManager(mmcVar);
-        addView(fs0Var, n6f.c(-1.0f, -1));
+        addView(fs0Var, o6f.c(-1.0f, -1));
         fs0Var.i(new ks(this, b2));
         fs0Var.setOnItemClickListener(new u(this, (byte) 7));
         fs0Var.setOnItemLongClickListener(new mh0(this, (byte) 11));
@@ -72,7 +72,7 @@ public final class ls0 extends FrameLayout {
         this.s = tebVar;
         tebVar.setVisibility(8);
         tebVar.setAnimateLayoutChange(true);
-        addView(tebVar, n6f.c(-1.0f, -1));
+        addView(tebVar, o6f.c(-1.0f, -1));
         tebVar.setOnTouchListener(new s8((byte) 17));
         tebVar.e(true, false);
         tebVar.b.setVisibility(8);
@@ -93,14 +93,14 @@ public final class ls0 extends FrameLayout {
         w8Var.setTextAlignment(4);
         w8Var.setGravity(17);
         w8Var.setTypeface(bm.o());
-        LinearLayout.LayoutParams t = n6f.t(xw7.u2, -2, 17, 0, 17, 0, 12);
+        LinearLayout.LayoutParams t = o6f.t(xw7.u2, -2, 17, 0, 17, 0, 12);
         d1c d1cVar = tebVar.a;
         d1cVar.addView(w8Var, t);
         l61 l61Var2 = new l61(k0cVar, context, false);
         this.x = l61Var2;
         l61Var2.setMinWidth(bm.M(200.0f));
-        d1cVar.addView(l61Var2, n6f.r(-2, 44, 17));
-        tebVar.addView(hs0Var, 0, n6f.c(-1.0f, -1));
+        d1cVar.addView(l61Var2, o6f.r(-2, 44, 17));
+        tebVar.addView(hs0Var, 0, o6f.c(-1.0f, -1));
         fs0Var.setEmptyView(tebVar);
         fs0Var.X1 = true;
         fs0Var.Y1 = false;
@@ -114,7 +114,7 @@ public final class ls0 extends FrameLayout {
         fs0Var.k(pc5Var.d);
         is0 is0Var = new is0(context, k0cVar);
         this.F = is0Var;
-        addView(is0Var, n6f.e(-1, -2, 48));
+        addView(is0Var, o6f.e(-1, -2, 48));
     }
 
     public final void a(nua nuaVar) {

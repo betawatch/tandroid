@@ -34,7 +34,7 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class y1a extends Dialog implements tw7, VoIPService.StateListener {
     public static y1a Q0;
@@ -224,19 +224,19 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
         TextureView textureView = new TextureView(launchActivity);
         this.n = textureView;
         textureView.setSurfaceTextureListener(new p1a(this));
-        frameLayout.addView(textureView, n6f.e(-1, -1, 17));
+        frameLayout.addView(textureView, o6f.e(-1, -1, 17));
         RadialProgressView radialProgressView = new RadialProgressView(launchActivity, null);
         this.w = radialProgressView;
         radialProgressView.setSize(bm.M(36.0f));
         radialProgressView.setProgressColor(-1);
-        frameLayout.addView(radialProgressView, n6f.e(48, 48, 17));
+        frameLayout.addView(radialProgressView, o6f.e(48, 48, 17));
         TextView textView = new TextView(launchActivity);
         this.x = textView;
         textView.setTextColor(fp2.p(-1, xw7.h3));
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
         textView.setVisibility(8);
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
         x1aVar.addView(frameLayout);
         View view = new View(launchActivity);
         this.y = view;
@@ -521,9 +521,9 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
                 }
             }
         });
-        linearLayout.addView(cj2Var, n6f.o(xw7.o1, 92));
-        linearLayout.addView(cj2Var2, n6f.o(xw7.o1, 92));
-        linearLayout.addView(cj2Var3, n6f.o(xw7.o1, 92));
+        linearLayout.addView(cj2Var, o6f.o(xw7.o1, 92));
+        linearLayout.addView(cj2Var2, o6f.o(xw7.o1, 92));
+        linearLayout.addView(cj2Var3, o6f.o(xw7.o1, 92));
         x1aVar.addView(linearLayout);
         UndoView undoView = new UndoView(launchActivity);
         this.J = undoView;
@@ -604,7 +604,7 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
         editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
-        linearLayout.addView(editTextBoldCursor, n6f.t(-1, 36, 51, 24, 6, 24, 12));
+        linearLayout.addView(editTextBoldCursor, o6f.t(-1, 36, 51, 24, 6, 24, 12));
         alertDialog$Builder.n(linearLayout);
         return editTextBoldCursor;
     }
@@ -974,11 +974,11 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
             window.setNavigationBarContrastEnforced(false);
             window.setStatusBarContrastEnforced(false);
         }
-        shf.a(window);
+        thf.a(window);
         this.m0 = (this.a.getWindow().getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0;
         wh8 wh8Var = new wh8(window.getDecorView());
         int i3 = Build.VERSION.SDK_INT;
-        whf fhdVar = i3 >= 35 ? new fhd(window, wh8Var) : i3 >= 30 ? new ehd(window, wh8Var) : i3 >= 26 ? new dhd(window, wh8Var) : new chd(window, wh8Var);
+        xhf fhdVar = i3 >= 35 ? new fhd(window, wh8Var) : i3 >= 30 ? new ehd(window, wh8Var) : i3 >= 26 ? new dhd(window, wh8Var) : new chd(window, wh8Var);
         fhdVar.d();
         fhdVar.f();
         t();
@@ -1128,7 +1128,7 @@ public final class y1a extends Dialog implements tw7, VoIPService.StateListener 
         }
         wh8 wh8Var = new wh8(window.getDecorView());
         int i = Build.VERSION.SDK_INT;
-        whf fhdVar = i >= 35 ? new fhd(window, wh8Var) : i >= 30 ? new ehd(window, wh8Var) : i >= 26 ? new dhd(window, wh8Var) : new chd(window, wh8Var);
+        xhf fhdVar = i >= 35 ? new fhd(window, wh8Var) : i >= 30 ? new ehd(window, wh8Var) : i >= 26 ? new dhd(window, wh8Var) : new chd(window, wh8Var);
         fhdVar.e(!this.T && this.m0 && this.f.g() > this.R.b / 2);
         if (!g() || this.n0) {
             fhdVar.g();

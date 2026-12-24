@@ -8,7 +8,7 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zf3 extends bfc {
     public static final zf3 F0 = new zf3(new yf3());
@@ -118,13 +118,13 @@ public final class zf3 extends bfc {
             int keyAt = sparseArray2.keyAt(i);
             for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
                 if (entry.getValue() != null) {
-                    gic.e();
+                    xhc.e();
                     return null;
                 }
                 arrayList2.add((tec) entry.getKey());
                 arrayList.add(Integer.valueOf(keyAt));
             }
-            c.putIntArray(Q0, o4f.e(arrayList));
+            c.putIntArray(Q0, p4f.e(arrayList));
             c.putParcelableArrayList(R0, k41.c(arrayList2, new v41((byte) 5)));
             SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
             if (sparseArray.size() > 0) {

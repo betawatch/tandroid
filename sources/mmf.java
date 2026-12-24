@@ -1,38 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class mmf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = vmf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    vi6.i(nu9.k(i2, "negative size: "));
-                    return;
-                }
-                a = vmf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class mmf extends xxf {
+    private static final mmf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+
+    static {
+        mmf mmfVar = new mmf();
+        zzb = mmfVar;
+        xxf.e(mmf.class, mmfVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : vmf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public static jmf l() {
+        return (jmf) zzb.j();
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return vmf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static /* synthetic */ void m(mmf mmfVar, String str) {
+        str.getClass();
+        mmfVar.zzd |= 1;
+        mmfVar.zze = str;
+    }
+
+    public static /* synthetic */ void n(mmf mmfVar, String str) {
+        str.getClass();
+        mmfVar.zzd |= 2;
+        mmfVar.zzf = str;
+    }
+
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (i2 >= 0) {
-            return vmf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        vi6.i(nu9.k(i2, "negative size: "));
-        return null;
+        if (i2 == 3) {
+            return new mmf();
+        }
+        if (i2 == 4) {
+            return new jmf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

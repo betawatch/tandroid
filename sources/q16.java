@@ -5,7 +5,7 @@ import java.util.NoSuchElementException;
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class q16 implements Iterator {
     public static final q16 a;
@@ -37,6 +37,6 @@ public final class q16 implements Iterator {
 
     @Override // java.util.Iterator
     public final void remove() {
-        uaf.o("no calls to next() since the last call to remove()", false);
+        vaf.o("no calls to next() since the last call to remove()", false);
     }
 }

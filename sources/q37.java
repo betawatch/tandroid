@@ -8,7 +8,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class q37 {
     public final /* synthetic */ byte a;
@@ -237,9 +237,9 @@ public class q37 {
         }
         bi9Var.I0();
         bi9Var.setVerticalScrollBarEnabled(false);
-        ybf ybfVar = (ybf) this.i;
-        if (ybfVar != null) {
-            ybfVar.c();
+        zbf zbfVar = (zbf) this.i;
+        if (zbfVar != null) {
+            zbfVar.c();
         }
         bi9Var.W1 = true;
         if (dh9Var != null) {

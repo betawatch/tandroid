@@ -16,7 +16,7 @@ import androidx.appcompat.view.menu.ActionMenuItemView;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class ActionMenuView extends xb6 implements o97, ma7 {
     public p97 G;
@@ -127,7 +127,7 @@ public class ActionMenuView extends xb6 implements o97, ma7 {
         this.K = e9Var;
         e9Var.x = true;
         e9Var.y = true;
-        e9Var.e = new klf((byte) 13);
+        e9Var.e = new llf((byte) 13);
         this.G.b(e9Var, this.H);
         e9 e9Var2 = this.K;
         e9Var2.n = this;

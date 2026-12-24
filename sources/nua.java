@@ -36,7 +36,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class nua extends FrameLayout implements mc5 {
     public static long F0;
@@ -1215,7 +1215,7 @@ public class nua extends FrameLayout implements mc5 {
         this.k0 = f;
         this.l0 = f2;
         this.m0 = (float) Math.sqrt(Math.pow(getHeight(), 2.0d) + Math.pow(getWidth(), 2.0d));
-        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration((long) t7f.a(this.m0 * 0.3f, 250.0f, 550.0f));
+        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration((long) u7f.a(this.m0 * 0.3f, 250.0f, 550.0f));
         duration.setInterpolator(a73.j);
         duration.addUpdateListener(new bca(this, (byte) 10));
         duration.addListener(new o29((Object) this, (byte) 24));

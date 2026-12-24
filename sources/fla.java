@@ -5,7 +5,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import android.util.Log;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fla {
     public static final ql6 c = new ql6("SessionManager", null);
@@ -18,7 +18,7 @@ public final class fla {
     }
 
     public final void a(gla glaVar) {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         try {
             ttd ttdVar = this.a;
             owd owdVar = new owd(glaVar);
@@ -32,7 +32,7 @@ public final class fla {
 
     public final void b(boolean z) {
         ql6 ql6Var = c;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         try {
             Log.i(ql6Var.a, ql6Var.d("End session for %s", this.b.getPackageName()));
             ttd ttdVar = this.a;
@@ -47,7 +47,7 @@ public final class fla {
     }
 
     public final we1 c() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         zja d = d();
         if (d == null || !(d instanceof we1)) {
             return null;
@@ -56,7 +56,7 @@ public final class fla {
     }
 
     public final zja d() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         try {
             ttd ttdVar = this.a;
             Parcel T = ttdVar.T(ttdVar.R(), 1);

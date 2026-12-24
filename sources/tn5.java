@@ -12,7 +12,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tn5 implements h17, lo5 {
     public final boolean E;
@@ -32,7 +32,7 @@ public final class tn5 implements h17, lo5 {
     public final ufc d;
     public final qu3 e;
     public final nu3 f;
-    public final klf h;
+    public final llf h;
     public final kq n;
     public final ue3 r;
     public final IdentityHashMap s;
@@ -41,14 +41,14 @@ public final class tn5 implements h17, lo5 {
     public final boolean y;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public tn5(yd3 yd3Var, de3 de3Var, mnd mndVar, ufc ufcVar, qu3 qu3Var, nu3 nu3Var, klf klfVar, kq kqVar, ue3 ue3Var, mo7 mo7Var, boolean z, int i, vq8 vq8Var) {
+    public tn5(yd3 yd3Var, de3 de3Var, mnd mndVar, ufc ufcVar, qu3 qu3Var, nu3 nu3Var, llf llfVar, kq kqVar, ue3 ue3Var, mo7 mo7Var, boolean z, int i, vq8 vq8Var) {
         this.a = yd3Var;
         this.b = de3Var;
         this.c = mndVar;
         this.d = ufcVar;
         this.e = qu3Var;
         this.f = nu3Var;
-        this.h = klfVar;
+        this.h = llfVar;
         this.n = kqVar;
         this.r = ue3Var;
         this.x = mo7Var;
@@ -141,12 +141,12 @@ public final class tn5 implements h17, lo5 {
             qn5 qn5Var = so5Var.d;
             ArrayList arrayList = so5Var.E;
             if (!arrayList.isEmpty()) {
-                sn5 sn5Var = (sn5) s4f.b(arrayList);
+                sn5 sn5Var = (sn5) t4f.b(arrayList);
                 int c = qn5Var.c(sn5Var);
                 int i = sn5Var.F;
                 if (c == 1) {
                     if (!sn5Var.h()) {
-                        uaf.p(i != -1);
+                        vaf.p(i != -1);
                         co5 b = qn5Var.g.b(sn5Var.y, false);
                         b.getClass();
                         lv5 lv5Var = b.r;
@@ -193,7 +193,7 @@ public final class tn5 implements h17, lo5 {
                     } else {
                         nh6 a = qn5Var.a(uri);
                         so5Var.r.getClass();
-                        oh6Var = klf.u3(a, qdVar);
+                        oh6Var = llf.u3(a, qdVar);
                     }
                     qn5Var.p = uri;
                     if (oh6Var != null) {
@@ -406,7 +406,7 @@ public final class tn5 implements h17, lo5 {
                         so5Var4.b0.getClass();
                         int i17 = so5Var4.b0[i16];
                         if (i17 >= 0) {
-                            uaf.p(so5Var4.e0[i17]);
+                            vaf.p(so5Var4.e0[i17]);
                             so5Var4.e0[i17] = z5;
                         }
                         oo5Var.c = -1;
@@ -441,7 +441,7 @@ public final class tn5 implements h17, lo5 {
                             ce3 ce3Var = (ce3) de3Var.d.get(b2);
                             if (ce3Var != null) {
                                 HashMap hashMap = ce3Var.b;
-                                uaf.p(hashMap.containsKey(b2));
+                                vaf.p(hashMap.containsKey(b2));
                                 be3 be3Var = (be3) hashMap.get(b2);
                                 be3Var.getClass();
                                 be3Var.x = z5;
@@ -477,7 +477,7 @@ public final class tn5 implements h17, lo5 {
                     ce3 ce3Var2 = (ce3) de3Var.d.get(b3);
                     if (ce3Var2 != null) {
                         HashMap hashMap2 = ce3Var2.b;
-                        uaf.p(hashMap2.containsKey(b3));
+                        vaf.p(hashMap2.containsKey(b3));
                         be3 be3Var2 = (be3) hashMap2.get(b3);
                         be3Var2.getClass();
                         be3Var2.x = false;
@@ -590,7 +590,7 @@ public final class tn5 implements h17, lo5 {
                     } else {
                         r10 = t3aVarArr3;
                         if (iArr[i6] == i23) {
-                            uaf.p(r82 == 0);
+                            vaf.p(r82 == 0);
                         }
                     }
                     i6++;
@@ -670,7 +670,7 @@ public final class tn5 implements h17, lo5 {
         so5[] so5VarArr5 = (so5[]) spc.V(i12, so5VarArr3);
         this.L = so5VarArr5;
         gk9 r = lv5.r(so5VarArr5);
-        AbstractList b5 = e7f.b(r, new v41((byte) 8));
+        AbstractList b5 = f7f.b(r, new v41((byte) 8));
         this.x.getClass();
         this.N = new st2(r, b5);
         return j;

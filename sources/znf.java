@@ -1,51 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class znf extends hqf {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ hqf r;
+public final class znf extends c4 implements cp9 {
+    public static final Parcelable.Creator<znf> CREATOR = new fjf(12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public znf(hqf hqfVar, int i, int i2) {
-        super((byte) 2);
-        this.r = hqfVar;
-        this.h = i;
-        this.n = i2;
+    @Override // cp9
+    public final Status a() {
+        return this.a;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        zkf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // dsd
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // dsd
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // dsd
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // hqf, java.util.List
-    /* renamed from: l */
-    public final hqf subList(int i, int i2) {
-        zkf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.p(parcel, 2, this.b);
+        vcf.m(parcel, 3, this.c);
+        vcf.s(parcel, r);
     }
 }

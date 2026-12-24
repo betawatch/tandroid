@@ -5,7 +5,7 @@ import android.media.MediaCodec;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qp6 {
     public final HashSet a = new HashSet();
@@ -14,7 +14,7 @@ public final class qp6 {
     public final void a(MediaCodec mediaCodec) {
         LoudnessCodecController loudnessCodecController = this.b;
         if (loudnessCodecController == null || loudnessCodecController.addMediaCodec(mediaCodec)) {
-            uaf.p(this.a.add(mediaCodec));
+            vaf.p(this.a.add(mediaCodec));
         }
     }
 

@@ -12,7 +12,7 @@ import org.webrtc.EglBase;
 import org.webrtc.EglBase14;
 import org.webrtc.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class gxc implements EglBase14 {
     public EGLContext a;
@@ -39,7 +39,7 @@ public final class gxc implements EglBase14 {
         }
         EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.c, this.b, obj, new int[]{12344}, 0);
         if (eglCreateWindowSurface == EGL14.EGL_NO_SURFACE) {
-            gic.l(Integer.toHexString(EGL14.eglGetError()), "Failed to create window surface: 0x");
+            xhc.l(Integer.toHexString(EGL14.eglGetError()), "Failed to create window surface: 0x");
         } else if (z) {
             this.e = eglCreateWindowSurface;
         } else {

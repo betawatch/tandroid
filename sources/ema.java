@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ema extends FrameLayout implements h0c, tw7 {
     public final mf0 a;
@@ -29,7 +29,7 @@ public final class ema extends FrameLayout implements h0c, tw7 {
         this.c = qf1Var;
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
-        addView(mf0Var, n6f.d(xw7.E1, 120.0f, 1, 0.0f, 16.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(xw7.E1, 120.0f, 1, 0.0f, 16.0f, 0.0f, 0.0f));
         qf1Var.j = false;
         qf1Var.n = 1.2f;
         mf0Var.setOnClickListener(new h6(this, (byte) 14));
@@ -41,7 +41,7 @@ public final class ema extends FrameLayout implements h0c, tw7 {
         p0c.v0(null, i3, false);
         p0c.v0(null, i2, false);
         ud6 ud6Var = new ud6(context, null);
-        addView(ud6Var, n6f.d(-1, -2.0f, 0, 36.0f, 152.0f, 36.0f, 0.0f));
+        addView(ud6Var, o6f.d(-1, -2.0f, 0, 36.0f, 152.0f, 36.0f, 0.0f));
         ud6Var.setGravity(1);
         r1c.X(ud6Var, i, null);
         ud6Var.setTextSize(1, 15.0f);
@@ -85,7 +85,7 @@ public final class ema extends FrameLayout implements h0c, tw7 {
         int v02 = p0c.v0(null, p0c.zi, false);
         jy0Var.setBackground(p0c.h0(M, M, M, M, v0, v02, v02));
         jy0Var.setOnClickListener(new aw8(this, (byte) 28));
-        addView(jy0Var, n6f.d(-1, 48.0f, 80, 16.0f, 15.0f, 16.0f, 16.0f));
+        addView(jy0Var, o6f.d(-1, 48.0f, 80, 16.0f, 15.0f, 16.0f, 16.0f));
         a();
     }
 

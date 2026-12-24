@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class gr2 extends ry0 implements tw7, nb4, ei3 {
     public static final /* synthetic */ int L1 = 0;
@@ -79,7 +79,7 @@ public final class gr2 extends ry0 implements tw7, nb4, ei3 {
         this.j1 = ks1Var;
         int i2 = this.s0;
         ks1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(this.j1, n6f.e(-1, -1, xw7.D1));
+        this.b.addView(this.j1, o6f.e(-1, -1, xw7.D1));
         byte b3 = 9;
         this.x1 = new wb(b3, context, this);
         this.y1 = new wb(b3, context, this);
@@ -116,7 +116,7 @@ public final class gr2 extends ry0 implements tw7, nb4, ei3 {
         vk4Var.setVisibility(8);
         vk4Var.setBackground(null);
         byte b4 = 15;
-        vk4Var.setChatPreviewDelegate(new klf(b4));
+        vk4Var.setChatPreviewDelegate(new llf(b4));
         vk4Var.setUiCallback(new d65(this));
         vk4Var.b.setClipToPadding(false);
         this.B1 = new View(getContext());

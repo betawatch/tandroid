@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class be3 implements sh6 {
     public final Uri a;
@@ -71,16 +71,16 @@ public final class be3 implements sh6 {
         while (it.hasNext()) {
             z3 |= !((lo5) it.next()).b(uri, qdVar, false);
         }
-        klf klfVar = de3Var.c;
+        llf llfVar = de3Var.c;
         if (z3) {
-            klfVar.getClass();
-            long w3 = klf.w3(qdVar);
+            llfVar.getClass();
+            long w3 = llf.w3(qdVar);
             th6Var = w3 != -9223372036854775807L ? new th6(0, w3) : b57.E;
         }
         boolean a = th6Var.a();
         de3Var.f.t(qh6Var, b, iOException, !a);
         if (!a) {
-            klfVar.getClass();
+            llfVar.getClass();
         }
         return th6Var;
     }
@@ -99,7 +99,7 @@ public final class be3 implements sh6 {
                     if (co5Var3.n != -9223372036854775807L) {
                         lv5 lv5Var = co5Var3.s;
                         int size = lv5Var.size();
-                        if (!lv5Var.isEmpty() && ((xn5) s4f.b(lv5Var)).y) {
+                        if (!lv5Var.isEmpty() && ((xn5) t4f.b(lv5Var)).y) {
                             size--;
                         }
                         buildUpon.appendQueryParameter("_HLS_part", String.valueOf(size));
@@ -119,7 +119,7 @@ public final class be3 implements sh6 {
         de3 de3Var = this.y;
         q88 e = de3Var.b.e(de3Var.w, this.e);
         Map map = Collections.EMPTY_MAP;
-        uaf.l(uri, "The uri must be set.");
+        vaf.l(uri, "The uri must be set.");
         yja yjaVar = new yja(this.d, new da3(uri, 1, null, map, 0L, -1L, null, 1), e);
         rn5 rn5Var = de3Var.y;
         String str = null;
@@ -132,7 +132,7 @@ public final class be3 implements sh6 {
                     str = str2;
                 }
             }
-            str = (String) s4f.a(hashSet, null);
+            str = (String) t4f.a(hashSet, null);
         }
         yjaVar.b = str;
         r88 r88Var = new r88(yjaVar);

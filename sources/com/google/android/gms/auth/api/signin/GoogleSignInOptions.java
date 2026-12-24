@@ -14,7 +14,7 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 @Deprecated
 /* loaded from: classes.dex */
 public class GoogleSignInOptions extends c4 implements xo, ReflectedParcelable {
@@ -173,21 +173,21 @@ public class GoogleSignInOptions extends c4 implements xo, ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        ucf.p(parcel, 2, new ArrayList(this.b));
-        ucf.k(parcel, 3, this.c, i);
-        ucf.q(parcel, 4, 4);
+        vcf.p(parcel, 2, new ArrayList(this.b));
+        vcf.k(parcel, 3, this.c, i);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        ucf.q(parcel, 6, 4);
+        vcf.q(parcel, 6, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        ucf.l(parcel, 7, this.h);
-        ucf.l(parcel, 8, this.n);
-        ucf.p(parcel, 9, this.r);
-        ucf.l(parcel, 10, this.s);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 7, this.h);
+        vcf.l(parcel, 8, this.n);
+        vcf.p(parcel, 9, this.r);
+        vcf.l(parcel, 10, this.s);
+        vcf.s(parcel, r);
     }
 }

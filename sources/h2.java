@@ -2,7 +2,7 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class h2 extends z1 {
     public static final /* synthetic */ gm3 c;
@@ -36,8 +36,8 @@ public abstract class h2 extends z1 {
     }
 
     public final void f(ByteBuffer byteBuffer) {
-        this.a = p4f.i(byteBuffer);
-        this.b = p4f.a(byteBuffer.get()) + (p4f.f(byteBuffer) << 8);
+        this.a = q4f.i(byteBuffer);
+        this.b = q4f.a(byteBuffer.get()) + (q4f.f(byteBuffer) << 8);
     }
 
     public final void g(int i) {
@@ -56,7 +56,7 @@ public abstract class h2 extends z1 {
     }
 
     public final void i(ByteBuffer byteBuffer) {
-        r4f.f(this.a, byteBuffer);
-        r4f.e(this.b, byteBuffer);
+        s4f.f(this.a, byteBuffer);
+        s4f.e(this.b, byteBuffer);
     }
 }

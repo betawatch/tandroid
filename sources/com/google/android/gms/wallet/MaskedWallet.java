@@ -5,10 +5,10 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class MaskedWallet extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<MaskedWallet> CREATOR = new ejf((byte) 23);
+    public static final Parcelable.Creator<MaskedWallet> CREATOR = new fjf((byte) 23);
     public String a;
     public String b;
     public String[] c;
@@ -23,18 +23,18 @@ public final class MaskedWallet extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.m(parcel, 4, this.c);
-        ucf.l(parcel, 5, this.d);
-        ucf.k(parcel, 6, this.e, i);
-        ucf.k(parcel, 7, this.f, i);
-        ucf.o(parcel, 8, this.h, i);
-        ucf.o(parcel, 9, this.n, i);
-        ucf.k(parcel, 10, this.r, i);
-        ucf.k(parcel, 11, this.s, i);
-        ucf.o(parcel, 12, this.w, i);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.m(parcel, 4, this.c);
+        vcf.l(parcel, 5, this.d);
+        vcf.k(parcel, 6, this.e, i);
+        vcf.k(parcel, 7, this.f, i);
+        vcf.o(parcel, 8, this.h, i);
+        vcf.o(parcel, 9, this.n, i);
+        vcf.k(parcel, 10, this.r, i);
+        vcf.k(parcel, 11, this.s, i);
+        vcf.o(parcel, 12, this.w, i);
+        vcf.s(parcel, r);
     }
 }

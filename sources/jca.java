@@ -34,7 +34,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class jca extends FrameLayout implements tw7, h0c {
     public static String[] c2;
@@ -282,7 +282,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         paint2.setColor(fp2.p(i12, 30));
         this.l1 = new PorterDuffColorFilter(i12, PorterDuff.Mode.SRC_IN);
         this.Z0 = num;
-        Integer valueOf = num == null ? null : Integer.valueOf(t7f.b(num.intValue(), bm.M(26.0f), bm.M(292.0f)));
+        Integer valueOf = num == null ? null : Integer.valueOf(u7f.b(num.intValue(), bm.M(26.0f), bm.M(292.0f)));
         boolean z6 = valueOf != null && valueOf.intValue() > bm.M(170.0f);
         setFocusableInTouchMode(true);
         byte b = 15;
@@ -297,7 +297,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
             Drawable mutate = getResources().getDrawable(R.drawable.shadowed_bubble1).mutate();
             r1c.x(this, mutate, p0c.A8, k0cVar, PorterDuff.Mode.MULTIPLY);
             view.setBackground(mutate);
-            addView(view, n6f.d(10, 10.0f, (l() ? 80 : 48) | 3, (valueOf.intValue() / bm.p) + (z6 ? -12 : 4), l() ? (byte) 0 : this.e1, 0.0f, l() ? this.e1 : (byte) 0));
+            addView(view, o6f.d(10, 10.0f, (l() ? 80 : 48) | 3, (valueOf.intValue() / bm.p) + (z6 ? -12 : 4), l() ? (byte) 0 : this.e1, 0.0f, l() ? this.e1 : (byte) 0));
         }
         k91 k91Var = new k91((Object) this, context, (Object) k0cVar, (byte) 16);
         this.c0 = k91Var;
@@ -317,14 +317,14 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         if (i11 == 0 || i11 == 12 || i11 == 9 || i11 == 10 || i11 == 2 || i11 == 5 || i11 == 15) {
             dbaVar.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
         }
-        dbaVar.addView(k91Var, n6f.c(-1.0f, -1));
+        dbaVar.addView(k91Var, o6f.c(-1.0f, -1));
         if (i11 == 0 || i11 == 12 || i11 == 9 || i11 == 2) {
             i4 = 7;
         } else {
             i4 = 7;
             if (i11 != 7) {
                 f = 0.0f;
-                addView(dbaVar, n6f.d(-1, -1.0f, xw7.D1, 0.0f, f, 0.0f, !l() ? this.e1 + 6 : 0.0f));
+                addView(dbaVar, o6f.d(-1, -1.0f, xw7.D1, 0.0f, f, 0.0f, !l() ? this.e1 + 6 : 0.0f));
                 if (num5 == null) {
                     i6 = 14;
                     i82 i82Var = new i82(context, (byte) 24);
@@ -333,7 +333,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                     r1c.x(this, drawable, p0c.A8, k0cVar2, PorterDuff.Mode.MULTIPLY);
                     i82Var.setBackground(drawable);
                     i5 = 3;
-                    addView(i82Var, n6f.d(17, 9.0f, (l() ? 80 : 48) | 3, (num5.intValue() / bm.p) + (z6 ? -25 : 10), l() ? 0.0f : this.e1 + 5, 0.0f, l() ? this.e1 + 14 : 0.0f));
+                    addView(i82Var, o6f.d(17, 9.0f, (l() ? 80 : 48) | 3, (num5.intValue() / bm.p) + (z6 ? -25 : 10), l() ? 0.0f : this.e1 + 5, 0.0f, l() ? this.e1 + 14 : 0.0f));
                 } else {
                     i5 = 3;
                     i6 = 14;
@@ -378,7 +378,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                     fbaVar.O = num7 == null;
                     fbaVar.setPaddingLeft(i14 == 6 ? 10.0f : 5.0f);
                     if (i14 != i15 && i14 != 8 && i14 != 13) {
-                        this.b0.addView(fbaVar, n6f.c(36.0f, -1));
+                        this.b0.addView(fbaVar, o6f.c(36.0f, -1));
                     }
                     this.d0[i13] = fbaVar;
                     i12 = i3;
@@ -402,7 +402,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                     f2 = 1.0f;
                 } else {
                     f2 = 1.0f;
-                    this.b0.addView(bbaVar, n6f.d(-1, 1.0f / bm.p, 48, 0.0f, 36.0f, 0.0f, 0.0f));
+                    this.b0.addView(bbaVar, o6f.d(-1, 1.0f / bm.p, 48, 0.0f, 36.0f, 0.0f, 0.0f));
                 }
                 bm.X3(bbaVar, true, f2, true, false);
                 gba gbaVar = new gba(this, context, i8);
@@ -430,8 +430,8 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                 this.h0 = y19Var;
                 k9a k9aVar = new k9a(this, context);
                 this.l0 = k9aVar;
-                k9aVar.addView(gbaVar, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
-                y19Var.addView(k9aVar, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+                k9aVar.addView(gbaVar, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+                y19Var.addView(k9aVar, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
                 waaVar = new waa(this, context);
                 this.j0 = waaVar;
                 if (waaVar.getItemAnimator() == null) {
@@ -460,11 +460,11 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                 FrameLayout frameLayout = new FrameLayout(context);
                 this.k0 = frameLayout;
                 float f4 = f2;
-                frameLayout.addView(mf0Var, n6f.d(36, 36.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
-                frameLayout.addView(textView, n6f.d(-2, -2.0f, 49, 0.0f, 60.0f, 0.0f, 0.0f));
+                frameLayout.addView(mf0Var, o6f.d(36, 36.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+                frameLayout.addView(textView, o6f.d(-2, -2.0f, 49, 0.0f, 60.0f, 0.0f, 0.0f));
                 frameLayout.setVisibility(8);
                 frameLayout.setAlpha(0.0f);
-                y19Var.addView(frameLayout, n6f.d(-1, -2.0f, 16, 0.0f, 0.0f, 0.0f, 0.0f));
+                y19Var.addView(frameLayout, o6f.d(-1, -2.0f, 16, 0.0f, 0.0f, 0.0f, 0.0f));
                 waaVar.setPadding(bm.M(5.0f), bm.M(54.0f), bm.M(5.0f), bm.M(f3));
                 tba tbaVar = new tba(this);
                 this.r0 = tbaVar;
@@ -473,8 +473,8 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                 waaVar.setLayoutManager(xaaVar2);
                 xaaVar2.O = new vaa(this, (byte) 1);
                 waaVar.setVisibility(8);
-                y19Var.addView(waaVar, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
-                this.b0.addView(y19Var, n6f.d(-1, -1.0f, 48, 0.0f, (i8 != 8 || i8 == 13 || i8 == i9) ? 0.0f : (f4 / bm.p) + 36.0f, 0.0f, 0.0f));
+                y19Var.addView(waaVar, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+                this.b0.addView(y19Var, o6f.d(-1, -1.0f, 48, 0.0f, (i8 != 8 || i8 == 13 || i8 == i9) ? 0.0f : (f4 / bm.p) + 36.0f, 0.0f, 0.0f));
                 q37 q37Var = new q37(gbaVar, xaaVar);
                 this.t0 = q37Var;
                 q37Var.i = new cz3(this, (byte) 3);
@@ -495,7 +495,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                 this.g0 = abaVar;
                 abaVar.setTranslationY(-bm.M(52.0f));
                 abaVar.setVisibility(4);
-                y19Var.addView(abaVar, n6f.d(-1, 52.0f, 48, 0.0f, -4.0f, 0.0f, 0.0f));
+                y19Var.addView(abaVar, o6f.d(-1, 52.0f, 48, 0.0f, -4.0f, 0.0f, 0.0f));
                 bba bbaVar2 = new bba(context, num8, (byte) 0);
                 Drawable drawable2 = getResources().getDrawable(R.drawable.gradient_top);
                 int i16 = p0c.A8;
@@ -504,7 +504,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                 r1c.k(bbaVar2, drawable2, K.a, -1, 2, K.d, k0cVar, mode);
                 bbaVar2.setBackground(drawable2);
                 bbaVar2.setAlpha(0.0f);
-                this.b0.addView(bbaVar2, n6f.d(-1, 20.0f, 55, 0.0f, (f4 / bm.p) + 36.0f, 0.0f, 0.0f));
+                this.b0.addView(bbaVar2, o6f.d(-1, 20.0f, 55, 0.0f, (f4 / bm.p) + 36.0f, 0.0f, 0.0f));
                 View view2 = new View(context);
                 this.p0 = view2;
                 Drawable drawable3 = getResources().getDrawable(R.drawable.gradient_bottom);
@@ -513,12 +513,12 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                     view2.setBackground(drawable3);
                 }
                 view2.setAlpha(0.0f);
-                this.b0.addView(view2, n6f.e(-1, 20, 87));
+                this.b0.addView(view2, o6f.e(-1, 20, 87));
                 View view3 = new View(context);
                 this.u0 = view3;
                 view3.setAlpha(0.0f);
                 view3.setBackgroundColor(-16777216);
-                this.b0.addView(view3, n6f.c(-1.0f, -1));
+                this.b0.addView(view3, o6f.c(-1.0f, -1));
                 int i17 = this.W;
                 uz6.e0(i17);
                 uz6.e0(i17).E(5);
@@ -561,7 +561,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
             }
         }
         f = this.e1 + 6;
-        addView(dbaVar, n6f.d(-1, -1.0f, xw7.D1, 0.0f, f, 0.0f, !l() ? this.e1 + 6 : 0.0f));
+        addView(dbaVar, o6f.d(-1, -1.0f, xw7.D1, 0.0f, f, 0.0f, !l() ? this.e1 + 6 : 0.0f));
         if (num5 == null) {
         }
         if (eVar != null) {
@@ -617,8 +617,8 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         this.h0 = y19Var2;
         k9a k9aVar2 = new k9a(this, context);
         this.l0 = k9aVar2;
-        k9aVar2.addView(gbaVar2, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
-        y19Var2.addView(k9aVar2, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+        k9aVar2.addView(gbaVar2, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+        y19Var2.addView(k9aVar2, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
         waaVar = new waa(this, context);
         this.j0 = waaVar;
         if (waaVar.getItemAnimator() == null) {
@@ -633,11 +633,11 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.k0 = frameLayout2;
         float f42 = f2;
-        frameLayout2.addView(mf0Var2, n6f.d(36, 36.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
-        frameLayout2.addView(textView2, n6f.d(-2, -2.0f, 49, 0.0f, 60.0f, 0.0f, 0.0f));
+        frameLayout2.addView(mf0Var2, o6f.d(36, 36.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+        frameLayout2.addView(textView2, o6f.d(-2, -2.0f, 49, 0.0f, 60.0f, 0.0f, 0.0f));
         frameLayout2.setVisibility(8);
         frameLayout2.setAlpha(0.0f);
-        y19Var2.addView(frameLayout2, n6f.d(-1, -2.0f, 16, 0.0f, 0.0f, 0.0f, 0.0f));
+        y19Var2.addView(frameLayout2, o6f.d(-1, -2.0f, 16, 0.0f, 0.0f, 0.0f, 0.0f));
         waaVar.setPadding(bm.M(5.0f), bm.M(54.0f), bm.M(5.0f), bm.M(f3));
         tba tbaVar2 = new tba(this);
         this.r0 = tbaVar2;
@@ -646,8 +646,8 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         waaVar.setLayoutManager(xaaVar22);
         xaaVar22.O = new vaa(this, (byte) 1);
         waaVar.setVisibility(8);
-        y19Var2.addView(waaVar, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
-        this.b0.addView(y19Var2, n6f.d(-1, -1.0f, 48, 0.0f, (i8 != 8 || i8 == 13 || i8 == i9) ? 0.0f : (f42 / bm.p) + 36.0f, 0.0f, 0.0f));
+        y19Var2.addView(waaVar, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b0.addView(y19Var2, o6f.d(-1, -1.0f, 48, 0.0f, (i8 != 8 || i8 == 13 || i8 == i9) ? 0.0f : (f42 / bm.p) + 36.0f, 0.0f, 0.0f));
         q37 q37Var2 = new q37(gbaVar2, xaaVar3);
         this.t0 = q37Var2;
         q37Var2.i = new cz3(this, (byte) 3);
@@ -668,7 +668,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         this.g0 = abaVar2;
         abaVar2.setTranslationY(-bm.M(52.0f));
         abaVar2.setVisibility(4);
-        y19Var2.addView(abaVar2, n6f.d(-1, 52.0f, 48, 0.0f, -4.0f, 0.0f, 0.0f));
+        y19Var2.addView(abaVar2, o6f.d(-1, 52.0f, 48, 0.0f, -4.0f, 0.0f, 0.0f));
         bba bbaVar22 = new bba(context, num82, (byte) 0);
         Drawable drawable22 = getResources().getDrawable(R.drawable.gradient_top);
         int i162 = p0c.A8;
@@ -677,7 +677,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         r1c.k(bbaVar22, drawable22, K2.a, -1, 2, K2.d, k0cVar, mode2);
         bbaVar22.setBackground(drawable22);
         bbaVar22.setAlpha(0.0f);
-        this.b0.addView(bbaVar22, n6f.d(-1, 20.0f, 55, 0.0f, (f42 / bm.p) + 36.0f, 0.0f, 0.0f));
+        this.b0.addView(bbaVar22, o6f.d(-1, 20.0f, 55, 0.0f, (f42 / bm.p) + 36.0f, 0.0f, 0.0f));
         View view22 = new View(context);
         this.p0 = view22;
         Drawable drawable32 = getResources().getDrawable(R.drawable.gradient_bottom);
@@ -685,12 +685,12 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
         if (i == i9) {
         }
         view22.setAlpha(0.0f);
-        this.b0.addView(view22, n6f.e(-1, 20, 87));
+        this.b0.addView(view22, o6f.e(-1, 20, 87));
         View view32 = new View(context);
         this.u0 = view32;
         view32.setAlpha(0.0f);
         view32.setBackgroundColor(-16777216);
-        this.b0.addView(view32, n6f.c(-1.0f, -1));
+        this.b0.addView(view32, o6f.c(-1.0f, -1));
         int i172 = this.W;
         uz6.e0(i172);
         uz6.e0(i172).E(5);
@@ -1836,24 +1836,24 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
     public final void D(float f) {
         View view = this.n0;
         if (view != null) {
-            float interpolation = a73.g.getInterpolation(t7f.a((((f * 800.0f) - 0.0f) / 120.0f) / 1.0f, 0.0f, 1.0f));
+            float interpolation = a73.g.getInterpolation(u7f.a((((f * 800.0f) - 0.0f) / 120.0f) / 1.0f, 0.0f, 1.0f));
             view.setAlpha(interpolation);
             view.setScaleX(interpolation);
             view.setScaleY(interpolation * (l() ? -1 : 1));
         }
         i82 i82Var = this.o0;
         if (i82Var != null) {
-            float a = t7f.a((((f * 800.0f) - 30.0f) / 120.0f) / 1.0f, 0.0f, 1.0f);
+            float a = u7f.a((((f * 800.0f) - 30.0f) / 120.0f) / 1.0f, 0.0f, 1.0f);
             i82Var.setAlpha(a);
             i82Var.setScaleX(a);
             i82Var.setScaleY(a * (l() ? -1 : 1));
         }
         float f2 = 800.0f * f;
         float f3 = f2 - 40.0f;
-        float a2 = t7f.a(f3 / 700.0f, 0.0f, 1.0f);
-        float a3 = t7f.a((f2 - 80.0f) / 700.0f, 0.0f, 1.0f);
-        float a4 = t7f.a(f3 / 750.0f, 0.0f, 1.0f);
-        float a5 = t7f.a((f2 - 30.0f) / 120.0f, 0.0f, 1.0f);
+        float a2 = u7f.a(f3 / 700.0f, 0.0f, 1.0f);
+        float a3 = u7f.a((f2 - 80.0f) / 700.0f, 0.0f, 1.0f);
+        float a4 = u7f.a(f3 / 750.0f, 0.0f, 1.0f);
+        float a5 = u7f.a((f2 - 30.0f) / 120.0f, 0.0f, 1.0f);
         a73 a73Var = a73.h;
         float interpolation2 = a73Var.getInterpolation(a2);
         float interpolation3 = a73Var.getInterpolation(a3);
@@ -2223,7 +2223,7 @@ public abstract class jca extends FrameLayout implements tw7, h0c {
                     jcaVar.n1 = i3;
                     jcaVar.s1 = 1.0f - ((float) Math.pow(floatValue, 10.0d));
                     bm.a2(rect, jcaVar.q1, floatValue, jcaVar.u1);
-                    float scaleX = sbaVar.getScaleX() * Math.max(1.0f, jcaVar.v1.getInterpolation(t7f.a((3.0f * floatValue) - 2.0f, 0.0f, 1.0f)));
+                    float scaleX = sbaVar.getScaleX() * Math.max(1.0f, jcaVar.v1.getInterpolation(u7f.a((3.0f * floatValue) - 2.0f, 0.0f, 1.0f)));
                     jcaVar.u1.set((int) nu9.x(jcaVar.u1.width(), 2.0f, scaleX, r0.centerX()), (int) nu9.x(jcaVar.u1.height(), 2.0f, scaleX, jcaVar.u1.centerY()), (int) o40.B(jcaVar.u1.width(), 2.0f, scaleX, jcaVar.u1.centerX()), (int) o40.B(jcaVar.u1.height(), 2.0f, scaleX, jcaVar.u1.centerY()));
                     jcaVar.invalidate();
                     if (floatValue > 0.85f) {

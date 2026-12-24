@@ -7,7 +7,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fw5 implements lza, gla {
     public static final fw5 c;
@@ -25,7 +25,7 @@ public final class fw5 implements lza, gla {
         this.a = (byte) 3;
         byte b = r08Var.a;
         ByteBuffer byteBuffer = r08Var.b;
-        uaf.f(b == 6 || b == 3);
+        vaf.f(b == 6 || b == 3);
         int min = Math.min(4, byteBuffer.remaining());
         byte[] bArr = new byte[min];
         byteBuffer.asReadOnlyBuffer().get(bArr);
@@ -80,7 +80,7 @@ public final class fw5 implements lza, gla {
         fc7 fc7Var;
         we1 we1Var = (we1) zjaVar;
         if (we1Var != null) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             sk9 sk9Var = we1Var.j;
             if (sk9Var == null) {
                 return;
@@ -90,7 +90,7 @@ public final class fw5 implements lza, gla {
                 atomicInteger.set(0);
             }
             sk9Var.p(new ye1());
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             if (sk9Var.w()) {
                 sk9.x(new cpd(sk9Var, (byte) 3));
             } else {
@@ -177,7 +177,7 @@ public final class fw5 implements lza, gla {
 
     public fw5(Context context, Looper looper, itb itbVar) {
         this.a = (byte) 5;
-        new klf(context.getApplicationContext());
+        new llf(context.getApplicationContext());
         itbVar.a(looper, null);
         itbVar.a(Looper.getMainLooper(), null);
     }

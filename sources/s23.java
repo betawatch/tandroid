@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class s23 {
     public static final pr4 a;
@@ -134,7 +134,7 @@ public final class s23 {
                 case "processName":
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        hed.f("Null processName");
+                        hed.e("Null processName");
                         return null;
                     }
                     n90Var.b = nextString;
@@ -272,19 +272,19 @@ public final class s23 {
                                 case 0:
                                     str2 = jsonReader.nextString();
                                     if (str2 == null) {
-                                        hed.f("Null libraryName");
+                                        hed.e("Null libraryName");
                                         break;
                                     }
                                 case 1:
                                     str = jsonReader.nextString();
                                     if (str == null) {
-                                        hed.f("Null arch");
+                                        hed.e("Null arch");
                                         break;
                                     }
                                 case 2:
                                     str3 = jsonReader.nextString();
                                     if (str3 == null) {
-                                        hed.f("Null buildId");
+                                        hed.e("Null buildId");
                                         break;
                                     }
                                 default:
@@ -319,13 +319,13 @@ public final class s23 {
                             if (nextName2.equals("filename")) {
                                 str4 = jsonReader.nextString();
                                 if (str4 == null) {
-                                    hed.f("Null filename");
+                                    hed.e("Null filename");
                                     break;
                                 }
                             } else if (nextName2.equals("contents")) {
                                 bArr = Base64.decode(jsonReader.nextString(), 2);
                                 if (bArr == null) {
-                                    hed.f("Null contents");
+                                    hed.e("Null contents");
                                     break;
                                 }
                             } else {
@@ -381,7 +381,7 @@ public final class s23 {
                                 case 0:
                                     String nextString = jsonReader.nextString();
                                     if (nextString == null) {
-                                        hed.f("Null parameterKey");
+                                        hed.e("Null parameterKey");
                                         break;
                                     } else {
                                         qa0Var.b = nextString;
@@ -406,13 +406,13 @@ public final class s23 {
                                             if (nextName4.equals("variantId")) {
                                                 str6 = jsonReader.nextString();
                                                 if (str6 == null) {
-                                                    hed.f("Null variantId");
+                                                    hed.e("Null variantId");
                                                     break;
                                                 }
                                             } else if (nextName4.equals("rolloutId")) {
                                                 str5 = jsonReader.nextString();
                                                 if (str5 == null) {
-                                                    hed.f("Null rolloutId");
+                                                    hed.e("Null rolloutId");
                                                     break;
                                                 }
                                             } else {
@@ -424,7 +424,7 @@ public final class s23 {
                                 case 3:
                                     String nextString2 = jsonReader.nextString();
                                     if (nextString2 == null) {
-                                        hed.f("Null parameterValue");
+                                        hed.e("Null parameterValue");
                                         break;
                                     } else {
                                         qa0Var.c = nextString2;
@@ -494,13 +494,13 @@ public final class s23 {
                                 case 0:
                                     list = b(jsonReader, new vw2((byte) 9));
                                     if (list == null) {
-                                        hed.f("Null frames");
+                                        hed.e("Null frames");
                                         break;
                                     }
                                 case 1:
                                     str7 = jsonReader.nextString();
                                     if (str7 == null) {
-                                        hed.f("Null name");
+                                        hed.e("Null name");
                                         break;
                                     }
                                 case 2:
@@ -578,7 +578,7 @@ public final class s23 {
                                 case 0:
                                     str8 = jsonReader.nextString();
                                     if (str8 == null) {
-                                        hed.f("Null name");
+                                        hed.e("Null name");
                                         break;
                                     }
                                 case 1:
@@ -615,13 +615,13 @@ public final class s23 {
             if (nextName.equals("key")) {
                 str = jsonReader.nextString();
                 if (str == null) {
-                    hed.f("Null key");
+                    hed.e("Null key");
                     return null;
                 }
             } else if (nextName.equals("value")) {
                 str2 = jsonReader.nextString();
                 if (str2 == null) {
-                    hed.f("Null value");
+                    hed.e("Null value");
                     return null;
                 }
             } else {
@@ -800,7 +800,7 @@ public final class s23 {
                         if (nextName3.equals("assignments")) {
                             list = b(jsonReader, new vw2((byte) 6));
                             if (list == null) {
-                                hed.f("Null rolloutAssignments");
+                                hed.e("Null rolloutAssignments");
                                 return null;
                             }
                         } else {
@@ -1009,7 +1009,7 @@ public final class s23 {
                                                         if (str2 != null) {
                                                             break;
                                                         } else {
-                                                            hed.f("Null code");
+                                                            hed.e("Null code");
                                                             break;
                                                         }
                                                     case 2:
@@ -1017,7 +1017,7 @@ public final class s23 {
                                                         if (str != null) {
                                                             break;
                                                         } else {
-                                                            hed.f("Null name");
+                                                            hed.e("Null name");
                                                             break;
                                                         }
                                                     default:
@@ -1047,7 +1047,7 @@ public final class s23 {
                                         case 3:
                                             list6 = b(jsonReader, new vw2(b3));
                                             if (list6 == null) {
-                                                hed.f("Null binaries");
+                                                hed.e("Null binaries");
                                                 break;
                                             }
                                             b2 = b3;
@@ -1142,7 +1142,7 @@ public final class s23 {
                         if (jsonReader.nextName().equals("content")) {
                             str3 = jsonReader.nextString();
                             if (str3 == null) {
-                                hed.f("Null content");
+                                hed.e("Null content");
                                 return null;
                             }
                         } else {
@@ -1159,7 +1159,7 @@ public final class s23 {
                 case 4:
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        hed.f("Null type");
+                        hed.e("Null type");
                         return null;
                     }
                     ba0Var.b = nextString;
@@ -1256,7 +1256,7 @@ public final class s23 {
                     if (list != null) {
                         break;
                     } else {
-                        hed.f("Null frames");
+                        hed.e("Null frames");
                         return null;
                     }
                 case 1:
@@ -1267,7 +1267,7 @@ public final class s23 {
                     if (str != null) {
                         break;
                     } else {
-                        hed.f("Null type");
+                        hed.e("Null type");
                         return null;
                     }
                 case 3:
@@ -1298,7 +1298,7 @@ public final class s23 {
                 case "symbol":
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        hed.f("Null symbol");
+                        hed.e("Null symbol");
                         return null;
                     }
                     ka0Var.b = nextString;
@@ -1337,7 +1337,7 @@ public final class s23 {
                 case "processName":
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        hed.f("Null processName");
+                        hed.e("Null processName");
                         return null;
                     }
                     xk5Var.e = nextString;
@@ -1510,7 +1510,7 @@ public final class s23 {
                         if (nextName2.equals("files")) {
                             list = b(jsonReader, new vw2((byte) 5));
                             if (list == null) {
-                                hed.f("Null files");
+                                hed.e("Null files");
                                 return null;
                             }
                         } else if (nextName2.equals("orgId")) {
@@ -1529,7 +1529,7 @@ public final class s23 {
                 case 1:
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        hed.f("Null sdkVersion");
+                        hed.e("Null sdkVersion");
                         return null;
                     }
                     k90Var.a = nextString;
@@ -1543,7 +1543,7 @@ public final class s23 {
                 case 4:
                     String nextString2 = jsonReader.nextString();
                     if (nextString2 == null) {
-                        hed.f("Null buildVersion");
+                        hed.e("Null buildVersion");
                         return null;
                     }
                     k90Var.h = nextString2;
@@ -1554,7 +1554,7 @@ public final class s23 {
                 case 6:
                     String nextString3 = jsonReader.nextString();
                     if (nextString3 == null) {
-                        hed.f("Null gmpAppId");
+                        hed.e("Null gmpAppId");
                         return null;
                     }
                     k90Var.b = nextString3;
@@ -1562,7 +1562,7 @@ public final class s23 {
                 case 7:
                     String nextString4 = jsonReader.nextString();
                     if (nextString4 == null) {
-                        hed.f("Null installationUuid");
+                        hed.e("Null installationUuid");
                         return null;
                     }
                     k90Var.d = nextString4;
@@ -1577,7 +1577,7 @@ public final class s23 {
                 case '\n':
                     String nextString5 = jsonReader.nextString();
                     if (nextString5 == null) {
-                        hed.f("Null displayVersion");
+                        hed.e("Null displayVersion");
                         return null;
                     }
                     k90Var.i = nextString5;
@@ -1775,7 +1775,7 @@ public final class s23 {
                                         case 1:
                                             String nextString6 = jsonReader.nextString();
                                             if (nextString6 == null) {
-                                                hed.f("Null manufacturer");
+                                                hed.e("Null manufacturer");
                                                 return null;
                                             }
                                             z90Var.h = nextString6;
@@ -1799,7 +1799,7 @@ public final class s23 {
                                         case 6:
                                             String nextString7 = jsonReader.nextString();
                                             if (nextString7 == null) {
-                                                hed.f("Null model");
+                                                hed.e("Null model");
                                                 return null;
                                             }
                                             z90Var.b = nextString7;
@@ -1811,7 +1811,7 @@ public final class s23 {
                                         case '\b':
                                             String nextString8 = jsonReader.nextString();
                                             if (nextString8 == null) {
-                                                hed.f("Null modelClass");
+                                                hed.e("Null modelClass");
                                                 return null;
                                             }
                                             z90Var.i = nextString8;
@@ -1876,7 +1876,7 @@ public final class s23 {
                                         case false:
                                             String nextString9 = jsonReader.nextString();
                                             if (nextString9 == null) {
-                                                hed.f("Null buildVersion");
+                                                hed.e("Null buildVersion");
                                                 return null;
                                             }
                                             ua0Var.c = nextString9;
@@ -1888,7 +1888,7 @@ public final class s23 {
                                         case true:
                                             String nextString10 = jsonReader.nextString();
                                             if (nextString10 == null) {
-                                                hed.f("Null version");
+                                                hed.e("Null version");
                                                 return null;
                                             }
                                             ua0Var.b = nextString10;
@@ -1969,7 +1969,7 @@ public final class s23 {
                                             if (str7 != null) {
                                                 break;
                                             } else {
-                                                hed.f("Null identifier");
+                                                hed.e("Null identifier");
                                                 return null;
                                             }
                                         case true:
@@ -1983,7 +1983,7 @@ public final class s23 {
                                             if (str2 != null) {
                                                 break;
                                             } else {
-                                                hed.f("Null version");
+                                                hed.e("Null version");
                                                 return null;
                                             }
                                         case true:
@@ -2019,7 +2019,7 @@ public final class s23 {
                                     if (jsonReader.nextName().equals("identifier")) {
                                         str8 = jsonReader.nextString();
                                         if (str8 == null) {
-                                            hed.f("Null identifier");
+                                            hed.e("Null identifier");
                                             return null;
                                         }
                                     } else {
@@ -2036,7 +2036,7 @@ public final class s23 {
                             case '\t':
                                 String nextString11 = jsonReader.nextString();
                                 if (nextString11 == null) {
-                                    hed.f("Null generator");
+                                    hed.e("Null generator");
                                     return null;
                                 }
                                 v90Var.a = nextString11;

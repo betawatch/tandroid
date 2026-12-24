@@ -7,7 +7,7 @@ import android.view.ViewPropertyAnimator;
 import android.widget.ImageView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class or9 extends ImageView implements h0c {
     public final int a;
@@ -34,7 +34,7 @@ public final class or9 extends ImageView implements h0c {
             setImageResource(i);
         }
         setScaleType(ImageView.ScaleType.CENTER);
-        bdf.a(this);
+        cdf.a(this);
         updateColors();
     }
 

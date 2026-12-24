@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzcx {
     public static final zzcx zza = new zzcx();
@@ -11,7 +11,7 @@ public final class zzcx {
     }
 
     public static final Object zzc(long j, int i, long j2, long j3, double d, aw4 aw4Var, nz2 nz2Var) {
-        return yef.a(j, new zzcw(20, 100L, 1000L, 2.0d, aw4Var, null), nz2Var);
+        return zef.a(j, new zzcw(20, 100L, 1000L, 2.0d, aw4Var, null), nz2Var);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:34:0x00bb, code lost:
@@ -54,7 +54,7 @@ public final class zzcx {
                 lj9 lj9Var3 = null;
                 j03 j03Var = j03.a;
                 if (i2 != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     lj9 lj9Var4 = new lj9();
                     lj9Var4.a = j;
                     lj9Var = lj9Var4;
@@ -71,7 +71,7 @@ public final class zzcx {
                 if (i2 != 1) {
                     if (i2 != 2) {
                         if (i2 == 3) {
-                            icf.b(obj);
+                            jcf.b(obj);
                             return obj;
                         }
                         cub.b("call to 'resume' before 'invoke' with coroutine");
@@ -83,7 +83,7 @@ public final class zzcx {
                     j4 = zzcuVar.zza;
                     lj9Var2 = zzcuVar.zzi;
                     aw4Var3 = (aw4) zzcuVar.zzc;
-                    icf.b(obj);
+                    jcf.b(obj);
                     long j6 = j4;
                     zzcuVar2 = zzcuVar;
                     j3 = j6;
@@ -146,7 +146,7 @@ public final class zzcx {
                 lj9Var2 = zzcuVar.zzi;
                 aw4Var3 = (aw4) zzcuVar.zzc;
                 try {
-                    icf.b(obj);
+                    jcf.b(obj);
                     return obj;
                 } catch (Exception unused2) {
                     j5 = (long) (lj9Var2.a * d3);
@@ -209,7 +209,7 @@ public final class zzcx {
                 i = zzcvVar.zzh;
                 j03 j03Var = j03.a;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     j3 = j;
                     j4 = j2;
                     d2 = d;
@@ -236,7 +236,7 @@ public final class zzcx {
                         j5 = zzcvVar.zzc;
                         aw4Var3 = (aw4) zzcvVar.zzb;
                         aw4Var5 = (aw4) zzcvVar.zza;
-                        icf.b(obj);
+                        jcf.b(obj);
                         aw4 aw4Var6 = aw4Var5;
                         zzcvVar2 = zzcvVar;
                         aw4Var4 = aw4Var6;
@@ -281,7 +281,7 @@ public final class zzcx {
                     aw4Var3 = (aw4) zzcvVar.zzb;
                     aw4Var5 = (aw4) zzcvVar.zza;
                     try {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj;
                     } catch (Exception e3) {
                         e = e3;

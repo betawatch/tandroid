@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ps3 {
     public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(sl0.class, lm5.class, le4.class, bp5.class, xzb.class, he6.class, gw5.class));
@@ -393,7 +393,7 @@ public final class ps3 {
                                         if (this.g < 4) {
                                             String str6 = this.a;
                                             int i32 = this.e;
-                                            int b2 = z9f.b('#', str6, i32, str6.length()) - i32;
+                                            int b2 = aaf.b('#', str6, i32, str6.length()) - i32;
                                             if (b2 != 0 && b2 <= 6) {
                                                 int i33 = i32 + b2;
                                                 if (i33 >= str6.length()) {
@@ -450,7 +450,7 @@ public final class ps3 {
                                                     char charAt10 = str6.charAt(i32);
                                                     if (charAt10 != '-') {
                                                         if (charAt10 == '=') {
-                                                            if (z9f.c(z9f.b('=', str6, i32 + 1, str6.length()), str6.length(), str6) >= str6.length()) {
+                                                            if (aaf.c(aaf.b('=', str6, i32 + 1, str6.length()), str6.length(), str6) >= str6.length()) {
                                                                 i4 = 1;
                                                                 if (i4 > 0 && (R = cq6Var.R()) != null) {
                                                                     y1[] y1VarArr4 = new y1[1];
@@ -470,7 +470,7 @@ public final class ps3 {
                                                             wl0Var2.a = true;
                                                         }
                                                     }
-                                                    if (z9f.c(z9f.b('-', str6, i32 + 1, str6.length()), str6.length(), str6) >= str6.length()) {
+                                                    if (aaf.c(aaf.b('-', str6, i32 + 1, str6.length()), str6.length(), str6) >= str6.length()) {
                                                         i4 = 2;
                                                         if (i4 > 0) {
                                                         }
@@ -552,7 +552,7 @@ public final class ps3 {
                                                     i41++;
                                                 }
                                             }
-                                            if (i6 >= 2 && z9f.b(' ', str8, i40 + i6, length5) == length5) {
+                                            if (i6 >= 2 && aaf.b(' ', str8, i40 + i6, length5) == length5) {
                                                 v16 v16Var = new v16(i6);
                                                 y1[] y1VarArr7 = new y1[1];
                                                 y1VarArr7[i] = v16Var;

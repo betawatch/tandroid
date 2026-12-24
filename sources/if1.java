@@ -9,7 +9,7 @@ import android.text.style.StyleSpan;
 import android.text.style.UnderlineSpan;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class if1 {
     public static final boolean[] A;
@@ -72,10 +72,10 @@ public final class if1 {
     */
     public static int c(int i, int i2, int i3, int i4) {
         int i5;
-        uaf.j(i, 4);
-        uaf.j(i2, 4);
-        uaf.j(i3, 4);
-        uaf.j(i4, 4);
+        vaf.j(i, 4);
+        vaf.j(i2, 4);
+        vaf.j(i3, 4);
+        vaf.j(i4, 4);
         if (i4 != 0 && i4 != 1) {
             if (i4 == 2) {
                 i5 = xw7.K1;

@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_getArchivedStickers;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gt extends e implements tw7 {
     public int E;
@@ -164,8 +164,8 @@ public final class gt extends e implements tw7 {
         bi9Var2.setLayoutManager(cc6Var);
         this.e.z1();
         this.e.setSectionsDrawBackground(true);
-        frameLayout.addView(this.e, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.c, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.e, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.c, o6f.c(-1.0f, -1));
         this.e.setAdapter(this.b);
         this.e.setOnItemClickListener(new u(this, (byte) 4));
         this.e.setOnScrollListener(new y(this, b2));

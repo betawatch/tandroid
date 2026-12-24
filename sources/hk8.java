@@ -23,7 +23,7 @@ import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hk8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -211,7 +211,7 @@ public final /* synthetic */ class hk8 implements View.OnClickListener {
                         if (photoViewer12.i1 == null) {
                             photoViewer12.i1 = new ArrayList();
                         }
-                        photoViewer12.f0.addView(in5Var, n6f.e(-1, xw7.d3, 83));
+                        photoViewer12.f0.addView(in5Var, o6f.e(-1, xw7.d3, 83));
                         photoViewer12.i1.add(in5Var);
                         in5Var.x();
                     }
@@ -305,7 +305,7 @@ public final /* synthetic */ class hk8 implements View.OnClickListener {
                         }
                     }
                 };
-                photoViewer13.f0.addView(in5Var2, n6f.e(-1, xw7.d3, 83));
+                photoViewer13.f0.addView(in5Var2, o6f.e(-1, xw7.d3, 83));
                 photoViewer13.i1.add(in5Var2);
                 photoViewer13.j1.add(in5Var2);
                 in5Var2.x();

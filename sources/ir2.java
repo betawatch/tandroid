@@ -19,7 +19,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ir2 implements cqc {
     public final /* synthetic */ byte a;
@@ -144,13 +144,13 @@ public final /* synthetic */ class ir2 implements cqc {
                 }
             case 5:
                 PhotoViewer photoViewer = (PhotoViewer) obj4;
-                aic aicVar = (aic) obj3;
+                bic bicVar = (bic) obj3;
                 fc7 fc7Var = (fc7) obj2;
                 String str3 = (String) obj;
                 Drawable[] drawableArr = PhotoViewer.f9;
                 if (i == photoViewer.P4) {
                     photoViewer.n5 = str3;
-                    if (!aicVar.s() || !aicVar.b(fc7Var, photoViewer.n5)) {
+                    if (!bicVar.s() || !bicVar.b(fc7Var, photoViewer.n5)) {
                         photoViewer.p0.u(19);
                         photoViewer.p0.u(20);
                         break;

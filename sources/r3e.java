@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.TreeSet;
 import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class r3e {
     public static final String a(String str) {
@@ -48,19 +48,19 @@ public abstract class r3e {
         if (obj instanceof String) {
             sb.append(": \"");
             u1f u1fVar = u1f.c;
-            sb.append(xmf.a(new u1f(((String) obj).getBytes(i7f.a))));
+            sb.append(ymf.a(new u1f(((String) obj).getBytes(j7f.a))));
             sb.append('\"');
             return;
         }
         if (obj instanceof u1f) {
             sb.append(": \"");
-            sb.append(xmf.a((u1f) obj));
+            sb.append(ymf.a((u1f) obj));
             sb.append('\"');
             return;
         }
-        if (obj instanceof p6f) {
+        if (obj instanceof q6f) {
             sb.append(" {");
-            c((p6f) obj, sb, i + 2);
+            c((q6f) obj, sb, i + 2);
             sb.append("\n");
             while (i2 < i) {
                 sb.append(' ');
@@ -110,12 +110,12 @@ public abstract class r3e {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void c(p6f p6fVar, StringBuilder sb, int i) {
+    public static void c(q6f q6fVar, StringBuilder sb, int i) {
         boolean equals;
         HashMap hashMap = new HashMap();
         HashMap hashMap2 = new HashMap();
         TreeSet treeSet = new TreeSet();
-        for (Method method : p6fVar.getClass().getDeclaredMethods()) {
+        for (Method method : q6fVar.getClass().getDeclaredMethods()) {
             hashMap2.put(method.getName(), method);
             if (method.getParameterTypes().length == 0) {
                 hashMap.put(method.getName(), method);
@@ -135,7 +135,7 @@ public abstract class r3e {
                 String concat = l.length() != 0 ? valueOf.concat(l) : new String(valueOf);
                 Method method2 = (Method) hashMap.get(str);
                 if (method2 != null && method2.getReturnType().equals(List.class)) {
-                    b(sb, i, a(concat), p6f.e(method2, p6fVar, new Object[0]));
+                    b(sb, i, a(concat), q6f.e(method2, q6fVar, new Object[0]));
                 }
             }
             if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
@@ -144,7 +144,7 @@ public abstract class r3e {
                 String concat2 = l2.length() != 0 ? valueOf2.concat(l2) : new String(valueOf2);
                 Method method3 = (Method) hashMap.get(str);
                 if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
-                    b(sb, i, a(concat2), p6f.e(method3, p6fVar, new Object[0]));
+                    b(sb, i, a(concat2), q6f.e(method3, q6fVar, new Object[0]));
                 }
             }
             if (((Method) hashMap2.get(substring.length() != 0 ? "set".concat(substring) : new String("set"))) != null) {
@@ -159,7 +159,7 @@ public abstract class r3e {
                 Method method4 = (Method) hashMap.get(substring.length() != 0 ? "get".concat(substring) : new String("get"));
                 Method method5 = (Method) hashMap.get(substring.length() != 0 ? "has".concat(substring) : new String("has"));
                 if (method4 != null) {
-                    Object e = p6f.e(method4, p6fVar, new Object[0]);
+                    Object e = q6f.e(method4, q6fVar, new Object[0]);
                     if (method5 == null) {
                         if (!(e instanceof Boolean)) {
                             if (!(e instanceof Integer)) {
@@ -174,7 +174,7 @@ public abstract class r3e {
                             z = false;
                         }
                     } else {
-                        z = ((Boolean) p6f.e(method5, p6fVar, new Object[0])).booleanValue();
+                        z = ((Boolean) q6f.e(method5, q6fVar, new Object[0])).booleanValue();
                     }
                     if (z) {
                         b(sb, i, a(concat3), e);
@@ -182,10 +182,10 @@ public abstract class r3e {
                 }
             }
         }
-        sif sifVar = p6fVar.zzb;
-        if (sifVar != null) {
-            for (int i2 = 0; i2 < sifVar.a; i2++) {
-                b(sb, i, String.valueOf(sifVar.b[i2] >>> 3), sifVar.c[i2]);
+        tif tifVar = q6fVar.zzb;
+        if (tifVar != null) {
+            for (int i2 = 0; i2 < tifVar.a; i2++) {
+                b(sb, i, String.valueOf(tifVar.b[i2] >>> 3), tifVar.c[i2]);
             }
         }
     }

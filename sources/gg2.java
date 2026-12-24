@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gg2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -53,7 +53,7 @@ public final /* synthetic */ class gg2 implements View.OnClickListener {
                         cvVar.setLayoutAnimation(null);
                         cvVar.setVerticalScrollBarEnabled(false);
                         r1c.l(cvVar, 21, p0c.u5, k0cVar);
-                        t32Var.addView(cvVar, n6f.c(-1.0f, -1));
+                        t32Var.addView(cvVar, o6f.c(-1.0f, -1));
                         t32Var.a(cvVar);
                         cvVar.setOnScrollListener(new y(t32Var, (byte) 18));
                         r32 r32Var = new r32(t32Var, t32Var.K, b2);

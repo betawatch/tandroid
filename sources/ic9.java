@@ -23,7 +23,7 @@ import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ic9 extends Drawable implements Animator.AnimatorListener {
     public static final RectF c0 = new RectF();
@@ -162,7 +162,7 @@ public final class ic9 extends Drawable implements Animator.AnimatorListener {
         RectF rectF2 = this.h;
         rectF.set(rectF2);
         rectF.offset(0.0f, -interpolation2);
-        float h = h(rectF.height(), (bm.M(2.0f) * interpolation) + bm.M(qbf.a), hc9.l.getInterpolation(this.H)) / 2.0f;
+        float h = h(rectF.height(), (bm.M(2.0f) * interpolation) + bm.M(rbf.a), hc9.l.getInterpolation(this.H)) / 2.0f;
         gc9 gc9Var = hc9.m;
         float h2 = h(rectF.width(), (bm.M(10.0f) * interpolation) + i(), gc9Var.getInterpolation(this.H));
         float f = h * 2.0f;

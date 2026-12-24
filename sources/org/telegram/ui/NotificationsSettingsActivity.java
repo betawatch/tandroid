@@ -33,7 +33,7 @@ import org.telegram.tlgen.TLMethod_account_setContactSignUpNotification;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public int E;
@@ -928,7 +928,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
         this.a.setLayoutAnimation(null);
         this.a.setLayoutManager(new ys((byte) 9, i, false));
         this.a.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         bi9 bi9Var2 = this.a;
         o82 o82Var = new o82(this, context, (byte) 7);
         this.c = o82Var;

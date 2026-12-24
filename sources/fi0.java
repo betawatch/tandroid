@@ -4,7 +4,7 @@ import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class fi0 implements aa4 {
     public static final wa g = new wa(7);
@@ -18,7 +18,7 @@ public abstract class fi0 implements aa4 {
     public fi0(int i, sec secVar, int[] iArr) {
         is4[] is4VarArr;
         int i2 = 0;
-        uaf.p(iArr.length > 0);
+        vaf.p(iArr.length > 0);
         secVar.getClass();
         this.a = secVar;
         int length = iArr.length;

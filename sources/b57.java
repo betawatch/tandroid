@@ -58,7 +58,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class b57 implements yh6, o22, rjb, gf9, pj8 {
     public static int e;
@@ -209,7 +209,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         String uri2 = uri == null ? null : uri.toString();
         boolean z = h07Var.f;
         sl4 sl4Var2 = new sl4();
-        uaf.f((z && TextUtils.isEmpty(uri2)) ? false : true);
+        vaf.f((z && TextUtils.isEmpty(uri2)) ? false : true);
         sl4Var2.b = sl4Var;
         sl4Var2.c = uri2;
         sl4Var2.a = z;
@@ -233,21 +233,21 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         }
         HashMap hashMap = new HashMap();
         int i = x61.a;
-        klf klfVar = new klf((byte) 17);
+        llf llfVar = new llf((byte) 17);
         UUID uuid = h07Var.a;
         uuid.getClass();
         boolean z2 = h07Var.d;
         boolean z3 = h07Var.e;
-        int[] e2 = o4f.e(h07Var.g);
+        int[] e2 = p4f.e(h07Var.g);
         int length = e2.length;
         for (int i2 = 0; i2 < length; i2++) {
             int i3 = e2[i2];
-            uaf.f(i3 == 2 || i3 == 1);
+            vaf.f(i3 == 2 || i3 == 1);
         }
-        md3 md3Var = new md3(uuid, sl4Var2, hashMap, z2, (int[]) e2.clone(), z3, klfVar);
+        md3 md3Var = new md3(uuid, sl4Var2, hashMap, z2, (int[]) e2.clone(), z3, llfVar);
         byte[] bArr = h07Var.h;
         byte[] copyOf = bArr != null ? Arrays.copyOf(bArr, bArr.length) : null;
-        uaf.p(md3Var.x.isEmpty());
+        vaf.p(md3Var.x.isEmpty());
         md3Var.L = copyOf;
         return md3Var;
     }
@@ -296,9 +296,9 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
     public final Object C(Class cls, HashSet hashSet) {
         Object obj;
         HashMap hashMap = (HashMap) this.b;
-        if (cgf.b()) {
+        if (dgf.b()) {
             try {
-                cgf.a(cls.getSimpleName());
+                dgf.a(cls.getSimpleName());
             } finally {
                 Trace.endSection();
             }
@@ -333,7 +333,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
     public final void C0() {
         i57 i57Var = (i57) ((WeakReference) this.d).get();
         if (i57Var != null) {
-            uaf.p(Looper.myLooper() == i57Var.l.getLooper());
+            vaf.p(Looper.myLooper() == i57Var.l.getLooper());
         }
     }
 
@@ -497,8 +497,8 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
             if ((weakReference != null ? (Bitmap) weakReference.get() : null) == bitmap) {
             }
         }
-        switch (((gic) this.c).a) {
-            case 17:
+        switch (((xhc) this.c).a) {
+            case 18:
                 if (bitmap != null && !bitmap.isRecycled()) {
                     Bitmap E2 = Utilities.E(Math.max(bitmap.getWidth() / 90.0f, bitmap.getHeight() / 120.0f), bitmap);
                     E2.setHasAlpha(false);
@@ -508,7 +508,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
                     obj = null;
                     break;
                 }
-            case 18:
+            case 19:
                 if (bitmap != null && !bitmap.isRecycled()) {
                     int height = bitmap.getHeight();
                     averageBitmapColor = Utilities.averageBitmapColor(bitmap, 0, (height * 9) / 10, bitmap.getWidth(), height);
@@ -770,7 +770,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
                     if (((za4) this.c) == null && sd3Var.d != j) {
                         z = false;
                     }
-                    uaf.p(z);
+                    vaf.p(z);
                     sd3Var.f = 0;
                     throw th;
                 }
@@ -783,13 +783,13 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
                 if (((za4) this.c) == null) {
                 }
                 boolean z2 = true;
-                uaf.p(z2);
+                vaf.p(z2);
                 sd3Var.f = 0;
                 i++;
             }
             za4 za4Var3 = (za4) this.c;
             if (za4Var3 == null) {
-                String str = "None of the available extractors (" + new o36(", ").b(e7f.b(lv5.r(g), new v41(b))) + ") could read the stream.";
+                String str = "None of the available extractors (" + new o36(", ").b(f7f.b(lv5.r(g), new v41(b))) + ") could read the stream.";
                 uri.getClass();
                 throw new bnc(str, iv5Var.f());
             }
@@ -875,7 +875,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         if (iv2Var != null) {
             mka mkaVar = iv2Var.d;
             mkaVar.getClass();
-            uaf.e("Use contains(Command) for custom command", i != 0);
+            vaf.e("Use contains(Command) for custom command", i != 0);
             Iterator<E> it = mkaVar.a.iterator();
             while (it.hasNext()) {
                 if (((lka) it.next()).a == i) {
@@ -1130,7 +1130,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         if (str != null) {
             this.b = str;
         } else {
-            hed.f("Null backendName");
+            hed.e("Null backendName");
         }
     }
 
@@ -1203,7 +1203,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         uj2 uj2Var2 = (uj2) this.d;
         if (uj2Var2 != null) {
             sk9 sk9Var = uj2Var2.a;
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             sk9Var.i.remove(uj2Var2);
         }
         if (uj2Var != null) {
@@ -1525,7 +1525,7 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
         myLooper.getClass();
         this.d = null;
         uh6 uh6Var = new uh6(this, myLooper, vh6Var, sh6Var, i, SystemClock.elapsedRealtime());
-        uaf.p(((uh6) this.c) == null);
+        vaf.p(((uh6) this.c) == null);
         this.c = uh6Var;
         uh6Var.b();
     }
@@ -1638,17 +1638,17 @@ public class b57 implements yh6, o22, rjb, gf9, pj8 {
 
     public b57(CastDevice castDevice, w0g w0gVar) {
         this.a = (byte) 15;
-        raf.i(castDevice, "CastDevice parameter cannot be null");
+        saf.i(castDevice, "CastDevice parameter cannot be null");
         this.b = castDevice;
         this.c = w0gVar;
     }
 
-    public b57(gic gicVar) {
+    public b57(xhc xhcVar) {
         this.a = (byte) 9;
         cl0 cl0Var = new cl0();
         cl0Var.c = true;
         this.b = cl0Var;
-        this.c = gicVar;
+        this.c = xhcVar;
     }
 
     public b57(ExecutorService executorService, ExecutorService executorService2) {

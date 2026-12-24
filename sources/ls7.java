@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class ls7 extends ry0 {
     public final ks1 h1;
@@ -33,7 +33,7 @@ public final class ls7 extends ry0 {
         this.h1 = ks1Var;
         int i = this.s0;
         ks1Var.setPadding(i, 0, i, bm.n);
-        js7Var.addView(ks1Var, n6f.e(-1, -1, xw7.D1));
+        js7Var.addView(ks1Var, o6f.e(-1, -1, xw7.D1));
     }
 
     @Override // ry0
@@ -55,11 +55,11 @@ public final class ls7 extends ry0 {
             this.k1 = frameLayout2;
             frameLayout2.setClipChildren(false);
             this.k1.setClipToPadding(false);
-            this.b.addView(this.k1, n6f.e(-1, -2, 80));
+            this.b.addView(this.k1, o6f.e(-1, -2, 80));
         } else {
             frameLayout.removeAllViews();
         }
-        this.k1.addView(linearLayout, n6f.e(-1, -2, 80));
+        this.k1.addView(linearLayout, o6f.e(-1, -2, 80));
         ks1 ks1Var = this.h1;
         int i = this.s0;
         ks1Var.setPadding(i, 0, i, 0);

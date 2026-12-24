@@ -53,7 +53,7 @@ import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class s4d extends lmc implements tw7 {
     public static Typeface d1;
@@ -225,44 +225,44 @@ public final class s4d extends lmc implements tw7 {
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(1);
-        frameLayout.addView(linearLayout, n6f.c(-2.0f, -1));
-        linearLayout.addView(new y5d(xw7.p2, context, false), n6f.t(xw7.p2, xw7.p2, 1, 0, -12, 0, -8));
+        frameLayout.addView(linearLayout, o6f.c(-2.0f, -1));
+        linearLayout.addView(new y5d(xw7.p2, context, false), o6f.t(xw7.p2, xw7.p2, 1, 0, -12, 0, -8));
         TextView textView = new TextView(context);
         textView.setText(wi6.M0(2131742567, null));
         r1c.X(textView, p0c.d5, k0cVar);
         textView.setTextSize(1, 17.0f);
         textView.setTypeface(bm.r1("fonts/rmedium.ttf"));
         textView.setGravity(17);
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 1, 0, 0, 0, 6), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 1, 0, 0, 0, 6), context);
         j.setText(wi6.M0(2131742566, null));
         int i2 = p0c.t6;
         r1c.X(j, i2, k0cVar);
         j.setTextSize(1, 14.0f);
         j.setGravity(17);
         j.setLineSpacing(bm.M(1.0f), 1.0f);
-        linearLayout.addView(j, n6f.t(-1, -2, 1, 0, 0, 0, 24));
+        linearLayout.addView(j, o6f.t(-1, -2, 1, 0, 0, 0, 24));
         l4d l4dVar = new l4d(context, k0cVar);
         l4dVar.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
         l4dVar.a(R.drawable.wallet_learn_instant, wi6.M0(2131742469, null), wi6.M0(2131742468, null));
-        linearLayout.addView(l4dVar, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(l4dVar, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         l4d l4dVar2 = new l4d(context, k0cVar);
         l4dVar2.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
         l4dVar2.a(R.drawable.wallet_learn_fees, wi6.M0(2131742538, null), wi6.M0(2131742537, null));
-        linearLayout.addView(l4dVar2, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(l4dVar2, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         l4d l4dVar3 = new l4d(context, k0cVar);
         l4dVar3.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
         l4dVar3.a(R.drawable.wallet_learn_verified, wi6.M0(2131742654, null), wi6.M0(2131742653, null));
-        linearLayout.addView(l4dVar3, n6f.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
+        linearLayout.addView(l4dVar3, o6f.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
         l61 i3 = m0c.i(24, k0cVar, context, true);
         i3.setText(wi6.M0(2131742571, null));
-        linearLayout.addView(i3, n6f.t(-1, 48, 1, 0, 0, 0, 0));
-        bdf.b(i3, 0.02f, 1.1f);
+        linearLayout.addView(i3, o6f.t(-1, 48, 1, 0, 0, 0, 0));
+        cdf.b(i3, 0.02f, 1.1f);
         ud6 ud6Var = new ud6(context, null);
         r1c.X(ud6Var, i2, k0cVar);
         ud6Var.setTextSize(1, 13.0f);
         ud6Var.setGravity(17);
         ud6Var.setText(Z0(wi6.M0(2131742394, null), p0c.Rc, k0cVar, new gh1(context, (byte) 26)));
-        linearLayout.addView(ud6Var, n6f.k(0.0f, 12.0f, 0.0f, 6.0f, -1, -2));
+        linearLayout.addView(ud6Var, o6f.k(0.0f, 12.0f, 0.0f, 6.0f, -1, -2));
         g.N = frameLayout;
         ry0[] ry0VarArr = {g};
         ry0VarArr[0].n0(true);
@@ -291,19 +291,19 @@ public final class s4d extends lmc implements tw7 {
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(1);
-        frameLayout.addView(linearLayout, n6f.f(-2.0f, -1, 55, bm.M(12.0f), bm.M(30.0f), bm.M(12.0f), bm.M(12.0f) + bm.n));
+        frameLayout.addView(linearLayout, o6f.f(-2.0f, -1, 55, bm.M(12.0f), bm.M(30.0f), bm.M(12.0f), bm.M(12.0f) + bm.n));
         q4d q4dVar = new q4d(context, str);
         if (!z) {
             q4dVar.b.setText(wi6.M0(2131746092, null));
         }
-        linearLayout.addView(q4dVar, n6f.r(xw7.K4, xw7.Y4, 1));
+        linearLayout.addView(q4dVar, o6f.r(xw7.K4, xw7.Y4, 1));
         TextView textView = new TextView(context);
         textView.setText(wi6.M0(2131742491, null));
         textView.setTextColor(-1);
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
         textView.setLineSpacing(bm.M(1.0f), 1.0f);
-        linearLayout.addView(textView, n6f.t(-1, -2, 1, 24, 0, 24, 20));
+        linearLayout.addView(textView, o6f.t(-1, -2, 1, 24, 0, 24, 20));
         final l61 l61Var = new l61(null, context, true);
         l61Var.setRoundRadius(24);
         l61Var.setColor(-1);
@@ -321,7 +321,7 @@ public final class s4d extends lmc implements tw7 {
             spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) wi6.M0(2131742467, null));
         }
         l61Var.setText(spannableStringBuilder);
-        linearLayout.addView(l61Var, n6f.t(-1, 48, 1, 0, 0, 0, 0));
+        linearLayout.addView(l61Var, o6f.t(-1, 48, 1, 0, 0, 0, 0));
         byte b = 8;
         if (!z) {
             textView.setVisibility(8);
@@ -330,8 +330,8 @@ public final class s4d extends lmc implements tw7 {
         View k = ho4.k(context, R.drawable.ic_close_white);
         k.setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(12.0f));
         k.setContentDescription(wi6.M0(2131751997, null));
-        bdf.a(k);
-        frameLayout.addView(k, n6f.d(48, 48.0f, 51, 4.0f, 2.0f, 0.0f, 0.0f));
+        cdf.a(k);
+        frameLayout.addView(k, o6f.d(48, 48.0f, 51, 4.0f, 2.0f, 0.0f, 0.0f));
         ry0Var.N = frameLayout;
         ry0Var.w = true;
         ry0Var.t0 = false;
@@ -442,7 +442,7 @@ public final class s4d extends lmc implements tw7 {
         boolean z2 = xpcVar != null;
         final ?? i4 = nu9.i(context, 1);
         FrameLayout frameLayout = new FrameLayout(context);
-        i4.addView(frameLayout, n6f.o(-1, 56));
+        i4.addView(frameLayout, o6f.o(-1, 56));
         int i5 = p0c.A6;
         p0c.u0(i5, k0cVar2);
         int i6 = p0c.c6;
@@ -458,7 +458,7 @@ public final class s4d extends lmc implements tw7 {
         imageView3.setBackground(d0);
         r1c.j(imageView3, d0, null, M, k0cVar2);
         imageView3.setContentDescription(wi6.M0(2131751997, null));
-        frameLayout.addView(imageView3, n6f.d(48, 48.0f, 19, 4.0f, -2.0f, 0.0f, 0.0f));
+        frameLayout.addView(imageView3, o6f.d(48, 48.0f, 19, 4.0f, -2.0f, 0.0f, 0.0f));
         ImageView imageView4 = new ImageView(context);
         imageView4.setScaleType(scaleType);
         imageView4.setImageResource(R.drawable.ic_ab_other);
@@ -469,28 +469,28 @@ public final class s4d extends lmc implements tw7 {
         r1c.j(imageView4, d02, null, M2, k0cVar2);
         imageView4.setContentDescription(wi6.M0(2131754834, null));
         imageView4.setVisibility(xpcVar != null ? 8 : 0);
-        frameLayout.addView(imageView4, n6f.d(44, 48.0f, 21, 0.0f, 2.0f, 4.0f, 0.0f));
+        frameLayout.addView(imageView4, o6f.d(44, 48.0f, 21, 0.0f, 2.0f, 4.0f, 0.0f));
         ?? linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
         linearLayout2.setGravity(1);
-        i4.addView(linearLayout2, n6f.k(14.0f, wallettransaction.key_change ? -20.0f : -40.0f, 14.0f, 24.0f, -1, -2));
+        i4.addView(linearLayout2, o6f.k(14.0f, wallettransaction.key_change ? -20.0f : -40.0f, 14.0f, 24.0f, -1, -2));
         y5d y5dVar = new y5d(xw7.E1, context, z);
         y5dVar.setTag(y5d.class);
-        linearLayout2.addView(y5dVar, n6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, -8));
+        linearLayout2.addView(y5dVar, o6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, -8));
         v3d v3dVar2 = new v3d(context);
         v3dVar2.setSingleLine(true);
         v3dVar2.setGravity(17);
         v3dVar2.setIncludeFontPadding(false);
         v3dVar2.setTextSize(1, 40.0f);
         v3dVar2.setTypeface(bm.o());
-        linearLayout2.addView(v3dVar2, n6f.r(-1, 50, 1));
+        linearLayout2.addView(v3dVar2, o6f.r(-1, 50, 1));
         TextView textView2 = new TextView(context);
         textView2.setGravity(17);
         textView2.setIncludeFontPadding(false);
         textView2.setTextSize(1, 14.0f);
         int i7 = p0c.t6;
         r1c.X(textView2, i7, k0cVar2);
-        linearLayout2.addView(textView2, n6f.t(-1, 20, 1, 0, 3, 0, 0));
+        linearLayout2.addView(textView2, o6f.t(-1, 20, 1, 0, 3, 0, 0));
         if (wallettransaction.key_change) {
             linearLayout2.removeAllViews();
             FrameLayout frameLayout2 = new FrameLayout(context);
@@ -498,14 +498,14 @@ public final class s4d extends lmc implements tw7 {
             ImageView imageView5 = new ImageView(context);
             imageView5.setImageResource(R.drawable.wallet_transaction_key);
             imageView5.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            frameLayout2.addView(imageView5, n6f.e(44, 44, 17));
-            linearLayout2.addView(frameLayout2, n6f.r(76, 76, 1));
+            frameLayout2.addView(imageView5, o6f.e(44, 44, 17));
+            linearLayout2.addView(frameLayout2, o6f.r(76, 76, 1));
             TextView textView3 = new TextView(context);
             textView3.setText(wi6.M0(2131742551, null));
             xu2.s(textView3, i5, k0cVar2, 1, 18.0f);
             textView3.setGravity(17);
             textView3.setIncludeFontPadding(false);
-            linearLayout2.addView(textView3, n6f.t(-1, 24, 1, 12, 12, 12, 0));
+            linearLayout2.addView(textView3, o6f.t(-1, 24, 1, 12, 12, 12, 0));
         } else if (wallettransaction.nft != null) {
             linearLayout2.removeAllViews();
             TL_wallet.nftItem nftitem = wallettransaction.nft;
@@ -520,12 +520,12 @@ public final class s4d extends lmc implements tw7 {
             } else {
                 mf0Var.setImageDrawable(mutate);
             }
-            linearLayout2.addView(mf0Var, n6f.r(xw7.E1, xw7.E1, 1));
+            linearLayout2.addView(mf0Var, o6f.r(xw7.E1, xw7.E1, 1));
             TextView textView4 = new TextView(context);
             textView4.setText(TextUtils.isEmpty(nftitem.name) ? wi6.M0(2131742647, null) : nftitem.name);
             xu2.s(textView4, i5, k0cVar2, 1, 17.0f);
             textView4.setGravity(17);
-            linearLayout2.addView(textView4, n6f.k(12.0f, 16.0f, 12.0f, 0.0f, -1, -2));
+            linearLayout2.addView(textView4, o6f.k(12.0f, 16.0f, 12.0f, 0.0f, -1, -2));
         }
         if (wallettransaction.incoming) {
             TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
@@ -555,8 +555,8 @@ public final class s4d extends lmc implements tw7 {
                             eb7Var.w = Integer.valueOf(p0c.u0(p0c.Sl, k0cVar2));
                             j1bVar.setBackground(eb7Var);
                             j1bVar.setPadding(bm.M(19.0f), bm.M(6.0f), bm.M(15.0f), bm.M(11.0f));
-                            linearLayout2.addView(j1bVar, n6f.t(-2, -2, 1, 32, 15, 32, 0));
-                            bdf.a(j1bVar);
+                            linearLayout2.addView(j1bVar, o6f.t(-2, -2, 1, 32, 15, 32, 0));
+                            cdf.a(j1bVar);
                             i2 = 1;
                             v3dVar = v3dVar2;
                             textView = textView2;
@@ -566,7 +566,7 @@ public final class s4d extends lmc implements tw7 {
                             SpannableString[] spannableStringArr2 = new SpannableString[i2];
                             TextView[] textViewArr2 = new TextView[i2];
                             vvb vvbVar2 = new vvb(context, k0cVar2);
-                            i4.addView(vvbVar2, n6f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, -2));
+                            i4.addView(vvbVar2, o6f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, -2));
                             String[] strArr2 = {wallettransaction.comment};
                             final boolean[] zArr2 = {(wallettransaction.comment_encrypted || (z2 && bArr == null)) ? false : true};
                             if (xpcVar != null) {
@@ -596,7 +596,7 @@ public final class s4d extends lmc implements tw7 {
                                 r1c.n(w3dVar2, 1, K.a, -1, 2, K.d, k0cVar);
                                 k0cVar2 = k0cVar;
                                 w3dVar2.setMaxLines(4);
-                                frameLayout3.addView(w3dVar2, n6f.d(-1, -2.0f, xw7.D1, 0.0f, 0.0f, (wallettransaction2.nft != null || bArr == null) ? 0.0f : 44.0f, 0.0f));
+                                frameLayout3.addView(w3dVar2, o6f.d(-1, -2.0f, xw7.D1, 0.0f, 0.0f, (wallettransaction2.nft != null || bArr == null) ? 0.0f : 44.0f, 0.0f));
                                 w3dVar2.addTextChangedListener(new x3d(strArr2, dtcVar, runnableArr, jl0Var));
                                 if (wallettransaction2.nft != null || bArr == null) {
                                     zArr = zArr2;
@@ -607,9 +607,9 @@ public final class s4d extends lmc implements tw7 {
                                     imageView2 = imageView3;
                                 } else {
                                     FrameLayout frameLayout4 = new FrameLayout(context);
-                                    bdf.a(frameLayout4);
+                                    cdf.a(frameLayout4);
                                     final ImageView imageView6 = new ImageView(context);
-                                    frameLayout4.addView(imageView6, n6f.c(-1.0f, -1));
+                                    frameLayout4.addView(imageView6, o6f.c(-1.0f, -1));
                                     imageView6.setScaleType(ImageView.ScaleType.CENTER);
                                     r1c.s(imageView6, zArr2[0] ? p0c.xi : p0c.t6, k0cVar2, PorterDuff.Mode.SRC_IN);
                                     imageView6.setImageResource(zArr2[0] ? R.drawable.wallet_comment_locked : R.drawable.wallet_comment_unlocked);
@@ -650,7 +650,7 @@ public final class s4d extends lmc implements tw7 {
                                                 in5Var2.p(1.0f, -bm.M(26.0f));
                                                 in5Var2.r(20.0f);
                                                 in5Var2.t(bm.M(12.0f), bm.M(4.0f), p0c.p1(0.25f, -16777216));
-                                                frameLayout5.addView(in5Var2, n6f.e(-1, xw7.d3, 87));
+                                                frameLayout5.addView(in5Var2, o6f.e(-1, xw7.d3, 87));
                                                 in5Var2.x();
                                                 in5Var2.r0 = new oh(in5Var2, (byte) 10);
                                             }
@@ -674,9 +674,9 @@ public final class s4d extends lmc implements tw7 {
                                     viewGroup = frameLayout3;
                                     k0cVar2 = k0cVar2;
                                     frameLayout4.setOnClickListener(onClickListener);
-                                    viewGroup.addView(frameLayout4, n6f.e(44, 44, 85));
+                                    viewGroup.addView(frameLayout4, o6f.e(44, 44, 85));
                                 }
-                                r1.addView(viewGroup, n6f.k(14.0f, 12.0f, 14.0f, 8.0f, -1, -2));
+                                r1.addView(viewGroup, o6f.k(14.0f, 12.0f, 14.0f, 8.0f, -1, -2));
                                 linearLayout = r1;
                             } else {
                                 spannableStringArr = spannableStringArr2;
@@ -691,7 +691,7 @@ public final class s4d extends lmc implements tw7 {
                             }
                             l61 i13 = m0c.i(24, k0cVar2, context, true);
                             i13.setText(wi6.M0(2131747424, null));
-                            linearLayout.addView(i13, n6f.k(14.0f, 14.0f, 14.0f, 14.0f, -1, 48));
+                            linearLayout.addView(i13, o6f.k(14.0f, 14.0f, 14.0f, 14.0f, -1, 48));
                             final byte b = 0;
                             TL_wallet.walletTransaction[] wallettransactionArr = {wallettransaction2};
                             zm5 zm5Var = new zm5(linearLayout, v3dVar, textView, ct7VarArr, k0cVar2, i, vvbVar, xpcVar, context, textViewArr, spannableStringArr, (byte) 1);
@@ -796,7 +796,7 @@ public final class s4d extends lmc implements tw7 {
                         eb7Var2.w = Integer.valueOf(p0c.u0(p0c.Sl, k0cVar2));
                         j1bVar2.setBackground(eb7Var2);
                         j1bVar2.setPadding(bm.M(19.0f), bm.M(9.0f), bm.M(15.0f), bm.M(8.0f));
-                        linearLayout2.addView(j1bVar2, n6f.t(-2, -2, 1, 32, 16, 32, 0));
+                        linearLayout2.addView(j1bVar2, o6f.t(-2, -2, 1, 32, 16, 32, 0));
                     }
                     v3dVar = v3dVar2;
                     textView = textView2;
@@ -811,14 +811,14 @@ public final class s4d extends lmc implements tw7 {
                 SpannableString[] spannableStringArr22 = new SpannableString[i2];
                 TextView[] textViewArr22 = new TextView[i2];
                 vvb vvbVar22 = new vvb(context, k0cVar2);
-                i4.addView(vvbVar22, n6f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, -2));
+                i4.addView(vvbVar22, o6f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, -2));
                 String[] strArr22 = {wallettransaction.comment};
                 final boolean[] zArr22 = {(wallettransaction.comment_encrypted || (z2 && bArr == null)) ? false : true};
                 if (xpcVar != null) {
                 }
                 l61 i132 = m0c.i(24, k0cVar2, context, true);
                 i132.setText(wi6.M0(2131747424, null));
-                linearLayout.addView(i132, n6f.k(14.0f, 14.0f, 14.0f, 14.0f, -1, 48));
+                linearLayout.addView(i132, o6f.k(14.0f, 14.0f, 14.0f, 14.0f, -1, 48));
                 final byte b3 = 0;
                 TL_wallet.walletTransaction[] wallettransactionArr2 = {wallettransaction2};
                 zm5 zm5Var2 = new zm5(linearLayout, v3dVar, textView, ct7VarArr, k0cVar2, i, vvbVar, xpcVar, context, textViewArr, spannableStringArr, (byte) 1);
@@ -863,14 +863,14 @@ public final class s4d extends lmc implements tw7 {
         SpannableString[] spannableStringArr222 = new SpannableString[i2];
         TextView[] textViewArr222 = new TextView[i2];
         vvb vvbVar222 = new vvb(context, k0cVar2);
-        i4.addView(vvbVar222, n6f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, -2));
+        i4.addView(vvbVar222, o6f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, -2));
         String[] strArr222 = {wallettransaction.comment};
         final boolean[] zArr222 = {(wallettransaction.comment_encrypted || (z2 && bArr == null)) ? false : true};
         if (xpcVar != null) {
         }
         l61 i1322 = m0c.i(24, k0cVar2, context, true);
         i1322.setText(wi6.M0(2131747424, null));
-        linearLayout.addView(i1322, n6f.k(14.0f, 14.0f, 14.0f, 14.0f, -1, 48));
+        linearLayout.addView(i1322, o6f.k(14.0f, 14.0f, 14.0f, 14.0f, -1, 48));
         final byte b32 = 0;
         TL_wallet.walletTransaction[] wallettransactionArr22 = {wallettransaction2};
         zm5 zm5Var22 = new zm5(linearLayout, v3dVar, textView, ct7VarArr, k0cVar2, i, vvbVar, xpcVar, context, textViewArr, spannableStringArr, (byte) 1);
@@ -1068,7 +1068,7 @@ public final class s4d extends lmc implements tw7 {
         ry0 j = vu8.j(parentActivity, false, 1, resourceProvider);
         FrameLayout frameLayout = new FrameLayout(parentActivity);
         LinearLayout h = x8d.h(2131742397, resourceProvider, parentActivity);
-        frameLayout.addView(h, n6f.c(-2.0f, -1));
+        frameLayout.addView(h, o6f.c(-2.0f, -1));
         vvb vvbVar = new vvb(parentActivity, resourceProvider);
         vvbVar.g(wi6.M0(2131742414, null), x8d.j(i2, x8d.f(x8d.d(d2.staked), false), d2.staked, false, resourceProvider), null, null);
         if (d2.hasEarnedTotal()) {
@@ -1089,7 +1089,7 @@ public final class s4d extends lmc implements tw7 {
             long j3 = d2.monthly_profit;
             vvbVar.g(M02, x8d.j(i2, x8d.f(x8d.e(j3, false), false), j3, true, resourceProvider), null, null);
         }
-        h.addView(vvbVar, n6f.k(8.0f, 0.0f, 8.0f, 0.0f, -1, -2));
+        h.addView(vvbVar, o6f.k(8.0f, 0.0f, 8.0f, 0.0f, -1, -2));
         if (d2.halted) {
             i = 2131742433;
         } else {
@@ -1101,11 +1101,11 @@ public final class s4d extends lmc implements tw7 {
                     textView.setGravity(17);
                     r1c.X(textView, p0c.t6, resourceProvider);
                     textView.setText(str);
-                    h.addView(textView, n6f.k(16.0f, 14.0f, 16.0f, 0.0f, -1, -2));
+                    h.addView(textView, o6f.k(16.0f, 14.0f, 16.0f, 0.0f, -1, -2));
                 }
                 if (d2.halted) {
                     LinearLayout k = xu2.k(parentActivity, 0);
-                    h.addView(k, n6f.k(8.0f, 24.0f, 8.0f, 12.0f, -1, 48));
+                    h.addView(k, o6f.k(8.0f, 24.0f, 8.0f, 12.0f, -1, 48));
                     l61 l61Var = new l61(resourceProvider, parentActivity, true);
                     byte b = 24;
                     l61Var.setRoundRadius(24);
@@ -1113,13 +1113,13 @@ public final class s4d extends lmc implements tw7 {
                     l61Var.setColor(p0c.u0(i3, resourceProvider));
                     l61Var.i(x8d.k(p0c.u0(i3, resourceProvider), wi6.M0(2131742402, null), false), false, true);
                     l61Var.setOnClickListener(new sub(j, a3dVar, (byte) 23));
-                    k.addView(l61Var, n6f.m(1.0f, 0, 48, 0, d2.deposits_closed ? 0 : 5, 0));
+                    k.addView(l61Var, o6f.m(1.0f, 0, 48, 0, d2.deposits_closed ? 0 : 5, 0));
                     if (!d2.deposits_closed) {
                         l61 l61Var2 = new l61(resourceProvider, parentActivity, true);
                         l61Var2.setRoundRadius(24);
                         l61Var2.i(x8d.k(p0c.u0(p0c.xi, resourceProvider), wi6.M0(2131742409, null), true), false, true);
                         l61Var2.setOnClickListener(new sub(j, a3dVar2, b));
-                        k.addView(l61Var2, n6f.m(1.0f, 0, 48, 5, 0, 0));
+                        k.addView(l61Var2, o6f.m(1.0f, 0, 48, 5, 0, 0));
                     }
                 } else {
                     h.setPadding(h.getPaddingLeft(), h.getPaddingTop(), h.getPaddingRight(), bm.M(16.0f));
@@ -1135,7 +1135,7 @@ public final class s4d extends lmc implements tw7 {
                 r1c.j(imageView, d0, null, M, resourceProvider);
                 imageView.setContentDescription(wi6.M0(2131751997, null));
                 imageView.setOnClickListener(new lh(j, (byte) 9));
-                frameLayout.addView(imageView, n6f.d(40, 40.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout.addView(imageView, o6f.d(40, 40.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
                 j.N = frameLayout;
                 j.show();
             }
@@ -1157,7 +1157,7 @@ public final class s4d extends lmc implements tw7 {
         r1c.j(imageView2, d02, null, M2, resourceProvider);
         imageView2.setContentDescription(wi6.M0(2131751997, null));
         imageView2.setOnClickListener(new lh(j, (byte) 9));
-        frameLayout.addView(imageView2, n6f.d(40, 40.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(imageView2, o6f.d(40, 40.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
         j.N = frameLayout;
         j.show();
     }
@@ -1193,7 +1193,7 @@ public final class s4d extends lmc implements tw7 {
         c8Var.b.setPadding(0, 0, bm.M(equals ? 42.0f : 0.0f), 0);
         c8Var.setChecked(equals);
         c8Var.setOnClickListener(new p25(cVar, currencyrate, g16Var, (byte) 27));
-        linearLayout.addView(c8Var, n6f.o(xw7.d3, -2));
+        linearLayout.addView(c8Var, o6f.o(xw7.d3, -2));
     }
 
     public final void H0(LinearLayout linearLayout, c cVar, g16 g16Var) {
@@ -1210,7 +1210,7 @@ public final class s4d extends lmc implements tw7 {
                 po4 po4Var = new po4(getParentActivity(), getResourceProvider());
                 po4Var.setIsSingleCell(true);
                 po4Var.setViewType(31);
-                linearLayout2.addView(po4Var, n6f.o(xw7.d3, -2));
+                linearLayout2.addView(po4Var, o6f.o(xw7.d3, -2));
             }
             return;
         }
@@ -1301,7 +1301,7 @@ public final class s4d extends lmc implements tw7 {
             s4dVar = this;
         } else {
             s4dVar = this;
-            linearLayout2.addView(new l8(getParentActivity(), s4dVar.resourceProvider), n6f.o(-1, 8));
+            linearLayout2.addView(new l8(getParentActivity(), s4dVar.resourceProvider), o6f.o(-1, 8));
         }
         int i5 = 0;
         while (i5 < f.rates.size()) {
@@ -1424,23 +1424,23 @@ public final class s4d extends lmc implements tw7 {
             } else {
                 mf0Var.setImageDrawable(mutate);
             }
-            linearLayout.addView(mf0Var, n6f.r(xw7.E1, xw7.E1, 1));
+            linearLayout.addView(mf0Var, o6f.r(xw7.E1, xw7.E1, 1));
             TextView textView = new TextView(parentActivity);
             textView.setText(TextUtils.isEmpty(nftitem.name) ? wi6.M0(2131742647, null) : nftitem.name);
             xu2.s(textView, i3, resourceProvider, 1, 17.0f);
             int i5 = 17;
             textView.setGravity(17);
-            linearLayout.addView(textView, n6f.k(12.0f, 16.0f, 12.0f, 0.0f, -1, -2));
+            linearLayout.addView(textView, o6f.k(12.0f, 16.0f, 12.0f, 0.0f, -1, -2));
             TextView textView2 = new TextView(parentActivity);
             textView2.setText(nftitem.description);
             r1c.X(textView2, i4, resourceProvider);
             textView2.setTextSize(1, 14.0f);
             textView2.setGravity(17);
             textView2.setVisibility(TextUtils.isEmpty(nftitem.description) ? 8 : 0);
-            linearLayout.addView(textView2, n6f.k(12.0f, 4.0f, 12.0f, 0.0f, -1, -2));
+            linearLayout.addView(textView2, o6f.k(12.0f, 4.0f, 12.0f, 0.0f, -1, -2));
             LinearLayout linearLayout2 = new LinearLayout(parentActivity);
             linearLayout2.setOrientation(0);
-            linearLayout.addView(linearLayout2, n6f.k(0.0f, 20.0f, 0.0f, 16.0f, -1, 54));
+            linearLayout.addView(linearLayout2, o6f.k(0.0f, 20.0f, 0.0f, 16.0f, -1, 54));
             int i6 = 0;
             while (i6 < 2) {
                 LinearLayout linearLayout3 = new LinearLayout(parentActivity);
@@ -1465,13 +1465,13 @@ public final class s4d extends lmc implements tw7 {
                 imageView.setImportantForAccessibility(2);
                 int i9 = p0c.A6;
                 r1c.s(imageView, i9, resourceProvider, PorterDuff.Mode.SRC_IN);
-                linearLayout3.addView(imageView, n6f.o(24, 24));
+                linearLayout3.addView(imageView, o6f.o(24, 24));
                 TextView textView3 = new TextView(parentActivity);
                 textView3.setText(M0);
                 xu2.s(textView3, i9, resourceProvider, 1, 12.0f);
                 textView3.setGravity(17);
-                linearLayout3.addView(textView3, n6f.k(0.0f, 2.0f, 0.0f, 0.0f, -2, -2));
-                linearLayout2.addView(linearLayout3, n6f.m(1.0f, 0, -1, i6 == 0 ? 0 : 4, i6 == 0 ? 4 : 0, 0));
+                linearLayout3.addView(textView3, o6f.k(0.0f, 2.0f, 0.0f, 0.0f, -2, -2));
+                linearLayout2.addView(linearLayout3, o6f.m(1.0f, 0, -1, i6 == 0 ? 0 : 4, i6 == 0 ? 4 : 0, 0));
                 i6++;
                 i5 = 17;
             }
@@ -1493,12 +1493,12 @@ public final class s4d extends lmc implements tw7 {
                     TL_wallet.nftAttribute nftattribute2 = nftattribute;
                     vvbVar.g(nftattribute2.trait_type, nftattribute2.value, null, null);
                 }
-                linearLayout.addView(vvbVar, n6f.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
+                linearLayout.addView(vvbVar, o6f.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
             }
             l61 l61Var = new l61(resourceProvider, parentActivity, true);
             l61Var.setRoundRadius(24);
             l61Var.setText(wi6.M0(2131742533, null));
-            linearLayout.addView(l61Var, n6f.o(-1, 48));
+            linearLayout.addView(l61Var, o6f.o(-1, 48));
             q3dVar.N = scrollView;
             q3dVar.R0 = false;
             linearLayout2.getChildAt(0).setOnClickListener(new sub(q3dVar, nftitem, (byte) 19));
@@ -2031,7 +2031,7 @@ public final class s4d extends lmc implements tw7 {
         this.p0 = null;
         View createView = super.createView(context);
         ak6 ak6Var = new ak6(this, context);
-        ak6Var.addView(createView, n6f.c(-1.0f, -1));
+        ak6Var.addView(createView, o6f.c(-1.0f, -1));
         this.fragmentView = ak6Var;
         r1c.h(p0c.U6, getResourceProvider(), ak6Var);
         this.simpleActionBar.setClipChildren(false);
@@ -2096,7 +2096,7 @@ public final class s4d extends lmc implements tw7 {
         this.a0 = l0(textView4, new a3d(this, b3));
         final byte b4 = 3;
         this.c0 = new v8d(context, getResourceProvider(), new a3d(this, b4), new a3d(this, (byte) 4));
-        this.S.addView(this.T, n6f.c(-2.0f, -1));
+        this.S.addView(this.T, o6f.c(-2.0f, -1));
         ud6 ud6Var = new ud6(context, null);
         this.f0 = ud6Var;
         this.h0 = false;
@@ -2109,7 +2109,7 @@ public final class s4d extends lmc implements tw7 {
         this.f0.setText(Z0(wi6.M0(2131742394, null), p0c.Rc, this.resourceProvider, new gh1(context, (byte) 25)));
         this.f0.setVisibility(4);
         if (((FrameLayout) createView) != null) {
-            ((FrameLayout) createView).addView(this.f0, n6f.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 24.0f));
+            ((FrameLayout) createView).addView(this.f0, o6f.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 24.0f));
         }
         e4d e4dVar = new e4d(this, context, b);
         this.g0 = e4dVar;
@@ -2127,7 +2127,7 @@ public final class s4d extends lmc implements tw7 {
         k0c resourceProvider = getResourceProvider();
         frameLayout.setBackground(X);
         r1c.j(frameLayout, X, M, p, resourceProvider);
-        this.i0.addView(this.j0, n6f.d(-1, -2.0f, 55, 12.0f, 0.0f, 12.0f, 12.0f));
+        this.i0.addView(this.j0, o6f.d(-1, -2.0f, 55, 12.0f, 0.0f, 12.0f, 12.0f));
         ImageView imageView = new ImageView(context);
         float O = bm.O(10.0f);
         ShapeDrawable shapeDrawable = new ShapeDrawable(new RoundRectShape(new float[]{O, O, O, O, O, O, O, O}, null, null));
@@ -2135,11 +2135,11 @@ public final class s4d extends lmc implements tw7 {
         imageView.setBackground(shapeDrawable);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.wallet_protect);
-        this.j0.addView(imageView, n6f.d(28, 28.0f, 19, 14.0f, 11.0f, 16.0f, 11.0f));
+        this.j0.addView(imageView, o6f.d(28, 28.0f, 19, 14.0f, 11.0f, 16.0f, 11.0f));
         TextView textView5 = new TextView(context);
         r1c.X(textView5, p0c.k7, this.resourceProvider);
         xu2.p(16.0f, 1, 2131742494, textView5, null);
-        this.j0.addView(textView5, n6f.d(-1, -2.0f, 19, 58.0f, 0.0f, 32.0f, 0.0f));
+        this.j0.addView(textView5, o6f.d(-1, -2.0f, 19, 58.0f, 0.0f, 32.0f, 0.0f));
         final byte b5 = 1;
         this.j0.setOnClickListener(new View.OnClickListener(this) { // from class: y2d
             public final /* synthetic */ s4d b;
@@ -2171,15 +2171,15 @@ public final class s4d extends lmc implements tw7 {
                 }
             }
         });
-        bdf.b(this.j0, 0.02f, 1.2f);
+        cdf.b(this.j0, 0.02f, 1.2f);
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.y = frameLayout2;
         frameLayout2.setClipChildren(false);
         this.y.setClipToPadding(false);
-        this.simpleActionBar.addView(this.y, n6f.d(-1, 56.0f, 3, 64.0f, 0.0f, 96.0f, 0.0f));
+        this.simpleActionBar.addView(this.y, o6f.d(-1, 56.0f, 3, 64.0f, 0.0f, 96.0f, 0.0f));
         View view = new View(context);
         this.E = view;
-        this.y.addView(view, n6f.e(1, 1, 19));
+        this.y.addView(view, o6f.e(1, 1, 19));
         this.G = false;
         this.H.setEmpty();
         this.J.reset();
@@ -2228,8 +2228,8 @@ public final class s4d extends lmc implements tw7 {
         this.n = h4dVar;
         h4dVar.setClipChildren(false);
         this.n.setClipToPadding(false);
-        this.n.addView(this.e, n6f.c(-2.0f, -1));
-        ak6Var.addView(this.n, n6f.c(-1.0f, -1));
+        this.n.addView(this.e, o6f.c(-2.0f, -1));
+        ak6Var.addView(this.n, o6f.c(-1.0f, -1));
         this.a.setClipChildren(false);
         this.a.setClipToPadding(false);
         this.A0 = this.e.getBalanceLayout();
@@ -2245,7 +2245,7 @@ public final class s4d extends lmc implements tw7 {
         l61Var.setRoundRadius(24);
         this.J0 = l61Var;
         l61Var.setText(wi6.M0(2131742676, null));
-        this.H0.addView(this.J0, n6f.m(1.0f, 0, 48, 0, 4, 0));
+        this.H0.addView(this.J0, o6f.m(1.0f, 0, 48, 0, 4, 0));
         this.J0.setOnClickListener(new View.OnClickListener(this) { // from class: y2d
             public final /* synthetic */ s4d b;
 
@@ -2312,13 +2312,13 @@ public final class s4d extends lmc implements tw7 {
                 }
             }
         });
-        this.H0.addView(this.K0, n6f.m(1.0f, 0, 48, 4, 0, 0));
+        this.H0.addView(this.K0, o6f.m(1.0f, 0, 48, 4, 0, 0));
         e1(this.e.getStickerStyle());
         this.L0 = c.F(this.currentAccount).J();
         this.a.setDescendantFocusability(131072);
         x6d x6dVar2 = new x6d(this, this.e, new zob(this, ak6Var, (byte) 6), null);
         this.p0 = x6dVar2;
-        ak6Var.addView(x6dVar2, n6f.c(-1.0f, -1));
+        ak6Var.addView(x6dVar2, o6f.c(-1.0f, -1));
         this.q0 = "";
         this.t0 = new p3d(this, context, b);
         ks1 ks1Var = new ks1(this, context, this.resourceProvider, (byte) 10);
@@ -2350,14 +2350,14 @@ public final class s4d extends lmc implements tw7 {
         c2.s(bm.M(20.0f));
         m7dVar2.y = c2;
         m7dVar2.invalidate();
-        this.n0.addView(this.o0, n6f.d(-1, 40.0f, 48, 16.0f, 0.0f, 16.0f, 0.0f));
+        this.n0.addView(this.o0, o6f.d(-1, 40.0f, 48, 16.0f, 0.0f, 16.0f, 0.0f));
         this.x0.setPosition(this.k0);
         k1();
         this.t0.addView(this.x0);
         ViewGroup viewGroup = (ViewGroup) this.fragmentView;
         FrameLayout frameLayout4 = this.n0;
         x6d x6dVar3 = this.p0;
-        viewGroup.addView(frameLayout4, x6dVar3 != null ? viewGroup.indexOfChild(x6dVar3) : viewGroup.getChildCount(), n6f.e(-1, 40, 48));
+        viewGroup.addView(frameLayout4, x6dVar3 != null ? viewGroup.indexOfChild(x6dVar3) : viewGroup.getChildCount(), o6f.e(-1, 40, 48));
         S0(this.l0);
         e95 e95Var2 = this.M0;
         if (e95Var2 != null) {
@@ -2599,7 +2599,7 @@ public final class s4d extends lmc implements tw7 {
         viewGroup.setClipToPadding(false);
         if (this.F.getParent() != this.simpleActionBar) {
             bm.F2(this.F);
-            this.simpleActionBar.addView(this.F, n6f.c(56.0f, -1));
+            this.simpleActionBar.addView(this.F, o6f.c(56.0f, -1));
         }
         this.F.bringToFront();
         this.F.post(new a3d(this, (byte) 16));
@@ -2664,15 +2664,15 @@ public final class s4d extends lmc implements tw7 {
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(bm.o());
         textView.setGravity(19);
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 3, 0.0f, 0.0f, 42.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 3, 0.0f, 0.0f, 42.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         imageView.setImageResource(R.drawable.attach_arrow_right);
         r1c.s(imageView, p0c.t6, getResourceProvider(), PorterDuff.Mode.SRC_IN);
-        frameLayout.addView(imageView, n6f.e(-2, -2, 21));
+        frameLayout.addView(imageView, o6f.e(-2, -2, 21));
         frameLayout.setOnClickListener(new xn3(runnable, (byte) 13));
         textView.setDuplicateParentStateEnabled(true);
-        bdf.b(textView, 0.02f, 1.2f);
-        this.T.addView(frameLayout, n6f.o(-1, -2));
+        cdf.b(textView, 0.02f, 1.2f);
+        this.T.addView(frameLayout, o6f.o(-1, -2));
         return frameLayout;
     }
 
@@ -3071,7 +3071,7 @@ public final class s4d extends lmc implements tw7 {
             if (frameLayout2 != null && frameLayout2.getParent() == frameLayout) {
                 indexOfChild = Math.min(indexOfChild, frameLayout.indexOfChild(this.n0));
             }
-            frameLayout.addView(this.P0, indexOfChild, n6f.e(-1, 0, 48));
+            frameLayout.addView(this.P0, indexOfChild, o6f.e(-1, 0, 48));
             this.P0.setBackground(getBaseSimpleGlass().b(this.P0));
             this.simpleActionBar.setBackground(null);
         }
@@ -3156,7 +3156,7 @@ public final class s4d extends lmc implements tw7 {
         linearLayout.setOrientation(1);
         scrollView.addView(linearLayout);
         wzc wzcVar = new wzc(this, linearLayout, F, L, (byte) 1);
-        M.r(scrollView, n6f.o(-1, xw7.U5));
+        M.r(scrollView, o6f.o(-1, xw7.U5));
         L.b(R.drawable.wallet_globe, wi6.M0(2131742619, null), new ptc(wzcVar, L, M, (byte) 8), false);
         c8 B = L.B();
         i73 i73Var = F.h;

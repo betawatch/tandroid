@@ -1,41 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class def {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return "American Express".equalsIgnoreCase(str) ? "American Express" : "MasterCard".equalsIgnoreCase(str) ? "MasterCard" : "Diners Club".equalsIgnoreCase(str) ? "Diners Club" : "Discover".equalsIgnoreCase(str) ? "Discover" : "JCB".equalsIgnoreCase(str) ? "JCB" : "Visa".equalsIgnoreCase(str) ? "Visa" : "Unknown";
-    }
-
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return "credit".equalsIgnoreCase(str) ? "credit" : "debit".equalsIgnoreCase(str) ? "debit" : "prepaid".equalsIgnoreCase(str) ? "prepaid" : "unknown";
-    }
-
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
+    public static HashMap a(je1 je1Var) {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("number", eef.e((String) je1Var.a));
+        hashMap2.put("cvc", eef.e((String) je1Var.b));
+        hashMap2.put("exp_month", (Integer) je1Var.m);
+        hashMap2.put("exp_year", (Integer) je1Var.n);
+        hashMap2.put("name", eef.e((String) je1Var.c));
+        hashMap2.put("currency", eef.e((String) je1Var.l));
+        hashMap2.put("address_line1", eef.e((String) je1Var.d));
+        hashMap2.put("address_line2", eef.e((String) je1Var.e));
+        hashMap2.put("address_city", eef.e((String) je1Var.f));
+        hashMap2.put("address_zip", eef.e((String) je1Var.h));
+        hashMap2.put("address_state", eef.e((String) je1Var.g));
+        hashMap2.put("address_country", eef.e((String) je1Var.i));
+        Iterator it = new HashSet(hashMap2.keySet()).iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (hashMap2.get(str) == null) {
+                hashMap2.remove(str);
             }
         }
-        return false;
-    }
-
-    public static boolean d(String str) {
-        return str == null || str.trim().length() == 0;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return str;
+        hashMap.put("card", hashMap2);
+        return hashMap;
     }
 }

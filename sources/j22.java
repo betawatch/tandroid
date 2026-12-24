@@ -4,7 +4,7 @@ import android.content.Context;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class j22 extends l22 {
     public TLRPC.User b;
@@ -29,14 +29,14 @@ public final class j22 extends l22 {
         b65Var.b(false);
         mf0 mf0Var = new mf0(context);
         b65Var.c = mf0Var;
-        b65Var.addView(mf0Var, n6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        b65Var.addView(mf0Var, o6f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
         b65Var.x = p0c.u0(p0c.Ll, k0cVar);
         b65Var.s = p0c.u0(p0c.Jl, k0cVar);
         b65Var.w = p0c.u0(p0c.Kl, k0cVar);
         b65Var.a();
         this.a = b65Var;
         b65Var.getBackupImageView().a.h1 = new yn0((byte) 29);
-        addView(this.a, n6f.c(-1.0f, -1));
+        addView(this.a, o6f.c(-1.0f, -1));
     }
 
     public final void a(boolean z) {

@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class z24 implements Runnable {
     public final /* synthetic */ byte a;
@@ -278,7 +278,7 @@ public final /* synthetic */ class z24 implements Runnable {
                     }
                     if (!y4cVar.p()) {
                         List asList = Arrays.asList(((er8) y4cVar).k);
-                        uaf.p(asList.size() == r11.p.size());
+                        vaf.p(asList.size() == r11.p.size());
                         for (int i7 = 0; i7 < asList.size(); i7++) {
                             ((l94) r11.p.get(i7)).c = (y4c) asList.get(i7);
                         }

@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class yt9 extends sp9 implements h0c, pyb, cq9 {
     public static final /* synthetic */ int N = 0;
@@ -55,10 +55,10 @@ public final class yt9 extends sp9 implements h0c, pyb, cq9 {
         View view = new View(context);
         this.G = view;
         view.setOnClickListener(new aw8(this, (byte) 14));
-        addView(view, n6f.e(-1, -2, 51));
+        addView(view, o6f.e(-1, -2, 51));
         bq9 bq9Var = new bq9(context, k0cVar, new hm8(this, (byte) 11));
         this.M = bq9Var;
-        addView(bq9Var.a, n6f.e(-2, -2, 51));
+        addView(bq9Var.a, o6f.e(-2, -2, 51));
         updateColors();
     }
 

@@ -3,7 +3,7 @@
 import j$.util.Objects;
 import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hk9 extends lv5 {
     public final /* synthetic */ ik9 c;
@@ -15,7 +15,7 @@ public final class hk9 extends lv5 {
     @Override // java.util.List
     public final Object get(int i) {
         ik9 ik9Var = this.c;
-        uaf.j(i, ik9Var.h);
+        vaf.j(i, ik9Var.h);
         Object[] objArr = ik9Var.e;
         int i2 = i << 1;
         boolean z = ik9Var.f;

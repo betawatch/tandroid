@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class n4d extends FrameLayout implements h0c {
     public final k0c a;
@@ -41,12 +41,12 @@ public final class n4d extends FrameLayout implements h0c {
             textView.setTextSize(1, 14.0f);
             textView.setText(charSequenceArr[i]);
             textView.setOnClickListener(new ue((Object) this, (Object) wxcVar, i, (byte) 21));
-            bdf.a(textView);
-            this.b.addView(textView, n6f.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
+            cdf.a(textView);
+            this.b.addView(textView, o6f.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
             this.c[i] = textView;
             i++;
         }
-        addView(this.b, n6f.e(-2, -2, 17));
+        addView(this.b, o6f.e(-2, -2, 17));
         updateColors();
     }
 

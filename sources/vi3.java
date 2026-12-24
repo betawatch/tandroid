@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vi3 extends e {
     public static final si3 y = new si3((byte) 0);
@@ -81,7 +81,7 @@ public final class vi3 extends e {
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
         this.e = scrollSlidingTextTabStrip;
         scrollSlidingTextTabStrip.setUseSameWidth(true);
-        this.actionBar.addView(this.e, n6f.e(-1, 44, 83));
+        this.actionBar.addView(this.e, o6f.e(-1, 44, 83));
         this.e.setDelegate(new mnd((Object) this, (byte) 28));
         this.w = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
         ti3 ti3Var = new ti3(this, context);
@@ -93,7 +93,7 @@ public final class vi3 extends e {
         while (i < ui3VarArr.length) {
             ui3 ui3Var = new ui3(this, context);
             ui3VarArr[i] = ui3Var;
-            ti3Var.addView(ui3Var, n6f.c(-1.0f, -1));
+            ti3Var.addView(ui3Var, o6f.c(-1.0f, -1));
             if (i == 0) {
                 ui3 ui3Var2 = ui3VarArr[i];
                 ui3Var2.a = om3Var;
@@ -117,10 +117,10 @@ public final class vi3 extends e {
             ui3 ui3Var5 = ui3VarArr[i];
             ui3Var5.c = ui3Var5.a.getActionBar() != null ? ui3VarArr[i].a.getActionBar() : ui3VarArr[i].a.getSimpleActionBar();
             ui3 ui3Var6 = ui3VarArr[i];
-            ui3Var6.addView(ui3Var6.b, n6f.c(-1.0f, -1));
+            ui3Var6.addView(ui3Var6.b, o6f.c(-1.0f, -1));
             bm.F2(ui3VarArr[i].c);
             ui3 ui3Var7 = ui3VarArr[i];
-            ui3Var7.addView(ui3Var7.c, n6f.c(-2.0f, -1));
+            ui3Var7.addView(ui3Var7.c, o6f.c(-2.0f, -1));
             ui3VarArr[i].c.setVisibility(8);
             int i2 = 0;
             while (i2 < 2) {
@@ -135,7 +135,7 @@ public final class vi3 extends e {
             f2 = f;
         }
         float f3 = f2;
-        ti3Var.addView(this.actionBar, n6f.c(-2.0f, -1));
+        ti3Var.addView(this.actionBar, o6f.c(-2.0f, -1));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.e;
         if (scrollSlidingTextTabStrip2 != null) {
             scrollSlidingTextTabStrip2.a(0, wi6.M0(2131753676, null), null);

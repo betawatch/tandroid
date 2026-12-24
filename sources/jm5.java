@@ -14,7 +14,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class jm5 extends FrameLayout {
     public int a;
@@ -43,7 +43,7 @@ public class jm5 extends FrameLayout {
             joVar.setTag(Integer.valueOf(i));
             joVar.getDrawable().r(true, false);
             float f = i2;
-            addView(joVar, n6f.d(-1, this.h - i3, (wi6.a0 ? 5 : 3) | 48, f, i3, f, z ? 0.0f : i4));
+            addView(joVar, o6f.d(-1, this.h - i3, (wi6.a0 ? 5 : 3) | 48, f, i3, f, z ? 0.0f : i4));
         } else {
             TextView textView = new TextView(getContext());
             this.d = textView;
@@ -54,7 +54,7 @@ public class jm5 extends FrameLayout {
             r1c.X(textView, i, k0cVar);
             textView.setTag(Integer.valueOf(i));
             float f2 = i2;
-            addView(textView, n6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, f2, i3, f2, z ? 0.0f : i4));
+            addView(textView, o6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, f2, i3, f2, z ? 0.0f : i4));
         }
         if (z) {
             xxa xxaVar = new xxa(getContext());
@@ -62,7 +62,7 @@ public class jm5 extends FrameLayout {
             xxaVar.setTextSize(13);
             xxaVar.setGravity((wi6.a0 ? 3 : 5) | 48);
             float f3 = i2;
-            addView(xxaVar, n6f.d(-1, -1.0f, (wi6.a0 ? 3 : 5) | 48, f3, 21.0f, f3, i4));
+            addView(xxaVar, o6f.d(-1, -1.0f, (wi6.a0 ? 3 : 5) | 48, f3, 21.0f, f3, i4));
         }
         WeakHashMap weakHashMap = cvc.a;
         new quc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);

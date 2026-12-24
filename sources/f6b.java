@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class f6b extends FrameLayout {
     public final e3b a;
@@ -30,9 +30,9 @@ public final class f6b extends FrameLayout {
         this.c = e6bVar2;
         e6b e6bVar3 = new e6b(context, k0cVar);
         this.d = e6bVar3;
-        addView(e6bVar, n6f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(e6bVar2, n6f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(e6bVar3, n6f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(e6bVar, o6f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(e6bVar2, o6f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(e6bVar3, o6f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
     }
 
     public final void a(v5b v5bVar, float f, boolean z, v5b v5bVar2, float f2, boolean z2, v5b v5bVar3, float f3, boolean z3) {

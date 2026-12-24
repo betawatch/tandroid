@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l62 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -87,7 +87,7 @@ public final /* synthetic */ class l62 implements Runnable {
                 if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (G = uf4.G(obj)) != null)) {
                     fc7 fc7Var = obj instanceof fc7 ? (fc7) obj : null;
                     long j = G.a;
-                    if (ycf.d(j >= 0 ? 1 : bf2.V(pk7.u1(i).M0(Long.valueOf(-j))) ? 4 : 2, G, fc7Var, i)) {
+                    if (zcf.d(j >= 0 ? 1 : bf2.V(pk7.u1(i).M0(Long.valueOf(-j))) ? 4 : 2, G, fc7Var, i)) {
                         bm.e(file.toString());
                     }
                 }

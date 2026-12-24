@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class sx3 extends ai9 {
     public final Context c;
@@ -116,7 +116,7 @@ public final class sx3 extends ai9 {
                 ImageView k = ho4.k(context, R.drawable.list_reorder);
                 k.setScaleType(ImageView.ScaleType.CENTER);
                 xj5Var.setTag(R.id.object_tag, k);
-                xj5Var.addView(k, n6f.d(40, -1.0f, (wi6.a0 ? 3 : 5) | 16, 10.0f, 0.0f, 10.0f, 0.0f));
+                xj5Var.addView(k, o6f.d(40, -1.0f, (wi6.a0 ? 3 : 5) | 16, 10.0f, 0.0f, 10.0f, 0.0f));
                 k.setOnTouchListener(new h8(this, xj5Var, b));
                 r1c.s(k, p0c.V8, null, PorterDuff.Mode.MULTIPLY);
                 frameLayout = xj5Var;

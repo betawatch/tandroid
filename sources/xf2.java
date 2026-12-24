@@ -32,7 +32,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class xf2 extends e implements tw7 {
     public int A0;
@@ -617,7 +617,7 @@ public class xf2 extends e implements tw7 {
         qe3Var.n(350L);
         this.b.setItemAnimator(qe3Var);
         this.b.setVerticalScrollbarPosition(wi6.a0 ? 1 : 2);
-        j91Var.addView(this.b, n6f.c(-1.0f, -1));
+        j91Var.addView(this.b, o6f.c(-1.0f, -1));
         this.b.z1();
         this.b.setOnScrollListener(new y(this, (byte) 25));
         this.b.setSectionsDrawBackground(true);
@@ -962,7 +962,7 @@ public class xf2 extends e implements tw7 {
                     i10.addView(jm5Var);
                     LinearLayout linearLayout = new LinearLayout(context);
                     linearLayout.setOrientation(1);
-                    i10.addView(linearLayout, n6f.o(-1, -2));
+                    i10.addView(linearLayout, o6f.o(-1, -2));
                     int i11 = 5;
                     ly0[] ly0VarArr = new ly0[5];
                     int i12 = 0;
@@ -973,7 +973,7 @@ public class xf2 extends e implements tw7 {
                         ly0VarArr[i12].setTag(Integer.valueOf(i12));
                         ly0VarArr[i12].setBackgroundDrawable(p0c.L0(false));
                         ly0VarArr[i12].a(i12 != 0 ? i12 != 1 ? i12 != 2 ? i12 != i5 ? wi6.M0(2131743192, null) : wi6.G(1, "Months", new Object[0]) : wi6.G(1, "Weeks", new Object[0]) : wi6.G(1, "Days", new Object[0]) : wi6.M0(2131743161, null), 0, null, false);
-                        linearLayout.addView(ly0VarArr[i12], n6f.o(-1, -2));
+                        linearLayout.addView(ly0VarArr[i12], o6f.o(-1, -2));
                         ly0VarArr[i12].setOnClickListener(new cd1((Object) this, (Object) mndVar, (byte) 19));
                         i12++;
                         i11 = 5;
@@ -1461,10 +1461,10 @@ public class xf2 extends e implements tw7 {
             } else {
                 nu9.r("EditAdminTransferAlertText", null, 2131751257, new Object[]{moc.k(user, true)}, textView);
             }
-            linearLayout.addView(textView, n6f.o(-1, -2));
+            linearLayout.addView(textView, o6f.o(-1, -2));
             LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
             linearLayout2.setOrientation(0);
-            linearLayout.addView(linearLayout2, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(linearLayout2, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
             ImageView imageView = new ImageView(getParentActivity());
             imageView.setImageResource(R.drawable.list_circle);
             imageView.setPadding(wi6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), wi6.a0 ? 0 : bm.M(11.0f), 0);
@@ -1476,15 +1476,15 @@ public class xf2 extends e implements tw7 {
             textView2.setGravity((wi6.a0 ? 5 : 3) | 48);
             textView2.setText(bm.W2(wi6.M0(2131751256, null)));
             if (wi6.a0) {
-                linearLayout2.addView(textView2, n6f.o(-1, -2));
-                linearLayout2.addView(imageView, n6f.r(-2, -2, 5));
+                linearLayout2.addView(textView2, o6f.o(-1, -2));
+                linearLayout2.addView(imageView, o6f.r(-2, -2, 5));
             } else {
-                linearLayout2.addView(imageView, n6f.o(-2, -2));
-                linearLayout2.addView(textView2, n6f.o(-1, -2));
+                linearLayout2.addView(imageView, o6f.o(-2, -2));
+                linearLayout2.addView(textView2, o6f.o(-1, -2));
             }
             LinearLayout linearLayout3 = new LinearLayout(getParentActivity());
             linearLayout3.setOrientation(0);
-            linearLayout.addView(linearLayout3, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(linearLayout3, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
             ImageView imageView2 = new ImageView(getParentActivity());
             imageView2.setImageResource(R.drawable.list_circle);
             imageView2.setPadding(wi6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), wi6.a0 ? 0 : bm.M(11.0f), 0);
@@ -1495,13 +1495,13 @@ public class xf2 extends e implements tw7 {
             textView3.setGravity((wi6.a0 ? 5 : 3) | 48);
             textView3.setText(bm.W2(wi6.M0(2131751255, null)));
             if (wi6.a0) {
-                linearLayout3.addView(textView3, n6f.o(-1, -2));
+                linearLayout3.addView(textView3, o6f.o(-1, -2));
                 i = 5;
-                linearLayout3.addView(imageView2, n6f.r(-2, -2, 5));
+                linearLayout3.addView(imageView2, o6f.r(-2, -2, 5));
             } else {
                 i = 5;
-                linearLayout3.addView(imageView2, n6f.o(-2, -2));
-                linearLayout3.addView(textView3, n6f.o(-1, -2));
+                linearLayout3.addView(imageView2, o6f.o(-2, -2));
+                linearLayout3.addView(textView3, o6f.o(-1, -2));
             }
             if ("PASSWORD_MISSING".equals(tL_error.text)) {
                 alertDialog$Builder2.j(wi6.M0(2131751247, null), new of2(this, (byte) 6));
@@ -1511,7 +1511,7 @@ public class xf2 extends e implements tw7 {
                 r1c.X(textView4, i2, null);
                 textView4.setTextSize(1, 16.0f);
                 nu9.q(textView4, (wi6.a0 ? i : 3) | 48, null, 2131751254);
-                linearLayout.addView(textView4, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                linearLayout.addView(textView4, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                 alertDialog$Builder2.g(wi6.M0(2131747424, null), null);
             }
             showDialog(deVar2);

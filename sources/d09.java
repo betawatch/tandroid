@@ -32,7 +32,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RLottieNative;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d09 implements Runnable {
     public final /* synthetic */ byte a;
@@ -328,9 +328,9 @@ public final /* synthetic */ class d09 implements Runnable {
                 rd1 rd1Var = (rd1) this.b;
                 Context context = (Context) this.c;
                 AtomicReference atomicReference = (AtomicReference) rd1Var.b;
-                bbf bbfVar = new bbf();
-                bbfVar.a = 256;
-                atomicReference.set(new jg0(new pud(context, bbfVar)));
+                cbf cbfVar = new cbf();
+                cbfVar.a = 256;
+                atomicReference.set(new jg0(new pud(context, cbfVar)));
                 rd1Var.a((cnb) rd1Var.f);
                 return;
             case 15:

@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class l68 implements Runnable {
     public final /* synthetic */ byte a;
@@ -152,7 +152,7 @@ public final /* synthetic */ class l68 implements Runnable {
                                             hyb hybVar = new hyb(l78Var2.getContext(), (hyb) e74Var3, K0);
                                             hybVar.setDelegate(l78Var2);
                                             hybVar.setMaxWidth(l78Var2.u1 - bm.M(32.0f));
-                                            h78Var2.addView(hybVar, n6f.c(-2.0f, -2));
+                                            h78Var2.addView(hybVar, o6f.c(-2.0f, -2));
                                             l78Var2.W();
                                             e74Var2 = hybVar;
                                         }
@@ -169,7 +169,7 @@ public final /* synthetic */ class l68 implements Runnable {
                             }
                         }
                     });
-                    linearLayout.addView(textView, n6f.o(-2, 44));
+                    linearLayout.addView(textView, o6f.o(-2, 44));
                 }
                 final byte b4 = 3;
                 if (e74Var instanceof hyb) {
@@ -288,7 +288,7 @@ public final /* synthetic */ class l68 implements Runnable {
                                                 hyb hybVar = new hyb(l78Var2.getContext(), (hyb) e74Var3, K0);
                                                 hybVar.setDelegate(l78Var2);
                                                 hybVar.setMaxWidth(l78Var2.u1 - bm.M(32.0f));
-                                                h78Var2.addView(hybVar, n6f.c(-2.0f, -2));
+                                                h78Var2.addView(hybVar, o6f.c(-2.0f, -2));
                                                 l78Var2.W();
                                                 e74Var2 = hybVar;
                                             }
@@ -410,7 +410,7 @@ public final /* synthetic */ class l68 implements Runnable {
                                                 hyb hybVar = new hyb(l78Var2.getContext(), (hyb) e74Var3, K0);
                                                 hybVar.setDelegate(l78Var2);
                                                 hybVar.setMaxWidth(l78Var2.u1 - bm.M(32.0f));
-                                                h78Var2.addView(hybVar, n6f.c(-2.0f, -2));
+                                                h78Var2.addView(hybVar, o6f.c(-2.0f, -2));
                                                 l78Var2.W();
                                                 e74Var2 = hybVar;
                                             }
@@ -428,7 +428,7 @@ public final /* synthetic */ class l68 implements Runnable {
                             }
                         });
                     }
-                    linearLayout.addView(textView2, n6f.o(-2, 44));
+                    linearLayout.addView(textView2, o6f.o(-2, 44));
                 } else if (e74Var instanceof bl6) {
                     TextView X = l78Var.X(1, wi6.M0(2131747263, null));
                     X.setOnClickListener(new View.OnClickListener() { // from class: q68
@@ -533,7 +533,7 @@ public final /* synthetic */ class l68 implements Runnable {
                                             hyb hybVar = new hyb(l78Var2.getContext(), (hyb) e74Var3, K0);
                                             hybVar.setDelegate(l78Var2);
                                             hybVar.setMaxWidth(l78Var2.u1 - bm.M(32.0f));
-                                            h78Var2.addView(hybVar, n6f.c(-2.0f, -2));
+                                            h78Var2.addView(hybVar, o6f.c(-2.0f, -2));
                                             l78Var2.W();
                                             e74Var2 = hybVar;
                                         }
@@ -550,7 +550,7 @@ public final /* synthetic */ class l68 implements Runnable {
                             }
                         }
                     });
-                    linearLayout.addView(X, n6f.o(-2, 44));
+                    linearLayout.addView(X, o6f.o(-2, 44));
                 } else if (e74Var instanceof xd6) {
                     TextView X2 = l78Var.X(1, wi6.M0(2131747263, null));
                     final byte b6 = 4;
@@ -656,7 +656,7 @@ public final /* synthetic */ class l68 implements Runnable {
                                             hyb hybVar = new hyb(l78Var2.getContext(), (hyb) e74Var3, K0);
                                             hybVar.setDelegate(l78Var2);
                                             hybVar.setMaxWidth(l78Var2.u1 - bm.M(32.0f));
-                                            h78Var2.addView(hybVar, n6f.c(-2.0f, -2));
+                                            h78Var2.addView(hybVar, o6f.c(-2.0f, -2));
                                             l78Var2.W();
                                             e74Var2 = hybVar;
                                         }
@@ -673,7 +673,7 @@ public final /* synthetic */ class l68 implements Runnable {
                             }
                         }
                     });
-                    linearLayout.addView(X2, n6f.o(-2, 44));
+                    linearLayout.addView(X2, o6f.o(-2, 44));
                 }
                 if ((e74Var instanceof rfb) || (e74Var instanceof k0a) || (e74Var instanceof dk8) || (e74Var instanceof te9)) {
                     TextView X3 = l78Var.X(4, wi6.M0(2131750641, null));
@@ -780,7 +780,7 @@ public final /* synthetic */ class l68 implements Runnable {
                                             hyb hybVar = new hyb(l78Var2.getContext(), (hyb) e74Var3, K0);
                                             hybVar.setDelegate(l78Var2);
                                             hybVar.setMaxWidth(l78Var2.u1 - bm.M(32.0f));
-                                            h78Var2.addView(hybVar, n6f.c(-2.0f, -2));
+                                            h78Var2.addView(hybVar, o6f.c(-2.0f, -2));
                                             l78Var2.W();
                                             e74Var2 = hybVar;
                                         }
@@ -797,7 +797,7 @@ public final /* synthetic */ class l68 implements Runnable {
                             }
                         }
                     });
-                    linearLayout.addView(X3, n6f.o(-2, 44));
+                    linearLayout.addView(X3, o6f.o(-2, 44));
                 }
                 boolean z2 = e74Var instanceof dk8;
                 if (h78Var.indexOfChild(e74Var) != h78Var.getChildCount() - 1 && !(e74Var instanceof te9)) {
@@ -915,7 +915,7 @@ public final /* synthetic */ class l68 implements Runnable {
                                             hyb hybVar = new hyb(l78Var2.getContext(), (hyb) e74Var3, K0);
                                             hybVar.setDelegate(l78Var2);
                                             hybVar.setMaxWidth(l78Var2.u1 - bm.M(32.0f));
-                                            h78Var2.addView(hybVar, n6f.c(-2.0f, -2));
+                                            h78Var2.addView(hybVar, o6f.c(-2.0f, -2));
                                             l78Var2.W();
                                             e74Var2 = hybVar;
                                         }
@@ -932,7 +932,7 @@ public final /* synthetic */ class l68 implements Runnable {
                             }
                         }
                     });
-                    linearLayout.addView(textView3, n6f.o(-2, 44));
+                    linearLayout.addView(textView3, o6f.o(-2, 44));
                 } else if (!(e74Var instanceof vd1) && !z2 && !z && !(e74Var instanceof k0a) && !(e74Var instanceof bl6) && !(e74Var instanceof ibd) && !(e74Var instanceof xd6) && !(e74Var instanceof te9)) {
                     TextView textView4 = new TextView(l78Var.getContext());
                     r1c.X(textView4, p0c.y8, rr5Var);
@@ -1048,7 +1048,7 @@ public final /* synthetic */ class l68 implements Runnable {
                                             hyb hybVar = new hyb(l78Var2.getContext(), (hyb) e74Var3, K0);
                                             hybVar.setDelegate(l78Var2);
                                             hybVar.setMaxWidth(l78Var2.u1 - bm.M(32.0f));
-                                            h78Var2.addView(hybVar, n6f.c(-2.0f, -2));
+                                            h78Var2.addView(hybVar, o6f.c(-2.0f, -2));
                                             l78Var2.W();
                                             e74Var2 = hybVar;
                                         }
@@ -1065,7 +1065,7 @@ public final /* synthetic */ class l68 implements Runnable {
                             }
                         }
                     });
-                    linearLayout.addView(textView4, n6f.o(-2, 44));
+                    linearLayout.addView(textView4, o6f.o(-2, 44));
                 }
                 int i = 0;
                 while (i < linearLayout.getChildCount()) {

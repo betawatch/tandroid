@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oe2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -55,7 +55,7 @@ public final /* synthetic */ class oe2 implements View.OnClickListener {
                     arrayList3.add(str);
                     arrayList4.add(vo3Var.a());
                 }
-                ArrayList o = aic.o(null);
+                ArrayList o = bic.o(null);
                 int size = o.size();
                 int i = 0;
                 while (i < size) {
@@ -67,7 +67,7 @@ public final /* synthetic */ class oe2 implements View.OnClickListener {
                         arrayList4.add(shcVar.b);
                     }
                 }
-                ArrayList n = aic.n();
+                ArrayList n = bic.n();
                 int size2 = n.size();
                 int i2 = 0;
                 while (i2 < size2) {

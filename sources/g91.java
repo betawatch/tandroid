@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class g91 extends FrameLayout implements h0c, vs7 {
     public static final /* synthetic */ int H = 0;
@@ -76,20 +76,20 @@ public abstract class g91 extends FrameLayout implements h0c, vs7 {
         if (x45Var != null) {
             x45Var.c(owcVar);
         }
-        addView(owcVar, n6f.d(-1, -1.0f, 48, 0.0f, (x45Var == null && bwaVar == null) ? 48.0f : 0.0f, 0.0f, 0.0f));
+        addView(owcVar, o6f.d(-1, -1.0f, 48, 0.0f, (x45Var == null && bwaVar == null) ? 48.0f : 0.0f, 0.0f, 0.0f));
         nwc n = owcVar.n(x45Var != null ? -2 : 3, true);
         this.d = n;
-        frameLayout.addView(n, n6f.c(48.0f, -1));
+        frameLayout.addView(n, o6f.c(48.0f, -1));
         if (x45Var != null) {
             frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         }
-        addView(frameLayout, n6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        addView(frameLayout, o6f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
         owcVar.setAdapter(new q81(this, context, x45Var, eVar, bwaVar));
         LinearLayout linearLayout = new LinearLayout(context);
         r1c.h(p0c.X5, null, linearLayout);
         linearLayout.setAlpha(0.0f);
         linearLayout.setClickable(true);
-        addView(linearLayout, n6f.c(48.0f, -1));
+        addView(linearLayout, o6f.c(48.0f, -1));
         bm.X3(linearLayout, false, 1.0f, true, false);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -132,7 +132,7 @@ public abstract class g91 extends FrameLayout implements h0c, vs7 {
         joVar.setTextSize(bm.M(18.0f));
         joVar.setTypeface(bm.o());
         r1c.U(joVar, i2, null);
-        linearLayout.addView(joVar, n6f.m(1.0f, 0, -1, 18, 0, 0));
+        linearLayout.addView(joVar, o6f.m(1.0f, 0, -1, 18, 0, 0));
         this.b.add(joVar);
         t7 t7Var = new t7(context, null, p0c.v0(null, i3, false), p0c.v0(null, i2, false), false, null);
         t7Var.setIcon(R.drawable.msg_clear);

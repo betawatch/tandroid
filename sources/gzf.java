@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class gzf {
     public static final char[] a;
@@ -54,13 +54,13 @@ public abstract class gzf {
         sb.append(str);
         if (obj instanceof String) {
             sb.append(": \"");
-            sb.append(dpf.a(new zwf(((String) obj).getBytes(gyf.a))));
+            sb.append(epf.a(new zwf(((String) obj).getBytes(gyf.a))));
             sb.append('\"');
             return;
         }
         if (obj instanceof zwf) {
             sb.append(": \"");
-            sb.append(dpf.a((zwf) obj));
+            sb.append(epf.a((zwf) obj));
             sb.append('\"');
             return;
         }

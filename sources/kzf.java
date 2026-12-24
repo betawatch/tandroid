@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kzf implements tl9, OnSuccessListener {
     public static kzf e;
@@ -73,7 +73,7 @@ public final class kzf implements tl9, OnSuccessListener {
         byte b;
         njaVar.getClass();
         q36 q36Var = (q36) this.b;
-        yhd b2 = yhf.b(q36Var, njaVar);
+        yhd b2 = zhf.b(q36Var, njaVar);
         bs6 bs6Var = (bs6) this.d;
         kq kqVar = (kq) bs6Var.c;
         int i = kqVar.b + 1;
@@ -160,7 +160,7 @@ public final class kzf implements tl9, OnSuccessListener {
                     throw null;
                 }
             } else if (x) {
-                c5f.a(bs6Var, "object");
+                d5f.a(bs6Var, "object");
                 throw null;
             }
         } else if (ordinal != 2) {
@@ -174,7 +174,7 @@ public final class kzf implements tl9, OnSuccessListener {
                 i = i2 + 1;
                 this.a = i;
             } else if (x2) {
-                c5f.a(bs6Var, "array");
+                d5f.a(bs6Var, "array");
                 throw null;
             }
         } else {
@@ -202,7 +202,7 @@ public final class kzf implements tl9, OnSuccessListener {
                 i = this.a + 1;
                 this.a = i;
             } else if (z) {
-                c5f.a(bs6Var, "object");
+                d5f.a(bs6Var, "object");
                 throw null;
             }
         }
@@ -338,7 +338,7 @@ public final class kzf implements tl9, OnSuccessListener {
         bs6 bs6Var = (bs6) this.d;
         njaVar.getClass();
         if (bs6Var.x()) {
-            c5f.a(bs6Var, "");
+            d5f.a(bs6Var, "");
             throw null;
         }
         bs6Var.h(((yhd) this.c).b);
@@ -368,20 +368,20 @@ public final class kzf implements tl9, OnSuccessListener {
         SharedPreferences sharedPreferences = (SharedPreferences) this.d;
         Bundle bundle = (Bundle) obj;
         fla flaVar = jpeVar.a;
-        raf.h(flaVar);
+        saf.h(flaVar);
         dxd dxdVar = jpeVar.b;
         if (i != 3) {
             if (i == 2) {
                 i = 2;
             }
             if (i != 1 || i == 2) {
-                gbf gbfVar = new gbf(sharedPreferences, jpeVar, jpeVar.c, bundle, str);
-                flaVar.a(new rdd((Object) gbfVar, (byte) 12));
+                hbf hbfVar = new hbf(sharedPreferences, jpeVar, jpeVar.c, bundle, str);
+                flaVar.a(new rdd((Object) hbfVar, (byte) 12));
                 if (dxdVar == null) {
-                    a6f a6fVar = new a6f(gbfVar, (byte) 0);
-                    dxd.i.b("register callback = %s", a6fVar);
-                    raf.e("Must be called from the main thread.");
-                    dxdVar.b.add(a6fVar);
+                    b6f b6fVar = new b6f(hbfVar, (byte) 0);
+                    dxd.i.b("register callback = %s", b6fVar);
+                    saf.e("Must be called from the main thread.");
+                    dxdVar.b.add(b6fVar);
                     return;
                 }
                 return;
@@ -391,15 +391,15 @@ public final class kzf implements tl9, OnSuccessListener {
         ko2 ko2Var = new ko2(jpeVar, jpeVar.c, str);
         flaVar.a(new dgd(ko2Var, (byte) 13));
         if (dxdVar != null) {
-            a6f a6fVar2 = new a6f(ko2Var, (byte) 1);
-            dxd.i.b("register callback = %s", a6fVar2);
-            raf.e("Must be called from the main thread.");
-            dxdVar.b.add(a6fVar2);
+            b6f b6fVar2 = new b6f(ko2Var, (byte) 1);
+            dxd.i.b("register callback = %s", b6fVar2);
+            saf.e("Must be called from the main thread.");
+            dxdVar.b.add(b6fVar2);
         }
         if (i != 1) {
         }
-        gbf gbfVar2 = new gbf(sharedPreferences, jpeVar, jpeVar.c, bundle, str);
-        flaVar.a(new rdd((Object) gbfVar2, (byte) 12));
+        hbf hbfVar2 = new hbf(sharedPreferences, jpeVar, jpeVar.c, bundle, str);
+        flaVar.a(new rdd((Object) hbfVar2, (byte) 12));
         if (dxdVar == null) {
         }
     }
@@ -409,7 +409,7 @@ public final class kzf implements tl9, OnSuccessListener {
         synchronized (this.b) {
             looper = (Looper) this.c;
             if (looper == null) {
-                uaf.p(this.a == 0 && ((HandlerThread) this.d) == null);
+                vaf.p(this.a == 0 && ((HandlerThread) this.d) == null);
                 HandlerThread handlerThread = new HandlerThread("ExoPlayer:Playback", -16);
                 this.d = handlerThread;
                 handlerThread.start();
@@ -435,7 +435,7 @@ public final class kzf implements tl9, OnSuccessListener {
     public final void r() {
         HandlerThread handlerThread;
         synchronized (this.b) {
-            uaf.p(this.a > 0);
+            vaf.p(this.a > 0);
             int i = this.a - 1;
             this.a = i;
             if (i == 0 && (handlerThread = (HandlerThread) this.d) != null) {
@@ -460,16 +460,16 @@ public final class kzf implements tl9, OnSuccessListener {
         if (Log.isLoggable("MessengerIpcClient", 3)) {
             Log.d("MessengerIpcClient", "Queueing ".concat(gufVar.toString()));
         }
-        if (!((nqf) this.d).a(gufVar)) {
-            nqf nqfVar = new nqf(this);
-            this.d = nqfVar;
-            nqfVar.a(gufVar);
+        if (!((oqf) this.d).a(gufVar)) {
+            oqf oqfVar = new oqf(this);
+            this.d = oqfVar;
+            oqfVar.a(gufVar);
         }
         return gufVar.b.getTask();
     }
 
     public kzf(Context context, ScheduledExecutorService scheduledExecutorService) {
-        this.d = new nqf(this);
+        this.d = new oqf(this);
         this.a = 1;
         this.c = scheduledExecutorService;
         this.b = context.getApplicationContext();

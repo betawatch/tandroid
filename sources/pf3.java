@@ -7,9 +7,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class pf3 extends mef {
+public final class pf3 extends nef {
     public final Object a = new Object();
     public final ExecutorService b = Executors.newFixedThreadPool(4, new of3());
     public volatile Handler c;

@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tlgen.TLMethod_payments_getStarsTransactions;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ok1 extends LinearLayout {
     public static final /* synthetic */ int E = 0;
@@ -61,9 +61,9 @@ public final class ok1 extends LinearLayout {
         this.e = frameLayout;
         frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         n.setWrapContent(true);
-        frameLayout.addView(n, n6f.e(-2, 48, 48));
-        kdVar.addView(frameLayout, n6f.e(-2, -2, 49));
-        addView(kk1Var, n6f.o(-1, -1));
+        frameLayout.addView(n, o6f.e(-2, 48, 48));
+        kdVar.addView(frameLayout, o6f.e(-2, -2, 49));
+        addView(kk1Var, o6f.o(-1, -1));
         c(1);
         c(0);
     }

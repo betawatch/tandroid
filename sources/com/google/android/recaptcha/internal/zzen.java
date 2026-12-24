@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzen extends lsb implements ow4 {
     int zza;
@@ -32,7 +32,7 @@ final class zzen extends lsb implements ow4 {
     public final Object invokeSuspend(Object obj) {
         Object zze;
         int i = this.zza;
-        icf.b(obj);
+        jcf.b(obj);
         if (i != 0) {
             zze = ((bp9) obj).a;
         } else {
@@ -46,7 +46,7 @@ final class zzen extends lsb implements ow4 {
                 return j03Var;
             }
         }
-        icf.b(zze);
+        jcf.b(zze);
         return zze;
     }
 }

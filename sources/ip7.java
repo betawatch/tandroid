@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ip7 implements za4 {
     public static final o67 w = new o67((byte) 27);
@@ -392,7 +392,7 @@ public final class ip7 implements za4 {
                                             aaaVar2 = g(sd3Var222);
                                         } else {
                                             long c2 = aaaVar.c() != -1 ? aaaVar.c() : 0L;
-                                            int a = t8f.a(b2 - c2, h);
+                                            int a = u8f.a(b2 - c2, h);
                                             if (a == -2147483647) {
                                                 aaaVar2 = g(sd3Var222);
                                             } else {
@@ -615,9 +615,9 @@ public final class ip7 implements za4 {
                         }
                         long j17 = C - i9;
                         long j18 = j15;
-                        int a6 = t8f.a(j17, a5);
+                        int a6 = u8f.a(j17, a5);
                         if (a6 != -2147483647) {
-                            yv2Var = new yv2(j18, j14 + up7Var4.c, a6, o4f.b(k7f.b(j17, j13, RoundingMode.HALF_UP)), false, true, a5);
+                            yv2Var = new yv2(j18, j14 + up7Var4.c, a6, p4f.b(l7f.b(j17, j13, RoundingMode.HALF_UP)), false, true, a5);
                             pn7Var2 = this.l;
                             sd3 sd3Var222222 = (sd3) ab4Var;
                             long j1022222 = sd3Var222222.d;

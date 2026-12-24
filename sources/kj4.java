@@ -32,7 +32,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class kj4 extends e {
     public int E;
@@ -1061,7 +1061,7 @@ public final class kj4 extends e {
         this.a.setLayoutManager(new cc6(1, false));
         this.a.setVerticalScrollBarEnabled(false);
         this.a.setSectionsDrawBackground(true);
-        ha1Var.addView(this.a, n6f.c(-1.0f, -1));
+        ha1Var.addView(this.a, o6f.c(-1.0f, -1));
         cv cvVar2 = this.a;
         hj4 hj4Var = new hj4(this, context);
         this.b = hj4Var;

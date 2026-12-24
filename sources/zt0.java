@@ -19,7 +19,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zt0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -327,13 +327,13 @@ public final /* synthetic */ class zt0 implements Runnable {
                 }
                 return;
             default:
-                aic aicVar = (aic) this.d;
+                bic bicVar = (bic) this.d;
                 HashMap hashMap = (HashMap) this.e;
                 long j12 = this.b;
                 whc whcVar = (whc) this.f;
                 boolean z12 = this.c;
                 HashSet hashSet2 = (HashSet) this.h;
-                synchronized (aicVar) {
+                synchronized (bicVar) {
                     ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j12));
                     if (arrayList != null) {
                         arrayList.remove(whcVar);
@@ -342,12 +342,12 @@ public final /* synthetic */ class zt0 implements Runnable {
                         }
                     }
                 }
-                String str5 = aicVar.getMessagesController().n4.Z2.f;
+                String str5 = bicVar.getMessagesController().n4.Z2.f;
                 if ("alternative".equals(str5) || "system".equals(str5)) {
                     String str6 = whcVar.e;
                     while (i < whcVar.b.size()) {
                         String str7 = str6;
-                        qgc.z0(((TLRPC.TL_textWithEntities) whcVar.c.get(i)).text, null, str7, new mhc(aicVar, (zpc) whcVar.d.get(i), z12, ((Integer) whcVar.b.get(i)).intValue(), str6, j12, (byte) 0));
+                        qgc.z0(((TLRPC.TL_textWithEntities) whcVar.c.get(i)).text, null, str7, new mhc(bicVar, (zpc) whcVar.d.get(i), z12, ((Integer) whcVar.b.get(i)).intValue(), str6, j12, (byte) 0));
                         i++;
                         str6 = str7;
                     }
@@ -360,12 +360,12 @@ public final /* synthetic */ class zt0 implements Runnable {
                     tLMethod_messages_translateText.text.addAll(whcVar.c);
                 } else {
                     tLMethod_messages_translateText.flags = i4 | 1;
-                    tLMethod_messages_translateText.peer = aicVar.getMessagesController().l1(j12);
+                    tLMethod_messages_translateText.peer = bicVar.getMessagesController().l1(j12);
                     tLMethod_messages_translateText.id = whcVar.b;
                 }
-                tLMethod_messages_translateText.to_lang = aic.E(whcVar.e);
-                int sendRequest = aicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new wt0((zg0) aicVar, (Object) whcVar, z12, j12, (Object) hashSet2, (byte) 6));
-                synchronized (aicVar) {
+                tLMethod_messages_translateText.to_lang = bic.E(whcVar.e);
+                int sendRequest = bicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new wt0((zg0) bicVar, (Object) whcVar, z12, j12, (Object) hashSet2, (byte) 6));
+                synchronized (bicVar) {
                     whcVar.h = sendRequest;
                 }
                 return;

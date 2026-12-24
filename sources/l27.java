@@ -45,7 +45,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class l27 extends ee {
     public static final short G0;
@@ -121,10 +121,10 @@ public final class l27 extends ee {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public l27(Context context) {
-        super(r5, r1 == 0 ? d8f.e(r5) : r1);
+        super(r5, r1 == 0 ? e8f.e(r5) : r1);
         byte b = 1;
-        ContextThemeWrapper a = d8f.a(context, true);
-        int g = d8f.g(a, R.attr.mediaRouteTheme);
+        ContextThemeWrapper a = e8f.a(context, true);
+        int g = e8f.g(a, R.attr.mediaRouteTheme);
         this.P = true;
         this.F0 = new gx3(this, (byte) 27);
         Context context2 = getContext();
@@ -264,9 +264,9 @@ public final class l27 extends ee {
         this.J = linearLayout;
         linearLayout.setOnClickListener(new c27());
         Context context = this.s;
-        int f = d8f.f(context, R.attr.colorPrimary);
-        if (fp2.g(f, d8f.f(context, android.R.attr.colorBackground)) < 3.0d) {
-            f = d8f.f(context, R.attr.colorAccent);
+        int f = e8f.f(context, R.attr.colorPrimary);
+        if (fp2.g(f, e8f.f(context, android.R.attr.colorBackground)) < 3.0d) {
+            f = e8f.f(context, R.attr.colorAccent);
         }
         Button button = (Button) findViewById(android.R.id.button2);
         this.E = button;
@@ -313,9 +313,9 @@ public final class l27 extends ee {
         LinearLayout linearLayout3 = this.R;
         OverlayListView overlayListView = this.V;
         boolean n = n();
-        int f2 = d8f.f(context, R.attr.colorPrimary);
-        int f3 = d8f.f(context, R.attr.colorPrimaryDark);
-        if (n && d8f.b(context) == -570425344) {
+        int f2 = e8f.f(context, R.attr.colorPrimary);
+        int f3 = e8f.f(context, R.attr.colorPrimaryDark);
+        if (n && e8f.b(context) == -570425344) {
             f3 = f2;
             f2 = -1;
         }
@@ -325,7 +325,7 @@ public final class l27 extends ee {
         overlayListView.setTag(Integer.valueOf(f3));
         MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) this.b0;
         LinearLayout linearLayout4 = this.R;
-        int b = d8f.b(context);
+        int b = e8f.b(context);
         if (Color.alpha(b) != 255) {
             b = fp2.l(b, ((Integer) linearLayout4.getTag()).intValue());
         }
@@ -534,7 +534,7 @@ public final class l27 extends ee {
                                 }
                                 this.G.setVisibility(z4 ? 0 : 8);
                                 if (z4) {
-                                    this.G.setImageResource(d8f.g(context, i));
+                                    this.G.setImageResource(e8f.g(context, i));
                                     this.G.setContentDescription(context.getResources().getText(i2));
                                 }
                             } else {
@@ -614,7 +614,7 @@ public final class l27 extends ee {
 
     public final void s() {
         Context context = this.s;
-        int a = c8f.a(context);
+        int a = d8f.a(context);
         getWindow().setLayout(a, -2);
         View decorView = getWindow().getDecorView();
         this.y = (a - decorView.getPaddingLeft()) - decorView.getPaddingRight();

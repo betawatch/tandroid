@@ -5,7 +5,7 @@ import java.util.List;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rj1 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -133,13 +133,13 @@ public final class rj1 extends lsb implements ow4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj2;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 fz8 fz8Var = (fz8) this.c;
                 sj1 sj1Var = (sj1) obj3;
                 this.b = true;
@@ -160,13 +160,13 @@ public final class rj1 extends lsb implements ow4 {
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj2;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 kq4 kq4Var = (kq4) this.c;
                 this.b = true;
                 Object e = ((jq4) ((sj1) obj3).e).e(kq4Var, this);
@@ -178,7 +178,7 @@ public final class rj1 extends lsb implements ow4 {
                 boolean z3 = this.b;
                 try {
                     if (!z3) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         lfa lfaVar = (lfa) obj3;
                         this.b = true;
                         if (lfaVar.a(this, obj2) == j03Var) {
@@ -189,7 +189,7 @@ public final class rj1 extends lsb implements ow4 {
                             cub.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        icf.b(obj);
+                        jcf.b(obj);
                     }
                     ap9Var = obj2;
                 } catch (Throwable th) {
@@ -202,13 +202,13 @@ public final class rj1 extends lsb implements ow4 {
             case 3:
                 boolean z4 = this.b;
                 if (!z4) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     ha3 ha3Var = (ha3) this.c;
                     this.b = true;
                     return sr6.c.R((List) obj3, ha3Var, this) == j03Var ? j03Var : obj2;
                 }
                 if (z4) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     return obj2;
                 }
                 cub.b("call to 'resume' before 'invoke' with coroutine");
@@ -217,13 +217,13 @@ public final class rj1 extends lsb implements ow4 {
                 boolean z5 = this.b;
                 if (z5) {
                     if (z5) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 ow4 ow4Var = (ow4) this.c;
                 Object obj4 = ((a93) obj3).b;
                 this.b = true;
@@ -232,13 +232,13 @@ public final class rj1 extends lsb implements ow4 {
             case 5:
                 boolean z6 = this.b;
                 if (!z6) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     ua7 ua7Var = (ua7) this.c;
                     this.b = true;
                     return ((eb3) obj3).d(ua7Var, this) == j03Var ? j03Var : obj2;
                 }
                 if (z6) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     return obj2;
                 }
                 cub.b("call to 'resume' before 'invoke' with coroutine");
@@ -253,11 +253,11 @@ public final class rj1 extends lsb implements ow4 {
                             cub.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        icf.b(obj);
+                        jcf.b(obj);
                         a = obj;
                         return (ir7) a;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                     Object obj5 = threadLocal.get();
                     Boolean bool3 = Boolean.TRUE;
                     if (ry5.a(obj5, bool3)) {
@@ -282,13 +282,13 @@ public final class rj1 extends lsb implements ow4 {
                 boolean z8 = this.b;
                 if (z8) {
                     if (z8) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj2;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 JSONObject jSONObject = (JSONObject) this.c;
                 Log.d("FirebaseSessions", "Fetched settings: " + jSONObject);
                 if (jSONObject.has("app_quality")) {
@@ -354,13 +354,13 @@ public final class rj1 extends lsb implements ow4 {
             default:
                 boolean z9 = this.b;
                 if (!z9) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     Object obj7 = this.c;
                     this.b = true;
                     return ((kq4) obj3).c(obj7, this) == j03Var ? j03Var : obj2;
                 }
                 if (z9) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     return obj2;
                 }
                 cub.b("call to 'resume' before 'invoke' with coroutine");

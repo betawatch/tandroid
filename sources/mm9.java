@@ -16,7 +16,7 @@ import org.telegram.tlgen.TLMethod_messages_reportSponsoredMessage;
 import org.telegram.tlgen.TLMethod_stories_report;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mm9 extends ry0 {
     public static final /* synthetic */ int r1 = 0;
@@ -52,7 +52,7 @@ public final class mm9 extends ry0 {
         this.h1 = ks1Var;
         int i2 = this.s0;
         ks1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(ks1Var, n6f.e(-1, -1, xw7.D1));
+        this.b.addView(ks1Var, o6f.e(-1, -1, xw7.D1));
         ks1Var.setAdapter(new io0((byte) 5, context, this));
         if (arrayList == null && bArr == null) {
             if (z) {

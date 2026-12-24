@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class x8 extends e {
     public cd6 E;
@@ -131,7 +131,7 @@ public final class x8 extends e {
             int i5 = 0;
             while (i5 < i) {
                 LinearLayout i6 = nu9.i(context, 0);
-                this.h.addView(i6, n6f.k(0.0f, 0.0f, 0.0f, i5 != i3 ? 7.0f : 0.0f, -2, -2));
+                this.h.addView(i6, o6f.k(0.0f, 0.0f, 0.0f, i5 != i3 ? 7.0f : 0.0f, -2, -2));
                 int i7 = i5 << 1;
                 TextView textView4 = new TextView(context);
                 TextView[] textViewArr = this.n;
@@ -170,11 +170,11 @@ public final class x8 extends e {
                 }
                 if (wi6.a0) {
                     i6.setGravity(5);
-                    i6.addView(textViewArr[i10], n6f.l(1.0f, 0, -2));
-                    i6.addView(textViewArr[i7], n6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+                    i6.addView(textViewArr[i10], o6f.l(1.0f, 0, -2));
+                    i6.addView(textViewArr[i7], o6f.k(4.0f, 0.0f, 0.0f, 0.0f, -2, -2));
                 } else {
-                    i6.addView(textViewArr[i7], n6f.k(0.0f, 0.0f, 4.0f, 0.0f, -2, -2));
-                    i6.addView(textViewArr[i10], n6f.o(-2, -2));
+                    i6.addView(textViewArr[i7], o6f.k(0.0f, 0.0f, 4.0f, 0.0f, -2, -2));
+                    i6.addView(textViewArr[i10], o6f.o(-2, -2));
                 }
                 i5 = i9;
                 i = 3;
@@ -198,7 +198,7 @@ public final class x8 extends e {
         this.b = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, null);
         w8 w8Var = new w8(this, context);
         this.c = w8Var;
-        bdf.b(w8Var, 0.02f, 1.2f);
+        cdf.b(w8Var, 0.02f, 1.2f);
         this.c.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         this.c.setGravity(17);
         r1c.X(this.c, p0c.Bi, null);

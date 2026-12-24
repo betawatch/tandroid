@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xa3 extends lsb implements aw4 {
     public Throwable a;
@@ -50,7 +50,7 @@ public final class xa3 extends lsb implements aw4 {
             return j03Var;
         }
         if (b == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             this.b = (byte) 1;
             obj = eb3Var.h(true, this);
         } else {
@@ -60,11 +60,11 @@ public final class xa3 extends lsb implements aw4 {
                     return null;
                 }
                 th = this.a;
-                icf.b(obj);
+                jcf.b(obj);
                 acbVar = new zf9(((Number) obj).intValue(), th);
                 return new z78(acbVar, Boolean.TRUE);
             }
-            icf.b(obj);
+            jcf.b(obj);
         }
         acbVar = (acb) obj;
         return new z78(acbVar, Boolean.TRUE);

@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class se0 extends FrameLayout {
     public final re0 a;
@@ -27,7 +27,7 @@ public final class se0 extends FrameLayout {
         re0Var.setContentDescription(wi6.M0(2131754916, null));
         re0Var.setFocusable(true);
         re0Var.setOnClickListener(new f20((byte) 1));
-        addView(re0Var, n6f.e(36, 36, 17));
+        addView(re0Var, o6f.e(36, 36, 17));
         int v0 = p0c.v0(null, p0c.c6, false);
         int M = bm.M(36.0f);
         int i = p0c.X5;

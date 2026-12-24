@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class knd extends ind {
     public static final knd w = new knd(0, new Object[0]);
@@ -18,7 +18,7 @@ public final class knd extends ind {
 
     @Override // java.util.List
     public final Object get(int i) {
-        iif.a(i, this.s ? 1 : 0);
+        jif.a(i, this.s ? 1 : 0);
         Object obj = this.r[i];
         Objects.requireNonNull(obj);
         return obj;

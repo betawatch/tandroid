@@ -4,7 +4,7 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class FirebaseSessionsRegistrar implements ComponentRegistrar {
 
@@ -16,7 +16,7 @@ public final class FirebaseSessionsRegistrar implements ComponentRegistrar {
     private static final kb9 firebaseInstallationsApi = kb9.a(lm4.class);
     private static final kb9 backgroundDispatcher = new kb9(xe0.class, d03.class);
     private static final kb9 blockingDispatcher = new kb9(xl0.class, d03.class);
-    private static final kb9 transportFactory = kb9.a(eic.class);
+    private static final kb9 transportFactory = kb9.a(fic.class);
     private static final kb9 firebaseSessionsComponent = kb9.a(dn4.class);
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -95,6 +95,6 @@ public final class FirebaseSessionsRegistrar implements ComponentRegistrar {
         b3.a(ih3.a(firebaseInstallationsApi));
         b3.a(new ih3(transportFactory, 1, 1));
         b3.f = new nm4((byte) 5);
-        return do2.b(b2, b3.b(), z6f.a(LIBRARY_NAME, "3.0.8"));
+        return do2.b(b2, b3.b(), a7f.a(LIBRARY_NAME, "3.0.8"));
     }
 }

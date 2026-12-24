@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xpe extends oqe {
     public final char[] e;
@@ -22,7 +22,7 @@ public final class xpe extends oqe {
 
     @Override // oqe
     public final void a(StringBuilder sb, byte[] bArr, int i) {
-        ujf.b(0, i, bArr.length);
+        vjf.b(0, i, bArr.length);
         for (int i2 = 0; i2 < i; i2++) {
             int i3 = bArr[i2] & 255;
             char[] cArr = this.e;

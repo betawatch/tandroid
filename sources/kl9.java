@@ -17,7 +17,7 @@ import javax.microedition.khronos.egl.EGLContext;
 import javax.microedition.khronos.egl.EGLDisplay;
 import javax.microedition.khronos.egl.EGLSurface;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class kl9 extends xr3 {
     public final /* synthetic */ ml9 E;
@@ -255,7 +255,7 @@ public final class kl9 extends xr3 {
                                     if (v78Var.G && v78Var.l == null) {
                                         v78Var.l = new nzb(v78Var.A);
                                     }
-                                    dhf.a();
+                                    ehf.a();
                                     z = true;
                                 } else {
                                     if (l21.a) {

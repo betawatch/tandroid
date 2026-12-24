@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class nwc extends FrameLayout implements h0c {
     public static final /* synthetic */ int u0 = 0;
@@ -166,13 +166,13 @@ public class nwc extends FrameLayout implements h0c {
             i3 = -1;
             i4 = 1;
         } else if (i != 10) {
-            addView(r6aVar, n6f.c(-1.0f, -1));
+            addView(r6aVar, o6f.c(-1.0f, -1));
             return;
         } else {
             i4 = 1;
             i3 = -1;
         }
-        addView(r6aVar, n6f.e(-2, i3, i4));
+        addView(r6aVar, o6f.e(-2, i3, i4));
     }
 
     public final void a(int i, CharSequence charSequence) {

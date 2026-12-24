@@ -15,7 +15,7 @@ import com.google.android.gms.tasks.Task;
 import java.lang.reflect.Field;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class we1 extends zja {
     public static final ql6 m = new ql6("CastSession", null);
@@ -58,7 +58,7 @@ public final class we1 extends zja {
             sk9 sk9Var = mzfVar.n;
             if (sk9Var != null) {
                 euf eufVar = mzfVar.m;
-                raf.e("Must be called from the main thread.");
+                saf.e("Must be called from the main thread.");
                 if (eufVar != null) {
                     sk9Var.i.remove(eufVar);
                 }
@@ -118,7 +118,7 @@ public final class we1 extends zja {
             fydVar.e(1, b.a());
             fydVar.h();
             df6 df6Var = zd3.B0(fydVar.g, fydVar.l, "castDeviceControllerListenerKey").b;
-            raf.i(df6Var, "Key must not be null");
+            saf.i(df6Var, "Key must not be null");
             fydVar.c(df6Var, 8415);
             we1Var.i = null;
         }
@@ -154,8 +154,8 @@ public final class we1 extends zja {
                 zqdVar2.V(R2, 5);
                 return;
             }
-            ksf ksfVar = (ksf) task.getResult();
-            Status status = ksfVar.a;
+            lsf lsfVar = (lsf) task.getResult();
+            Status status = lsfVar.a;
             if (!status.b()) {
                 ql6Var.b("%s() -> failure result", str);
                 int i = status.a;
@@ -173,14 +173,14 @@ public final class we1 extends zja {
             we1Var.j.u();
             mzf mzfVar = we1Var.h;
             sk9 sk9Var2 = we1Var.j;
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             mzfVar.a(sk9Var2, we1Var.k);
-            vs vsVar = ksfVar.b;
-            raf.h(vsVar);
-            String str2 = ksfVar.c;
-            String str3 = ksfVar.d;
-            raf.h(str3);
-            boolean z = ksfVar.e;
+            vs vsVar = lsfVar.b;
+            saf.h(vsVar);
+            String str2 = lsfVar.c;
+            String str3 = lsfVar.d;
+            saf.h(str3);
+            boolean z = lsfVar.e;
             zqd zqdVar4 = (zqd) krdVar;
             Parcel R4 = zqdVar4.R();
             ozd.c(R4, vsVar);
@@ -213,13 +213,13 @@ public final class we1 extends zja {
                 fydVar.e(1, b2.a());
                 fydVar.h();
                 df6 df6Var = zd3.B0(fydVar.g, fydVar.l, "castDeviceControllerListenerKey").b;
-                raf.i(df6Var, "Key must not be null");
+                saf.i(df6Var, "Key must not be null");
                 fydVar.c(df6Var, 8415);
                 this.i = null;
             }
             m.b("Acquiring a connection to Google Play Services for %s", this.k);
             CastDevice castDevice = this.k;
-            raf.h(castDevice);
+            saf.h(castDevice);
             Bundle bundle2 = new Bundle();
             ve1 ve1Var = this.f;
             te1 te1Var = ve1Var == null ? null : ve1Var.f;
@@ -240,16 +240,16 @@ public final class we1 extends zja {
             dk9 dk9Var = new dk9();
             dk9Var.e = true;
             oq9 oq9Var = new oq9((Object) fydVar2, (byte) 20);
-            kif kifVar = kif.f;
+            lif lifVar = lif.f;
             dk9Var.c = B0;
             dk9Var.a = oq9Var;
-            dk9Var.b = kifVar;
+            dk9Var.b = lifVar;
             dk9Var.d = new vb4[]{pxd.a};
             dk9Var.f = (short) 8428;
             fydVar2.b(dk9Var.a());
             return;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (mtdVar != null) {
             try {
                 zsd zsdVar = (zsd) mtdVar;

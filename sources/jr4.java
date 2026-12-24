@@ -8,7 +8,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jr4 extends FrameLayout {
     public final jo a;
@@ -23,14 +23,14 @@ public final class jr4 extends FrameLayout {
         int i = p0c.F6;
         r1c.U(joVar, i, null);
         joVar.setGravity(wi6.a0 ? 5 : 3);
-        addView(joVar, n6f.d(-1, 20.0f, (wi6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        addView(joVar, o6f.d(-1, 20.0f, (wi6.a0 ? 5 : 3) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
         jo joVar2 = new jo(context, true, true, true);
         this.b = joVar2;
         joVar2.b(0.45f, 250L, a73.h);
         joVar2.setTextSize(bm.M(15.0f));
         r1c.U(joVar2, i, null);
         joVar2.setGravity(wi6.a0 ? 3 : 5);
-        addView(joVar2, n6f.d(-2, 20.0f, (wi6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        addView(joVar2, o6f.d(-2, 20.0f, (wi6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
         WeakHashMap weakHashMap = cvc.a;
         new quc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }

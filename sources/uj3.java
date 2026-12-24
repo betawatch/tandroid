@@ -19,7 +19,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 import org.webrtc.EglRenderer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uj3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -140,7 +140,7 @@ public final /* synthetic */ class uj3 implements Runnable {
                         }
                         String str3 = str2;
                         ArrayList arrayList3 = new ArrayList();
-                        for (int i5 = 0; i5 < arrayList2.size(); i5 = odf.c(i5, 1, ((TLRPC.User) arrayList2.get(i5)).id, arrayList3)) {
+                        for (int i5 = 0; i5 < arrayList2.size(); i5 = pdf.c(i5, 1, ((TLRPC.User) arrayList2.get(i5)).id, arrayList3)) {
                         }
                         en7 a0 = en7.a0(i4);
                         a0.a.b(new rh7((Object) en3Var, (Object) a0, (Object) arrayList3, currentTimeMillis, (Object) str3, (byte) 5));

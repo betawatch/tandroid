@@ -24,7 +24,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class u69 extends Dialog {
     public final RectF E;
@@ -92,7 +92,7 @@ public final class u69 extends Dialog {
         t69 t69Var = new t69(this, getContext());
         this.n = t69Var;
         t69Var.setAlpha(0.0f);
-        s69Var.addView(t69Var, n6f.c(-1.0f, -1));
+        s69Var.addView(t69Var, o6f.c(-1.0f, -1));
         s69Var.setClipChildren(false);
         s69Var.setClipToPadding(false);
         s69Var.setOnClickListener(new aw8(this, (byte) 8));
@@ -162,10 +162,10 @@ public final class u69 extends Dialog {
         });
         f5dVar.setOnClickListener(new f20((byte) 1));
         f5dVar.setAlpha(0.0f);
-        s69Var.addView(f5dVar, n6f.c(-2.0f, -2));
+        s69Var.addView(f5dVar, o6f.c(-2.0f, -2));
         x6d x6dVar = new x6d(eVar, f5dVar, null, cardVar);
         this.s = x6dVar;
-        s69Var.addView(x6dVar, n6f.c(-1.0f, -1));
+        s69Var.addView(x6dVar, o6f.c(-1.0f, -1));
         sm0 sm0Var = new sm0(t55Var, t55Var, t55Var);
         this.G = sm0Var;
         sm0Var.h = new rwc(s69Var);
@@ -176,7 +176,7 @@ public final class u69 extends Dialog {
         c.r(bm.M(8.0f));
         c.s(bm.M(22.0f));
         y19Var.setBackground(c);
-        bdf.b(y19Var, 0.02f, 1.2f);
+        cdf.b(y19Var, 0.02f, 1.2f);
         l61 l61Var = new l61(eVar.getResourceProvider(), getContext(), true);
         l61Var.setUseWrapContent(true);
         l61Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
@@ -195,7 +195,7 @@ public final class u69 extends Dialog {
             b = 1;
         }
         l61Var.setStateListAnimator(null);
-        y19Var.addView(l61Var, n6f.e(-2, -1, 17));
+        y19Var.addView(l61Var, o6f.e(-2, -1, 17));
         y19Var.setContentDescription(M0);
         y19Var.setOnClickListener(new View.OnClickListener(this) { // from class: r69
             public final /* synthetic */ u69 b;
@@ -242,7 +242,7 @@ public final class u69 extends Dialog {
         });
         y19Var.setAlpha(0.0f);
         y19Var.setVisibility(c() ? 0 : 8);
-        s69Var.addView(y19Var, n6f.e(-2, 60, 81));
+        s69Var.addView(y19Var, o6f.e(-2, 60, 81));
         TextView textView = new TextView(getContext());
         this.x = textView;
         textView.setTextSize(14.0f);
@@ -276,11 +276,11 @@ public final class u69 extends Dialog {
                 textView.setText(in5.b(a0, textView.getPaint()));
             }
             textView.setVisibility((user != null || TextUtils.isEmpty(textView.getText())) ? 8 : i);
-            s69Var.addView(textView, n6f.e(-2, -2, 49));
+            s69Var.addView(textView, o6f.e(-2, -2, 49));
         }
         i = 0;
         textView.setVisibility((user != null || TextUtils.isEmpty(textView.getText())) ? 8 : i);
-        s69Var.addView(textView, n6f.e(-2, -2, 49));
+        s69Var.addView(textView, o6f.e(-2, -2, 49));
     }
 
     public final void a(float f) {

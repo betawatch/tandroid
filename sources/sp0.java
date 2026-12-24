@@ -21,7 +21,7 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class sp0 extends s75 implements tw7 {
     public final long S;
@@ -176,7 +176,7 @@ public final class sp0 extends s75 implements tw7 {
         String M0 = wi6.M0(bf2.V(chat) ? 2131753576 : 2131753574, null);
         SpannableStringBuilder W2 = bm.W2(wi6.M0(bf2.V(chat) ? 2131753575 : 2131753573, null));
         np0 np0Var = new np0(getParentActivity());
-        np0Var.addView(this.U != null ? this.f0 : new View(np0Var.getContext()), n6f.d(-1, this.U != null ? -2.0f : 110.0f, 0, 8.0f, 46.0f, 8.0f, 33.0f));
+        np0Var.addView(this.U != null ? this.f0 : new View(np0Var.getContext()), o6f.d(-1, this.U != null ? -2.0f : 110.0f, 0, 8.0f, 46.0f, 8.0f, 33.0f));
         j0(M0, W2, np0Var, new pp0(this, getParentActivity()));
     }
 
@@ -274,8 +274,8 @@ public final class sp0 extends s75 implements tw7 {
         this.i0 = linearLayout;
         byte b = 1;
         linearLayout.setOrientation(1);
-        this.i0.addView(new mp0(parentActivity), n6f.t(100, 100, 17, 0, xw7.E1, 0, 0));
-        ((ViewGroup) this.fragmentView).addView(this.i0, n6f.e(-1, -2, 17));
+        this.i0.addView(new mp0(parentActivity), o6f.t(100, 100, 17, 0, xw7.E1, 0, 0));
+        ((ViewGroup) this.fragmentView).addView(this.i0, o6f.e(-1, -2, 17));
         this.i0.setAlpha(0.0f);
         TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.U;
         LinearLayout linearLayout2 = this.i0;

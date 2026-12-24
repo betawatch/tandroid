@@ -12,7 +12,7 @@ import java.util.Iterator;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class brd extends c4 {
     public static final Parcelable.Creator<brd> CREATOR = new ynd((byte) 21);
@@ -20,15 +20,15 @@ public final class brd extends c4 {
     public final byte[][] a;
 
     public brd(byte[][] bArr) {
-        raf.b(bArr != null);
-        raf.b(1 == ((bArr.length & 1) ^ 1));
+        saf.b(bArr != null);
+        saf.b(1 == ((bArr.length & 1) ^ 1));
         int i = 0;
         while (i < bArr.length) {
-            raf.b(i == 0 || bArr[i] != null);
+            saf.b(i == 0 || bArr[i] != null);
             int i2 = i + 1;
-            raf.b(bArr[i2] != null);
+            saf.b(bArr[i2] != null);
             int length = bArr[i2].length;
-            raf.b(length == 32 || length == 64);
+            saf.b(length == 32 || length == 64);
             i += 2;
         }
         this.a = bArr;
@@ -139,14 +139,14 @@ public final class brd extends c4 {
         }
         byte[] a2 = e7e.a(jSONObject.getString("second"));
         if (a2.length == 32) {
-            return nlf.a(a, a2);
+            return olf.a(a, a2);
         }
         throw new JSONException("hashed PRF value with wrong length");
     }
 
     public static byte[] g(JSONObject jSONObject) {
         byte[] e = e(e7e.a(jSONObject.getString("first")));
-        return !jSONObject.has("second") ? e : nlf.a(e, e(e7e.a(jSONObject.getString("second"))));
+        return !jSONObject.has("second") ? e : olf.a(e, e(e7e.a(jSONObject.getString("second"))));
     }
 
     public final boolean equals(Object obj) {
@@ -190,8 +190,8 @@ public final class brd extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.d(parcel, 1, this.a);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.d(parcel, 1, this.a);
+        vcf.s(parcel, r);
     }
 }

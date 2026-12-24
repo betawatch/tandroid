@@ -12,7 +12,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class oba extends FrameLayout {
     public final TextView a;
@@ -27,14 +27,14 @@ public final class oba extends FrameLayout {
         super(context);
         this.f = jcaVar;
         LinearLayout i = nu9.i(context, 0);
-        addView(i, n6f.e(-2, -2, z ? 3 : 17));
+        addView(i, o6f.e(-2, -2, z ? 3 : 17));
         fd9 fd9Var = new fd9(context);
         this.b = fd9Var;
         fd9Var.f(R.raw.unlock_icon, 20, 20, null);
         int i2 = p0c.Ff;
         k0c k0cVar = jcaVar.a1;
         r1c.s(fd9Var, i2, k0cVar, PorterDuff.Mode.SRC_ATOP);
-        i.addView(fd9Var, n6f.o(20, 20));
+        i.addView(fd9Var, o6f.o(20, 20));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, i2, k0cVar);
@@ -44,13 +44,13 @@ public final class oba extends FrameLayout {
         textView.setLines(1);
         textView.setMaxLines(1);
         textView.setSingleLine(true);
-        i.addView(textView, n6f.r(-2, -2, 17));
+        i.addView(textView, o6f.r(-2, -2, 17));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setImageResource(R.drawable.msg_close);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(imageView, p0c.Hf, k0cVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, n6f.e(24, 24, 21));
+        addView(imageView, o6f.e(24, 24, 21));
     }
 
     public final void a(String str, boolean z) {

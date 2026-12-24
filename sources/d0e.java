@@ -7,7 +7,7 @@ import com.android.billingclient.api.Purchase;
 import java.util.ArrayList;
 import org.json.JSONException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class d0e {
     public static final int a = Runtime.getRuntime().availableProcessors();
@@ -52,10 +52,10 @@ public abstract class d0e {
         bundle.putString("SKU_DETAILS_RESPONSE_FORMAT", "PRODUCT_DETAILS");
         xxd xxdVar = jyd.b;
         Object[] objArr = {"subs", "inapp"};
-        ckf.a(2, objArr);
+        dkf.a(2, objArr);
         bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_MULTIPLE_OFFERS", new ArrayList<>(jyd.o(2, objArr)));
         Object[] objArr2 = {"inapp"};
-        ckf.a(1, objArr2);
+        dkf.a(1, objArr2);
         bundle.putStringArrayList("PRODUCT_TYPES_TO_RETURN_RENT_OFFERS", new ArrayList<>(jyd.o(1, objArr2)));
         bundle.putBoolean("SHOULD_RETURN_UNFETCHED_PRODUCTS", true);
         ArrayList arrayList2 = new ArrayList();
@@ -67,7 +67,7 @@ public abstract class d0e {
             arrayList2.add(null);
             arrayList4.add(null);
             if (lb9Var.b.equals("first_party")) {
-                hed.f("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
+                hed.e("Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
                 return null;
             }
         }

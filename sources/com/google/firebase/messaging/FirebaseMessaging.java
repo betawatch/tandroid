@@ -18,7 +18,7 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class FirebaseMessaging {
     public static qp4 l;
@@ -115,7 +115,7 @@ public class FirebaseMessaging {
                         eq eqVar2 = firebaseMessaging.c;
                         boolean g = firebaseMessaging.g();
                         if (Build.VERSION.SDK_INT >= 29) {
-                            SharedPreferences a = mbf.a(context4);
+                            SharedPreferences a = nbf.a(context4);
                             if (!a.contains("proxy_retention") || a.getBoolean("proxy_retention", false) != g) {
                                 p0a p0aVar2 = (p0a) eqVar2.c;
                                 if (p0aVar2.c.b() >= 241100000) {
@@ -168,7 +168,7 @@ public class FirebaseMessaging {
                         eq eqVar2 = firebaseMessaging.c;
                         boolean g = firebaseMessaging.g();
                         if (Build.VERSION.SDK_INT >= 29) {
-                            SharedPreferences a = mbf.a(context4);
+                            SharedPreferences a = nbf.a(context4);
                             if (!a.contains("proxy_retention") || a.getBoolean("proxy_retention", false) != g) {
                                 p0a p0aVar2 = (p0a) eqVar2.c;
                                 if (p0aVar2.c.b() >= 241100000) {
@@ -223,7 +223,7 @@ public class FirebaseMessaging {
         FirebaseMessaging firebaseMessaging;
         synchronized (FirebaseMessaging.class) {
             firebaseMessaging = (FirebaseMessaging) dm4Var.b(FirebaseMessaging.class);
-            raf.i(firebaseMessaging, "Firebase Messaging component is not present");
+            saf.i(firebaseMessaging, "Firebase Messaging component is not present");
         }
         return firebaseMessaging;
     }
@@ -299,7 +299,7 @@ public class FirebaseMessaging {
             return false;
         }
         if (this.a.b(lk.class) == null) {
-            return f8f.a() && m != null;
+            return g8f.a() && m != null;
         }
         return true;
     }

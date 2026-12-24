@@ -92,7 +92,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb, lrb, nb4, h0c {
     public static long U7;
@@ -540,7 +540,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
     public int z6;
     public long z7;
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public class RecordCircle extends View {
         public int E;
         public final float F;
@@ -1915,7 +1915,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public class SlideTextView extends View {
         public StaticLayout E;
         public StaticLayout F;
@@ -2403,11 +2403,11 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         sx1Var.setClipChildren(false);
         sx1Var.setClipToPadding(false);
         sx1Var.setPadding(0, bm.M(1.0f), 0, 0);
-        addView(sx1Var, n6f.d(-1, -2.0f, 83, 0.0f, 1.0f, 0.0f, 0.0f));
+        addView(sx1Var, o6f.d(-1, -2.0f, 83, 0.0f, 1.0f, 0.0f, 0.0f));
         sx1 sx1Var2 = new sx1(this, activity, b2);
         this.n2 = sx1Var2;
         sx1Var2.setClipChildren(false);
-        sx1Var.addView(sx1Var2, n6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 44.0f, 0.0f));
+        sx1Var.addView(sx1Var2, o6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 44.0f, 0.0f));
         ux1 ux1Var = new ux1(this, activity);
         this.R0 = ux1Var;
         ux1Var.setContentDescription(wi6.M0(2131754880, null));
@@ -2425,7 +2425,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         ux1Var.setBackground(p0c.U(M2, J0, M3, M4, M3, M4));
         byte b3 = 3;
         ux1Var.setOnClickListener(new rw1(this, b3));
-        sx1Var2.addView(ux1Var, n6f.d(44, 44.0f, 83, 2.0f, 0.0f, 0.0f, 0.0f));
+        sx1Var2.addView(ux1Var, o6f.d(44, 44.0f, 83, 2.0f, 0.0f, 0.0f, 0.0f));
         O1(false, false);
         ImageView imageView = new ImageView(activity);
         this.S0 = imageView;
@@ -2441,7 +2441,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         imageView.setVisibility(8);
         imageView.setContentDescription(wi6.M0(2131754023, null));
         imageView.setOnClickListener(new cd1((Object) this, (Object) k0cVar, (byte) 10));
-        sx1Var2.addView(imageView, n6f.d(44, 44.0f, 83, 2.0f, 0.0f, 0.0f, 0.0f));
+        sx1Var2.addView(imageView, o6f.d(44, 44.0f, 83, 2.0f, 0.0f, 0.0f, 0.0f));
         if (z) {
             int i5 = zv1Var != null ? zv1Var.h4 : -1;
             d1c d1cVar = new d1c(b3, activity, this);
@@ -2449,7 +2449,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
             d1cVar.setOrientation(0);
             d1cVar.setEnabled(false);
             d1cVar.setClipChildren(false);
-            sx1Var2.addView(d1cVar, n6f.d(-2, 44.0f, 85, 0.0f, 0.0f, 44.0f, 0.0f));
+            sx1Var2.addView(d1cVar, o6f.d(-2, 44.0f, 85, 0.0f, 0.0f, 44.0f, 0.0f));
             if (i5 != 9) {
                 ImageView imageView2 = new ImageView(activity);
                 this.x2 = imageView2;
@@ -2472,7 +2472,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                 imageView2.setBackground(d0);
                 r1c.j(imageView2, d0, null, M8, k0cVar);
                 imageView2.setVisibility((!this.W2 || ((xz1Var = this.O3) != null && xz1Var.M())) ? 8 : 0);
-                d1cVar.addView(imageView2, n6f.o(44, 44));
+                d1cVar.addView(imageView2, o6f.o(44, 44));
                 imageView2.setOnClickListener(new vx1(this, zv1Var, activity));
             }
             wx1 wx1Var = new wx1(this, activity, (byte) 0);
@@ -2484,7 +2484,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
             n1c M9 = r1c.M(i4);
             wx1Var.setBackground(d02);
             r1c.j(wx1Var, d02, null, M9, k0cVar);
-            sx1Var2.addView(wx1Var, n6f.e(44, 44, 85));
+            sx1Var2.addView(wx1Var, o6f.e(44, 44, 85));
             b = 4;
             wx1Var.setOnClickListener(new rw1(this, b));
             wx1Var.setContentDescription(wi6.M0(2131754917, null));
@@ -2504,9 +2504,9 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         n1c M10 = r1c.M(i4);
         imageView3.setBackground(d03);
         r1c.j(imageView3, d03, null, M10, k0cVar);
-        sx1Var.addView(imageView3, n6f.d(44, 44.0f, 51, 0.0f, 1.0f, 0.0f, 0.0f));
+        sx1Var.addView(imageView3, o6f.d(44, 44.0f, 51, 0.0f, 1.0f, 0.0f, 0.0f));
         imageView3.setContentDescription(wi6.M0(2131755003, null));
-        bdf.a(imageView3);
+        cdf.a(imageView3);
         imageView3.setOnClickListener(new rw1(this, (byte) 5));
         imageView3.setVisibility(8);
         imageView3.setAlpha(0.0f);
@@ -2521,9 +2521,9 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         n1c M11 = r1c.M(i4);
         imageView4.setBackground(d04);
         r1c.j(imageView4, d04, null, M11, k0cVar);
-        sx1Var.addView(imageView4, n6f.d(44, 44.0f, 53, 0.0f, 1.0f, 0.0f, 0.0f));
+        sx1Var.addView(imageView4, o6f.d(44, 44.0f, 53, 0.0f, 1.0f, 0.0f, 0.0f));
         imageView4.setContentDescription(wi6.M0(2131754018, null));
-        bdf.a(imageView4);
+        cdf.a(imageView4);
         imageView4.setOnClickListener(new rw1(this, (byte) 6));
         imageView4.setVisibility(8);
         imageView4.setAlpha(0.0f);
@@ -2538,16 +2538,16 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         imageView5.setScaleType(scaleType);
         imageView5.setVisibility(8);
         r1c.s(imageView5, p0c.Ql, k0cVar, mode);
-        sx1Var.addView(imageView5, n6f.e(44, 44, 85));
+        sx1Var.addView(imageView5, o6f.e(44, 44, 85));
         sx1 sx1Var3 = new sx1(this, activity, (byte) 2);
         this.p2 = sx1Var3;
         sx1Var3.setClipChildren(false);
         sx1Var3.setClipToPadding(false);
-        sx1Var.addView(sx1Var3, n6f.e(100, 44, 85));
+        sx1Var.addView(sx1Var3, o6f.e(100, 44, 85));
         a aVar = new a(this, activity, k0cVar);
         this.a1 = aVar;
         aVar.setSoundEffectsEnabled(false);
-        sx1Var3.addView(aVar, n6f.e(44, 44, 85));
+        sx1Var3.addView(aVar, o6f.e(44, 44, 85));
         aVar.setFocusable(true);
         aVar.setImportantForAccessibility(1);
         Drawable mutate = getResources().getDrawable(R.drawable.input_mic).mutate();
@@ -2561,7 +2561,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         ay1Var.setImportantForAccessibility(2);
         int M12 = bm.M(10.0f);
         ay1Var.setPadding(M12, M12, M12, M12);
-        aVar.addView(ay1Var, n6f.c(44.0f, 44));
+        aVar.addView(ay1Var, o6f.c(44.0f, 44));
         ImageView imageView6 = new ImageView(activity);
         this.Q0 = imageView6;
         imageView6.setVisibility(b);
@@ -2578,7 +2578,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         n1c M13 = r1c.M(i4);
         imageView6.setBackground(d05);
         r1c.j(imageView6, d05, null, M13, k0cVar);
-        sx1Var3.addView(imageView6, n6f.e(44, 44, 85));
+        sx1Var3.addView(imageView6, o6f.e(44, 44, 85));
         imageView6.setOnClickListener(new rw1(this, (byte) 11));
         cy1 cy1Var = new cy1(this, activity, c() ? R.drawable.input_schedule : R.drawable.send_plane_24, k0cVar);
         this.K0 = cy1Var;
@@ -2589,7 +2589,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         cy1Var.setScaleX(0.1f);
         cy1Var.setScaleY(0.1f);
         cy1Var.setAlpha(0.0f);
-        sx1Var3.addView(cy1Var, n6f.e(100, 44, 85));
+        sx1Var3.addView(cy1Var, o6f.e(100, 44, 85));
         cy1Var.setOnClickListener(new rw1(this, (byte) 12));
         cy1Var.setOnLongClickListener(new jx1(this, b4));
         if (bm.E1()) {
@@ -2599,7 +2599,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         this.J0 = kfaVar;
         kfaVar.setVisibility(b);
         kfaVar.setOnClickListener(new rw1(this, (byte) 17));
-        sx1Var3.addView(kfaVar, n6f.e(44, 44, 85));
+        sx1Var3.addView(kfaVar, o6f.e(44, 44, 85));
         c02 c02Var = new c02(activity);
         xxa xxaVar = (xxa) c02Var.c;
         this.G0 = c02Var;
@@ -2615,7 +2615,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         c02Var.invalidate();
         xxaVar.setTextColor(J0(i3));
         c02Var.invalidate();
-        sx1Var3.addView(c02Var, n6f.e(74, 44, 85));
+        sx1Var3.addView(c02Var, o6f.e(74, 44, 85));
         c02Var.setOnClickListener(new rw1(this, (byte) 20));
         c02Var.setOnLongClickListener(new jx1(this, b2));
         SharedPreferences d1 = pk7.d1();
@@ -5101,7 +5101,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
             H1();
             this.M.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
             this.M.p(1.0f, -((getWidth() - bm.M(12.0f)) - ((this.z2.getMeasuredWidth() / 2.0f) + (this.z2.getX() + (this.e2.getX() + this.n2.getX())))));
-            addView(this.M, n6f.d(-1, 200.0f, 48, 0.0f, -192.0f, 0.0f, 0.0f));
+            addView(this.M, o6f.d(-1, 200.0f, 48, 0.0f, -192.0f, 0.0f, 0.0f));
             in5 in5Var2 = this.M;
             in5Var2.r0 = new gx1(this, (byte) 24);
             in5Var2.d = 8000L;
@@ -5872,8 +5872,8 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                 n7 n7Var = q1dVar.b0;
                 if (n7Var == null && q1dVar.j0 == null && (fr3Var = q1dVar.f) != null) {
                     q1dVar.f = null;
-                    if (jhf.a == q1dVar) {
-                        jhf.a = null;
+                    if (khf.a == q1dVar) {
+                        khf.a = null;
                     }
                     tp3 tp3Var = q1dVar.d;
                     if (tp3Var != null) {
@@ -5961,7 +5961,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                     long j = this.l5;
                     if (j > 0) {
                         this.u2.i(1, j, true);
-                        this.u2.setLayoutParams(n6f.e(44, 44, 85));
+                        this.u2.setLayoutParams(o6f.e(44, 44, 85));
                         this.u2.requestLayout();
                         sx1Var = sx1Var3;
                         this.u2.setOnLongClickListener(new s(this, fc7Var, ac7Var, b));
@@ -6049,7 +6049,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                 }
                 sx1Var = sx1Var3;
                 this.u2.i(1, 0L, true);
-                this.u2.setLayoutParams(n6f.e(44, 44, 85));
+                this.u2.setLayoutParams(o6f.e(44, 44, 85));
                 this.u2.requestLayout();
                 this.u2.setOnLongClickListener(new s(this, fc7Var, ac7Var, b));
                 this.u2.setVisibility(0);
@@ -6708,7 +6708,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
     }
 
     public final void P2() {
-        if ((this.r1 == null && !ihf.a()) || this.N2 || this.l1) {
+        if ((this.r1 == null && !jhf.a()) || this.N2 || this.l1) {
             return;
         }
         E0().v();
@@ -8074,7 +8074,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         if (this.o7 && p0c.g1(k0cVar)) {
             T1(this.m2, true, this.m7);
         }
-        this.e2.addView(this.m2, 0, n6f.o(44, 44));
+        this.e2.addView(this.m2, 0, o6f.o(44, 44));
         this.m2.setOnClickListener(new rw1(this, (byte) 19));
     }
 
@@ -8093,7 +8093,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
             lq0 lq0Var = new lq0(getContext());
             this.m0 = lq0Var;
             lq0Var.setOnClickListener(new rw1(this, (byte) 10));
-            this.n2.addView(this.m0, n6f.d(-2, 32.0f, 83, 8.0f, 6.0f, 8.0f, 6.0f));
+            this.n2.addView(this.m0, o6f.d(-2, 32.0f, 83, 8.0f, 6.0f, 8.0f, 6.0f));
             bm.X3(this.m0, false, 1.0f, true, false);
             lq0 lq0Var2 = this.m0;
             if (!lq0Var2.f) {
@@ -8158,7 +8158,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         this.c0.setTextColor(J0(p0c.s6));
         this.c0.setTypeface(bm.o());
         this.c0.setCenterAlign(true);
-        addView(this.c0, Math.min(2, getChildCount()), n6f.d(44, 20.0f, 85, 3.0f, 0.0f, 0.0f, 44.0f));
+        addView(this.c0, Math.min(2, getChildCount()), o6f.d(44, 20.0f, 85, 3.0f, 0.0f, 0.0f, 44.0f));
     }
 
     public final void Y1(fc7 fc7Var, ov1 ov1Var, fc7 fc7Var2) {
@@ -8205,9 +8205,9 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         this.u2 = cy1Var;
         cy1Var.setContentDescription(wi6.M0(2131751230, null));
         if (z) {
-            bdf.a(this.u2);
+            cdf.a(this.u2);
         }
-        this.o2.addView(this.u2, n6f.e(44, 44, 85));
+        this.o2.addView(this.u2, o6f.e(44, 44, 85));
     }
 
     public final boolean Z0() {
@@ -8517,7 +8517,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         wx1 wx1Var3 = this.T0;
         int i = p0c.c6;
         r1c.R(wx1Var3, p0c.d0(J0(i), 1, -1), null, r1c.M(i), this.K4);
-        this.p2.addView(this.T0, n6f.e(44, 44, 85));
+        this.p2.addView(this.T0, o6f.e(44, 44, 85));
         this.T0.setOnClickListener(new rw1(this, (byte) 9));
         this.T0.setContentDescription(wi6.M0(2131754879, "AccDescrExpandPanel"));
     }
@@ -8585,9 +8585,9 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                 r1c.R(imageView4, p0c.d0(J0(i2), 1, -1), null, r1c.M(i2), k0cVar);
                 if (this.R7) {
                     this.l2.setTranslationX(bm.M(42.0f));
-                    this.o2.addView(this.l2, n6f.d(44, 44.0f, 85, 0.0f, 0.0f, 50.0f, 0.0f));
+                    this.o2.addView(this.l2, o6f.d(44, 44.0f, 85, 0.0f, 0.0f, 50.0f, 0.0f));
                 } else {
-                    this.e2.addView(this.l2, 0, n6f.o(44, 44));
+                    this.e2.addView(this.l2, 0, o6f.o(44, 44));
                 }
                 this.l2.setOnClickListener(new rw1(this, b));
                 this.l2.setContentDescription(wi6.M0(2131754917, null));
@@ -8691,7 +8691,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         r1c.y(this.F0, p0c.gg, k0cVar);
         ty1 ty1Var4 = this.F0;
         boolean z = this.L4;
-        FrameLayout.LayoutParams d = n6f.d(-1, -2.0f, 80, 52.0f, 0.0f, z ? 50.0f : 2.0f, 1.5f);
+        FrameLayout.LayoutParams d = o6f.d(-1, -2.0f, 80, 52.0f, 0.0f, z ? 50.0f : 2.0f, 1.5f);
         sx1 sx1Var = this.n2;
         sx1Var.addView(ty1Var4, 1, d);
         su9 su9Var = new su9(this.R, k0cVar, getContext());
@@ -8702,7 +8702,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         this.r2.setVisibility(8);
         this.r2.setPadding(bm.M(8.0f), bm.M(9.0f), bm.M(8.0f), bm.M(10.0f));
         this.r2.setOnClickListener(new rw1(this, (byte) 13));
-        sx1Var.addView(this.r2, 2, n6f.d(-1, -2.0f, 80, 44.0f, 0.0f, (z ? 50 : 2) - 8, 1.5f));
+        sx1Var.addView(this.r2, 2, o6f.d(-1, -2.0f, 80, 44.0f, 0.0f, (z ? 50 : 2) - 8, 1.5f));
         this.F0.setOnKeyListener(new uy1(this));
         this.F0.setOnEditorActionListener(new vy1(this, b));
         this.F0.addTextChangedListener(new wy1(this));
@@ -8830,7 +8830,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         this.f1.setFocusable(true);
         this.f1.setFocusableInTouchMode(true);
         this.f1.setClickable(true);
-        this.n2.addView(this.f1, n6f.e(-1, 44, 80));
+        this.n2.addView(this.f1, o6f.e(-1, 44, 80));
         fd9 fd9Var = new fd9(getContext());
         this.h1 = fd9Var;
         fd9Var.setScaleType(ImageView.ScaleType.CENTER);
@@ -8845,7 +8845,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         n1c M = r1c.M(i);
         k0c k0cVar = this.K4;
         r1c.R(fd9Var2, d0, null, M, k0cVar);
-        this.f1.addView(this.h1, n6f.c(44.0f, 44));
+        this.f1.addView(this.h1, o6f.c(44.0f, 44));
         this.h1.setOnClickListener(new rw1(this, (byte) 18));
         luc lucVar = new luc(getContext());
         this.g1 = lucVar;
@@ -8854,7 +8854,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         lucVar2.T = !this.i6;
         lucVar2.setRoundFrames(true);
         this.g1.setDelegate(new fy1(this, b));
-        this.f1.addView(this.g1, n6f.d(-1, -1.0f, 19, 56.0f, 0.0f, 8.0f, 0.0f));
+        this.f1.addView(this.g1, o6f.d(-1, -1.0f, 19, 56.0f, 0.0f, 8.0f, 0.0f));
         Context context = getContext();
         juc jucVar = new juc(context);
         TextPaint textPaint = new TextPaint(1);
@@ -8866,10 +8866,10 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         jucVar.b();
         jucVar.setTime(0);
         this.g1.setTimeHintView(jucVar);
-        this.b2.addView(jucVar, n6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 52.0f));
+        this.b2.addView(jucVar, o6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 52.0f));
         vg9 vg9Var = new vg9(getContext(), k0cVar);
         this.i1 = vg9Var;
-        this.f1.addView(vg9Var, n6f.d(-1, 32.0f, 19, 44.0f, 0.0f, 4.0f, 0.0f));
+        this.f1.addView(vg9Var, o6f.d(-1, 32.0f, 19, 44.0f, 0.0f, 4.0f, 0.0f));
         y2(this.i7);
     }
 
@@ -8918,7 +8918,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                 this.N.u(wi6.M0(2131754989, null));
                 setHintGlass(this.N);
                 this.N.p(0.0f, (imageView.getWidth() / 2.0f) + bm.M(4.0f));
-                addView(this.N, n6f.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
+                addView(this.N, o6f.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
                 in5 in5Var4 = this.N;
                 in5Var4.r0 = new zw1(this, in5Var3, b);
                 in5Var4.d = 4000L;
@@ -9886,7 +9886,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
             setHintGlass(in5Var3);
             in5Var3.q(true);
             in5Var3.u(bm.W2(wi6.M0(z ? 2131755005 : 2131755006, null)));
-            addView(in5Var3, n6f.d(-1, 200.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(in5Var3, o6f.d(-1, 200.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
             w1(in5Var3);
             getViewTreeObserver().addOnPreDrawListener(new z(this, in5Var3, b2));
             in5Var3.r0 = new zw1(this, in5Var3, b);
@@ -9902,7 +9902,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
             l lVar2 = new l(this, getContext());
             this.D2 = lVar2;
             lVar2.setVisibility(8);
-            oyaVar.addView(this.D2, n6f.e(-1, -2, 80));
+            oyaVar.addView(this.D2, o6f.e(-1, -2, 80));
         }
         if (this.C2 != null) {
             return;
@@ -9910,7 +9910,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         RecordCircle recordCircle = new RecordCircle(getContext());
         this.C2 = recordCircle;
         recordCircle.setVisibility(8);
-        oyaVar.addView(this.C2, n6f.e(-1, -2, 80));
+        oyaVar.addView(this.C2, o6f.e(-1, -2, 80));
     }
 
     public final void f2() {
@@ -9929,12 +9929,12 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         this.e1 = b6Var;
         b6Var.setClipChildren(false);
         this.e1.setVisibility(8);
-        this.n2.addView(this.e1, n6f.c(44.0f, -1));
+        this.n2.addView(this.e1, o6f.c(44.0f, -1));
         this.e1.setOnTouchListener(new s8((byte) 26));
         b6 b6Var2 = this.e1;
         SlideTextView slideTextView = new SlideTextView(getContext());
         this.Z1 = slideTextView;
-        b6Var2.addView(slideTextView, n6f.d(-1, -1.0f, 0, 45.0f, 0.0f, 0.0f, 0.0f));
+        b6Var2.addView(slideTextView, o6f.d(-1, -1.0f, 0, 45.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(getContext());
         this.d = linearLayout;
         linearLayout.setOrientation(0);
@@ -9943,14 +9943,14 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         LinearLayout linearLayout2 = this.d;
         zz1 zz1Var = new zz1(this, getContext());
         this.a2 = zz1Var;
-        linearLayout2.addView(zz1Var, n6f.t(28, 28, 16, 0, 0, 0, 0));
+        linearLayout2.addView(zz1Var, o6f.t(28, 28, 16, 0, 0, 0, 0));
         this.a2.d(k0());
         this.a2.setOnClickListener(new rw1(this, (byte) 0));
         LinearLayout linearLayout3 = this.d;
         e02 e02Var = new e02(this, getContext());
         this.Z0 = e02Var;
-        linearLayout3.addView(e02Var, n6f.t(-1, -1, 16, 6, 0, 0, 0));
-        this.e1.addView(this.d, n6f.e(-1, -1, 16));
+        linearLayout3.addView(e02Var, o6f.t(-1, -1, 16, 6, 0, 0, 0));
+        this.e1.addView(this.d, o6f.e(-1, -1, 16));
     }
 
     public final void g1() {
@@ -10097,7 +10097,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
             ew1Var.setVisibility(8);
             X();
             this.l0.setBotMenuButton(this.m0);
-            this.n2.addView(this.l0, n6f.e(-1, -1, 80));
+            this.n2.addView(this.l0, o6f.e(-1, -1, 80));
         }
         return this.l0;
     }
@@ -10392,7 +10392,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         dy1 dy1Var2 = this.y2;
         int i2 = p0c.c6;
         r1c.R(dy1Var2, p0c.d0(J0(i2), 1, -1), null, r1c.M(i2), k0cVar);
-        this.n2.addView(this.y2, 2, n6f.e(44, 44, 85));
+        this.n2.addView(this.y2, 2, o6f.e(44, 44, 85));
         this.y2.setOnClickListener(new rw1(this, (byte) 7));
         this.y2.setTranslationX(0.0f);
     }
@@ -10439,7 +10439,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         this.q0 = bjaVar;
         bjaVar.setOnClickListener(new rw1(this, (byte) 2));
         this.q0.setVisibility(8);
-        this.n2.addView(this.q0, n6f.d(36, 36.0f, 83, 4.66f, 4.0f, 4.66f, 4.0f));
+        this.n2.addView(this.q0, o6f.d(36, 36.0f, 83, 4.66f, 4.0f, 4.66f, 4.0f));
     }
 
     public final void i1() {
@@ -10918,7 +10918,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                             }
                             this.p6.setMinimumWidth(bm.M(196.0f));
                             this.p6.setOnClickListener(new rw1(this, (byte) 14));
-                            this.P0.a(this.p6, n6f.o(-1, 44));
+                            this.P0.a(this.p6, o6f.o(-1, 44));
                             boolean z10 = hqa.a;
                             SharedPreferences.Editor edit = pk7.e1().edit();
                             edit.putInt("scheduledHintShows", 3);
@@ -10929,7 +10929,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                                 c8Var2.k(wi6.M0(2131745170, null), R.drawable.msg_online, null);
                                 this.c.setMinimumWidth(bm.M(196.0f));
                                 this.c.setOnClickListener(new rw1(this, (byte) 15));
-                                this.P0.a(this.c, n6f.o(-1, 44));
+                                this.P0.a(this.c, o6f.o(-1, 44));
                             }
                         }
                         if (z8) {
@@ -10938,7 +10938,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                             c8Var3.k(wi6.M0(2131745167, null), R.drawable.input_notify_off, null);
                             c8Var3.setMinimumWidth(bm.M(196.0f));
                             c8Var3.setOnClickListener(new rw1(this, b3));
-                            this.P0.a(c8Var3, n6f.o(-1, 44));
+                            this.P0.a(c8Var3, o6f.o(-1, 44));
                         } else {
                             user = null;
                         }
@@ -11342,7 +11342,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                 this.O.u(wi6.a0(null, null, 2131743899, ps4.h(this.R, this.F3)));
                 this.O.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
                 this.O.p(1.0f, -((getWidth() - bm.M(12.0f)) - ((this.l2.getMeasuredWidth() / 2.0f) + (this.l2.getX() + (this.e2.getX() + this.n2.getX())))));
-                addView(this.O, n6f.d(-1, 200.0f, 48, 0.0f, -192.0f, 0.0f, 0.0f));
+                addView(this.O, o6f.d(-1, 200.0f, 48, 0.0f, -192.0f, 0.0f, 0.0f));
                 in5 in5Var2 = this.O;
                 in5Var2.r0 = new gx1(this, b);
                 in5Var2.d = 8000L;
@@ -12091,7 +12091,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         if (this.S1 == null) {
             z1d z1dVar2 = new z1d(getContext(), this.K4, new hy1(this));
             this.S1 = z1dVar2;
-            this.f1.addView(z1dVar2, n6f.d(-1, -2.0f, 80, 48.0f, 0.0f, 0.0f, 0.0f));
+            this.f1.addView(z1dVar2, o6f.d(-1, -2.0f, 80, 48.0f, 0.0f, 0.0f, 0.0f));
         }
         c2(false, false);
         V1(z);
@@ -12113,7 +12113,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
 
     public final void s1() {
         ow1 ow1Var = new ow1(this, (byte) 3);
-        if (ndf.b(this.R, this.F3) || pk7.u1(this.R).V3.contains(Long.valueOf(this.F3))) {
+        if (odf.b(this.R, this.F3) || pk7.u1(this.R).V3.contains(Long.valueOf(this.F3))) {
             ow1Var.run();
             return;
         }
@@ -12770,7 +12770,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
         if ((this.T2 && this.d1) || !this.z0 || this.l1) {
             return false;
         }
-        return (ihf.a() && pk7.e1().getBoolean("design_voice_live_field", true)) ? false : true;
+        return (jhf.a() && pk7.e1().getBoolean("design_voice_live_field", true)) ? false : true;
     }
 
     public boolean u1() {
@@ -12973,7 +12973,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                     }
                     long j2 = j;
                     kz1 kz1Var = new kz1(this, fc7Var2, j2, keyboardButtonProto, fc7Var, pk7.u1(this.R).Z1(Long.valueOf(j)));
-                    if (ndf.b(this.R, j2) || pk7.u1(this.R).V3.contains(Long.valueOf(j2))) {
+                    if (odf.b(this.R, j2) || pk7.u1(this.R).V3.contains(Long.valueOf(j2))) {
                         kz1Var.run();
                         return true;
                     }
@@ -13375,7 +13375,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
             if (ghdVar == null) {
                 viewGroup.addView(mz1Var);
             } else {
-                viewGroup.addView(mz1Var, n6f.c(-1.0f, -1));
+                viewGroup.addView(mz1Var, o6f.c(-1.0f, -1));
             }
         }
     }
@@ -14002,7 +14002,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
                         wx1 wx1Var2 = this.z2;
                         int i2 = p0c.c6;
                         r1c.R(wx1Var2, p0c.d0(J0(i2), 1, -1), null, r1c.M(i2), k0cVar);
-                        this.e2.addView(this.z2, 0, n6f.e(44, 44, 21));
+                        this.e2.addView(this.z2, 0, o6f.e(44, 44, 21));
                         this.z2.setOnClickListener(new rw1(this, (byte) 21));
                     }
                     bm.W3(this.z2, z2, 1.0f, true, 1.0f, z, new sw1(this, (byte) 7));
@@ -14032,7 +14032,7 @@ public class ChatActivityEnterView extends FrameLayout implements tw7, nya, kgb,
             wx1 wx1Var22 = this.z2;
             int i22 = p0c.c6;
             r1c.R(wx1Var22, p0c.d0(J0(i22), 1, -1), null, r1c.M(i22), k0cVar);
-            this.e2.addView(this.z2, 0, n6f.e(44, 44, 21));
+            this.e2.addView(this.z2, 0, o6f.e(44, 44, 21));
             this.z2.setOnClickListener(new rw1(this, (byte) 21));
         }
         bm.W3(this.z2, z2, 1.0f, true, 1.0f, z, new sw1(this, (byte) 7));

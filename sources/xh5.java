@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class xh5 extends ViewGroup {
     public final wh5 E;
@@ -180,7 +180,7 @@ public final class xh5 extends ViewGroup {
             iArr[i2] = z4 ? i2 : -1;
             z3 |= z4 && zh5Var.L <= 0.0f && f > 0.0f;
         }
-        zo7 a = s8f.a(fArr, fArr2, 0.45f, 2.35f, iArr, z3 ? 0.0f : this.n);
+        zo7 a = t8f.a(fArr, fArr2, 0.45f, 2.35f, iArr, z3 ? 0.0f : this.n);
         int width = getWidth();
         int height = getHeight();
         float f2 = 0.001f;
@@ -188,7 +188,7 @@ public final class xh5 extends ViewGroup {
             z2 = false;
         } else {
             float f3 = width / height;
-            a = s8f.a(fArr, fArr2, f3, f3, iArr, 0.0f);
+            a = t8f.a(fArr, fArr2, f3, f3, iArr, 0.0f);
             z2 = true;
         }
         this.F = a.a;

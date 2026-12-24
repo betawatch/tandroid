@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hw8 extends LinearLayout {
     public final TextView a;
@@ -32,10 +32,10 @@ public final class hw8 extends LinearLayout {
         this.c = frameLayout;
         boolean z = premiumPreviewFragment.h0;
         int i = z ? xw7.E2 : xw7.T2;
-        addView(frameLayout, n6f.r(i, i, 1));
+        addView(frameLayout, o6f.r(i, i, 1));
         dc4 dc4Var = new dc4(this, context, premiumPreviewFragment.i0 ? 1 : 0, z ? 1 : 0, context);
         this.d = dc4Var;
-        frameLayout.addView(dc4Var, n6f.c(-1.0f, -1));
+        frameLayout.addView(dc4Var, o6f.c(-1.0f, -1));
         frameLayout.setClipChildren(false);
         setClipChildren(false);
         TextView textView = new TextView(context);
@@ -43,13 +43,13 @@ public final class hw8 extends LinearLayout {
         textView.setTextSize(1, 22.0f);
         textView.setTypeface(bm.o());
         textView.setGravity(1);
-        addView(textView, n6f.q(-2, -2, 0.0f, 1, 16, z ? 8 : 20, 16, 0));
+        addView(textView, o6f.q(-2, -2, 0.0f, 1, 16, z ? 8 : 20, 16, 0));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setLineSpacing(bm.M(2.0f), 1.0f);
         textView2.setGravity(1);
-        addView(textView2, n6f.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
+        addView(textView2, o6f.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
         ew8 ew8Var = new ew8(this, context);
         this.e = ew8Var;
         ew8Var.setOverScrollMode(2);
@@ -59,7 +59,7 @@ public final class hw8 extends LinearLayout {
         ew8Var.setSelectorTransformer(new gw0(this, new Path(), new float[8], (byte) 2));
         setClipChildren(false);
         setClipToPadding(false);
-        addView(ew8Var, n6f.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
+        addView(ew8Var, o6f.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
         a();
         b();
     }

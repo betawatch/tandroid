@@ -17,7 +17,7 @@ import org.telegram.tlgen.TLMethod_feed_getInterestCategories;
 import org.telegram.tlgen.TLMethod_feed_getSettings;
 import org.telegram.tlgen.TLMethod_feed_setInterestCategories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class rv7 extends lmc implements tw7 {
     public qv7 F;
@@ -266,7 +266,7 @@ public final class rv7 extends lmc implements tw7 {
         boolean equals = "more".equals(str);
         HashSet hashSet = this.G;
         if (equals) {
-            d9f.b(this, sd4.P, yv7.l(this.currentAccount), new HashSet(hashSet), null, new nv7(this, (byte) 0));
+            e9f.b(this, sd4.P, yv7.l(this.currentAccount), new HashSet(hashSet), null, new nv7(this, (byte) 0));
             return;
         }
         if (!hashSet.remove(str)) {
@@ -348,7 +348,7 @@ public final class rv7 extends lmc implements tw7 {
     }
 
     public final void k0() {
-        d9f.b(this, this.F.b, yv7.l(this.currentAccount), null, new nv7(this, (byte) 1), null);
+        e9f.b(this, this.F.b, yv7.l(this.currentAccount), null, new nv7(this, (byte) 1), null);
     }
 
     public final void l0(String str) {

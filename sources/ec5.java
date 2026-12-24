@@ -9,7 +9,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ec5 extends FrameLayout implements h0c {
     public static final /* synthetic */ int h = 0;
@@ -34,7 +34,7 @@ public final class ec5 extends FrameLayout implements h0c {
         r1c.X(anVar, i2, k0cVar);
         anVar.setGravity((wi6.a0 ? 5 : 3) | 16);
         float f = i;
-        addView(anVar, n6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
+        addView(anVar, o6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
         mj mjVar = new mj(getContext(), z, z, z, (byte) 2);
         this.b = mjVar;
         mjVar.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
@@ -42,7 +42,7 @@ public final class ec5 extends FrameLayout implements h0c {
         mjVar.setTextSize(bm.M(14.0f));
         r1c.U(mjVar, i2, k0cVar);
         mjVar.setGravity(wi6.a0 ? 3 : 5);
-        FrameLayout.LayoutParams d = n6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f);
+        FrameLayout.LayoutParams d = o6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f);
         this.c = d;
         addView(mjVar, d);
         WeakHashMap weakHashMap = cvc.a;

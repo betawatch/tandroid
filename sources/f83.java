@@ -9,13 +9,13 @@ import android.os.Looper;
 import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class f83 extends Binder implements IInterface {
     public final /* synthetic */ byte a = 1;
     public final Object b;
 
-    public f83(kif kifVar) {
+    public f83(lif lifVar) {
         attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
         this.b = new Handler(Looper.getMainLooper());
     }
@@ -70,7 +70,7 @@ public final class f83 extends Binder implements IInterface {
                 } else if (super.onTransact(i, parcel, parcel2, i2)) {
                 }
                 if (i == 1) {
-                    ((jsf) this.b).a((Status) uzd.a(parcel, Status.CREATOR));
+                    ((ksf) this.b).a((Status) uzd.a(parcel, Status.CREATOR));
                     break;
                 } else if (i == 2) {
                     break;
@@ -82,8 +82,8 @@ public final class f83 extends Binder implements IInterface {
         return true;
     }
 
-    public f83(jsf jsfVar) {
+    public f83(ksf ksfVar) {
         attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = jsfVar;
+        this.b = ksfVar;
     }
 }

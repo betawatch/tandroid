@@ -1,100 +1,100 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class o4f {
-    public static List a(int... iArr) {
-        return iArr.length == 0 ? Collections.EMPTY_LIST : new xy5(0, iArr.length, iArr);
+public final class o4f extends gle {
+    private static final o4f zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+    private String zzg = "";
+    private int zzh;
+    private long zzi;
+    private long zzj;
+    private boolean zzk;
+    private int zzl;
+    private int zzm;
+    private long zzn;
+
+    static {
+        o4f o4fVar = new o4f();
+        zzb = o4fVar;
+        gle.k(o4f.class, o4fVar);
     }
 
-    public static int b(long j) {
-        int i = (int) j;
-        uaf.d(j, "Out of range: %s", ((long) i) == j);
-        return i;
+    public static /* synthetic */ void n(o4f o4fVar, int i) {
+        o4fVar.zzd |= 128;
+        o4fVar.zzl = i;
     }
 
-    public static int c(byte b, byte b2, byte b3, byte b4) {
-        return (b << 24) | ((b2 & 255) << 16) | ((b3 & 255) << 8) | (b4 & 255);
+    public static /* synthetic */ void o(o4f o4fVar, int i) {
+        o4fVar.zzd |= 256;
+        o4fVar.zzm = i;
     }
 
-    public static int d(long j) {
-        return j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
+    public static /* synthetic */ void p(o4f o4fVar, int i) {
+        o4fVar.zzd |= 8;
+        o4fVar.zzh = i;
     }
 
-    public static int[] e(Collection collection) {
-        if (collection instanceof xy5) {
-            xy5 xy5Var = (xy5) collection;
-            return Arrays.copyOfRange(xy5Var.a, xy5Var.b, xy5Var.c);
-        }
-        Object[] array = collection.toArray();
-        int length = array.length;
-        int[] iArr = new int[length];
-        for (int i = 0; i < length; i++) {
-            Object obj = array[i];
-            obj.getClass();
-            iArr[i] = ((Number) obj).intValue();
-        }
-        return iArr;
+    public static /* synthetic */ void q(o4f o4fVar, long j) {
+        o4fVar.zzd |= 16;
+        o4fVar.zzi = j;
     }
 
-    public static Integer f(String str) {
-        Long l;
-        byte b;
-        byte b2;
+    public static /* synthetic */ void r(o4f o4fVar, long j) {
+        o4fVar.zzd |= 32;
+        o4fVar.zzj = j;
+    }
+
+    public static /* synthetic */ void s(o4f o4fVar) {
+        o4fVar.zzd |= 512;
+        o4fVar.zzn = 772604006L;
+    }
+
+    public static /* synthetic */ void t(o4f o4fVar, String str) {
         str.getClass();
-        if (!str.isEmpty()) {
-            int i = str.charAt(0) == '-' ? 1 : 0;
-            if (i != str.length()) {
-                int i2 = i + 1;
-                char charAt = str.charAt(i);
-                if (charAt < 128) {
-                    b = mp6.a[charAt];
-                } else {
-                    byte[] bArr = mp6.a;
-                    b = -1;
-                }
-                if (b >= 0 && b < 10) {
-                    long j = -b;
-                    while (true) {
-                        if (i2 < str.length()) {
-                            int i3 = i2 + 1;
-                            char charAt2 = str.charAt(i2);
-                            if (charAt2 < 128) {
-                                b2 = mp6.a[charAt2];
-                            } else {
-                                byte[] bArr2 = mp6.a;
-                                b2 = -1;
-                            }
-                            if (b2 < 0 || b2 >= 10 || j < -922337203685477580L) {
-                                break;
-                            }
-                            long j2 = j * 10;
-                            long j3 = b2;
-                            if (j2 < Long.MIN_VALUE + j3) {
-                                break;
-                            }
-                            j = j2 - j3;
-                            i2 = i3;
-                        } else if (i != 0) {
-                            l = Long.valueOf(j);
-                        } else if (j != Long.MIN_VALUE) {
-                            l = Long.valueOf(-j);
-                        }
-                    }
-                }
-            }
+        o4fVar.zzd |= 4;
+        o4fVar.zzg = str;
+    }
+
+    public static /* synthetic */ void u(o4f o4fVar) {
+        o4fVar.zzd |= 64;
+        o4fVar.zzk = false;
+    }
+
+    public static /* synthetic */ void v(o4f o4fVar) {
+        o4fVar.zzd |= 1;
+        o4fVar.zze = "8.0.0";
+    }
+
+    public static /* synthetic */ void w(o4f o4fVar, String str) {
+        o4fVar.zzd |= 2;
+        o4fVar.zzf = str;
+    }
+
+    public static d4f x() {
+        return (d4f) zzb.f();
+    }
+
+    @Override // gle
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        l = null;
-        if (l == null || l.longValue() != l.intValue()) {
-            return null;
+        if (i2 == 2) {
+            return new xte(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
         }
-        return Integer.valueOf(l.intValue());
+        if (i2 == 3) {
+            return new o4f();
+        }
+        if (i2 == 4) {
+            return new d4f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

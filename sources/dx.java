@@ -21,7 +21,7 @@ import org.telegram.ui.ProxyListActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dx implements dw2 {
     public final /* synthetic */ byte a;
@@ -184,7 +184,7 @@ public final /* synthetic */ class dx implements dw2 {
                 int i2 = bm.B(ck6Var.getThemedColor(p0c.X5)) < 0.721f ? R.raw.mapstyle_night : 0;
                 if (i2 != 0) {
                     ck6Var.i0 = true;
-                    ck6Var.F.i(((kif) a.j()).loadRawResourceStyle(a.b, i2));
+                    ck6Var.F.i(((lif) a.j()).loadRawResourceStyle(a.b, i2));
                 }
                 ck6Var.F.n(bm.M(70.0f), 0, bm.M(70.0f), ck6Var.p0());
                 if (ck6Var.F != null) {
@@ -206,7 +206,7 @@ public final /* synthetic */ class dx implements dw2 {
                         xj6Var.a = ck6Var.m0;
                         ck6Var.I0(xj6Var);
                         try {
-                            gm3 gm3Var = (gm3) ((kif) a.j()).onCreateMarkerOptions();
+                            gm3 gm3Var = (gm3) ((lif) a.j()).onCreateMarkerOptions();
                             ((bt6) gm3Var.b).a = new LatLng(d, d2);
                             Bitmap i0 = ck6Var.i0(xj6Var);
                             if (i0 != null) {
@@ -216,7 +216,7 @@ public final /* synthetic */ class dx implements dw2 {
                                 bt6Var.f = 0.8010882f;
                                 xj6Var.e = ck6Var.F.a(gm3Var);
                                 if (!moc.D(xj6Var.c)) {
-                                    gm3 gm3Var2 = (gm3) ((kif) a.j()).onCreateMarkerOptions();
+                                    gm3 gm3Var2 = (gm3) ((lif) a.j()).onCreateMarkerOptions();
                                     ((bt6) gm3Var2.b).a = new LatLng(d, d2);
                                     bt6 bt6Var2 = (bt6) gm3Var2.b;
                                     bt6Var2.r = true;
@@ -232,7 +232,7 @@ public final /* synthetic */ class dx implements dw2 {
                         } catch (Exception e) {
                             zf4.g(e, true);
                         }
-                        ck6Var.F.h(((kif) a.j()).newCameraUpdateLatLngZoom(xj6Var.e.a(), f5));
+                        ck6Var.F.h(((lif) a.j()).newCameraUpdateLatLngZoom(xj6Var.e.a(), f5));
                     } else {
                         fc7 fc7Var = ck6Var.J0;
                         if (fc7Var == null) {
@@ -241,7 +241,7 @@ public final /* synthetic */ class dx implements dw2 {
                             TLRPC.TL_channelLocation tL_channelLocation2 = ck6Var.I0;
                             if (tL_channelLocation2 != null) {
                                 TLRPC.GeoPoint geoPoint2 = tL_channelLocation2.geo_point;
-                                ck6Var.F.h(((kif) a.j()).newCameraUpdateLatLngZoom(new xq5(geoPoint2.lat, geoPoint2._long), f5));
+                                ck6Var.F.h(((lif) a.j()).newCameraUpdateLatLngZoom(new xq5(geoPoint2.lat, geoPoint2._long), f5));
                                 ck6Var.A0.setLatitude(ck6Var.I0.geo_point.lat);
                                 ck6Var.A0.setLongitude(ck6Var.I0.geo_point._long);
                                 ck6Var.A0.setAccuracy(ck6Var.I0.geo_point.accuracy_radius);
@@ -253,7 +253,7 @@ public final /* synthetic */ class dx implements dw2 {
                         } else if (fc7Var.M3()) {
                             xj6 c0 = ck6Var.c0(ck6Var.J0.k);
                             if (!ck6Var.r0()) {
-                                ck6Var.F.h(((kif) a.j()).newCameraUpdateLatLngZoom(c0.e.a(), f5));
+                                ck6Var.F.h(((lif) a.j()).newCameraUpdateLatLngZoom(c0.e.a(), f5));
                             }
                         } else {
                             double latitude = ck6Var.A0.getLatitude();
@@ -261,14 +261,14 @@ public final /* synthetic */ class dx implements dw2 {
                             xq5 xq5Var = new xq5(latitude, longitude);
                             try {
                                 d75 d75Var2 = ck6Var.F;
-                                gm3 gm3Var3 = (gm3) ((kif) a.j()).onCreateMarkerOptions();
+                                gm3 gm3Var3 = (gm3) ((lif) a.j()).onCreateMarkerOptions();
                                 ((bt6) gm3Var3.b).a = new LatLng(latitude, longitude);
                                 ((bt6) gm3Var3.b).d = j7e.b(R.drawable.map_pin2);
                                 d75Var2.a(gm3Var3);
                             } catch (Exception e2) {
                                 zf4.g(e2, true);
                             }
-                            ck6Var.F.h(((kif) a.j()).newCameraUpdateLatLngZoom(xq5Var, f5));
+                            ck6Var.F.h(((lif) a.j()).newCameraUpdateLatLngZoom(xq5Var, f5));
                             ck6Var.n0 = false;
                             ck6Var.r0();
                         }
@@ -321,7 +321,7 @@ public final /* synthetic */ class dx implements dw2 {
                             ck6Var.h0(i);
                         }
                     } catch (RemoteException e3) {
-                        hed.g(e3);
+                        hed.f(e3);
                         return;
                     }
                 }

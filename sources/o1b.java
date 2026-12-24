@@ -20,7 +20,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class o1b implements frb {
     public static final Pattern h = Pattern.compile("(?:(\\d+):)?(\\d+):(\\d+)[:.](\\d+)");
@@ -39,7 +39,7 @@ public final class o1b implements frb {
         }
         this.a = true;
         String r = spc.r((byte[]) list.get(0));
-        uaf.f(r.startsWith("Format:"));
+        vaf.f(r.startsWith("Format:"));
         jv3 a = jv3.a(r);
         a.getClass();
         this.b = a;
@@ -100,7 +100,7 @@ public final class o1b implements frb {
                         break;
                     }
                     if (m88Var.a() != 0) {
-                        if ((m88Var.h(charset) != 0 ? o4f.b(r2 >>> 8) : 1114112) == 91) {
+                        if ((m88Var.h(charset) != 0 ? p4f.b(r2 >>> 8) : 1114112) == 91) {
                             break;
                         }
                     }
@@ -126,7 +126,7 @@ public final class o1b implements frb {
                         String n3 = m88Var.n(charset);
                         if (n3 != null) {
                             if (m88Var.a() != 0) {
-                                if ((m88Var.h(charset) != 0 ? o4f.b(r0 >>> 8) : 1114112) == i3) {
+                                if ((m88Var.h(charset) != 0 ? p4f.b(r0 >>> 8) : 1114112) == i3) {
                                 }
                             }
                             int i4 = -1;
@@ -261,7 +261,7 @@ public final class o1b implements frb {
                                     if (p1bVar == null) {
                                         rtd.f("SsaParser", "Skipping 'Style:' line before 'Format:' line: ".concat(n3));
                                     } else {
-                                        uaf.f(n3.startsWith("Style:"));
+                                        vaf.f(n3.startsWith("Style:"));
                                         String[] split3 = TextUtils.split(n3.substring(6), ",");
                                         int length = split3.length;
                                         int i16 = p1bVar.k;
@@ -437,7 +437,7 @@ public final class o1b implements frb {
                         rtd.f("SsaParser", "Skipping dialogue line before complete format: ".concat(n));
                     } else {
                         int i15 = jv3Var2.f;
-                        uaf.f(n.startsWith("Dialogue:"));
+                        vaf.f(n.startsWith("Dialogue:"));
                         String substring = n.substring(9);
                         int i16 = jv3Var2.a;
                         String[] split = substring.split(",", i15);

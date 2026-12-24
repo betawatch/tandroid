@@ -1,121 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public enum oof implements z0e {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(xw7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(xw7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(xw7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(xw7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(xw7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(xw7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(xw7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(xw7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(xw7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(xw7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(xw7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(xw7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(xw7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(xw7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(xw7.A1),
-    c(xw7.e3),
-    d(xw7.f3),
-    e(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(xw7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(xw7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(xw7.j3),
-    f(xw7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF452(xw7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF465(xw7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF478(xw7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF491(xw7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF504(xw7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF517(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF530(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF543(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF556(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF569(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF582(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF595(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF608(407),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF621(500),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF634(501),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF647(600),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF660(601),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF673(602),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF686(603),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF699(9999);
+public abstract class oof {
+    public static aif a;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    oof(int i) {
-        this.a = i;
+    public static synchronized dnf a(kmf kmfVar) {
+        dnf dnfVar;
+        synchronized (oof.class) {
+            aif aifVar = a;
+            if (aifVar == null) {
+                aifVar = new aif((byte) 2);
+                a = aifVar;
+            }
+            dnfVar = (dnf) aifVar.c(kmfVar);
+        }
+        return dnfVar;
     }
 
-    @Override // z0e
-    public final int zza() {
-        return this.a;
+    public static void b(int i, int i2) {
+        String a2;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a2 = zof.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    vi6.i(nu9.k(i2, "negative size: "));
+                    return;
+                }
+                a2 = zof.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a2);
+        }
+    }
+
+    public static synchronized dnf c() {
+        dnf a2;
+        synchronized (oof.class) {
+            a2 = a(new kmf());
+        }
+        return a2;
+    }
+
+    public static void d(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? e(i, i3, "start index") : (i2 < 0 || i2 > i3) ? e(i2, i3, "end index") : zof.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static String e(int i, int i2, String str) {
+        if (i < 0) {
+            return zof.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return zof.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        vi6.i(nu9.k(i2, "negative size: "));
+        return null;
     }
 }

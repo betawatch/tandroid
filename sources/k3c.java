@@ -61,7 +61,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class k3c extends e implements mt3, tw7 {
     public FrameLayout A0;
@@ -1672,7 +1672,7 @@ public class k3c extends e implements mt3, tw7 {
             lnb lnbVar = new lnb(b12, context, this);
             this.o0 = lnbVar;
             r1c.h(p0c.X5, getResourceProvider(), lnbVar);
-            this.o0.addView(this.actionBar, n6f.c(-2.0f, -1));
+            this.o0.addView(this.actionBar, o6f.c(-2.0f, -1));
             bi9 bi9Var = new bi9(context);
             this.p0 = bi9Var;
             bi9Var.setVerticalScrollBarEnabled(true);
@@ -1684,7 +1684,7 @@ public class k3c extends e implements mt3, tw7 {
             b2 = this.b;
             bi9Var2.setPadding(0, 0, 0, bm.M(b2 == 0 ? 12.0f : 0.0f));
             this.p0.setOnItemClickListener(new m5(b11));
-            this.o0.addView(this.p0, n6f.e(-1, -1, 51));
+            this.o0.addView(this.p0, o6f.e(-1, -1, 51));
             wt4 wt4Var = new wt4(context, this.resourceProvider);
             this.r0 = wt4Var;
             wt4Var.setImageResource(R.drawable.floating_pencil);
@@ -1707,7 +1707,7 @@ public class k3c extends e implements mt3, tw7 {
                     break;
                 }
                 a3cVarArr[i] = new a3c(this, (Activity) getContext());
-                this.v0.addView(a3cVarArr[i], n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+                this.v0.addView(a3cVarArr[i], o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
                 i++;
             }
             a3c a3cVar = a3cVarArr[0];
@@ -1776,7 +1776,7 @@ public class k3c extends e implements mt3, tw7 {
                 x62 x62Var2 = this.e;
                 x62Var2.S = false;
                 x62Var2.setForceSmoothKeyboard(true);
-                this.u0.addView(this.e, n6f.d(-2, -1.0f, 51, bm.S1() ? 64.0f : 56.0f, 0.0f, 40.0f, 0.0f));
+                this.u0.addView(this.e, o6f.d(-2, -1.0f, 51, bm.S1() ? 64.0f : 56.0f, 0.0f, 40.0f, 0.0f));
                 this.e.setOnClickListener(new View.OnClickListener(this) { // from class: y1c
                     public final /* synthetic */ k3c b;
 
@@ -1825,7 +1825,7 @@ public class k3c extends e implements mt3, tw7 {
                 this.h.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, mutate, (Drawable) null);
                 this.h.setCompoundDrawablePadding(bm.M(4.0f));
                 this.h.setPadding(0, 0, bm.M(10.0f), 0);
-                this.e.addView(this.h, n6f.d(-2, -2.0f, 16, 16.0f, 0.0f, 0.0f, 1.0f));
+                this.e.addView(this.h, o6f.d(-2, -2.0f, 16, 16.0f, 0.0f, 0.0f, 1.0f));
             } else {
                 TLRPC.TL_theme tL_theme = o0cVar2.G;
                 String l = tL_theme != null ? tL_theme.title : o0cVar2.l();
@@ -1861,17 +1861,17 @@ public class k3c extends e implements mt3, tw7 {
             m7 m7Var = this.v0;
             f2c f2cVar2 = this.w0;
             if (b2 != 1) {
-                m7Var.addView(f2cVar2, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 273.0f));
+                m7Var.addView(f2cVar2, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 273.0f));
                 this.w0.setOnItemClickListener(new z1c(this, b10));
                 f = 16.0f;
                 i3 = -1;
             } else {
                 f = 16.0f;
                 i3 = -1;
-                m7Var.addView(f2cVar2, n6f.e(-1, -1, 51));
+                m7Var.addView(f2cVar2, o6f.e(-1, -1, 51));
             }
             this.w0.setOnScrollListener(new kab(this, b13));
-            this.v0.addView(this.u0, n6f.c(-2.0f, i3));
+            this.v0.addView(this.u0, o6f.c(-2.0f, i3));
             aad aadVar = new aad(context);
             this.x1 = aadVar;
             aadVar.n = new z1c(this, b12);
@@ -1883,10 +1883,10 @@ public class k3c extends e implements mt3, tw7 {
                     h2cVar.setWillNotDraw(false);
                     i4 = 2;
                     this.E0.setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(12.0f) + (X0() ? bm.n : 0));
-                    this.v0.addView(this.E0, n6f.e(-1, 0, 81));
+                    this.v0.addView(this.E0, o6f.e(-1, 0, 81));
                     b3c b3cVar = new b3c(this, context);
                     this.B1 = b3cVar;
-                    bdf.b(b3cVar, 0.033f, 1.2f);
+                    cdf.b(b3cVar, 0.033f, 1.2f);
                     n1(false);
                     this.B1.setOnClickListener(new View.OnClickListener(this) { // from class: y1c
                         public final /* synthetic */ k3c b;
@@ -1920,11 +1920,11 @@ public class k3c extends e implements mt3, tw7 {
                     });
                     o0cVar = o0cVar2;
                     if (this.L1 <= 0 || this.M1 || this.s0 != null) {
-                        this.E0.addView(this.B1, n6f.d(-1, 48.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+                        this.E0.addView(this.B1, o6f.d(-1, 48.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
                     } else {
                         b3c b3cVar2 = new b3c(this, context);
                         this.C1 = b3cVar2;
-                        bdf.b(b3cVar2, 0.033f, 1.2f);
+                        cdf.b(b3cVar2, 0.033f, 1.2f);
                         TLRPC.User Z1 = getMessagesController().Z1(Long.valueOf(this.L1));
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("");
                         if (!getUserConfig().p()) {
@@ -1969,14 +1969,14 @@ public class k3c extends e implements mt3, tw7 {
                                 }
                             }
                         });
-                        this.E0.addView(this.B1, n6f.d(-1, 48.0f, 81, 0.0f, 0.0f, 0.0f, 58.0f));
-                        this.E0.addView(this.C1, n6f.d(-1, 48.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+                        this.E0.addView(this.B1, o6f.d(-1, 48.0f, 81, 0.0f, 0.0f, 0.0f, 58.0f));
+                        this.E0.addView(this.C1, o6f.d(-1, 48.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
                     }
                     if (this.O1) {
                         sj8 sj8Var = new sj8(this, (Activity) getContext());
                         this.S1 = sj8Var;
                         sj8Var.setPadding(bm.M(f), bm.M(f), bm.M(f), bm.M(f));
-                        this.v0.addView(this.S1, n6f.e(xw7.y3, 76, 49));
+                        this.v0.addView(this.S1, o6f.e(xw7.y3, 76, 49));
                         i2c i2cVar = new i2c(getContext(), 3);
                         this.T1 = i2cVar;
                         i2cVar.c(this.p1);
@@ -2044,13 +2044,13 @@ public class k3c extends e implements mt3, tw7 {
                             this.F0.setScaleY(this.d1 != 0 ? 1.0f : 0.1f);
                             this.F0.setAlpha(this.d1 != 0 ? 1.0f : 0.0f);
                             this.F0.setTag(this.d1 != 0 ? Integer.valueOf(b3) : null);
-                            this.A0.addView(this.F0, n6f.e(48, 48, 17));
+                            this.A0.addView(this.F0, o6f.e(48, 48, 17));
                             this.F0.setOnClickListener(new k2c(this, b11));
                             ImageView imageView = new ImageView(context);
                             this.H0 = imageView;
                             imageView.setScaleType(ImageView.ScaleType.CENTER);
                             this.H0.setImageResource(R.drawable.bg_rotate_large);
-                            this.F0.addView(this.H0, n6f.e(-2, -2, 17));
+                            this.F0.addView(this.H0, o6f.e(-2, -2, 17));
                         } else {
                             b3 = 1;
                             b4 = b2;
@@ -2337,13 +2337,13 @@ public class k3c extends e implements mt3, tw7 {
                                 this.G0.setScaleX(n0cVar.f != 0 ? 1.0f : 0.1f);
                                 this.G0.setScaleY(n0cVar.f != 0 ? 1.0f : 0.1f);
                                 this.G0.setAlpha(n0cVar.f != 0 ? 1.0f : 0.0f);
-                                this.B0.addView(this.G0, n6f.e(48, 48, 17));
+                                this.B0.addView(this.G0, o6f.e(48, 48, 17));
                                 this.G0.setOnClickListener(new k2c(this, (byte) 1));
                                 ImageView imageView2 = new ImageView(context);
                                 this.I0 = imageView2;
                                 imageView2.setScaleType(ImageView.ScaleType.CENTER);
                                 this.I0.setImageResource(R.drawable.bg_rotate_large);
-                                this.G0.addView(this.I0, n6f.e(-2, -2, 17));
+                                this.G0.addView(this.I0, o6f.e(-2, -2, 17));
                                 final int i17 = 0;
                                 while (i17 < 2) {
                                     this.M0[i17] = new n9d(context, i17 == 0, this.z0, l2cVar);
@@ -2484,12 +2484,12 @@ public class k3c extends e implements mt3, tw7 {
                                     if (i8 == 0) {
                                         i20 = 321;
                                     }
-                                    e = n6f.e(-1, i20, 83);
+                                    e = o6f.e(-1, i20, 83);
                                 } else {
                                     if (i8 == 0) {
                                         i20 = 273;
                                     }
-                                    e = n6f.e(-1, i20, 83);
+                                    e = o6f.e(-1, i20, 83);
                                 }
                                 if (i8 == 0) {
                                     if (b6 == 2) {
@@ -2519,7 +2519,7 @@ public class k3c extends e implements mt3, tw7 {
                                     viewGroupArr2[i8].setPadding(0, bm.M(3.0f), 0, 0);
                                     viewGroupArr2[i8].setClickable(true);
                                     f3 = 21.0f;
-                                    viewGroupArr[i8].addView(viewGroupArr2[i8], n6f.e(-1, 51, 80));
+                                    viewGroupArr[i8].addView(viewGroupArr2[i8], o6f.e(-1, 51, 80));
                                     TextView textView3 = new TextView(context);
                                     TextView[] textViewArr = this.O0;
                                     textViewArr[i8] = textView3;
@@ -2535,7 +2535,7 @@ public class k3c extends e implements mt3, tw7 {
                                     int i22 = p0c.c6;
                                     r1c.R(textView5, p0c.c0(getThemedColor(i22), 0), null, r1c.M(i22), getResourceProvider());
                                     rect = rect2;
-                                    viewGroupArr2[i8].addView(textViewArr[i8], n6f.e(-2, -1, 51));
+                                    viewGroupArr2[i8].addView(textViewArr[i8], o6f.e(-2, -1, 51));
                                     final byte b18 = 0;
                                     textViewArr[i8].setOnClickListener(new View.OnClickListener(this) { // from class: e2c
                                         public final /* synthetic */ k3c b;
@@ -2619,7 +2619,7 @@ public class k3c extends e implements mt3, tw7 {
                                     textViewArr2[i8].setGravity(17);
                                     textViewArr2[i8].setPadding(bm.M(21.0f), 0, bm.M(21.0f), 0);
                                     r1c.R(textViewArr2[i8], p0c.c0(getThemedColor(i22), 0), null, r1c.M(i22), getResourceProvider());
-                                    viewGroupArr2[i8].addView(textViewArr2[i8], n6f.e(-2, -1, 53));
+                                    viewGroupArr2[i8].addView(textViewArr2[i8], o6f.e(-2, -1, 53));
                                     TextView textView7 = textViewArr2[i8];
                                     r13 = 1;
                                     final char c = 1 == true ? 1 : 0;
@@ -2712,7 +2712,7 @@ public class k3c extends e implements mt3, tw7 {
                                     this.g2.setPadding(bm.M(f3), bm.M(6.0f), bm.M(f3), bm.M(8.0f));
                                     this.g2.setEllipsize(TextUtils.TruncateAt.MIDDLE);
                                     this.g2.setGravity(16);
-                                    viewGroupArr[i8].addView(this.g2, n6f.d(-1, 48.0f, 51, 0.0f, 21.0f, 0.0f, 0.0f));
+                                    viewGroupArr[i8].addView(this.g2, o6f.d(-1, 48.0f, 51, 0.0f, 21.0f, 0.0f, 0.0f));
                                     f1c f1cVar = new f1c(context);
                                     this.R0 = f1cVar;
                                     cc6 cc6Var = new cc6(0, false);
@@ -2723,24 +2723,24 @@ public class k3c extends e implements mt3, tw7 {
                                     this.S0 = i3cVar;
                                     f1cVar2.setAdapter(i3cVar);
                                     this.R0.i(new ej3((byte) 15));
-                                    viewGroupArr[i8].addView(this.R0, n6f.d(-1, 100.0f, 51, 0.0f, 76.0f, 0.0f, 0.0f));
+                                    viewGroupArr[i8].addView(this.R0, o6f.d(-1, 100.0f, 51, 0.0f, 76.0f, 0.0f, 0.0f));
                                     this.R0.setOnItemClickListener(new fe9(this, (byte) 23));
                                     jm5 jm5Var = new jm5(context);
                                     this.U0 = jm5Var;
                                     jm5Var.setText(wi6.L0(2131753730));
-                                    viewGroupArr[i8].addView(this.U0, n6f.d(-1, -2.0f, 51, 0.0f, 175.0f, 0.0f, 0.0f));
+                                    viewGroupArr[i8].addView(this.U0, o6f.d(-1, -2.0f, 51, 0.0f, 175.0f, 0.0f, 0.0f));
                                     h01 h01Var = new h01(context, (l2c) getResourceProvider());
                                     this.V0 = h01Var;
                                     h01Var.setProgress(this.n1);
                                     this.V0.setReportChanges(true);
                                     this.V0.setDelegate(new wh8((Object) this, (byte) 25));
-                                    viewGroupArr[i8].addView(this.V0, n6f.d(-1, 38.0f, 51, 5.0f, 211.0f, 5.0f, 0.0f));
+                                    viewGroupArr[i8].addView(this.V0, o6f.d(-1, 38.0f, 51, 5.0f, 211.0f, 5.0f, 0.0f));
                                 } else {
                                     p pVar = new p(context, this.i0, new o2c(this));
                                     this.X = pVar;
                                     pVar.setResourcesProvider(getResourceProvider());
                                     if (b6 == 1) {
-                                        viewGroupArr[i8].addView(this.X, n6f.e(-1, -1, 1));
+                                        viewGroupArr[i8].addView(this.X, o6f.e(-1, -1, 1));
                                         boolean o = o0cVar4.o();
                                         p pVar2 = this.X;
                                         if (o) {
@@ -2761,7 +2761,7 @@ public class k3c extends e implements mt3, tw7 {
                                             }
                                         }
                                     } else {
-                                        viewGroupArr[i8].addView(this.X, n6f.d(-1, -1.0f, 1, 0.0f, 0.0f, 0.0f, 48.0f));
+                                        viewGroupArr[i8].addView(this.X, o6f.d(-1, -1.0f, 1, 0.0f, 0.0f, 0.0f, 48.0f));
                                     }
                                 }
                                 i8++;
@@ -2903,11 +2903,11 @@ public class k3c extends e implements mt3, tw7 {
             yvcVar.b(new iw(this, (byte) 5));
             this.l0.setAdapter(new ei5(this, (byte) 4));
             bm.A3(this.l0, getThemedColor(p0c.m8));
-            this.m0.addView(this.l0, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, b6 != 0 ? 48.0f : 0.0f));
+            this.m0.addView(this.l0, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, b6 != 0 ? 48.0f : 0.0f));
             UndoView undoView = new UndoView(this, context);
             this.n0 = undoView;
             undoView.setAdditionalTranslationY(bm.M(51.0f));
-            this.m0.addView(this.n0, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            this.m0.addView(this.n0, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
             if (b6 != 0) {
                 View view = new View(context);
                 r1c.h(p0c.P5, getResourceProvider(), view);
@@ -2923,10 +2923,10 @@ public class k3c extends e implements mt3, tw7 {
                 } else {
                     r1c.h(p0c.X5, getResourceProvider(), frameLayout);
                 }
-                this.m0.addView(this.d0, n6f.e(-1, 48, 83));
+                this.m0.addView(this.d0, o6f.e(-1, 48, 83));
                 k91 k91Var = new k91(this, context);
                 this.c0 = k91Var;
-                this.d0.addView(k91Var, n6f.e(22, 8, 17));
+                this.d0.addView(k91Var, o6f.e(22, 8, 17));
                 TextView textView9 = new TextView(context);
                 this.f0 = textView9;
                 textView9.setTextSize(1, 14.0f);
@@ -2943,7 +2943,7 @@ public class k3c extends e implements mt3, tw7 {
                 this.f0.setPadding(bm.M(29.0f), 0, bm.M(29.0f), 0);
                 this.f0.setText(wi6.L0(2131752564));
                 this.f0.setTypeface(bm.o());
-                this.d0.addView(this.f0, n6f.e(-2, -1, 51));
+                this.d0.addView(this.f0, o6f.e(-2, -1, 51));
                 final byte b19 = 0;
                 this.f0.setOnClickListener(new View.OnClickListener(this) { // from class: y1c
                     public final /* synthetic */ k3c b;
@@ -2989,7 +2989,7 @@ public class k3c extends e implements mt3, tw7 {
                 this.e0.setPadding(bm.M(29.0f), 0, bm.M(29.0f), 0);
                 this.e0.setText(wi6.L0(2131754201));
                 this.e0.setTypeface(bm.o());
-                this.d0.addView(this.e0, n6f.e(-2, -1, 53));
+                this.d0.addView(this.e0, o6f.e(-2, -1, 53));
                 b9 = 1;
                 this.e0.setOnClickListener(new View.OnClickListener(this) { // from class: y1c
                     public final /* synthetic */ k3c b;
@@ -3061,7 +3061,7 @@ public class k3c extends e implements mt3, tw7 {
         lnb lnbVar2 = new lnb(b122, context, this);
         this.o0 = lnbVar2;
         r1c.h(p0c.X5, getResourceProvider(), lnbVar2);
-        this.o0.addView(this.actionBar, n6f.c(-2.0f, -1));
+        this.o0.addView(this.actionBar, o6f.c(-2.0f, -1));
         bi9 bi9Var3 = new bi9(context);
         this.p0 = bi9Var3;
         bi9Var3.setVerticalScrollBarEnabled(true);
@@ -3073,7 +3073,7 @@ public class k3c extends e implements mt3, tw7 {
         b2 = this.b;
         bi9Var22.setPadding(0, 0, 0, bm.M(b2 == 0 ? 12.0f : 0.0f));
         this.p0.setOnItemClickListener(new m5(b11));
-        this.o0.addView(this.p0, n6f.e(-1, -1, 51));
+        this.o0.addView(this.p0, o6f.e(-1, -1, 51));
         wt4 wt4Var2 = new wt4(context, this.resourceProvider);
         this.r0 = wt4Var2;
         wt4Var2.setImageResource(R.drawable.floating_pencil);
@@ -3094,7 +3094,7 @@ public class k3c extends e implements mt3, tw7 {
             if (i < 2) {
             }
             a3cVarArr[i] = new a3c(this, (Activity) getContext());
-            this.v0.addView(a3cVarArr[i], n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+            this.v0.addView(a3cVarArr[i], o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
             i++;
         }
         a3c a3cVar2 = a3cVarArr[0];
@@ -3125,7 +3125,7 @@ public class k3c extends e implements mt3, tw7 {
         if (b2 != 1) {
         }
         this.w0.setOnScrollListener(new kab(this, b132));
-        this.v0.addView(this.u0, n6f.c(-2.0f, i3));
+        this.v0.addView(this.u0, o6f.c(-2.0f, i3));
         aad aadVar2 = new aad(context);
         this.x1 = aadVar2;
         aadVar2.n = new z1c(this, b122);
@@ -3197,11 +3197,11 @@ public class k3c extends e implements mt3, tw7 {
         yvcVar2.b(new iw(this, (byte) 5));
         this.l0.setAdapter(new ei5(this, (byte) 4));
         bm.A3(this.l0, getThemedColor(p0c.m8));
-        this.m0.addView(this.l0, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, b6 != 0 ? 48.0f : 0.0f));
+        this.m0.addView(this.l0, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, b6 != 0 ? 48.0f : 0.0f));
         UndoView undoView2 = new UndoView(this, context);
         this.n0 = undoView2;
         undoView2.setAdditionalTranslationY(bm.M(51.0f));
-        this.m0.addView(this.n0, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        this.m0.addView(this.n0, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         if (b6 != 0) {
         }
         if (b6 == b9) {
@@ -3987,7 +3987,7 @@ public class k3c extends e implements mt3, tw7 {
             this.C0.setVisibility(4);
             this.C0.setText(wi6.M0(2131753737, null));
             this.C0.setExtraTranslationY(bm.M(6.0f));
-            this.m0.addView(this.C0, n6f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
+            this.m0.addView(this.C0, o6f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
         }
         bm.h3(new ijb((Object) this, (Object) e1, (byte) 16), 500L);
     }

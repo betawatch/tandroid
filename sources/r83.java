@@ -23,7 +23,7 @@ import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
 import org.xmlpull.v1.XmlSerializer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class r83 extends DefaultHandler implements q88 {
     public static final Pattern b = Pattern.compile("(\\d+)(?:/(\\d+))?");
@@ -37,7 +37,7 @@ public final class r83 extends DefaultHandler implements q88 {
         try {
             this.a = XmlPullParserFactory.newInstance();
         } catch (XmlPullParserException e2) {
-            gic.h("Couldn't create XmlPullParserFactory instance", e2);
+            xhc.h("Couldn't create XmlPullParserFactory instance", e2);
             throw null;
         }
     }
@@ -301,7 +301,7 @@ public final class r83 extends DefaultHandler implements q88 {
         }
         do {
             xmlPullParser.next();
-        } while (!bif.b(xmlPullParser, "AudioChannelConfiguration"));
+        } while (!cif.b(xmlPullParser, "AudioChannelConfiguration"));
         return i3;
     }
 
@@ -330,17 +330,17 @@ public final class r83 extends DefaultHandler implements q88 {
             } else {
                 b(xmlPullParser);
             }
-        } while (!bif.b(xmlPullParser, "BaseURL"));
-        if (str != null && xgf.a(str)[0] != -1) {
+        } while (!cif.b(xmlPullParser, "BaseURL"));
+        if (str != null && ygf.a(str)[0] != -1) {
             if (attributeValue3 == null) {
                 attributeValue3 = str;
             }
-            return e7f.a(new gi0(parseInt, parseInt2, str, attributeValue3));
+            return f7f.a(new gi0(parseInt, parseInt2, str, attributeValue3));
         }
         ArrayList arrayList2 = new ArrayList();
         for (int i = 0; i < arrayList.size(); i++) {
             gi0 gi0Var = (gi0) arrayList.get(i);
-            String c2 = xgf.c(gi0Var.a, str);
+            String c2 = ygf.c(gi0Var.a, str);
             String str2 = attributeValue3 == null ? c2 : attributeValue3;
             if (z) {
                 parseInt = gi0Var.c;
@@ -479,7 +479,7 @@ public final class r83 extends DefaultHandler implements q88 {
                         }
                         r7 = x61.c;
                         str3 = null;
-                        r8 = nbf.a(r7, uuidArr, null);
+                        r8 = obf.a(r7, uuidArr, null);
                         break;
                     } else {
                         rtd.f("MpdParser", "Ignoring <ContentProtection> with schemeIdUri=\"urn:mpeg:dash:mp4protection:2011\" (ClearKey) due to missing required default_KID attribute.");
@@ -492,10 +492,10 @@ public final class r83 extends DefaultHandler implements q88 {
             }
             do {
                 xmlPullParser.next();
-                if ((!bif.c(xmlPullParser, "clearkey:Laurl") || bif.c(xmlPullParser, "dashif:Laurl")) && xmlPullParser.next() == 4) {
+                if ((!cif.c(xmlPullParser, "clearkey:Laurl") || cif.c(xmlPullParser, "dashif:Laurl")) && xmlPullParser.next() == 4) {
                     str3 = xmlPullParser.getText();
                     r8 = r8;
-                } else if (bif.c(xmlPullParser, "ms:laurl")) {
+                } else if (cif.c(xmlPullParser, "ms:laurl")) {
                     str3 = xmlPullParser.getAttributeValue(null, "licenseUrl");
                     r8 = r8;
                 } else {
@@ -507,7 +507,7 @@ public final class r83 extends DefaultHandler implements q88 {
                         }
                         if (name.equals("pssh") && xmlPullParser.next() == 4) {
                             byte[] decode = Base64.decode(xmlPullParser.getText(), 0);
-                            u89 b2 = nbf.b(decode);
+                            u89 b2 = obf.b(decode);
                             UUID uuid = b2 == null ? null : (UUID) b2.c;
                             if (uuid == null) {
                                 rtd.f("MpdParser", "Skipping malformed cenc:pssh data");
@@ -522,14 +522,14 @@ public final class r83 extends DefaultHandler implements q88 {
                     }
                     if (r8 == 0) {
                         ?? r10 = x61.f;
-                        if (r10.equals(r7) && bif.c(xmlPullParser, "mspr:pro") && xmlPullParser.next() == 4) {
-                            r8 = nbf.a(r10, null, Base64.decode(xmlPullParser.getText(), 0));
+                        if (r10.equals(r7) && cif.c(xmlPullParser, "mspr:pro") && xmlPullParser.next() == 4) {
+                            r8 = obf.a(r10, null, Base64.decode(xmlPullParser.getText(), 0));
                         }
                     }
                     b(xmlPullParser);
                     r8 = r8;
                 }
-            } while (!bif.b(xmlPullParser, "ContentProtection"));
+            } while (!cif.b(xmlPullParser, "ContentProtection"));
             return Pair.create(str, r7 != null ? new hu3(r7, str3, "video/mp4", r8) : null);
         }
         str = null;
@@ -539,11 +539,11 @@ public final class r83 extends DefaultHandler implements q88 {
         r8 = str2;
         do {
             xmlPullParser.next();
-            if (bif.c(xmlPullParser, "clearkey:Laurl")) {
+            if (cif.c(xmlPullParser, "clearkey:Laurl")) {
             }
             str3 = xmlPullParser.getText();
             r8 = r8;
-        } while (!bif.b(xmlPullParser, "ContentProtection"));
+        } while (!cif.b(xmlPullParser, "ContentProtection"));
         return Pair.create(str, r7 != null ? new hu3(r7, str3, "video/mp4", r8) : null);
     }
 
@@ -577,7 +577,7 @@ public final class r83 extends DefaultHandler implements q88 {
         String str2 = attributeValue3 != null ? attributeValue3 : null;
         do {
             xmlPullParser.next();
-        } while (!bif.b(xmlPullParser, str));
+        } while (!cif.b(xmlPullParser, str));
         return new lh3(attributeValue, attributeValue2, str2);
     }
 
@@ -803,7 +803,7 @@ public final class r83 extends DefaultHandler implements q88 {
         ArrayList arrayList26 = new ArrayList();
         long j24 = equals ? 0L : -9223372036854775807L;
         String uri2 = uri.toString();
-        ArrayList a = e7f.a(new gi0(z ? 1 : TLObject.FLAG_31, 1, uri2, uri2));
+        ArrayList a = f7f.a(new gi0(z ? 1 : TLObject.FLAG_31, 1, uri2, uri2));
         ArrayList arrayList27 = new ArrayList();
         ArrayList arrayList28 = new ArrayList();
         long j25 = -9223372036854775807L;
@@ -816,7 +816,7 @@ public final class r83 extends DefaultHandler implements q88 {
         while (true) {
             xmlPullParser.next();
             String str52 = "BaseURL";
-            if (bif.c(xmlPullParser, "BaseURL")) {
+            if (cif.c(xmlPullParser, "BaseURL")) {
                 if (i18 == 0) {
                     j24 = d(xmlPullParser, j24);
                     i18 = i;
@@ -837,7 +837,7 @@ public final class r83 extends DefaultHandler implements q88 {
                 i2 = i14;
                 i3 = i;
                 String str53 = "lang";
-                if (bif.c(xmlPullParser, "ProgramInformation")) {
+                if (cif.c(xmlPullParser, "ProgramInformation")) {
                     String attributeValue4 = xmlPullParser.getAttributeValue(str51, "moreInformationURL");
                     String str54 = attributeValue4 == null ? str51 : attributeValue4;
                     String attributeValue5 = xmlPullParser.getAttributeValue(str51, "lang");
@@ -847,11 +847,11 @@ public final class r83 extends DefaultHandler implements q88 {
                     String str58 = str57;
                     while (true) {
                         xmlPullParser.next();
-                        if (bif.c(xmlPullParser, "Title")) {
+                        if (cif.c(xmlPullParser, "Title")) {
                             str56 = xmlPullParser.nextText();
-                        } else if (bif.c(xmlPullParser, "Source")) {
+                        } else if (cif.c(xmlPullParser, "Source")) {
                             str57 = xmlPullParser.nextText();
-                        } else if (bif.c(xmlPullParser, "Copyright")) {
+                        } else if (cif.c(xmlPullParser, "Copyright")) {
                             str58 = xmlPullParser.nextText();
                         } else {
                             b(xmlPullParser);
@@ -859,7 +859,7 @@ public final class r83 extends DefaultHandler implements q88 {
                         String str59 = str56;
                         String str60 = str57;
                         String str61 = str58;
-                        if (bif.b(xmlPullParser, "ProgramInformation")) {
+                        if (cif.b(xmlPullParser, "ProgramInformation")) {
                             v69 v69Var3 = new v69(str59, str60, str61, str54, str55);
                             arrayList = arrayList26;
                             str = uri2;
@@ -877,7 +877,7 @@ public final class r83 extends DefaultHandler implements q88 {
                         }
                     }
                 } else {
-                    if (bif.c(xmlPullParser, "UTCTiming")) {
+                    if (cif.c(xmlPullParser, "UTCTiming")) {
                         j4 = j24;
                         oh3Var = new oh3(xmlPullParser.getAttributeValue(null, "schemeIdUri"), xmlPullParser.getAttributeValue(null, "value"), (byte) 3);
                         j6 = j25;
@@ -890,9 +890,9 @@ public final class r83 extends DefaultHandler implements q88 {
                         v69Var = v69Var2;
                     } else {
                         j4 = j24;
-                        if (bif.c(xmlPullParser, "Location")) {
+                        if (cif.c(xmlPullParser, "Location")) {
                             String attributeValue6 = xmlPullParser.getAttributeValue(null, "serviceLocation");
-                            Uri parse = Uri.parse(xgf.c(uri2, xmlPullParser.nextText()));
+                            Uri parse = Uri.parse(ygf.c(uri2, xmlPullParser.nextText()));
                             arrayList26.add(attributeValue6 != null ? new ej6(parse, attributeValue6) : new ej6(parse));
                             arrayList = arrayList26;
                             j5 = j26;
@@ -903,7 +903,7 @@ public final class r83 extends DefaultHandler implements q88 {
                             j6 = j25;
                             arrayList4 = arrayList27;
                             j7 = j;
-                        } else if (bif.c(xmlPullParser, "ServiceDescription")) {
+                        } else if (cif.c(xmlPullParser, "ServiceDescription")) {
                             long j27 = j25;
                             long j28 = j27;
                             long j29 = j28;
@@ -912,7 +912,7 @@ public final class r83 extends DefaultHandler implements q88 {
                             while (true) {
                                 xmlPullParser.next();
                                 arrayList = arrayList26;
-                                if (bif.c(xmlPullParser, "Latency")) {
+                                if (cif.c(xmlPullParser, "Latency")) {
                                     String attributeValue7 = xmlPullParser.getAttributeValue(null, "target");
                                     long parseLong = attributeValue7 == null ? j25 : Long.parseLong(attributeValue7);
                                     String attributeValue8 = xmlPullParser.getAttributeValue(null, "min");
@@ -927,7 +927,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                     j23 = parseLong3;
                                 } else {
                                     str = uri2;
-                                    if (bif.c(xmlPullParser, "PlaybackRate")) {
+                                    if (cif.c(xmlPullParser, "PlaybackRate")) {
                                         String attributeValue10 = xmlPullParser.getAttributeValue(null, "min");
                                         f4 = attributeValue10 == null ? -3.4028235E38f : Float.parseFloat(attributeValue10);
                                         String attributeValue11 = xmlPullParser.getAttributeValue(null, "max");
@@ -938,7 +938,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                     arrayList2 = arrayList28;
                                     j23 = j29;
                                 }
-                                if (bif.b(xmlPullParser, "ServiceDescription")) {
+                                if (cif.b(xmlPullParser, "ServiceDescription")) {
                                     i07 i07Var2 = new i07();
                                     i07Var2.a = j27;
                                     i07Var2.b = j22;
@@ -967,7 +967,7 @@ public final class r83 extends DefaultHandler implements q88 {
                             ArrayList arrayList29 = a;
                             arrayList2 = arrayList28;
                             String str62 = "Period";
-                            if (bif.c(xmlPullParser, "Period") && i19 == 0) {
+                            if (cif.c(xmlPullParser, "Period") && i19 == 0) {
                                 ArrayList arrayList30 = !arrayList2.isEmpty() ? arrayList2 : arrayList29;
                                 String str63 = "id";
                                 String attributeValue12 = xmlPullParser.getAttributeValue(null, "id");
@@ -989,7 +989,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                 jaa jaaVar = null;
                                 while (true) {
                                     xmlPullParser.next();
-                                    if (bif.c(xmlPullParser, str52)) {
+                                    if (cif.c(xmlPullParser, str52)) {
                                         if (i22 == 0) {
                                             j34 = d(xmlPullParser, j34);
                                             i22 = i3;
@@ -1017,7 +1017,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                         arrayList6 = arrayList32;
                                         String str67 = "AdaptationSet";
                                         String str68 = "SegmentTemplate";
-                                        if (bif.c(xmlPullParser, "AdaptationSet")) {
+                                        if (cif.c(xmlPullParser, "AdaptationSet")) {
                                             j8 = j34;
                                             ArrayList arrayList35 = !arrayList5.isEmpty() ? arrayList5 : arrayList30;
                                             String attributeValue13 = xmlPullParser.getAttributeValue(null, str63);
@@ -1073,7 +1073,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                             String str81 = null;
                                             while (true) {
                                                 xmlPullParser.next();
-                                                if (bif.c(xmlPullParser, str52)) {
+                                                if (cif.c(xmlPullParser, str52)) {
                                                     if (i23 == 0) {
                                                         j41 = d(xmlPullParser, j41);
                                                         i23 = i3;
@@ -1104,7 +1104,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                     arrayList14 = arrayList39;
                                                 } else {
                                                     arrayList8 = arrayList35;
-                                                    if (bif.c(xmlPullParser, "ContentProtection")) {
+                                                    if (cif.c(xmlPullParser, "ContentProtection")) {
                                                         Pair f7 = f(xmlPullParser);
                                                         arrayList9 = arrayList45;
                                                         Object obj = f7.first;
@@ -1117,18 +1117,18 @@ public final class r83 extends DefaultHandler implements q88 {
                                                         }
                                                     } else {
                                                         arrayList9 = arrayList45;
-                                                        if (bif.c(xmlPullParser, "ContentComponent")) {
+                                                        if (cif.c(xmlPullParser, "ContentComponent")) {
                                                             String attributeValue23 = xmlPullParser.getAttributeValue(null, str53);
                                                             if (str79 == null) {
                                                                 str79 = attributeValue23;
                                                             } else if (attributeValue23 != null) {
-                                                                uaf.p(str79.equals(attributeValue23));
+                                                                vaf.p(str79.equals(attributeValue23));
                                                             }
                                                             int g2 = g(xmlPullParser);
                                                             if (i25 == -1) {
                                                                 i25 = g2;
                                                             } else if (g2 != -1) {
-                                                                uaf.p(i25 == g2 ? i3 : i2);
+                                                                vaf.p(i25 == g2 ? i3 : i2);
                                                             }
                                                             str14 = str79;
                                                             str15 = attributeValue15;
@@ -1152,23 +1152,23 @@ public final class r83 extends DefaultHandler implements q88 {
                                                             str16 = str68;
                                                             str19 = str80;
                                                         } else {
-                                                            if (bif.c(xmlPullParser, "Role")) {
+                                                            if (cif.c(xmlPullParser, "Role")) {
                                                                 arrayList41.add(h(xmlPullParser, "Role"));
                                                             } else {
                                                                 String str82 = "AudioChannelConfiguration";
-                                                                if (bif.c(xmlPullParser, "AudioChannelConfiguration")) {
+                                                                if (cif.c(xmlPullParser, "AudioChannelConfiguration")) {
                                                                     i24 = c(xmlPullParser, attributeValue15);
                                                                 } else {
                                                                     String str83 = "ContentProtection";
-                                                                    if (bif.c(xmlPullParser, "Accessibility")) {
+                                                                    if (cif.c(xmlPullParser, "Accessibility")) {
                                                                         arrayList40.add(h(xmlPullParser, "Accessibility"));
-                                                                    } else if (bif.c(xmlPullParser, "EssentialProperty")) {
+                                                                    } else if (cif.c(xmlPullParser, "EssentialProperty")) {
                                                                         arrayList47.add(h(xmlPullParser, "EssentialProperty"));
                                                                     } else {
                                                                         ArrayList arrayList48 = arrayList47;
                                                                         String str84 = "EssentialProperty";
                                                                         arrayList10 = arrayList38;
-                                                                        if (bif.c(xmlPullParser, "SupplementalProperty")) {
+                                                                        if (cif.c(xmlPullParser, "SupplementalProperty")) {
                                                                             ArrayList arrayList49 = arrayList46;
                                                                             arrayList49.add(h(xmlPullParser, "SupplementalProperty"));
                                                                             arrayList47 = arrayList48;
@@ -1201,7 +1201,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                             str26 = str67;
                                                                             j40 = j16;
                                                                             i25 = i4;
-                                                                            if (bif.b(xmlPullParser, str26)) {
+                                                                            if (cif.b(xmlPullParser, str26)) {
                                                                                 i3 = 1;
                                                                                 j37 = j15;
                                                                                 arrayList39 = arrayList14;
@@ -1350,7 +1350,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                             arrayList11 = arrayList41;
                                                                             String str87 = str53;
                                                                             arrayList12 = arrayList40;
-                                                                            if (bif.c(xmlPullParser, "Representation")) {
+                                                                            if (cif.c(xmlPullParser, "Representation")) {
                                                                                 if (arrayList9.isEmpty()) {
                                                                                     str27 = "Representation";
                                                                                     arrayList15 = arrayList8;
@@ -1427,7 +1427,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                 String str103 = null;
                                                                                 while (true) {
                                                                                     xmlPullParser.next();
-                                                                                    if (bif.c(xmlPullParser, str52)) {
+                                                                                    if (cif.c(xmlPullParser, str52)) {
                                                                                         if (i31 == 0) {
                                                                                             j45 = d(xmlPullParser, j45);
                                                                                             i31 = i3;
@@ -1436,16 +1436,16 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                         arrayList62.addAll(e(xmlPullParser, arrayList15, z));
                                                                                     } else {
                                                                                         f3 = f2;
-                                                                                        if (bif.c(xmlPullParser, str82)) {
+                                                                                        if (cif.c(xmlPullParser, str82)) {
                                                                                             i32 = c(xmlPullParser, str93);
                                                                                         } else {
                                                                                             String str104 = str72;
-                                                                                            if (bif.c(xmlPullParser, str104)) {
+                                                                                            if (cif.c(xmlPullParser, str104)) {
                                                                                                 str72 = str104;
                                                                                                 jaaVar4 = o(xmlPullParser, (iaa) jaaVar4);
                                                                                             } else {
                                                                                                 String str105 = str71;
-                                                                                                if (bif.c(xmlPullParser, str105)) {
+                                                                                                if (cif.c(xmlPullParser, str105)) {
                                                                                                     str32 = str82;
                                                                                                     str3 = str52;
                                                                                                     long d3 = d(xmlPullParser, j46);
@@ -1515,7 +1515,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                                     str75 = str30;
                                                                                                     str37 = str83;
                                                                                                     f6 = f3;
-                                                                                                    if (bif.c(xmlPullParser, str106)) {
+                                                                                                    if (cif.c(xmlPullParser, str106)) {
                                                                                                         long d4 = d(xmlPullParser, j46);
                                                                                                         ArrayList arrayList64 = arrayList15;
                                                                                                         str16 = str106;
@@ -1537,7 +1537,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                                         arrayList18 = arrayList65;
                                                                                                         z2 = z;
                                                                                                         j7 = j51;
-                                                                                                        if (bif.c(xmlPullParser, str37)) {
+                                                                                                        if (cif.c(xmlPullParser, str37)) {
                                                                                                             Pair f10 = f(xmlPullParser);
                                                                                                             Object obj3 = f10.first;
                                                                                                             if (obj3 != null) {
@@ -1559,13 +1559,13 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                                             str38 = str100;
                                                                                                             arrayList19 = arrayList58;
                                                                                                             j19 = j46;
-                                                                                                            if (bif.c(xmlPullParser, str38)) {
+                                                                                                            if (cif.c(xmlPullParser, str38)) {
                                                                                                                 arrayList59.add(h(xmlPullParser, str38));
                                                                                                                 str39 = str89;
                                                                                                                 arrayList20 = arrayList60;
                                                                                                             } else {
                                                                                                                 ArrayList arrayList66 = arrayList59;
-                                                                                                                if (bif.c(xmlPullParser, str35)) {
+                                                                                                                if (cif.c(xmlPullParser, str35)) {
                                                                                                                     arrayList59 = arrayList66;
                                                                                                                     arrayList20 = arrayList60;
                                                                                                                     arrayList20.add(h(xmlPullParser, str35));
@@ -1575,7 +1575,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                                                     str39 = str89;
                                                                                                                     arrayList20 = arrayList60;
                                                                                                                     j20 = j50;
-                                                                                                                    if (bif.c(xmlPullParser, str39)) {
+                                                                                                                    if (cif.c(xmlPullParser, str39)) {
                                                                                                                         arrayList21 = arrayList61;
                                                                                                                         arrayList21.add(h(xmlPullParser, str39));
                                                                                                                     } else {
@@ -1601,7 +1601,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                                     arrayList21 = arrayList61;
                                                                                                     i8 = i32;
                                                                                                 }
-                                                                                                if (bif.b(xmlPullParser, str41)) {
+                                                                                                if (cif.b(xmlPullParser, str41)) {
                                                                                                     arrayList60 = arrayList20;
                                                                                                     arrayList61 = arrayList21;
                                                                                                     arrayList58 = arrayList19;
@@ -1898,7 +1898,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                                                                                 int i49 = i7;
                                                                                                                                                 if (i49 != -1) {
                                                                                                                                                     if (i25 != -1) {
-                                                                                                                                                        uaf.p(i49 == i25 ? 1 : i2);
+                                                                                                                                                        vaf.p(i49 == i25 ? 1 : i2);
                                                                                                                                                     }
                                                                                                                                                     i25 = i49;
                                                                                                                                                 }
@@ -2093,7 +2093,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                     str16 = str123;
                                                                                     str40 = str89;
                                                                                     j20 = j54;
-                                                                                    if (bif.b(xmlPullParser, str41)) {
+                                                                                    if (cif.b(xmlPullParser, str41)) {
                                                                                     }
                                                                                 }
                                                                             } else {
@@ -2119,7 +2119,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                 str20 = str78;
                                                                                 str21 = str69;
                                                                                 String str125 = str72;
-                                                                                if (bif.c(xmlPullParser, str125)) {
+                                                                                if (cif.c(xmlPullParser, str125)) {
                                                                                     jaaVar2 = o(xmlPullParser, (iaa) jaaVar2);
                                                                                     str23 = str125;
                                                                                     i25 = i51;
@@ -2131,7 +2131,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                     str22 = str124;
                                                                                 } else {
                                                                                     str22 = str124;
-                                                                                    if (bif.c(xmlPullParser, str22)) {
+                                                                                    if (cif.c(xmlPullParser, str22)) {
                                                                                         long d5 = d(xmlPullParser, j40);
                                                                                         str23 = str125;
                                                                                         i4 = i51;
@@ -2147,12 +2147,12 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                         j15 = j56;
                                                                                         j10 = j55;
                                                                                         j7 = j7;
-                                                                                        if (bif.c(xmlPullParser, str16)) {
+                                                                                        if (cif.c(xmlPullParser, str16)) {
                                                                                             long d6 = d(xmlPullParser, j57);
                                                                                             jaaVar2 = q(xmlPullParser, (gaa) jaaVar2, arrayList13, j15, j10, j14, d6, j7);
                                                                                             j40 = d6;
                                                                                         } else {
-                                                                                            if (bif.c(xmlPullParser, "InbandEventStream")) {
+                                                                                            if (cif.c(xmlPullParser, "InbandEventStream")) {
                                                                                                 arrayList14 = arrayList39;
                                                                                                 arrayList14.add(h(xmlPullParser, "InbandEventStream"));
                                                                                                 j16 = j57;
@@ -2160,7 +2160,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                             } else {
                                                                                                 arrayList14 = arrayList39;
                                                                                                 j16 = j57;
-                                                                                                if (bif.c(xmlPullParser, "Label")) {
+                                                                                                if (cif.c(xmlPullParser, "Label")) {
                                                                                                     str24 = str87;
                                                                                                     String attributeValue33 = xmlPullParser.getAttributeValue(null, str24);
                                                                                                     String str126 = "";
@@ -2173,7 +2173,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                                             b(xmlPullParser);
                                                                                                             str25 = str127;
                                                                                                         }
-                                                                                                        if (bif.b(xmlPullParser, "Label")) {
+                                                                                                        if (cif.b(xmlPullParser, "Label")) {
                                                                                                             arrayList37.add(new z56(attributeValue33, str25));
                                                                                                         } else {
                                                                                                             str126 = str25;
@@ -2197,7 +2197,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                                                     i25 = i4;
                                                                                 }
                                                                             }
-                                                                            if (bif.b(xmlPullParser, str26)) {
+                                                                            if (cif.b(xmlPullParser, str26)) {
                                                                             }
                                                                         }
                                                                     }
@@ -2233,7 +2233,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                             str26 = str67;
                                                             j40 = j16;
                                                             i25 = i4;
-                                                            if (bif.b(xmlPullParser, str26)) {
+                                                            if (cif.b(xmlPullParser, str26)) {
                                                             }
                                                         }
                                                     }
@@ -2264,7 +2264,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                 z2 = z;
                                                 j15 = j37;
                                                 j7 = j38;
-                                                if (bif.b(xmlPullParser, str26)) {
+                                                if (cif.b(xmlPullParser, str26)) {
                                                 }
                                             }
                                         } else {
@@ -2280,7 +2280,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                             arrayList7 = arrayList30;
                                             z2 = z;
                                             j7 = j;
-                                            if (bif.c(xmlPullParser, "EventStream")) {
+                                            if (cif.c(xmlPullParser, "EventStream")) {
                                                 String str129 = str66;
                                                 String attributeValue34 = xmlPullParser.getAttributeValue(null, str129);
                                                 String str130 = attributeValue34 == null ? "" : attributeValue34;
@@ -2295,7 +2295,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                 ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream(512);
                                                 while (true) {
                                                     xmlPullParser.next();
-                                                    if (bif.c(xmlPullParser, "Event")) {
+                                                    if (cif.c(xmlPullParser, "Event")) {
                                                         str13 = str128;
                                                         String attributeValue38 = xmlPullParser.getAttributeValue(null, str13);
                                                         long parseLong7 = attributeValue38 == null ? 0L : Long.parseLong(attributeValue38);
@@ -2320,7 +2320,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                         str9 = str131;
                                                         newSerializer.setOutput(byteArrayOutputStream3, StandardCharsets.UTF_8.name());
                                                         xmlPullParser.nextToken();
-                                                        while (!bif.b(xmlPullParser, "Event")) {
+                                                        while (!cif.b(xmlPullParser, "Event")) {
                                                             switch (xmlPullParser.getEventType()) {
                                                                 case 0:
                                                                     j13 = parseLong6;
@@ -2416,7 +2416,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                         byteArrayOutputStream = byteArrayOutputStream3;
                                                         b(xmlPullParser);
                                                     }
-                                                    if (bif.b(xmlPullParser, "EventStream")) {
+                                                    if (cif.b(xmlPullParser, "EventStream")) {
                                                         long[] jArr = new long[arrayList73.size()];
                                                         b84[] b84VarArr = new b84[arrayList73.size()];
                                                         for (int i53 = i2; i53 < arrayList73.size(); i53++) {
@@ -2449,7 +2449,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                 arrayList6 = arrayList72;
                                                 String str134 = str66;
                                                 ArrayList arrayList74 = arrayList33;
-                                                if (bif.c(xmlPullParser, "SegmentBase")) {
+                                                if (cif.c(xmlPullParser, "SegmentBase")) {
                                                     jaaVar = o(xmlPullParser, null);
                                                     arrayList33 = arrayList74;
                                                     str5 = str128;
@@ -2460,7 +2460,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                                     str7 = str2;
                                                     j6 = -9223372036854775807L;
                                                     str6 = str64;
-                                                } else if (bif.c(xmlPullParser, "SegmentList")) {
+                                                } else if (cif.c(xmlPullParser, "SegmentList")) {
                                                     j6 = -9223372036854775807L;
                                                     long d7 = d(xmlPullParser, -9223372036854775807L);
                                                     arrayList33 = arrayList74;
@@ -2480,12 +2480,12 @@ public final class r83 extends DefaultHandler implements q88 {
                                                     j10 = j59;
                                                     j6 = -9223372036854775807L;
                                                     str6 = str64;
-                                                    if (bif.c(xmlPullParser, str68)) {
+                                                    if (cif.c(xmlPullParser, str68)) {
                                                         long d8 = d(xmlPullParser, -9223372036854775807L);
                                                         jv5 jv5Var = lv5.b;
                                                         jaaVar = q(xmlPullParser, null, gk9.e, j9, j10, j8, d8, j7);
                                                         j33 = d8;
-                                                    } else if (bif.c(xmlPullParser, "AssetIdentifier")) {
+                                                    } else if (cif.c(xmlPullParser, "AssetIdentifier")) {
                                                         h(xmlPullParser, "AssetIdentifier");
                                                     } else {
                                                         b(xmlPullParser);
@@ -2496,7 +2496,7 @@ public final class r83 extends DefaultHandler implements q88 {
                                         j34 = j8;
                                         str7 = str2;
                                     }
-                                    if (bif.b(xmlPullParser, str7)) {
+                                    if (cif.b(xmlPullParser, str7)) {
                                         Pair create = Pair.create(new ch8(attributeValue12, i20, arrayList6, arrayList33), Long.valueOf(j10));
                                         ch8 ch8Var = (ch8) create.first;
                                         if (ch8Var.b != j6) {
@@ -2547,7 +2547,7 @@ public final class r83 extends DefaultHandler implements q88 {
                         oh3Var = oh3Var2;
                         j24 = j4;
                         j26 = j5;
-                        if (!bif.b(xmlPullParser, "MPD")) {
+                        if (!cif.b(xmlPullParser, "MPD")) {
                             if (i16 == j6) {
                                 if (j26 != j6) {
                                     i16 = j26;
@@ -2578,7 +2578,7 @@ public final class r83 extends DefaultHandler implements q88 {
                 }
             }
             j7 = j;
-            if (!bif.b(xmlPullParser, "MPD")) {
+            if (!cif.b(xmlPullParser, "MPD")) {
             }
         }
     }
@@ -2676,13 +2676,13 @@ public final class r83 extends DefaultHandler implements q88 {
         od9 od9Var = iaaVar != null ? iaaVar.a : null;
         while (true) {
             xmlPullParser.next();
-            if (bif.c(xmlPullParser, "Initialization")) {
+            if (cif.c(xmlPullParser, "Initialization")) {
                 od9Var = l(xmlPullParser, "sourceURL", "range");
             } else {
                 b(xmlPullParser);
             }
             od9 od9Var2 = od9Var;
-            if (bif.b(xmlPullParser, "SegmentBase")) {
+            if (cif.b(xmlPullParser, "SegmentBase")) {
                 return new iaa(od9Var2, j3, j6, j8, j7);
             }
             od9Var = od9Var2;
@@ -2721,11 +2721,11 @@ public final class r83 extends DefaultHandler implements q88 {
         ArrayList arrayList2 = null;
         do {
             xmlPullParser.next();
-            if (bif.c(xmlPullParser, "Initialization")) {
+            if (cif.c(xmlPullParser, "Initialization")) {
                 od9Var = l(xmlPullParser, "sourceURL", "range");
-            } else if (bif.c(xmlPullParser, "SegmentTimeline")) {
+            } else if (cif.c(xmlPullParser, "SegmentTimeline")) {
                 arrayList2 = r(xmlPullParser, j7, j2);
-            } else if (bif.c(xmlPullParser, "SegmentURL")) {
+            } else if (cif.c(xmlPullParser, "SegmentURL")) {
                 if (arrayList == null) {
                     arrayList = new ArrayList();
                 }
@@ -2733,7 +2733,7 @@ public final class r83 extends DefaultHandler implements q88 {
             } else {
                 b(xmlPullParser);
             }
-        } while (!bif.b(xmlPullParser, "SegmentList"));
+        } while (!cif.b(xmlPullParser, "SegmentList"));
         if (faaVar != null) {
             if (od9Var == null) {
                 od9Var = faaVar.a;
@@ -2796,14 +2796,14 @@ public final class r83 extends DefaultHandler implements q88 {
         ArrayList arrayList = null;
         do {
             xmlPullParser.next();
-            if (bif.c(xmlPullParser, "Initialization")) {
+            if (cif.c(xmlPullParser, "Initialization")) {
                 od9Var = l(xmlPullParser, "sourceURL", "range");
-            } else if (bif.c(xmlPullParser, "SegmentTimeline")) {
+            } else if (cif.c(xmlPullParser, "SegmentTimeline")) {
                 arrayList = r(xmlPullParser, j8, j2);
             } else {
                 b(xmlPullParser);
             }
-        } while (!bif.b(xmlPullParser, "SegmentTemplate"));
+        } while (!cif.b(xmlPullParser, "SegmentTemplate"));
         if (gaaVar != null) {
             if (od9Var == null) {
                 od9Var = gaaVar.a;
@@ -2824,7 +2824,7 @@ public final class r83 extends DefaultHandler implements q88 {
         int i = 0;
         do {
             xmlPullParser.next();
-            if (bif.c(xmlPullParser, "S")) {
+            if (cif.c(xmlPullParser, "S")) {
                 String attributeValue = xmlPullParser.getAttributeValue(null, "t");
                 long parseLong = attributeValue == null ? -9223372036854775807L : Long.parseLong(attributeValue);
                 if (z) {
@@ -2845,7 +2845,7 @@ public final class r83 extends DefaultHandler implements q88 {
             } else {
                 b(xmlPullParser);
             }
-        } while (!bif.b(xmlPullParser, "SegmentTimeline"));
+        } while (!cif.b(xmlPullParser, "SegmentTimeline"));
         if (z) {
             String str = spc.a;
             a(arrayList, j4, j5, i, spc.b0(j2, j, 1000L, RoundingMode.DOWN));

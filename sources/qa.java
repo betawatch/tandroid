@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qa extends fi0 {
     public final bd3 h;
@@ -56,7 +56,7 @@ public final class qa extends fi0 {
 
     public static long y(List list) {
         if (!list.isEmpty()) {
-            cu6 cu6Var = (cu6) s4f.b(list);
+            cu6 cu6Var = (cu6) t4f.b(list);
             long j = cu6Var.h;
             if (j != -9223372036854775807L) {
                 long j2 = cu6Var.n;
@@ -102,9 +102,9 @@ public final class qa extends fi0 {
             return;
         }
         int i4 = this.s;
-        int e = list.isEmpty() ? -1 : e(((cu6) s4f.b(list)).d);
+        int e = list.isEmpty() ? -1 : e(((cu6) t4f.b(list)).d);
         if (e != -1) {
-            i3 = ((cu6) s4f.b(list)).e;
+            i3 = ((cu6) t4f.b(list)).e;
             i4 = e;
         }
         int w = w(elapsedRealtime, 1, x);
@@ -145,11 +145,11 @@ public final class qa extends fi0 {
         this.q.getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long j2 = this.u;
-        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((cu6) s4f.b(list)).equals(this.v))) {
+        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((cu6) t4f.b(list)).equals(this.v))) {
             return list.size();
         }
         this.u = elapsedRealtime;
-        this.v = list.isEmpty() ? null : (cu6) s4f.b(list);
+        this.v = list.isEmpty() ? null : (cu6) t4f.b(list);
         if (list.isEmpty()) {
             return 0;
         }

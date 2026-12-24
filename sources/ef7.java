@@ -51,7 +51,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ef7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -143,8 +143,8 @@ public final /* synthetic */ class ef7 implements Runnable {
                 textView2.setEllipsize(TextUtils.TruncateAt.END);
                 textView2.setText(sy3.m(bm.W2(wi6.a0(null, null, 2131750460, str)), textView2.getPaint().getFontMetricsInt(), false, null, 0));
                 textView2.setTranslationY(-bm.M(1.0f));
-                linearLayout.addView(textView2, n6f.s(-2, -2, 16, 5.67f, 0.0f, 8.0f, 0.0f));
-                FrameLayout.LayoutParams d = n6f.d(-2, -2.0f, 49, 32.0f, 137.3f, 32.0f, 0.0f);
+                linearLayout.addView(textView2, o6f.s(-2, -2, 16, 5.67f, 0.0f, 8.0f, 0.0f));
+                FrameLayout.LayoutParams d = o6f.d(-2, -2.0f, 49, 32.0f, 137.3f, 32.0f, 0.0f);
                 d.height = i3;
                 gv4Var.addView(linearLayout, d);
                 gv4Var.s = linearLayout;

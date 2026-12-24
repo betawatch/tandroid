@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class d1b extends Drawable {
     public static final short A;
@@ -375,7 +375,7 @@ public final class d1b extends Drawable {
     }
 
     public final void e(Path path) {
-        path.addCircle(this.k, this.l, t7f.a(this.n, 0.0f, 1.0f) * this.m, Path.Direction.CW);
+        path.addCircle(this.k, this.l, u7f.a(this.n, 0.0f, 1.0f) * this.m, Path.Direction.CW);
     }
 
     public final boolean f() {
@@ -445,7 +445,7 @@ public final class d1b extends Drawable {
             valueAnimator.cancel();
         }
         int alpha = this.o ? xw7.d4 : this.a[C.length - 1].getAlpha();
-        ValueAnimator duration = ValueAnimator.ofFloat(this.n, z ? 0.0f : 1.0f).setDuration((long) t7f.a(this.m * 0.3f, 250.0f, 550.0f));
+        ValueAnimator duration = ValueAnimator.ofFloat(this.n, z ? 0.0f : 1.0f).setDuration((long) u7f.a(this.m * 0.3f, 250.0f, 550.0f));
         this.r = duration;
         duration.setInterpolator(this.t);
         this.r.addUpdateListener(new hy0(this, alpha, (byte) 4));

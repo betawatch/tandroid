@@ -27,7 +27,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.tlgen.TLMethod_phone_sendGroupCallMessage;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class wg6 extends FrameLayout implements tw7 {
     public boolean E;
@@ -142,7 +142,7 @@ public abstract class wg6 extends FrameLayout implements tw7 {
         zbVar.r = false;
         cvVar.setPadding(bm.M(8.0f), bm.M(7.5f), bm.M(8.0f), bm.M(7.5f));
         cvVar.setClipToPadding(false);
-        addView(cvVar, n6f.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 34.0f));
+        addView(cvVar, o6f.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 34.0f));
         cvVar.setOnItemClickListener(new is(kf8Var, fobVar, qobVar, b2));
         jg6 jg6Var = new jg6(kf8Var);
         jg6Var.m = false;
@@ -207,7 +207,7 @@ public abstract class wg6 extends FrameLayout implements tw7 {
         jmcVar.r = false;
         f1cVar.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         f1cVar.setClipToPadding(false);
-        addView(f1cVar, n6f.d(-1, 26.0f, 87, 0.0f, 0.0f, 0.0f, 9.66f));
+        addView(f1cVar, o6f.d(-1, 26.0f, 87, 0.0f, 0.0f, 0.0f, 9.66f));
         f1cVar.setOnItemClickListener(new eg6(kf8Var));
         kg6 kg6Var = new kg6();
         kg6Var.m = false;
@@ -859,7 +859,7 @@ public abstract class wg6 extends FrameLayout implements tw7 {
             this.d0 = u31Var;
             u31Var.b = 5000L;
             u31Var.setColor(p0c.u0(p0c.pj, n83Var));
-            this.c0.addView(this.d0, n6f.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+            this.c0.addView(this.d0, o6f.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
             this.c0.e.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(30.0f), bm.M(8.0f));
             this.b0.setButton(this.c0);
             b41 f = b41.f(this.b, this.b0, -1);

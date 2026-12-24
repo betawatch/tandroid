@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class a64 extends FrameLayout {
     public final k0c a;
@@ -24,7 +24,7 @@ public final class a64 extends FrameLayout {
         super(context);
         this.a = k0cVar;
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, n6f.c(-2.0f, -2));
+        addView(radialProgressView, o6f.c(-2.0f, -2));
         this.c = radialProgressView;
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
@@ -37,14 +37,14 @@ public final class a64 extends FrameLayout {
         fd9Var.setScaleType(ImageView.ScaleType.FIT_XY);
         fd9Var.setImportantForAccessibility(2);
         fd9Var.setVisibility(8);
-        linearLayout.addView(fd9Var, n6f.t(xw7.f2, xw7.f2, 17, 0, 0, 0, 20));
+        linearLayout.addView(fd9Var, o6f.t(xw7.f2, xw7.f2, 17, 0, 0, 0, 20));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 20.0f);
         r1c.X(textView, p0c.W6, k0cVar);
         nu9.q(textView, 1, null, 2131747764);
-        linearLayout.addView(textView, n6f.r(-2, -2, 17));
-        addView(linearLayout, n6f.c(-2.0f, -2));
+        linearLayout.addView(textView, o6f.r(-2, -2, 17));
+        addView(linearLayout, o6f.c(-2.0f, -2));
         bm.X3(textView, false, 2.0f, true, false);
         bm.X3(radialProgressView, false, 1.0f, true, false);
         setOnTouchListener(new s52((byte) 7));

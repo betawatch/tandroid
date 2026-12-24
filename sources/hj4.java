@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hj4 extends oa {
     public final Context d;
@@ -235,7 +235,7 @@ public final class hj4 extends oa {
                 ImageView imageView = new ImageView(context);
                 ri4Var.a = imageView;
                 imageView.setScaleType(ImageView.ScaleType.CENTER);
-                ri4Var.addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 24.0f, 0.0f, 24.0f, 0.0f));
+                ri4Var.addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 24.0f, 0.0f, 24.0f, 0.0f));
                 TextView textView = new TextView(context);
                 ri4Var.b = textView;
                 textView.setTextSize(1, 16.0f);
@@ -251,7 +251,7 @@ public final class hj4 extends oa {
                 textView.setPadding(i3, 0, i6, 0);
                 textView.setGravity(wi6.a0 ? 5 : 3);
                 boolean z = wi6.a0;
-                ri4Var.addView(textView, n6f.d(-1, -2.0f, 23, z ? 0.0f : 72.0f, 0.0f, z ? 72.0f : 0.0f, 0.0f));
+                ri4Var.addView(textView, o6f.d(-1, -2.0f, 23, z ? 0.0f : 72.0f, 0.0f, z ? 72.0f : 0.0f, 0.0f));
                 view = ri4Var;
                 break;
             case 5:
@@ -261,7 +261,7 @@ public final class hj4 extends oa {
                 fd9Var.f(R.raw.filter_new, 100, 100, null);
                 fd9Var.setScaleType(ImageView.ScaleType.CENTER);
                 fd9Var.d();
-                kdVar.addView(fd9Var, n6f.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
+                kdVar.addView(fd9Var, o6f.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
                 fd9Var.setOnClickListener(new th3(kdVar, (byte) 14));
                 view2 = kdVar;
                 view = view2;

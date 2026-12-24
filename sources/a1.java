@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class a1 extends FrameLayout {
     public final int a;
@@ -40,7 +40,7 @@ public final class a1 extends FrameLayout {
         this.s = new gn(x0Var, 0L, 320L, a73Var);
         if (!z) {
             this.d = null;
-            addView(x0Var, n6f.e(-1, -1, xw7.D1));
+            addView(x0Var, o6f.e(-1, -1, xw7.D1));
             return;
         }
         if (i2 == 0) {
@@ -53,7 +53,7 @@ public final class a1 extends FrameLayout {
             scrollView.setFillViewport(true);
         }
         this.d.addView(x0Var);
-        addView(this.d, n6f.e(-1, -1, xw7.D1));
+        addView(this.d, o6f.e(-1, -1, xw7.D1));
     }
 
     public final void a(int i, String str, cqc cqcVar) {
@@ -66,7 +66,7 @@ public final class a1 extends FrameLayout {
         z0Var.h.setImageResource(i);
         z0Var.n.setText(str);
         z0Var.setOnClickListener(new w0(cqcVar, childCount, (byte) 0));
-        x0Var.addView(z0Var, n6f.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, xw7.D1));
+        x0Var.addView(z0Var, o6f.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, xw7.D1));
     }
 
     public final void b(TL_aicompose.AiComposeTone aiComposeTone, cqc cqcVar) {
@@ -96,7 +96,7 @@ public final class a1 extends FrameLayout {
         z0Var.setOnClickListener(new t(cqcVar, aiComposeTone, (byte) 2));
         z0Var.setOnLongClickListener(new v0(this, z0Var, r2));
         x0 x0Var = this.c;
-        x0Var.addView(z0Var, n6f.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, xw7.D1));
+        x0Var.addView(z0Var, o6f.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, xw7.D1));
     }
 
     public final void c(int i, boolean z) {

@@ -5,7 +5,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kp2 {
     public int a;
@@ -101,7 +101,7 @@ public final class kp2 {
 
     public final lp2 a() {
         int i;
-        uaf.o("Exactly one of sessionCommand and playerCommand should be set", (((lka) this.d) == null) != (this.a == -1));
+        vaf.o("Exactly one of sessionCommand and playerCommand should be set", (((lka) this.d) == null) != (this.a == -1));
         if (((hv5) this.f) == null) {
             int i2 = this.a;
             if (i2 != 1) {
@@ -173,7 +173,7 @@ public final class kp2 {
                                 li0Var.K0(i14, 1);
                             }
                         } else if (i11 != 16) {
-                            gic.i(nu9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                            xhc.i(nu9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
                             return;
                         } else {
                             arrayList2.add(new mr3(i9, i9, true));
@@ -215,7 +215,7 @@ public final class kp2 {
                             }
                         } else {
                             if (i19 != 16) {
-                                gic.i(nu9.m(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
+                                xhc.i(nu9.m(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
                                 return;
                             }
                             arrayList2.add(new mr3(i17, i5, false));

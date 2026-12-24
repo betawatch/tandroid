@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class he8 extends FrameLayout {
     public static final /* synthetic */ int r0 = 0;
@@ -268,7 +268,7 @@ public final class he8 extends FrameLayout {
             }
         });
         yd8Var.l(new be8(this, i));
-        addView(yd8Var, n6f.c(-1.0f, -1));
+        addView(yd8Var, o6f.c(-1.0f, -1));
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("l");
         spannableStringBuilder.setSpan(new gp2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
         String M0 = wi6.M0(oe8Var.a ? 2131752400 : 2131743232, null);
@@ -288,7 +288,7 @@ public final class he8 extends FrameLayout {
         ym0Var.b(-bm.M(24.0f), true);
         ym0Var.H = xw7.w3;
         view.setBackground(ym0Var);
-        addView(view, n6f.e(-1, 72, 55));
+        addView(view, o6f.e(-1, 72, 55));
         if (i == 0) {
             Context context3 = getContext();
             i2 = ((e) oe8Var).currentAccount;
@@ -301,7 +301,7 @@ public final class he8 extends FrameLayout {
             ym0 ym0Var2 = new ym0(sm0Var.c(view2, null, false));
             ym0Var2.b(-bm.M(16.0f), false);
             view2.setBackground(ym0Var2);
-            addView(view2, n6f.e(-1, 16, 55));
+            addView(view2, o6f.e(-1, 16, 55));
             Context context4 = getContext();
             tr5Var = ((e) oe8Var).parentLayout;
             k0cVar = ((e) oe8Var).resourceProvider;
@@ -313,7 +313,7 @@ public final class he8 extends FrameLayout {
             float M = bm.M(16.0f);
             sj sjVar = svc.a;
             ce8Var.setOutlineProvider(new qvc(0, M));
-            addView(ce8Var, n6f.d(-1, -2.0f, 55, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(ce8Var, o6f.d(-1, -2.0f, 55, 12.0f, 0.0f, 12.0f, 0.0f));
         }
         Context context5 = getContext();
         k0cVar2 = ((e) oe8Var).resourceProvider;
@@ -333,10 +333,10 @@ public final class he8 extends FrameLayout {
         ne8Var.H = c;
         ne8Var.G = new xd8(this, objArr == true ? 1 : 0);
         ne8Var.setVisibility(4);
-        addView(ne8Var, n6f.d(-1, 36.0f, 55, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(ne8Var, o6f.d(-1, 36.0f, 55, 12.0f, 0.0f, 12.0f, 0.0f));
         View view3 = this.a;
         if (view3 != null) {
-            addView(view3, n6f.e(-1, -2, 55));
+            addView(view3, o6f.e(-1, -2, 55));
         }
         g();
         k();

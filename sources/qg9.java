@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class qg9 extends FrameLayout {
     public final ud0 a;
@@ -26,7 +26,7 @@ public final class qg9 extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTextSize(1, 16.0f);
         setPadding(bm.M(16.0f), 0, bm.M(68.0f), 0);
-        addView(textView, n6f.g());
+        addView(textView, o6f.g());
     }
 
     public final pmc a(e eVar, long j, int i, byte[] bArr, int i2, cqc cqcVar) {

@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class w6b extends td9 {
     public static final String d;
@@ -19,11 +19,11 @@ public final class w6b extends td9 {
 
     public w6b(int i, float f) {
         boolean z = false;
-        uaf.e("maxStars must be a positive integer", i > 0);
+        vaf.e("maxStars must be a positive integer", i > 0);
         if (f >= 0.0f && f <= i) {
             z = true;
         }
-        uaf.e("starRating is out of range [0, maxStars]", z);
+        vaf.e("starRating is out of range [0, maxStars]", z);
         this.b = i;
         this.c = f;
     }
@@ -55,7 +55,7 @@ public final class w6b extends td9 {
     }
 
     public w6b(int i) {
-        uaf.e("maxStars must be a positive integer", i > 0);
+        vaf.e("maxStars must be a positive integer", i > 0);
         this.b = i;
         this.c = -1.0f;
     }

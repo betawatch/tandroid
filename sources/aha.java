@@ -31,7 +31,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class aha implements RequestDelegate {
     public final /* synthetic */ byte a = 2;
@@ -468,10 +468,10 @@ public final /* synthetic */ class aha implements RequestDelegate {
                             textView.setTextSize(1, 16.0f);
                             textView.setGravity((wi6.a0 ? 5 : 3) | 48);
                             nu9.r("BotOwnershipTransferAlertText", null, 2131752996, new Object[0], textView);
-                            linearLayout.addView(textView, n6f.o(-1, -2));
+                            linearLayout.addView(textView, o6f.o(-1, -2));
                             LinearLayout linearLayout2 = new LinearLayout(zv1Var2.getParentActivity());
                             linearLayout2.setOrientation(0);
-                            linearLayout.addView(linearLayout2, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                            linearLayout.addView(linearLayout2, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                             ImageView imageView = new ImageView(zv1Var2.getParentActivity());
                             imageView.setImageResource(R.drawable.list_circle);
                             imageView.setPadding(wi6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), wi6.a0 ? 0 : bm.M(11.0f), 0);
@@ -483,15 +483,15 @@ public final /* synthetic */ class aha implements RequestDelegate {
                             textView2.setGravity((wi6.a0 ? 5 : 3) | 48);
                             textView2.setText(bm.W2(wi6.M0(2131751256, null)));
                             if (wi6.a0) {
-                                linearLayout2.addView(textView2, n6f.o(-1, -2));
-                                linearLayout2.addView(imageView, n6f.r(-2, -2, 5));
+                                linearLayout2.addView(textView2, o6f.o(-1, -2));
+                                linearLayout2.addView(imageView, o6f.r(-2, -2, 5));
                             } else {
-                                linearLayout2.addView(imageView, n6f.o(-2, -2));
-                                linearLayout2.addView(textView2, n6f.o(-1, -2));
+                                linearLayout2.addView(imageView, o6f.o(-2, -2));
+                                linearLayout2.addView(textView2, o6f.o(-1, -2));
                             }
                             LinearLayout linearLayout3 = new LinearLayout(zv1Var2.getParentActivity());
                             linearLayout3.setOrientation(0);
-                            linearLayout.addView(linearLayout3, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                            linearLayout.addView(linearLayout3, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                             ImageView imageView2 = new ImageView(zv1Var2.getParentActivity());
                             imageView2.setImageResource(R.drawable.list_circle);
                             imageView2.setPadding(wi6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), wi6.a0 ? 0 : bm.M(11.0f), 0);
@@ -502,11 +502,11 @@ public final /* synthetic */ class aha implements RequestDelegate {
                             textView3.setGravity((wi6.a0 ? 5 : 3) | 48);
                             textView3.setText(bm.W2(wi6.M0(2131751255, null)));
                             if (wi6.a0) {
-                                linearLayout3.addView(textView3, n6f.o(-1, -2));
-                                linearLayout3.addView(imageView2, n6f.r(-2, -2, 5));
+                                linearLayout3.addView(textView3, o6f.o(-1, -2));
+                                linearLayout3.addView(imageView2, o6f.r(-2, -2, 5));
                             } else {
-                                linearLayout3.addView(imageView2, n6f.o(-2, -2));
-                                linearLayout3.addView(textView3, n6f.o(-1, -2));
+                                linearLayout3.addView(imageView2, o6f.o(-2, -2));
+                                linearLayout3.addView(textView3, o6f.o(-1, -2));
                             }
                             if ("PASSWORD_MISSING".equals(tL_error2.text)) {
                                 alertDialog$Builder2.j(wi6.M0(2131751247, null), new aq1(zv1Var2, (byte) 6));
@@ -516,7 +516,7 @@ public final /* synthetic */ class aha implements RequestDelegate {
                                 r1c.X(textView4, i, null);
                                 textView4.setTextSize(1, 16.0f);
                                 nu9.q(textView4, (wi6.a0 ? 5 : 3) | 48, null, 2131751254);
-                                linearLayout.addView(textView4, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                                linearLayout.addView(textView4, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                                 alertDialog$Builder2.g(wi6.M0(2131747424, null), null);
                             }
                             zv1Var2.showDialog(alertDialog$Builder2.a);
@@ -628,7 +628,7 @@ public final /* synthetic */ class aha implements RequestDelegate {
                         if (zv1Var2.d3 == null && zv1Var2.c1 != null && zv1Var2.getParentActivity() != null) {
                             FrameLayout frameLayout = new FrameLayout(zv1Var2.getParentActivity());
                             zv1Var2.d3 = frameLayout;
-                            zv1Var2.c1.addView(frameLayout, n6f.o(-1, 48));
+                            zv1Var2.c1.addView(frameLayout, o6f.o(-1, 48));
                             zv1Var2.c1.i(11, zv1Var2.d3);
                             zv1Var2.c1.h(zv1Var2.d3);
                             TextView textView5 = new TextView(zv1Var2.getParentActivity());
@@ -641,7 +641,7 @@ public final /* synthetic */ class aha implements RequestDelegate {
                             TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
                             textView6.setEllipsize(truncateAt);
                             zv1Var2.f3.setMaxLines(1);
-                            zv1Var2.d3.addView(zv1Var2.f3, n6f.d(-2, -2.0f, 51, 8.0f, 5.0f, 8.0f, 0.0f));
+                            zv1Var2.d3.addView(zv1Var2.f3, o6f.d(-2, -2.0f, 51, 8.0f, 5.0f, 8.0f, 0.0f));
                             TextView textView7 = new TextView(zv1Var2.getParentActivity());
                             zv1Var2.g3 = textView7;
                             textView7.setTextSize(1, 14.0f);
@@ -649,7 +649,7 @@ public final /* synthetic */ class aha implements RequestDelegate {
                             zv1Var2.g3.setSingleLine(true);
                             zv1Var2.g3.setEllipsize(truncateAt);
                             zv1Var2.g3.setMaxLines(1);
-                            zv1Var2.d3.addView(zv1Var2.g3, n6f.d(-2, -2.0f, 51, 8.0f, 23.0f, 8.0f, 0.0f));
+                            zv1Var2.d3.addView(zv1Var2.g3, o6f.d(-2, -2.0f, 51, 8.0f, 23.0f, 8.0f, 0.0f));
                         }
                         FrameLayout frameLayout2 = zv1Var2.d3;
                         if (frameLayout2 == null || (w02Var = zv1Var2.c1) == null) {

@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i56 implements Runnable {
     public final /* synthetic */ byte a;
@@ -74,7 +74,7 @@ public final /* synthetic */ class i56 implements Runnable {
                         }
                     }
                 });
-                linearLayout.addView(textView, n6f.o(-2, 48));
+                linearLayout.addView(textView, o6f.o(-2, 48));
                 if (e74Var instanceof hyb) {
                     TextView textView2 = new TextView(y56Var.getContext());
                     r1c.X(textView2, i, y46Var);
@@ -86,7 +86,7 @@ public final /* synthetic */ class i56 implements Runnable {
                     textView2.setTag(1);
                     textView2.setText(wi6.M0(2131747263, null));
                     textView2.setOnClickListener(new x46(y56Var, (byte) 2));
-                    linearLayout.addView(textView2, n6f.o(-2, 48));
+                    linearLayout.addView(textView2, o6f.o(-2, 48));
                 }
                 if (e74Var instanceof rfb) {
                     TextView textView3 = new TextView(y56Var.getContext());
@@ -124,7 +124,7 @@ public final /* synthetic */ class i56 implements Runnable {
                             }
                         }
                     });
-                    linearLayout.addView(textView3, n6f.o(-2, 48));
+                    linearLayout.addView(textView3, o6f.o(-2, 48));
                 }
                 if (!(e74Var instanceof dk8) && !(e74Var instanceof vd1)) {
                     TextView textView4 = new TextView(y56Var.getContext());
@@ -137,7 +137,7 @@ public final /* synthetic */ class i56 implements Runnable {
                     textView4.setTag(2);
                     textView4.setText(wi6.M0(2131747264, null));
                     textView4.setOnClickListener(new x46(y56Var, (byte) 3));
-                    linearLayout.addView(textView4, n6f.o(-2, 48));
+                    linearLayout.addView(textView4, o6f.o(-2, 48));
                 }
                 y56Var.u1.addView(linearLayout);
                 LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();

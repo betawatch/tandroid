@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.UUID;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class e74 extends FrameLayout {
     public static final List r0 = Arrays.asList(-90, 0, 90, Integer.valueOf(xw7.J2));
@@ -230,8 +230,8 @@ public abstract class e74 extends FrameLayout {
                 bm.r(this.K);
                 e(f7, f8);
                 if (z) {
-                    float a = s7f.a(f, f2, f3, f4);
-                    float a2 = s7f.a(this.b, this.c, this.d, this.e);
+                    float a = t7f.a(f, f2, f3, f4);
+                    float a2 = t7f.a(this.b, this.c, this.d, this.e);
                     if (a2 > 0.0f) {
                         j(a / a2);
                     }
@@ -272,7 +272,7 @@ public abstract class e74 extends FrameLayout {
                     this.H.d(o40.B((float) getHeight(), 2.0f, scaleX, this.I.y) > ((float) (((View) getParent()).getHeight() - bm.M(114.0f))));
                 }
                 c74 c74Var6 = this.H;
-                boolean z2 = (c74Var6 == null || c74Var6.o()) && !z && s7f.a(f5, f6, ((float) ((View) getParent()).getWidth()) / 2.0f, (float) (((View) getParent()).getHeight() - bm.M(76.0f))) < ((float) bm.M(32.0f));
+                boolean z2 = (c74Var6 == null || c74Var6.o()) && !z && t7f.a(f5, f6, ((float) ((View) getParent()).getWidth()) / 2.0f, (float) (((View) getParent()).getHeight() - bm.M(76.0f))) < ((float) bm.M(32.0f));
                 if (this.F != z2) {
                     ValueAnimator valueAnimator = this.q0;
                     if (valueAnimator != null) {

@@ -43,7 +43,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicMarkableReference;
 import java.util.function.Supplier;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class l13 {
     public static final g13 r = new g13((byte) 1);
@@ -212,7 +212,7 @@ public final class l13 {
                             n90Var.j = (byte) (n90Var.j | 4);
                             processName = e3.getProcessName();
                             if (processName != null) {
-                                hed.f("Null processName");
+                                hed.e("Null processName");
                                 return;
                             }
                             n90Var.b = processName;
@@ -252,18 +252,18 @@ public final class l13 {
                                     j21 j21Var = (j21) obj;
                                     String str5 = j21Var.a;
                                     if (str5 == null) {
-                                        hed.f("Null libraryName");
+                                        hed.e("Null libraryName");
                                         return;
                                     }
                                     ArrayList arrayList5 = arrayList4;
                                     String str6 = j21Var.b;
                                     if (str6 == null) {
-                                        hed.f("Null arch");
+                                        hed.e("Null arch");
                                         return;
                                     }
                                     String str7 = j21Var.c;
                                     if (str7 == null) {
-                                        hed.f("Null buildId");
+                                        hed.e("Null buildId");
                                         return;
                                     }
                                     arrayList3.add(new p90(str6, str5, str7));
@@ -281,7 +281,7 @@ public final class l13 {
                             n90Var2.j = b3;
                             String str8 = a.b;
                             if (str8 == null) {
-                                hed.f("Null processName");
+                                hed.e("Null processName");
                                 return;
                             }
                             n90Var2.b = str8;
@@ -310,7 +310,7 @@ public final class l13 {
                             ia0 e5 = r23.e();
                             List a4 = r23Var.a();
                             if (a4 == null) {
-                                hed.f("Null binaries");
+                                hed.e("Null binaries");
                                 return;
                             }
                             ba0Var.c = new ea0(new fa0(null, null, a2, null, e5, a4), null, null, valueOf, a3, null, i2);
@@ -617,14 +617,14 @@ public final class l13 {
         ds dsVar2 = r23Var.c;
         String str12 = dsVar2.a;
         if (str12 == null) {
-            hed.f("Null gmpAppId");
+            hed.e("Null gmpAppId");
             return;
         }
         k90Var.b = str12;
         ws5 ws5Var2 = r23Var.b;
         String str13 = ws5Var2.c().a;
         if (str13 == null) {
-            hed.f("Null installationUuid");
+            hed.e("Null installationUuid");
             return;
         }
         k90Var.d = str13;
@@ -632,13 +632,13 @@ public final class l13 {
         k90Var.f = ws5Var2.c().c;
         String str14 = dsVar2.f;
         if (str14 == null) {
-            hed.f("Null buildVersion");
+            hed.e("Null buildVersion");
             return;
         }
         k90Var.h = str14;
         String str15 = dsVar2.g;
         if (str15 == null) {
-            hed.f("Null displayVersion");
+            hed.e("Null displayVersion");
             return;
         }
         k90Var.i = str15;
@@ -650,19 +650,19 @@ public final class l13 {
         v90Var.d = currentTimeMillis;
         v90Var.m = (byte) (b | 1);
         if (str == null) {
-            hed.f("Null identifier");
+            hed.e("Null identifier");
             return;
         }
         v90Var.b = str;
         String str16 = r23.g;
         if (str16 == null) {
-            hed.f("Null generator");
+            hed.e("Null generator");
             return;
         }
         v90Var.a = str16;
         String str17 = ws5Var2.c;
         if (str17 == null) {
-            hed.f("Null identifier");
+            hed.e("Null identifier");
             return;
         }
         a57 a57Var = dsVar2.h;
@@ -683,12 +683,12 @@ public final class l13 {
         ua0Var.a = 3;
         ua0Var.e = (byte) (ua0Var.e | 1);
         if (str6 == null) {
-            hed.f("Null version");
+            hed.e("Null version");
             return;
         }
         ua0Var.b = str6;
         if (str2 == null) {
-            hed.f("Null buildVersion");
+            hed.e("Null buildVersion");
             return;
         }
         ua0Var.c = str2;
@@ -710,7 +710,7 @@ public final class l13 {
         byte b2 = (byte) (z90Var.j | 1);
         z90Var.j = b2;
         if (str5 == null) {
-            hed.f("Null model");
+            hed.e("Null model");
             return;
         }
         z90Var.b = str5;
@@ -722,13 +722,13 @@ public final class l13 {
         z90Var.j = (byte) (((byte) (((byte) (((byte) (((byte) (b2 | 2)) | 4)) | 8)) | 16)) | 32);
         String str20 = str3;
         if (str20 == null) {
-            hed.f("Null manufacturer");
+            hed.e("Null manufacturer");
             return;
         }
         z90Var.h = str20;
         String str21 = str4;
         if (str21 == null) {
-            hed.f("Null modelClass");
+            hed.e("Null modelClass");
             return;
         }
         z90Var.i = str21;

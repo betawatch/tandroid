@@ -3,7 +3,7 @@
 import j$.util.Objects;
 import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class a1e extends jyd {
     public final /* synthetic */ h1e c;
@@ -15,7 +15,7 @@ public final class a1e extends jyd {
     @Override // java.util.List
     public final /* bridge */ /* synthetic */ Object get(int i) {
         h1e h1eVar = this.c;
-        ojf.a(i, h1eVar.e);
+        pjf.a(i, h1eVar.e);
         Object[] objArr = h1eVar.d;
         int i2 = i << 1;
         Object obj = objArr[i2];

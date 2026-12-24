@@ -3,10 +3,10 @@
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class q0g implements mwd {
-    public transient zif a;
+    public transient ajf a;
     public transient e3 b;
 
     public final Map a() {
@@ -21,14 +21,14 @@ public abstract class q0g implements mwd {
     }
 
     public final Set b() {
-        zif zifVar = this.a;
-        if (zifVar != null) {
-            return zifVar;
+        ajf ajfVar = this.a;
+        if (ajfVar != null) {
+            return ajfVar;
         }
         x0g x0gVar = (x0g) this;
-        zif zifVar2 = new zif(x0gVar, x0gVar.c);
-        this.a = zifVar2;
-        return zifVar2;
+        ajf ajfVar2 = new ajf(x0gVar, x0gVar.c);
+        this.a = ajfVar2;
+        return ajfVar2;
     }
 
     public final boolean equals(Object obj) {

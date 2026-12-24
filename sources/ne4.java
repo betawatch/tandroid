@@ -12,7 +12,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ne4 extends n65 implements jg9 {
     public static final ap l = new ap("Fido.FIDO2_API", new oy5(22), new yo());
@@ -33,9 +33,9 @@ public final class ne4 extends n65 implements jg9 {
 
     public final Task f(b48... b48VarArr) {
         boolean z = false;
-        raf.a("Please provide at least one OptionalModuleApi.", b48VarArr.length > 0);
+        saf.a("Please provide at least one OptionalModuleApi.", b48VarArr.length > 0);
         for (b48 b48Var : b48VarArr) {
-            raf.i(b48Var, "Requested API must not be null.");
+            saf.i(b48Var, "Requested API must not be null.");
         }
         fp b = fp.b(Arrays.asList(b48VarArr), false);
         if (b.a.isEmpty()) {
@@ -93,7 +93,7 @@ public final class ne4 extends n65 implements jg9 {
     public final void j(LocationRequest locationRequest, x65 x65Var, Looper looper) {
         if (looper == null) {
             looper = Looper.myLooper();
-            raf.i(looper, "invalid null looper");
+            saf.i(looper, "invalid null looper");
         }
         ff6 B0 = zd3.B0(looper, x65Var, x65.class.getSimpleName());
         oy oyVar = new oy(this, B0);

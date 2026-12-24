@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class d9d extends lmc implements tw7 {
     @Override // lmc
@@ -66,16 +66,16 @@ public final class d9d extends lmc implements tw7 {
             r1c.j(imageView, d0, null, M, resourceProvider);
             int i2 = p0c.A6;
             r1c.s(imageView, i2, resourceProvider, PorterDuff.Mode.SRC_IN);
-            bdf.a(imageView);
-            frameLayout.addView(imageView, n6f.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
+            cdf.a(imageView);
+            frameLayout.addView(imageView, o6f.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
             mf0 mf0Var = new mf0(parentActivity);
             mf0Var.setRoundRadius(bm.M(38.0f));
             TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
             if (tonconnectmanifest != null && (webDocument = tonconnectmanifest.icon) != null) {
                 mf0Var.q(gu5.p(vbd.c(webDocument)), "76_76", null, tonconnectsession.manifest);
             }
-            frameLayout.addView(mf0Var, n6f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
-            k.addView(frameLayout, n6f.o(-1, -2));
+            frameLayout.addView(mf0Var, o6f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
+            k.addView(frameLayout, o6f.o(-1, -2));
             TextView textView = new TextView(parentActivity);
             textView.setTypeface(bm.o());
             textView.setTextSize(1, 20.0f);
@@ -83,7 +83,7 @@ public final class d9d extends lmc implements tw7 {
             TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
             textView.setText(tonconnectmanifest2 != null ? tonconnectmanifest2.name : wi6.M0(2131742629, null));
             r1c.X(textView, i2, resourceProvider);
-            k.addView(textView, n6f.t(-2, -2, 49, 36, 16, 36, 0));
+            k.addView(textView, o6f.t(-2, -2, 49, 36, 16, 36, 0));
             TL_wallet.tonConnectManifest tonconnectmanifest3 = tonconnectsession.manifest;
             String L0 = bm.L0(tonconnectmanifest3 != null ? tonconnectmanifest3.url : null, false);
             if (!TextUtils.isEmpty(L0)) {
@@ -93,14 +93,14 @@ public final class d9d extends lmc implements tw7 {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 spannableStringBuilder.append((CharSequence) L0);
                 textView2.setText(spannableStringBuilder);
-                k.addView(textView2, n6f.t(-2, -2, 49, 36, 6, 36, 0));
+                k.addView(textView2, o6f.t(-2, -2, 49, 36, 6, 36, 0));
             }
             TextView textView3 = new TextView(parentActivity);
             textView3.setTextSize(1, 14.0f);
             textView3.setGravity(17);
             textView3.setText(wi6.M0(2131742628, null));
             r1c.X(textView3, i2, resourceProvider);
-            k.addView(textView3, n6f.t(-2, -2, 49, 36, 16, 36, 28));
+            k.addView(textView3, o6f.t(-2, -2, 49, 36, 16, 36, 28));
             l61 l61Var = new l61(resourceProvider, parentActivity, true);
             l61Var.setRoundRadius(24);
             l61Var.setText(wi6.M0(2131742601, null));
@@ -112,7 +112,7 @@ public final class d9d extends lmc implements tw7 {
                 l61Var.setBackground(background);
                 r1c.j(l61Var, background, M2, null, resourceProvider);
             }
-            k.addView(l61Var, n6f.t(-1, 44, 1, 16, 0, 16, 16));
+            k.addView(l61Var, o6f.t(-1, 44, 1, 16, 0, 16, 16));
             ct7 ct7Var = new ct7(parentActivity, k, resourceProvider);
             ct7Var.show();
             imageView.setOnClickListener(new sa5(ct7Var, (byte) 1));

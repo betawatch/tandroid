@@ -9,7 +9,7 @@ import java.util.ListIterator;
 import java.util.RandomAccess;
 import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class wpd extends oid implements List, RandomAccess, j$.util.List {
     public static final gpd n = new gpd(grd.w, 0);
@@ -144,7 +144,7 @@ public abstract class wpd extends oid implements List, RandomAccess, j$.util.Lis
     @Override // java.util.List
     /* renamed from: y */
     public wpd subList(int i, int i2) {
-        wof.c(i, i2, size());
+        xof.c(i, i2, size());
         int i3 = i2 - i;
         return i3 == size() ? this : i3 == 0 ? grd.w : new opd(this, i, i3);
     }
@@ -152,7 +152,7 @@ public abstract class wpd extends oid implements List, RandomAccess, j$.util.Lis
     @Override // java.util.List
     /* renamed from: z, reason: merged with bridge method [inline-methods] */
     public final gpd listIterator(int i) {
-        wof.b(i, size());
+        xof.b(i, size());
         return isEmpty() ? n : new gpd(this, i);
     }
 }

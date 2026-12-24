@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class gpe implements pk9, xfc, vj0, o22, im0, kvc, ag4, s43, r40, zl2 {
     public static gpe E;
@@ -83,9 +83,9 @@ public class gpe implements pk9, xfc, vj0, o22, im0, kvc, ag4, s43, r40, zl2 {
         v6e v6eVar = (v6e) obj;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
         q66 q66Var = new q66(Long.MAX_VALUE, 0, false, null, null);
-        z5f z5fVar = v6eVar.B;
+        a6f a6fVar = v6eVar.B;
         vb4 vb4Var = null;
-        vb4[] vb4VarArr = z5fVar == null ? null : z5fVar.b;
+        vb4[] vb4VarArr = a6fVar == null ? null : a6fVar.b;
         if (vb4VarArr != null) {
             int length = vb4VarArr.length;
             int i = 0;
@@ -101,23 +101,23 @@ public class gpe implements pk9, xfc, vj0, o22, im0, kvc, ag4, s43, r40, zl2 {
                 i++;
             }
             if (vb4Var != null && vb4Var.b() >= 1) {
-                bmf bmfVar = (bmf) v6eVar.k();
+                cmf cmfVar = (cmf) v6eVar.k();
                 n3e n3eVar = new n3e(taskCompletionSource, (byte) 0);
-                Parcel R = bmfVar.R();
+                Parcel R = cmfVar.R();
                 int i2 = wzd.a;
                 R.writeInt(1);
                 q66Var.writeToParcel(R, 0);
                 wzd.c(R, n3eVar);
-                bmfVar.V(R, 82);
+                cmfVar.V(R, 82);
                 return;
             }
         }
-        bmf bmfVar2 = (bmf) v6eVar.k();
-        Parcel R2 = bmfVar2.R();
+        cmf cmfVar2 = (cmf) v6eVar.k();
+        Parcel R2 = cmfVar2.R();
         Parcel obtain = Parcel.obtain();
         try {
             try {
-                bmfVar2.b.transact(7, R2, obtain, 0);
+                cmfVar2.b.transact(7, R2, obtain, 0);
                 obtain.readException();
                 R2.recycle();
                 Location location = (Location) wzd.a(obtain, Location.CREATOR);
@@ -197,7 +197,7 @@ public class gpe implements pk9, xfc, vj0, o22, im0, kvc, ag4, s43, r40, zl2 {
                     }
                     j = mq7Var.b;
                     FileOutputStream fileOutputStream3 = mq7Var.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                     fileOutputStream2 = fileOutputStream3;
                     mq7Var2 = mq7Var;
                     j <<= 1;
@@ -225,7 +225,7 @@ public class gpe implements pk9, xfc, vj0, o22, im0, kvc, ag4, s43, r40, zl2 {
                     lock2.getClass();
                     return lock2;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 fileOutputStream2 = fileOutputStream;
                 j = 10;
                 mq7Var2 = mq7Var;

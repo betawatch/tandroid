@@ -1,31 +1,120 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
-public final class dcf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final u0g e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
-    public /* synthetic */ dcf(rbf rbfVar) {
-        this.a = rbfVar.a;
-        this.b = rbfVar.b;
-        this.c = rbfVar.c;
-        this.d = rbfVar.d;
-        this.e = (u0g) rbfVar.k;
-        this.f = rbfVar.e;
-        this.g = rbfVar.f;
-        this.h = rbfVar.g;
-        this.i = rbfVar.h;
-        this.j = rbfVar.i;
-        this.k = rbfVar.j;
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
+public final class dcf extends LinkedHashMap {
+    public static final dcf b;
+    public boolean a = true;
+
+    static {
+        dcf dcfVar = new dcf();
+        b = dcfVar;
+        dcfVar.a = false;
+    }
+
+    public static int b(Object obj) {
+        if (!(obj instanceof byte[])) {
+            if (!(obj instanceof e7f)) {
+                return obj.hashCode();
+            }
+            hed.b();
+            return 0;
+        }
+        byte[] bArr = (byte[]) obj;
+        int length = bArr.length;
+        Charset charset = j7f.a;
+        int i = length;
+        for (byte b2 : bArr) {
+            i = (i * 31) + b2;
+        }
+        if (i == 0) {
+            return 1;
+        }
+        return i;
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        hed.b();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof Map)) {
+            return false;
+        }
+        Map map = (Map) obj;
+        if (this == map) {
+            return true;
+        }
+        if (size() != map.size()) {
+            return false;
+        }
+        for (Map.Entry entry : entrySet()) {
+            if (!map.containsKey(entry.getKey())) {
+                return false;
+            }
+            Object value = entry.getValue();
+            Object obj2 = map.get(entry.getKey());
+            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += b(entry.getKey()) ^ b(entry.getValue());
+        }
+        return i;
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        c();
+        Charset charset = j7f.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void putAll(Map map) {
+        c();
+        for (Object obj : map.keySet()) {
+            Charset charset = j7f.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        c();
+        return super.remove(obj);
     }
 }

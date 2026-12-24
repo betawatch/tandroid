@@ -26,7 +26,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
     public boolean A0;
@@ -131,13 +131,13 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
         W();
         cxa cxaVar = new cxa(this, context);
         this.c = cxaVar;
-        addView(cxaVar, n6f.e(-1, -2, 51));
+        addView(cxaVar, o6f.e(-1, -2, 51));
         zwa zwaVar = new zwa(this, context);
         this.b = zwaVar;
         zwaVar.setVisibility(8);
         zwaVar.setContentDescription(wi6.M0(2131754874, null));
         zwaVar.setOnClickListener(new ywa(this, (byte) 0));
-        addView(zwaVar, n6f.e(46, 46, 51));
+        addView(zwaVar, o6f.e(46, 46, 51));
     }
 
     public static float G(float f, float f2, float f3, int i) {
@@ -209,7 +209,7 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
             jxa jxaVar = new jxa(getContext(), this, true);
             this.e = jxaVar;
             View view = this.b;
-            addView(jxaVar, indexOfChild(view), n6f.e(-2, -2, 53));
+            addView(jxaVar, indexOfChild(view), o6f.e(-2, -2, 53));
             jo joVar = new jo(getContext(), true, true, true);
             this.f = joVar;
             joVar.setTextSize(bm.M(18.0f));
@@ -218,7 +218,7 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
             this.f.setGravity(19);
             this.f.setEllipsizeByGradient(true);
             this.f.b(0.6f, 320L, a73.h);
-            addView(this.f, indexOfChild(view), n6f.e(-1, -2, 51));
+            addView(this.f, indexOfChild(view), o6f.e(-1, -2, 51));
             r();
         }
         return this.e;
@@ -277,7 +277,7 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
             dxaVar = this;
             gxa gxaVar = new gxa(context, dxaVar, i, str, fxaVar2, exaVar);
             dxaVar.n = gxaVar;
-            dxaVar.addView(gxaVar, dxaVar.indexOfChild(dxaVar.b), n6f.e(-2, 46, 53));
+            dxaVar.addView(gxaVar, dxaVar.indexOfChild(dxaVar.b), o6f.e(-2, 46, 53));
             dxaVar.r();
         } else {
             dxaVar = this;
@@ -289,7 +289,7 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
         if (this.d == null) {
             jxa jxaVar = new jxa(getContext(), this, false);
             this.d = jxaVar;
-            addView(jxaVar, indexOfChild(this.b), n6f.e(-2, -2, 53));
+            addView(jxaVar, indexOfChild(this.b), o6f.e(-2, -2, 53));
             r();
         }
         return this.d;
@@ -303,17 +303,17 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
         FrameLayout frameLayout = new FrameLayout(context);
         this.r = frameLayout;
         frameLayout.setVisibility(4);
-        addView(this.r, indexOfChild(this.b), n6f.e(-1, 46, 51));
+        addView(this.r, indexOfChild(this.b), o6f.e(-1, 46, 51));
         LinearLayout linearLayout = new LinearLayout(context);
         this.y = linearLayout;
         linearLayout.setOrientation(0);
-        this.r.addView(this.y, n6f.d(-1, -1.0f, 51, 18.0f, 0.0f, 42.0f, 0.0f));
+        this.r.addView(this.y, o6f.d(-1, -1.0f, 51, 18.0f, 0.0f, 42.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.I = linearLayout2;
         linearLayout2.setOrientation(0);
         this.I.setClipChildren(false);
         byte b = 16;
-        this.y.addView(this.I, n6f.r(-2, 32, 16));
+        this.y.addView(this.I, o6f.r(-2, 32, 16));
         TextView textView = new TextView(context);
         this.x = textView;
         byte b2 = 1;
@@ -323,7 +323,7 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
         this.x.setGravity(19);
         this.x.setPadding(0, 0, bm.M(4.0f), 0);
         this.x.setVisibility(8);
-        this.y.addView(this.x, n6f.o(-2, -1));
+        this.y.addView(this.x, o6f.o(-2, -1));
         n7 n7Var = new n7((byte) 7, context, this);
         this.s = n7Var;
         n7Var.setTextSize(1, 17.0f);
@@ -343,7 +343,7 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
         }
         this.s.setOnEditorActionListener(new t6(this, (byte) 26));
         this.s.addTextChangedListener(new fn6(this, b));
-        this.y.addView(this.s, n6f.l(1.0f, 0, -1));
+        this.y.addView(this.s, o6f.l(1.0f, 0, -1));
         ImageView imageView = new ImageView(context);
         this.w = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -351,7 +351,7 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
         this.w.setImageResource(R.drawable.ic_close_white);
         this.w.setContentDescription(wi6.M0(2131752055, null));
         this.w.setOnClickListener(new ywa(this, b2));
-        this.r.addView(this.w, n6f.d(42, 42.0f, 21, 0.0f, 0.0f, 2.0f, 0.0f));
+        this.r.addView(this.w, o6f.d(42, 42.0f, 21, 0.0f, 0.0f, 2.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.E = imageView2;
         imageView2.setScaleType(scaleType);
@@ -359,7 +359,7 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
         this.E.setContentDescription(wi6.M0(2131751997, null));
         this.E.setVisibility(8);
         this.E.setOnClickListener(new ywa(this, (byte) 2));
-        addView(this.E, n6f.e(46, 46, 53));
+        addView(this.E, o6f.e(46, 46, 53));
         g0();
         s();
         y(2, this.j0.e, 0.0f, null);
@@ -501,7 +501,7 @@ public class dxa extends FrameLayout implements nb4, tw7, h0c, y97, d16 {
                 s7 s7Var2 = new s7(getContext(), this.a);
                 s7Var2.setData(ml4Var);
                 s7Var2.setOnClickListener(new b09(this, s7Var2, (byte) 15));
-                this.I.addView(s7Var2, i, n6f.k(0.0f, 0.0f, 6.0f, 0.0f, -2, -1));
+                this.I.addView(s7Var2, i, o6f.k(0.0f, 0.0f, 6.0f, 0.0f, -2, -1));
             }
         }
         int i3 = 0;

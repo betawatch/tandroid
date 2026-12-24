@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class kxb extends FrameLayout {
     public static final pn K = new pn("animationProgress", 17);
@@ -59,7 +59,7 @@ public class kxb extends FrameLayout {
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
         boolean z2 = wi6.a0;
-        addView(textView, n6f.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 70.0f : i, 0.0f, z2 ? i : 70.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 70.0f : i, 0.0f, z2 ? i : 70.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         r1c.X(textView2, z ? p0c.D5 : p0c.t6, k0cVar);
@@ -71,14 +71,14 @@ public class kxb extends FrameLayout {
         textView2.setPadding(0, 0, 0, 0);
         textView2.setEllipsize(truncateAt);
         boolean z3 = wi6.a0;
-        addView(textView2, n6f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 70.0f : i, 35.0f, z3 ? i : 70.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 70.0f : i, 35.0f, z3 ? i : 70.0f, 0.0f));
         Switch r1 = new Switch(context, k0cVar);
         this.e = r1;
         int i2 = p0c.G6;
         int i3 = p0c.H6;
         int i4 = p0c.X5;
         r1.d(i2, i3, i4, i4);
-        addView(r1, n6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        addView(r1, o6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
         setClipChildren(false);
         this.I = wi6.a0;
     }
@@ -133,7 +133,7 @@ public class kxb extends FrameLayout {
             fd9 fd9Var = new fd9(getContext());
             this.H = fd9Var;
             fd9Var.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.H, n6f.d(29, 29.0f, (wi6.a0 ? 5 : 3) | 16, 19.0f, 0.0f, 19.0f, 0.0f));
+            addView(this.H, o6f.d(29, 29.0f, (wi6.a0 ? 5 : 3) | 16, 19.0f, 0.0f, 19.0f, 0.0f));
             this.F = bm.M(65.0f);
             TextView textView = this.c;
             ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = wi6.a0 ? 70 : this.F;

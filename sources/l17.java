@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class l17 {
     public long b;
@@ -69,7 +69,7 @@ public final class l17 {
     public final void c() {
         BasePendingResult basePendingResult;
         BasePendingResult basePendingResult2;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (this.b == 0 || (basePendingResult = this.l) != null) {
             return;
         }
@@ -84,7 +84,7 @@ public final class l17 {
         }
         sk9 sk9Var = this.c;
         sk9Var.getClass();
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (sk9Var.w()) {
             cpd cpdVar = new cpd(sk9Var);
             sk9.x(cpdVar);
@@ -93,7 +93,7 @@ public final class l17 {
             basePendingResult2 = sk9.t();
         }
         this.l = basePendingResult2;
-        basePendingResult2.i(new mof(this, (byte) 0));
+        basePendingResult2.i(new nof(this, (byte) 0));
     }
 
     public final long d() {

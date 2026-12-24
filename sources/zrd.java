@@ -4,7 +4,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zrd extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final class zrd extends AbstractSet {
                     if (x != -1) {
                         Object[] objArr = ur2Var.e;
                         objArr.getClass();
-                        if (mnf.a(objArr[x], entry.getValue())) {
+                        if (nnf.a(objArr[x], entry.getValue())) {
                             return true;
                         }
                     }
@@ -92,7 +92,7 @@ public final class zrd extends AbstractSet {
                             objArr.getClass();
                             Object[] objArr2 = ur2Var.e;
                             objArr2.getClass();
-                            int a = xif.a(key, value, w, obj2, iArr, objArr, objArr2);
+                            int a = yif.a(key, value, w, obj2, iArr, objArr, objArr2);
                             if (a != -1) {
                                 ur2Var.r(a, w);
                                 ur2Var.h--;

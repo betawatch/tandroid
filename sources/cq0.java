@@ -12,7 +12,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cq0 extends e {
     public pmc a;
@@ -93,7 +93,7 @@ public final class cq0 extends e {
         pmc pmcVar = new pmc(this, new c(this, (byte) 15), new mh0(this, (byte) 9), new yn0(this, (byte) 3));
         this.a = pmcVar;
         pmcVar.z1();
-        frameLayout.addView(this.a, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(this.a, o6f.e(-1, -1, xw7.D1));
         bq0.c(getParentActivity(), this.currentAccount, new ah2(this, (byte) 7));
         this.fragmentView = frameLayout;
         return frameLayout;

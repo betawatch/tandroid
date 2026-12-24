@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class z51 implements lpc, vd, o03, fib, gf6, bk7, z67, cw2, OnSuccessListener, h1b {
     public final /* synthetic */ byte a;
@@ -201,7 +201,7 @@ public final /* synthetic */ class z51 implements lpc, vd, o03, fib, gf6, bk7, z
 
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
-        SharedPreferences.Editor edit = mbf.a((Context) this.c).edit();
+        SharedPreferences.Editor edit = nbf.a((Context) this.c).edit();
         edit.putBoolean("proxy_retention", this.b);
         edit.apply();
     }

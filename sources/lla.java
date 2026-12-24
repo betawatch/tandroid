@@ -26,7 +26,7 @@ import java.util.concurrent.atomic.AtomicMarkableReference;
 import java.util.function.Predicate;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class lla {
     public final r23 a;
@@ -97,18 +97,18 @@ public final class lla {
             tb0 tb0Var = (tb0) ux9Var;
             String str = tb0Var.e;
             if (str == null) {
-                hed.f("Null variantId");
+                hed.e("Null variantId");
                 return null;
             }
             String str2 = tb0Var.b;
             if (str2 == null) {
-                hed.f("Null rolloutId");
+                hed.e("Null rolloutId");
                 return null;
             }
             qa0Var.a = new sa0(str2, str);
             String str3 = tb0Var.c;
             if (str3 == null) {
-                hed.f("Null parameterKey");
+                hed.e("Null parameterKey");
                 return null;
             }
             qa0Var.b = str3;
@@ -167,12 +167,12 @@ public final class lla {
         for (Map.Entry entry : map.entrySet()) {
             String str = (String) entry.getKey();
             if (str == null) {
-                hed.f("Null key");
+                hed.e("Null key");
                 return null;
             }
             String str2 = (String) entry.getValue();
             if (str2 == null) {
-                hed.f("Null value");
+                hed.e("Null value");
                 return null;
             }
             arrayList.add(new q90(str, str2));
@@ -222,12 +222,12 @@ public final class lla {
         StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) xcdVar.c;
         String name = thread.getName();
         if (name == null) {
-            hed.f("Null name");
+            hed.e("Null name");
             return;
         }
         List d = r23.d(stackTraceElementArr, 4);
         if (d == null) {
-            hed.f("Null frames");
+            hed.e("Null frames");
             return;
         }
         arrayList.add(new ja0(name, 4, d));
@@ -242,13 +242,13 @@ public final class lla {
                     StackTraceElement[] l = fn4Var.l(next.getValue());
                     String name2 = key.getName();
                     if (name2 == null) {
-                        hed.f("Null name");
+                        hed.e("Null name");
                         return;
                     }
                     it = it2;
                     List d2 = r23.d(l, 0);
                     if (d2 == null) {
-                        hed.f("Null frames");
+                        hed.e("Null frames");
                         return;
                     }
                     arrayList.add(new ja0(name2, 0, d2));
@@ -261,7 +261,7 @@ public final class lla {
         ia0 e = r23.e();
         List a2 = r23Var.a();
         if (a2 == null) {
-            hed.f("Null binaries");
+            hed.e("Null binaries");
             return;
         }
         ba0Var.c = new ea0(new fa0(unmodifiableList, c, null, null, e, a2), null, null, valueOf, b, a, i);

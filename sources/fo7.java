@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fo7 extends Exception {
     public final byte a;
@@ -8,7 +8,7 @@ public final class fo7 extends Exception {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public fo7(String str, Throwable th) {
         super(str, th);
-        raf.g(str, "Provided message must not be empty.");
+        saf.g(str, "Provided message must not be empty.");
         this.a = (byte) 13;
     }
 
@@ -16,7 +16,7 @@ public final class fo7 extends Exception {
     /* JADX WARN: Multi-variable type inference failed */
     public fo7(String str, int i) {
         super(str);
-        raf.g(str, "Provided message must not be empty.");
+        saf.g(str, "Provided message must not be empty.");
         this.a = i;
     }
 }

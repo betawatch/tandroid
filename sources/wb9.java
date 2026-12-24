@@ -15,7 +15,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wb9 extends FrameLayout {
     public final ad0 a;
@@ -43,7 +43,7 @@ public final class wb9 extends FrameLayout {
         r1c.X(j1bVar, p0c.t6, k0cVar);
         j1bVar.setTextSize(1, 14.0f);
         boolean z2 = wi6.a0;
-        addView(j1bVar, n6f.d(-1, -2.0f, 7, z2 ? i : 64.0f, 7.0f, z2 ? 64.0f : i, 0.0f));
+        addView(j1bVar, o6f.d(-1, -2.0f, 7, z2 ? i : 64.0f, 7.0f, z2 ? 64.0f : i, 0.0f));
         if (z) {
             ImageView imageView = new ImageView(context);
             this.e = imageView;
@@ -51,7 +51,7 @@ public final class wb9 extends FrameLayout {
             imageView.setImageResource(R.drawable.list_reorder);
             r1c.s(imageView, p0c.Di, null, PorterDuff.Mode.MULTIPLY);
             imageView.setAlpha(0.0f);
-            addView(imageView, n6f.e(50, 50, (wi6.a0 ? 3 : 5) | xw7.w1));
+            addView(imageView, o6f.e(50, 50, (wi6.a0 ? 3 : 5) | xw7.w1));
         } else {
             this.e = null;
         }
@@ -60,7 +60,7 @@ public final class wb9 extends FrameLayout {
         yi2Var.b(-1, p0c.X5, p0c.e7);
         yi2Var.setDrawUnchecked(false);
         yi2Var.setDrawBackgroundAsArc(3);
-        addView(yi2Var, n6f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
+        addView(yi2Var, o6f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
     }
 
     public final void a(ac9 ac9Var, String str, boolean z) {

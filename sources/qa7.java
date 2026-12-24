@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qa7 implements h17, g17 {
     public final h17[] a;
@@ -165,7 +165,7 @@ public final class qa7 implements h17, g17 {
                     identityHashMap.put(t3aVar2, Integer.valueOf(i5));
                     z = true;
                 } else if (iArr4[i6] == i5) {
-                    uaf.p(t3aVarArr3[i6] == null);
+                    vaf.p(t3aVarArr3[i6] == null);
                 }
             }
             if (z) {
@@ -179,7 +179,7 @@ public final class qa7 implements h17, g17 {
         int i7 = i;
         System.arraycopy(t3aVarArr2, i7, t3aVarArr, i7, length2);
         this.n = (h17[]) arrayList.toArray(new h17[i7]);
-        this.r = new st2(arrayList, e7f.b(arrayList, new v41((byte) 16)));
+        this.r = new st2(arrayList, f7f.b(arrayList, new v41((byte) 16)));
         return j2;
     }
 

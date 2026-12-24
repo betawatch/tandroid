@@ -13,7 +13,7 @@ import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ws0 extends FrameLayout implements jfd, vp5 {
     public boolean E;
@@ -51,14 +51,14 @@ public final class ws0 extends FrameLayout implements jfd, vp5 {
         wb wbVar = new wb((byte) 2, context, this);
         this.h = wbVar;
         jdVar.addView(wbVar, new FrameLayout.LayoutParams(-1, -2));
-        addView(jdVar, n6f.c(-1.0f, -1));
+        addView(jdVar, o6f.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.n = frameLayout;
         l61 i2 = m0c.i(24, k0cVar, context, true);
         this.r = i2;
         i2.setOnClickListener(new k1(this, (byte) 23));
-        frameLayout.addView(i2, n6f.d(-1, 48.0f, xw7.D1, 16.0f, 12.0f, 16.0f, 12.0f));
-        addView(frameLayout, n6f.e(-1, -2, 80));
+        frameLayout.addView(i2, o6f.d(-1, 48.0f, xw7.D1, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(frameLayout, o6f.e(-1, -2, 80));
         k();
     }
 

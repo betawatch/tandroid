@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class aea extends qg0 implements h0c {
     public final ImageView E;
@@ -42,7 +42,7 @@ public final class aea extends qg0 implements h0c {
             yi2Var.setDrawUnchecked(false);
             yi2Var.setDrawBackgroundAsArc(3);
             boolean z4 = wi6.a0;
-            addView(yi2Var, n6f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 40.0f, 33.0f, z4 ? 39.0f : 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 40.0f, 33.0f, z4 ? 39.0f : 0.0f, 0.0f));
             d();
         } else if (z) {
             yi2 yi2Var2 = new yi2(21, k0cVar, context);
@@ -56,7 +56,7 @@ public final class aea extends qg0 implements h0c {
             yi2Var2.setDrawBackgroundAsArc(10);
             addView(yi2Var2);
             yi2Var2.a(false, false);
-            yi2Var2.setLayoutParams(n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
+            yi2Var2.setLayoutParams(o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
             d();
         } else {
             this.w = null;
@@ -69,7 +69,7 @@ public final class aea extends qg0 implements h0c {
         int i = p0c.ld;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         r1c.s(imageView, i, k0cVar, mode);
-        addView(imageView, n6f.d(32, 32.0f, (wi6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView, o6f.d(32, 32.0f, (wi6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.E = imageView2;
         imageView2.setScaleType(scaleType);
@@ -77,14 +77,14 @@ public final class aea extends qg0 implements h0c {
         int i2 = p0c.xi;
         r1c.s(imageView2, i2, k0cVar, mode);
         boolean z5 = wi6.a0;
-        addView(imageView2, n6f.d(32, 32.0f, (z5 ? 3 : 5) | 16, z5 ? 52.0f : 12.0f, 0.0f, z5 ? 12.0f : 52.0f, 0.0f));
+        addView(imageView2, o6f.d(32, 32.0f, (z5 ? 3 : 5) | 16, z5 ? 52.0f : 12.0f, 0.0f, z5 ? 12.0f : 52.0f, 0.0f));
         imageView2.setVisibility(8);
         ImageView imageView3 = new ImageView(context);
         this.G = imageView3;
         imageView3.setScaleType(scaleType);
         imageView3.setImageResource(R.drawable.menu_videocall);
         r1c.s(imageView3, i2, k0cVar, mode);
-        addView(imageView3, n6f.d(32, 32.0f, (wi6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView3, o6f.d(32, 32.0f, (wi6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
         imageView3.setVisibility(8);
     }
 

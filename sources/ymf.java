@@ -1,40 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class ymf extends xxf {
-    private static final ymf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-    private int zzi;
-
-    static {
-        ymf ymfVar = new ymf();
-        zzb = ymfVar;
-        xxf.e(ymf.class, ymfVar);
-    }
-
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class ymf {
+    public static String a(u1f u1fVar) {
+        StringBuilder sb = new StringBuilder(u1fVar.i());
+        for (int i = 0; i < u1fVar.i(); i++) {
+            byte c = u1fVar.c(i);
+            if (c == 34) {
+                sb.append("\\\"");
+            } else if (c == 39) {
+                sb.append("\\'");
+            } else if (c != 92) {
+                switch (c) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (c < 32 || c > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((c >>> 6) & 3) + 48));
+                            sb.append((char) (((c >>> 3) & 7) + 48));
+                            sb.append((char) ((c & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) c);
+                            break;
+                        }
+                        break;
+                }
+            } else {
+                sb.append("\\\\");
+            }
         }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", nm5.w, "zzf", eyf.x, "zzg", bm2.w, "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new ymf();
-        }
-        if (i2 == 4) {
-            return new xre(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return sb.toString();
     }
 }

@@ -3,7 +3,7 @@
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class or7 extends hfa implements mr7 {
     public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(or7.class, Object.class, "owner$volatile");
@@ -18,7 +18,7 @@ public final class or7 extends hfa implements mr7 {
         boolean e = e();
         emc emcVar = emc.a;
         if (!e) {
-            gc1 a = o9e.a(l4f.a(nz2Var));
+            gc1 a = o9e.a(m4f.a(nz2Var));
             try {
                 a(new nr7(this, a));
                 Object q = a.q();

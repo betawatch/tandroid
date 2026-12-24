@@ -4,7 +4,7 @@ import android.content.Context;
 import android.widget.LinearLayout;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hr6 extends LinearLayout implements tw7 {
     public final mf0 a;
@@ -17,7 +17,7 @@ public final class hr6 extends LinearLayout implements tw7 {
         setOrientation(1);
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
-        addView(mf0Var, n6f.t(xw7.o1, xw7.o1, 49, 0, 2, 0, 0));
+        addView(mf0Var, o6f.t(xw7.o1, xw7.o1, 49, 0, 2, 0, 0));
     }
 
     public final void a() {

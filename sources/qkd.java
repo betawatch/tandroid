@@ -17,7 +17,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qkd extends s65 implements cld {
     public dtb E;
@@ -74,7 +74,7 @@ public final class qkd extends s65 implements cld {
             q65 q65Var = (q65) obj;
             hmd hmdVar = this.c;
             hmdVar.getClass();
-            raf.h(q65Var);
+            saf.h(q65Var);
             synchronized (hmdVar.r) {
                 ArrayList arrayList4 = hmdVar.b;
                 if (arrayList4.contains(q65Var)) {
@@ -183,14 +183,14 @@ public final class qkd extends s65 implements cld {
             int i2 = 2;
             boolean z = false;
             if (i >= 0) {
-                raf.j("Sign-in mode should have been set explicitly by auto-manage.", num != null);
+                saf.j("Sign-in mode should have been set explicitly by auto-manage.", num != null);
             } else if (num == null) {
                 this.M = Integer.valueOf(g(this.F.values(), false));
             } else if (num.intValue() == 2) {
                 throw new IllegalStateException("Cannot call connect() when SignInMode is set to SIGN_IN_MODE_OPTIONAL. Call connect(SIGN_IN_MODE_OPTIONAL) instead.");
             }
             Integer num2 = this.M;
-            raf.h(num2);
+            saf.h(num2);
             int intValue = num2.intValue();
             reentrantLock.lock();
             if (intValue == 3 || intValue == 1) {
@@ -200,7 +200,7 @@ public final class qkd extends s65 implements cld {
                 StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 22);
                 sb.append("Illegal sign-in mode: ");
                 sb.append(i2);
-                raf.a(sb.toString(), z);
+                saf.a(sb.toString(), z);
                 i(i2);
                 j();
                 reentrantLock.unlock();
@@ -209,7 +209,7 @@ public final class qkd extends s65 implements cld {
             StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 22);
             sb2.append("Illegal sign-in mode: ");
             sb2.append(i2);
-            raf.a(sb2.toString(), z);
+            saf.a(sb2.toString(), z);
             i(i2);
             j();
             reentrantLock.unlock();
@@ -344,7 +344,7 @@ public final class qkd extends s65 implements cld {
                         ptVar3.put((yo) entry.getKey(), k65Var3);
                     }
                 }
-                raf.j("CompositeGoogleApiClient should not be used without any APIs that require sign-in.", !ptVar2.isEmpty());
+                saf.j("CompositeGoogleApiClient should not be used without any APIs that require sign-in.", !ptVar2.isEmpty());
                 pt ptVar4 = new pt(0);
                 pt ptVar5 = new pt(0);
                 pt ptVar6 = this.I;
@@ -389,7 +389,7 @@ public final class qkd extends s65 implements cld {
     public final void j() {
         this.c.e = true;
         dld dldVar = this.d;
-        raf.h(dldVar);
+        saf.h(dldVar);
         dldVar.a();
     }
 
@@ -474,11 +474,11 @@ public final class qkd extends s65 implements cld {
                     return;
                 }
                 synchronized (hmdVar.r) {
-                    raf.k(!hmdVar.h);
+                    saf.k(!hmdVar.h);
                     yj9Var.removeMessages(1);
                     hmdVar.h = true;
                     ArrayList arrayList = hmdVar.c;
-                    raf.k(arrayList.isEmpty());
+                    saf.k(arrayList.isEmpty());
                     ArrayList arrayList2 = new ArrayList(hmdVar.b);
                     AtomicInteger atomicInteger = hmdVar.f;
                     int i = atomicInteger.get();
@@ -508,7 +508,7 @@ public final class qkd extends s65 implements cld {
             sb.append("GoogleApiClient is not configured to use ");
             sb.append(str);
             sb.append(" required for this call.");
-            raf.a(sb.toString(), containsKey);
+            saf.a(sb.toString(), containsKey);
             ReentrantLock reentrantLock = this.b;
             reentrantLock.lock();
             try {

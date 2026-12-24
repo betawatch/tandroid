@@ -65,7 +65,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, sh9, q88, jq4 {
     public static shd e;
@@ -248,7 +248,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
     public final void H(zm2 zm2Var) {
         for (Map.Entry entry : new HashMap((HashMap) this.b).entrySet()) {
             if (entry.getKey() != null) {
-                gic.e();
+                xhc.e();
                 return;
             } else {
                 List list = (List) entry.getValue();
@@ -365,7 +365,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
         }
         Context context = (Context) this.b;
         tc tcVar = (tc) this.c;
-        boolean z = maf.a() && context.getApplicationInfo().targetSdkVersion >= 26;
+        boolean z = naf.a() && context.getApplicationInfo().targetSdkVersion >= 26;
         boolean z2 = (intent.getFlags() & TLObject.FLAG_28) != 0;
         return (!z || z2) ? Tasks.call(tcVar, new y93(context, intent, (byte) 3)).continueWithTask(tcVar, new vh((Object) context, (Object) intent, z2, (byte) 7)) : b(context, intent, z2);
     }
@@ -461,7 +461,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
                 i04 a = i04.a();
                 a24 a24Var = b24Var.b;
                 a.getClass();
-                waf.a(a24Var, "initCallback cannot be null");
+                xaf.a(a24Var, "initCallback cannot be null");
                 ReentrantReadWriteLock reentrantReadWriteLock = a.a;
                 reentrantReadWriteLock.writeLock().lock();
                 try {
@@ -675,7 +675,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
         if (((jz8) this.b) != null) {
             return new nj0(this);
         }
-        hed.f("ProductDetails is required for constructing ProductDetailsParams.");
+        hed.e("ProductDetails is required for constructing ProductDetailsParams.");
         return null;
     }
 
@@ -726,7 +726,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
                 i = qq4Var.b;
                 Object obj2 = j03.a;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     jq4 jq4Var = (jq4) this.b;
                     qq4Var.d = this;
                     qq4Var.e = kq4Var;
@@ -735,7 +735,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
                 } else {
                     if (i != 1) {
                         if (i == 2) {
-                            icf.b(obj);
+                            jcf.b(obj);
                             return emc.a;
                         }
                         cub.b("call to 'resume' before 'invoke' with coroutine");
@@ -743,7 +743,7 @@ public final class a57 implements oc5, sc5, hl0, vm7, nr2, SuccessContinuation, 
                     }
                     kq4Var = qq4Var.e;
                     this = qq4Var.d;
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 th = (Throwable) obj;
                 if (th != null) {

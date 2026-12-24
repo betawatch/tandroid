@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p20 implements sv3 {
     public final /* synthetic */ byte a;
@@ -48,7 +48,7 @@ public final /* synthetic */ class p20 implements sv3 {
                 k9aVar.setPivotY(bm.M(28.0f));
                 k9aVar.setScaleX(f3);
                 k9aVar.setScaleY(f3);
-                k9aVar.setAlpha(t7f.a(f3, 0.0f, 1.0f));
+                k9aVar.setAlpha(u7f.a(f3, 0.0f, 1.0f));
                 hp4Var.invalidate();
                 break;
             case 5:

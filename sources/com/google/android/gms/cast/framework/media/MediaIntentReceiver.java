@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class MediaIntentReceiver extends BroadcastReceiver {
     public static final String ACTION_DISCONNECT = "com.google.android.gms.cast.framework.action.DISCONNECT";
@@ -24,7 +24,7 @@ public class MediaIntentReceiver extends BroadcastReceiver {
         if (we1Var == null || !we1Var.b()) {
             return null;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         return we1Var.j;
     }
 
@@ -118,7 +118,7 @@ public class MediaIntentReceiver extends BroadcastReceiver {
     public void onReceiveActionMediaButton(zja zjaVar, Intent intent) {
         if ((zjaVar instanceof we1) && intent.hasExtra("android.intent.extra.KEY_EVENT")) {
             Bundle extras = intent.getExtras();
-            raf.h(extras);
+            saf.h(extras);
             KeyEvent keyEvent = (KeyEvent) extras.get("android.intent.extra.KEY_EVENT");
             if (keyEvent != null && keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 85) {
                 togglePlayback((we1) zjaVar);
@@ -137,7 +137,7 @@ public class MediaIntentReceiver extends BroadcastReceiver {
         if (!(zjaVar instanceof we1) || (remoteMediaClient = getRemoteMediaClient((we1) zjaVar)) == null || remoteMediaClient.n()) {
             return;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (remoteMediaClient.w()) {
             sk9.x(new cpd(remoteMediaClient, (byte) 2));
         } else {
@@ -150,7 +150,7 @@ public class MediaIntentReceiver extends BroadcastReceiver {
         if (!(zjaVar instanceof we1) || (remoteMediaClient = getRemoteMediaClient((we1) zjaVar)) == null || remoteMediaClient.n()) {
             return;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (remoteMediaClient.w()) {
             sk9.x(new cpd(remoteMediaClient, (byte) 1));
         } else {

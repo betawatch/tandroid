@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tlgen.TLMethod_premium_getBoostsList;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ci1 extends FrameLayout {
     public int E;
@@ -101,10 +101,10 @@ public final class ci1 extends FrameLayout {
         textView2.setTag(Integer.valueOf(i3));
         textView2.setText(wi6.M0(2131748445, null));
         textView2.setGravity(1);
-        this.I.addView(fd9Var, n6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, 20));
-        this.I.addView(textView, n6f.t(-2, -2, 1, 0, 0, 0, 10));
-        this.I.addView(textView2, n6f.r(-2, -2, 1));
-        addView(this.I, n6f.d(xw7.P3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        this.I.addView(fd9Var, o6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, 20));
+        this.I.addView(textView, o6f.t(-2, -2, 1, 0, 0, 0, 10));
+        this.I.addView(textView2, o6f.r(-2, -2, 1));
+        addView(this.I, o6f.d(xw7.P3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
         this.I.setAlpha(0.0f);
         this.I.animate().alpha(1.0f).setDuration(200L).setStartDelay(500L).start();
         a9b.v(i, false).s();

@@ -31,7 +31,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class ej0 {
     public final Long A;
@@ -71,32 +71,32 @@ public class ej0 {
         String v = v();
         this.d = v;
         this.g = context.getApplicationContext();
-        c4f x = n4f.x();
+        d4f x = o4f.x();
         x.b();
-        n4f.v((n4f) x.b);
+        o4f.v((o4f) x.b);
         if (v != null) {
             x.b();
-            n4f.w((n4f) x.b, v);
+            o4f.w((o4f) x.b, v);
         }
         String packageName = this.g.getPackageName();
         x.b();
-        n4f.t((n4f) x.b, packageName);
+        o4f.t((o4f) x.b, packageName);
         x.b();
-        n4f.q((n4f) x.b, nextLong);
+        o4f.q((o4f) x.b, nextLong);
         x.b();
-        n4f.u((n4f) x.b);
+        o4f.u((o4f) x.b);
         int i = Build.VERSION.SDK_INT;
         x.b();
-        n4f.n((n4f) x.b, i);
+        o4f.n((o4f) x.b, i);
         x.c();
         try {
             int i2 = this.g.getPackageManager().getPackageInfo(this.g.getPackageName(), 0).versionCode;
             x.b();
-            n4f.o((n4f) x.b, i2);
+            o4f.o((o4f) x.b, i2);
         } catch (Throwable th) {
             d0e.i("BillingClient", "Error getting app version code.", th);
         }
-        this.h = new zob(this.g, (n4f) x.a());
+        this.h = new zob(this.g, (o4f) x.a());
         if (mj0Var == null) {
             d0e.h("BillingClient", "Billing client should have a valid listener but the provided is null.");
         }
@@ -279,7 +279,7 @@ public class ej0 {
         jyd jydVar = (jyd) oj0Var.e;
         Iterator it = arrayList.iterator();
         if ((it.hasNext() ? it.next() : null) != null) {
-            gic.e();
+            xhc.e();
             return null;
         }
         xxd xxdVar = (xxd) jydVar.iterator();
@@ -539,7 +539,7 @@ public class ej0 {
                                 ArrayList arrayList16 = new ArrayList(arrayList.size() - 1);
                                 if (1 < arrayList.size()) {
                                     arrayList.get(1).getClass();
-                                    gic.e();
+                                    xhc.e();
                                     return null;
                                 }
                                 bundle.putStringArrayList("additionalSkus", arrayList15);
@@ -849,10 +849,10 @@ public class ej0 {
             int i = this.l;
             zobVar.getClass();
             try {
-                c4f c4fVar = (c4f) ((n4f) zobVar.b).g();
-                c4fVar.b();
-                n4f.p((n4f) c4fVar.b, i);
-                zobVar.b = (n4f) c4fVar.a();
+                d4f d4fVar = (d4f) ((o4f) zobVar.b).g();
+                d4fVar.b();
+                o4f.p((o4f) d4fVar.b, i);
+                zobVar.b = (o4f) d4fVar.a();
                 zobVar.D(h0fVar);
             } catch (Throwable th) {
                 d0e.i("BillingLogger", "Unable to log.", th);
@@ -868,13 +868,13 @@ public class ej0 {
             int i = this.l;
             zobVar.getClass();
             try {
-                c4f c4fVar = (c4f) ((n4f) zobVar.b).g();
-                c4fVar.b();
-                n4f.p((n4f) c4fVar.b, i);
-                n4f n4fVar = (n4f) c4fVar.a();
-                zobVar.b = n4fVar;
+                d4f d4fVar = (d4f) ((o4f) zobVar.b).g();
+                d4fVar.b();
+                o4f.p((o4f) d4fVar.b, i);
+                o4f o4fVar = (o4f) d4fVar.a();
+                zobVar.b = o4fVar;
                 try {
-                    zobVar.L(h1fVar, n4fVar);
+                    zobVar.L(h1fVar, o4fVar);
                 } catch (Throwable th) {
                     d0e.i("BillingLogger", "Unable to log.", th);
                 }
@@ -890,7 +890,7 @@ public class ej0 {
         try {
             int i2 = e2e.a;
             vze vzeVar = (vze) e2e.b(i, 6, pj0Var, null, f3f.b).g();
-            x9f r = faf.r();
+            y9f r = gaf.r();
             r.c(false);
             r.d();
             vzeVar.d(r);
@@ -1016,7 +1016,7 @@ public class ej0 {
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
         std stdVar = this.B;
         if (stdVar == null) {
-            hed.f("ticker");
+            hed.e("ticker");
             return false;
         }
         long a = stdVar.a();
@@ -1093,13 +1093,13 @@ public class ej0 {
         p0f s = h1f.s();
         s.b();
         h1f.r((h1f) s.b, 6);
-        x9f r = faf.r();
+        y9f r = gaf.r();
         r.b();
-        faf.q((faf) r.b);
+        gaf.q((gaf) r.b);
         r.c(false);
         r.d();
         s.b();
-        h1f.q((h1f) s.b, (faf) r.a());
+        h1f.q((h1f) s.b, (gaf) r.a());
         i((h1f) s.a());
         return w2e.g;
     }
@@ -1161,32 +1161,32 @@ public class ej0 {
         String v = v();
         this.d = v;
         this.g = context.getApplicationContext();
-        c4f x = n4f.x();
+        d4f x = o4f.x();
         x.b();
-        n4f.v((n4f) x.b);
+        o4f.v((o4f) x.b);
         if (v != null) {
             x.b();
-            n4f.w((n4f) x.b, v);
+            o4f.w((o4f) x.b, v);
         }
         String packageName = this.g.getPackageName();
         x.b();
-        n4f.t((n4f) x.b, packageName);
+        o4f.t((o4f) x.b, packageName);
         x.b();
-        n4f.q((n4f) x.b, nextLong);
+        o4f.q((o4f) x.b, nextLong);
         x.b();
-        n4f.u((n4f) x.b);
+        o4f.u((o4f) x.b);
         int i = Build.VERSION.SDK_INT;
         x.b();
-        n4f.n((n4f) x.b, i);
+        o4f.n((o4f) x.b, i);
         x.c();
         try {
             int i2 = this.g.getPackageManager().getPackageInfo(this.g.getPackageName(), 0).versionCode;
             x.b();
-            n4f.o((n4f) x.b, i2);
+            o4f.o((o4f) x.b, i2);
         } catch (Throwable th) {
             d0e.i("BillingClient", "Error getting app version code.", th);
         }
-        this.h = new zob(this.g, (n4f) x.a());
+        this.h = new zob(this.g, (o4f) x.a());
         d0e.h("BillingClient", "Billing client should have a valid listener but the provided is null.");
         this.f = new oj0(this.g, null, this.h);
         this.x = gpeVar;

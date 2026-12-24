@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class i75 {
     public static boolean b = false;
@@ -108,12 +108,12 @@ public abstract class i75 {
             if (!twe.a(context)) {
                 Boolean bool = twe.c;
                 if (bool == null) {
-                    bool = Boolean.valueOf(maf.a() ? context.getPackageManager().hasSystemFeature("android.hardware.type.embedded") : context.getPackageManager().hasSystemFeature("android.hardware.type.iot"));
+                    bool = Boolean.valueOf(naf.a() ? context.getPackageManager().hasSystemFeature("android.hardware.type.embedded") : context.getPackageManager().hasSystemFeature("android.hardware.type.iot"));
                     twe.c = bool;
                 }
                 if (!bool.booleanValue()) {
                     z = true;
-                    raf.b(i < 0);
+                    saf.b(i < 0);
                     packageName = context.getPackageName();
                     PackageManager packageManager = context.getPackageManager();
                     if (z) {
@@ -129,7 +129,7 @@ public abstract class i75 {
                     m75.a(context);
                     if (!m75.b(packageInfo2, true)) {
                         if (z) {
-                            raf.h(packageInfo);
+                            saf.h(packageInfo);
                             if (!m75.b(packageInfo, true)) {
                                 Log.w("GooglePlayServicesUtil", String.valueOf(packageName).concat(" requires Google Play Store, but its signature is invalid."));
                             } else if (!packageInfo.signatures[0].equals(packageInfo2.signatures[0])) {
@@ -173,7 +173,7 @@ public abstract class i75 {
             return 1;
         }
         z = false;
-        raf.b(i < 0);
+        saf.b(i < 0);
         packageName = context.getPackageName();
         PackageManager packageManager2 = context.getPackageManager();
         if (z) {

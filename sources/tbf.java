@@ -1,13 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes2.dex */
 public abstract class tbf {
-    public static fy5 a(int i, int i2) {
-        if (i2 > Integer.MIN_VALUE) {
-            return new fy5(i, i2 - 1, 1);
+    public static boolean a(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            float f = fArr[0];
+            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
+                return true;
+            }
         }
-        fy5 fy5Var = fy5.d;
-        return fy5.d;
+        return false;
     }
 }

@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class so5 implements sh6, wh6, hja, bb4, q3a {
     public static final Set q0 = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(1, 2, 5)));
@@ -69,7 +69,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
     public long n0;
     public iu3 o0;
     public sn5 p0;
-    public final klf r;
+    public final llf r;
     public final b57 s;
     public final kq w;
     public final boolean x;
@@ -78,7 +78,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r2v13, types: [po5] */
     /* JADX WARN: Type inference failed for: r2v14, types: [po5] */
-    public so5(String str, int i, pr4 pr4Var, qn5 qn5Var, Map map, ue3 ue3Var, long j, is4 is4Var, qu3 qu3Var, nu3 nu3Var, klf klfVar, kq kqVar, int i2, ok9 ok9Var) {
+    public so5(String str, int i, pr4 pr4Var, qn5 qn5Var, Map map, ue3 ue3Var, long j, is4 is4Var, qu3 qu3Var, nu3 nu3Var, llf llfVar, kq kqVar, int i2, ok9 ok9Var) {
         this.a = str;
         this.b = i;
         this.c = pr4Var;
@@ -88,7 +88,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
         this.f = is4Var;
         this.h = qu3Var;
         this.n = nu3Var;
-        this.r = klfVar;
+        this.r = llfVar;
         this.w = kqVar;
         this.x = i2;
         this.s = ok9Var != null ? new b57((Object) ok9Var, (byte) 5) : new b57("Loader:HlsSampleStreamWrapper");
@@ -362,7 +362,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
             }
             int i14 = i2;
             this.Z = r(secVarArr);
-            uaf.p(this.a0 == null ? 1 : i14);
+            vaf.p(this.a0 == null ? 1 : i14);
             this.a0 = Collections.EMPTY_SET;
             this.U = true;
             this.c.w();
@@ -499,7 +499,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
             nh6Var = new nh6(z5, 1, 0, length, qn5Var.d(elapsedRealtime, z5));
         }
         this.r.getClass();
-        oh6 u3 = klf.u3(nh6Var, qdVar);
+        oh6 u3 = llf.u3(nh6Var, qdVar);
         if (u3 != null) {
             byte b = u3.a;
             if (rn5Var == null || !rn5Var.k) {
@@ -532,16 +532,16 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
                 }
             }
             if (z2) {
-                long w3 = klf.w3(qdVar);
+                long w3 = llf.w3(qdVar);
                 th6Var = w3 != -9223372036854775807L ? new th6(0, w3) : b57.E;
             } else {
                 if (z && j3 == 0) {
                     ArrayList arrayList = this.E;
-                    uaf.p(((sn5) ho4.l(1, arrayList)) == bk2Var);
+                    vaf.p(((sn5) ho4.l(1, arrayList)) == bk2Var);
                     if (arrayList.isEmpty()) {
                         this.h0 = this.g0;
                     } else {
-                        ((sn5) s4f.b(arrayList)).a0 = true;
+                        ((sn5) t4f.b(arrayList)).a0 = true;
                     }
                 }
                 th6Var = b57.y;
@@ -621,7 +621,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
     }
 
     public final void f() {
-        uaf.p(this.U);
+        vaf.p(this.U);
         this.Z.getClass();
         this.a0.getClass();
     }
@@ -747,7 +747,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
         ?? r5 = 0;
         r5 = 0;
         if (contains) {
-            uaf.f(set.contains(Integer.valueOf(i2)));
+            vaf.f(set.contains(Integer.valueOf(i2)));
             int i3 = sparseIntArray.get(i2, -1);
             if (i3 != -1) {
                 if (hashSet.add(Integer.valueOf(i2))) {
@@ -937,7 +937,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
                 xv4 xv4Var2 = (xv4) qn5Var3.k.a;
                 no5[] no5VarArr = qn5Var3.e;
                 de3 de3Var = qn5Var3.g;
-                sn5 sn5Var2 = list.isEmpty() ? null : (sn5) s4f.b(list);
+                sn5 sn5Var2 = list.isEmpty() ? null : (sn5) t4f.b(list);
                 if (sn5Var2 == null) {
                     j2 = -9223372036854775807L;
                     a = -1;
@@ -1022,7 +1022,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
                                         ce3Var = (ce3) de3Var.d.get(b4);
                                         if (ce3Var != null) {
                                             HashMap hashMap = ce3Var.b;
-                                            uaf.p(hashMap.containsKey(b4));
+                                            vaf.p(hashMap.containsKey(b4));
                                             be3 be3Var = (be3) hashMap.get(b4);
                                             be3Var.getClass();
                                             be3Var.x = false;
@@ -1042,7 +1042,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
                                             } else if (z10 || lv5Var.isEmpty()) {
                                                 oyVar.b = true;
                                             } else {
-                                                f2 = new pn5((ao5) s4f.b(lv5Var), (j5 + lv5Var.size()) - 1, -1);
+                                                f2 = new pn5((ao5) t4f.b(lv5Var), (j5 + lv5Var.size()) - 1, -1);
                                             }
                                             b57Var = b57Var2;
                                         } else {
@@ -1054,12 +1054,12 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
                                         SystemClock.elapsedRealtime();
                                         zn5 zn5Var2 = ao5Var.b;
                                         long j19 = ao5Var.e;
-                                        Uri d = (zn5Var2 == null || (str = zn5Var2.h) == null) ? null : xgf.d(str3, str);
+                                        Uri d = (zn5Var2 == null || (str = zn5Var2.h) == null) ? null : ygf.d(str3, str);
                                         mn5 g = qn5Var2.g(d, m, true);
                                         oyVar.c = g;
                                         if (g == null) {
                                             String str4 = ao5Var.h;
-                                            Uri d2 = str4 == null ? null : xgf.d(str3, str4);
+                                            Uri d2 = str4 == null ? null : ygf.d(str3, str4);
                                             mn5 g2 = qn5Var2.g(d2, m, false);
                                             oyVar.c = g2;
                                             if (g2 == null) {
@@ -1084,12 +1084,12 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
                                                             vq8 vq8Var2 = qn5Var2.l;
                                                             AtomicInteger atomicInteger2 = sn5.d0;
                                                             Map map = Collections.EMPTY_MAP;
-                                                            Uri d3 = xgf.d(str3, ao5Var.a);
+                                                            Uri d3 = ygf.d(str3, ao5Var.a);
                                                             b57Var = b57Var2;
                                                             long j21 = ao5Var.r;
                                                             long j22 = ao5Var.s;
                                                             int i = !z14 ? 8 : 0;
-                                                            uaf.l(d3, "The uri must be set.");
+                                                            vaf.l(d3, "The uri must be set.");
                                                             da3 da3Var2 = new da3(d3, 1, null, map, j21, j22, null, i);
                                                             z3 = bArr == null;
                                                             if (z3) {
@@ -1116,11 +1116,11 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
                                                                     bArr3 = null;
                                                                 }
                                                                 boolean z18 = z17;
-                                                                Uri d4 = xgf.d(str3, zn5Var.a);
+                                                                Uri d4 = ygf.d(str3, zn5Var.a);
                                                                 vq8Var = vq8Var2;
                                                                 long j23 = zn5Var.r;
                                                                 long j24 = zn5Var.s;
-                                                                uaf.l(d4, "The uri must be set.");
+                                                                vaf.l(d4, "The uri must be set.");
                                                                 da3 da3Var3 = new da3(d4, 1, null, map, j23, j24, null, 0);
                                                                 if (bArr4 != null) {
                                                                     bArr3.getClass();
@@ -1186,13 +1186,13 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
                                                 vq8 vq8Var22 = qn5Var2.l;
                                                 AtomicInteger atomicInteger22 = sn5.d0;
                                                 Map map2 = Collections.EMPTY_MAP;
-                                                Uri d32 = xgf.d(str3, ao5Var.a);
+                                                Uri d32 = ygf.d(str3, ao5Var.a);
                                                 b57Var = b57Var2;
                                                 long j212 = ao5Var.r;
                                                 long j222 = ao5Var.s;
                                                 if (!z14) {
                                                 }
-                                                uaf.l(d32, "The uri must be set.");
+                                                vaf.l(d32, "The uri must be set.");
                                                 da3 da3Var22 = new da3(d32, 1, null, map2, j212, j222, null, i);
                                                 if (bArr == null) {
                                                 }
@@ -1441,7 +1441,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
 
     public final void y(int i) {
         ArrayList arrayList;
-        uaf.p(!this.s.a0());
+        vaf.p(!this.s.a0());
         while (true) {
             arrayList = this.E;
             if (i >= arrayList.size()) {
@@ -1465,7 +1465,7 @@ public final class so5 implements sh6, wh6, hja, bb4, q3a {
         if (arrayList.isEmpty()) {
             this.h0 = Math.max(this.g0, sn5Var.h);
         } else {
-            ((sn5) s4f.b(arrayList)).a0 = true;
+            ((sn5) t4f.b(arrayList)).a0 = true;
         }
         this.k0 = false;
         this.w.B(sn5Var.h, this.R, j);

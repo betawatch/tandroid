@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class twe {
     public static Boolean a;
@@ -28,7 +28,7 @@ public abstract class twe {
             b = bool2;
         }
         if (bool2.booleanValue()) {
-            return !maf.a() || Build.VERSION.SDK_INT >= 30;
+            return !naf.a() || Build.VERSION.SDK_INT >= 30;
         }
         return false;
     }

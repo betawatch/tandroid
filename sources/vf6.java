@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vf6 extends e {
     public FrameLayout a;
@@ -152,7 +152,7 @@ public final class vf6 extends e {
         qe3Var.C = false;
         qe3Var.m = false;
         this.b.setItemAnimator(qe3Var);
-        this.a.addView(this.b, n6f.c(-1.0f, -1));
+        this.a.addView(this.b, o6f.c(-1.0f, -1));
         this.b.setOnItemClickListener(new c45((Object) this, (byte) 26));
         this.fragmentView = this.a;
         this.f = bm.S1() ? 360864 : 360928;

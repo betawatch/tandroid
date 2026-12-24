@@ -4,10 +4,10 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class u1f implements Serializable, Iterable {
-    public static final u1f c = new u1f(i7f.b);
+    public static final u1f c = new u1f(j7f.b);
     public static final q0f d;
     public int a = 0;
     public final byte[] b;
@@ -150,10 +150,10 @@ public class u1f implements Serializable, Iterable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int i = i();
         if (i() <= 50) {
-            concat = xmf.a(this);
+            concat = ymf.a(this);
         } else {
             int l = l(0, 47, i());
-            concat = xmf.a(l == 0 ? c : new b0f(this.b, m(), l)).concat("...");
+            concat = ymf.a(l == 0 ? c : new b0f(this.b, m(), l)).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

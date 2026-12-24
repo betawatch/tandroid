@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Timer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzgv extends lsb implements ow4 {
     final /* synthetic */ zzgz zza;
@@ -27,7 +27,7 @@ final class zzgv extends lsb implements ow4 {
     public final Object invokeSuspend(Object obj) {
         zzgo zzgoVar;
         Timer timer;
-        icf.b(obj);
+        jcf.b(obj);
         zzgz zzgzVar = this.zza;
         synchronized (zzgs.class) {
             zzgoVar = zzgzVar.zzc;

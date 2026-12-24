@@ -40,7 +40,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, hl0, ujb {
     public final /* synthetic */ byte a;
@@ -110,7 +110,7 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
         byte b = (byte) (((byte) (0 | 2)) | 1);
         int i2 = vu8.G(5)[optInt];
         if (i2 == 0) {
-            hed.f("Null registrationStatus");
+            hed.e("Null registrationStatus");
             return null;
         }
         byte b2 = (byte) (((byte) (b | 2)) | 1);
@@ -135,11 +135,11 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
         hk2 hk2Var = (hk2) this.b;
         hk2Var.getClass();
         try {
-            q5f q5fVar = (q5f) hk2Var.a;
-            q5fVar.V(q5fVar.R(), 1);
+            r5f r5fVar = (r5f) hk2Var.a;
+            r5fVar.V(r5fVar.R(), 1);
             ((d75) this.c).c.remove(hk2Var);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -147,12 +147,12 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
         hk2 hk2Var = (hk2) this.b;
         hk2Var.getClass();
         try {
-            q5f q5fVar = (q5f) hk2Var.a;
-            Parcel R = q5fVar.R();
+            r5f r5fVar = (r5f) hk2Var.a;
+            Parcel R = r5fVar.R();
             R.writeInt(i);
-            q5fVar.V(R, 11);
+            r5fVar.V(R, 11);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -160,12 +160,12 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
         hk2 hk2Var = (hk2) this.b;
         hk2Var.getClass();
         try {
-            q5f q5fVar = (q5f) hk2Var.a;
-            Parcel R = q5fVar.R();
+            r5f r5fVar = (r5f) hk2Var.a;
+            Parcel R = r5fVar.R();
             R.writeDouble(d);
-            q5fVar.V(R, 5);
+            r5fVar.V(R, 5);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -203,12 +203,12 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
         hk2 hk2Var = (hk2) this.b;
         hk2Var.getClass();
         try {
-            q5f q5fVar = (q5f) hk2Var.a;
-            Parcel R = q5fVar.R();
+            r5f r5fVar = (r5f) hk2Var.a;
+            Parcel R = r5fVar.R();
             R.writeInt(i);
-            q5fVar.V(R, 9);
+            r5fVar.V(R, 9);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -346,7 +346,7 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
                         Object obj = pq4Var.a;
                         i = pq4Var.b;
                         if (i != 0) {
-                            icf.b(obj);
+                            jcf.b(obj);
                             z2a z2aVar2 = new z2a(kq4Var, pq4Var.getContext());
                             try {
                                 ka3 ka3Var = (ka3) this.b;
@@ -372,7 +372,7 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
                         } else {
                             if (i != 1) {
                                 if (i == 2) {
-                                    icf.b(obj);
+                                    jcf.b(obj);
                                     return emcVar;
                                 }
                                 cub.b("call to 'resume' before 'invoke' with coroutine");
@@ -382,7 +382,7 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
                             kq4Var = pq4Var.e;
                             fn4Var = pq4Var.d;
                             try {
-                                icf.b(obj);
+                                jcf.b(obj);
                             } catch (Throwable th4) {
                                 th = th4;
                                 z2aVar.releaseIntercepted();
@@ -465,10 +465,10 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
                 return cn4.a(eyf.d, new wh8((Object) new b03((byte) 1), (byte) 8), use.a(a03Var), new bn4(context, (byte) 0));
             case 23:
                 gpe gpeVar = new gpe();
-                klf klfVar = new klf((byte) 28);
+                llf llfVar = new llf((byte) 28);
                 Object obj = ((k59) this.b).get();
                 w79 w79Var = (w79) this.c;
-                return new w2a(gpeVar, klfVar, bb0.f, (b5a) obj, w79Var);
+                return new w2a(gpeVar, llfVar, bb0.f, (b5a) obj, w79Var);
             default:
                 return new hma((ina) ((v79) this.b).get(), (ina) ((v79) this.c).get());
         }
@@ -982,7 +982,7 @@ public final class fn4 implements v79, jq4, o22, qw5, c2b, p55, xj0, ob9, w79, h
         this.a = b;
         switch (b) {
             case 29:
-                raf.h(context);
+                saf.h(context);
                 Resources resources = context.getResources();
                 this.b = resources;
                 this.c = resources.getResourcePackageName(R.string.common_google_play_services_unknown_issue);

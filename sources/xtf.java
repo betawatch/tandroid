@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xtf extends xxf {
     private static final xtf zzb;
@@ -30,13 +30,13 @@ public final class xtf extends xxf {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", bm2.y, "zzf", nm5.y, "zzg", jpf.class, "zzh", jpf.class, "zzi", bm2.r});
+            return new uzf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", bm2.y, "zzf", nm5.y, "zzg", kpf.class, "zzh", kpf.class, "zzi", bm2.r});
         }
         if (i2 == 3) {
             return new xtf();
         }
         if (i2 == 4) {
-            return new xrf(zzb);
+            return new yrf(zzb);
         }
         if (i2 != 5) {
             return null;

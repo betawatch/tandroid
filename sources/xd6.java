@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.PointF;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class xd6 extends e74 {
     public final md6 s0;
@@ -23,7 +23,7 @@ public final class xd6 extends e74 {
         m();
         this.u0 = 3;
         md6Var.c(3, this.t0);
-        addView(md6Var, n6f.e(-2, -2, 51));
+        addView(md6Var, o6f.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         k();

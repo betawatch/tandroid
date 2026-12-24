@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class r6f implements m08 {
-    public static final r6f a = new r6f();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+public abstract class r6f {
+    public static l96 a(yv4 yv4Var) {
+        nm5 nm5Var = nm5.d;
+        k3a k3aVar = new k3a();
+        k3aVar.a = yv4Var;
+        k3aVar.b = nm5Var;
+        return k3aVar;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static gtb b(yv4 yv4Var) {
+        yv4Var.getClass();
+        return new gtb(yv4Var);
     }
 }

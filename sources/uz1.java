@@ -18,7 +18,7 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uz1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,9 +26,9 @@ public final class uz1 implements Runnable {
     public Object c;
     public Object d;
 
-    public /* synthetic */ uz1(hkf hkfVar, zob zobVar, String str) {
+    public /* synthetic */ uz1(ikf ikfVar, zob zobVar, String str) {
         this.a = (byte) 9;
-        this.b = hkfVar;
+        this.b = ikfVar;
         this.c = zobVar;
         this.d = str;
     }
@@ -94,25 +94,25 @@ public final class uz1 implements Runnable {
     private final void c() {
         String str;
         myf myfVar;
-        hkf hkfVar = (hkf) this.b;
+        ikf ikfVar = (ikf) this.b;
         zob zobVar = (zob) this.c;
-        w4f w4fVar = w4f.b;
+        x4f x4fVar = x4f.b;
         String str2 = (String) this.d;
         b0e b0eVar = (b0e) zobVar.b;
-        b0eVar.c = w4fVar;
-        rff rffVar = (rff) b0eVar.b;
-        if (rffVar != null) {
-            str = rffVar.d;
+        b0eVar.c = x4fVar;
+        sff sffVar = (sff) b0eVar.b;
+        if (sffVar != null) {
+            str = sffVar.d;
             int i = ice.a;
             if (str != null) {
             }
         }
         str = "NA";
-        rbf rbfVar = new rbf();
-        rbfVar.a = hkfVar.a;
-        rbfVar.b = hkfVar.b;
-        synchronized (hkf.class) {
-            myfVar = hkf.j;
+        sbf sbfVar = new sbf();
+        sbfVar.a = ikfVar.a;
+        sbfVar.b = ikfVar.b;
+        synchronized (ikf.class) {
+            myfVar = ikf.j;
             if (myfVar == null) {
                 yi6 a = gde.a(Resources.getSystem().getConfiguration());
                 Object[] objArr = new Object[4];
@@ -139,20 +139,20 @@ public final class uz1 implements Runnable {
                     i2++;
                     i3 = i4;
                 }
-                vlf vlfVar = hqf.f;
+                wlf wlfVar = iqf.f;
                 myfVar = i3 == 0 ? myf.r : new myf(i3, objArr);
-                hkf.j = myfVar;
+                ikf.j = myfVar;
             }
         }
-        rbfVar.k = myfVar;
-        rbfVar.g = Boolean.TRUE;
-        rbfVar.d = str;
-        rbfVar.c = str2;
-        rbfVar.e = hkfVar.f.isSuccessful() ? (String) hkfVar.f.getResult() : hkfVar.d.a();
-        rbfVar.i = 10;
-        rbfVar.j = Integer.valueOf(hkfVar.h);
-        zobVar.c = rbfVar;
-        hkfVar.c.a(zobVar);
+        sbfVar.k = myfVar;
+        sbfVar.g = Boolean.TRUE;
+        sbfVar.d = str;
+        sbfVar.c = str2;
+        sbfVar.e = ikfVar.f.isSuccessful() ? (String) ikfVar.f.getResult() : ikfVar.d.a();
+        sbfVar.i = 10;
+        sbfVar.j = Integer.valueOf(ikfVar.h);
+        zobVar.c = sbfVar;
+        ikfVar.c.a(zobVar);
     }
 
     @Override // java.lang.Runnable

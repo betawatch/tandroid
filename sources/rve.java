@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rve implements m08 {
     public static final rve a = new rve();
@@ -12,11 +12,11 @@ public final class rve implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        sff sffVar = (sff) obj;
+        tff tffVar = (tff) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, sffVar.a);
-        n08Var.a(c, sffVar.b);
-        n08Var.a(d, sffVar.c);
+        n08Var.a(b, tffVar.a);
+        n08Var.a(c, tffVar.b);
+        n08Var.a(d, tffVar.c);
         n08Var.a(e, null);
         n08Var.a(f, null);
     }

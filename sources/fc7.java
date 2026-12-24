@@ -60,7 +60,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.utils.twidget.x;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class fc7 {
     public static SpannableStringBuilder A3;
@@ -12337,26 +12337,26 @@ public class fc7 {
         TLRPC.TL_textWithEntities tL_textWithEntities;
         fc7 fc7Var = this.C;
         boolean z2 = (fc7Var == null || fc7Var == this || !fc7Var.s6(z)) ? false : true;
-        aic aicVar = pk7.u1(this.K1).l4;
+        bic bicVar = pk7.u1(this.K1).l4;
         TLRPC.Message message = this.k;
         TLRPC.TL_textWithEntities tL_textWithEntities2 = message != null ? message.voiceTranscriptionOpen ? message.translatedVoiceTranscription : message.translatedText : null;
         TLRPC.TL_textWithEntities tL_textWithEntities3 = (message == null || !message.summarizedOpen) ? null : message.summaryText;
         TLRPC.TL_textWithEntities tL_textWithEntities4 = (message == null || !message.summarizedOpen) ? null : message.translatedSummaryText;
-        if (tL_textWithEntities4 == null || message == null || !message.summarizedOpen || !aic.x(this) || !aic.y(this) || !aicVar.B(E0(this.k)) || aicVar.z(E0(this.k)) || !TextUtils.equals(aicVar.m(E0(this.k)), this.k.translatedSummaryLanguage)) {
+        if (tL_textWithEntities4 == null || message == null || !message.summarizedOpen || !bic.x(this) || !bic.y(this) || !bicVar.B(E0(this.k)) || bicVar.z(E0(this.k)) || !TextUtils.equals(bicVar.m(E0(this.k)), this.k.translatedSummaryLanguage)) {
             TLRPC.Message message2 = this.k;
-            if (message2 == null || !message2.summarizedOpen || !aic.x(this) || tL_textWithEntities3 == null) {
-                if (this.k != null && aic.y(this) && aicVar.B(E0(this.k)) && !aicVar.z(E0(this.k))) {
+            if (message2 == null || !message2.summarizedOpen || !bic.x(this) || tL_textWithEntities3 == null) {
+                if (this.k != null && bic.y(this) && bicVar.B(E0(this.k)) && !bicVar.z(E0(this.k))) {
                     if (tL_textWithEntities2 == null) {
                         TLRPC.Message message3 = this.k;
                         if (message3.translatedPoll == null) {
                         }
                     }
-                    if (TextUtils.equals(aicVar.m(E0(this.k)), this.k.translatedToLanguage)) {
+                    if (TextUtils.equals(bicVar.m(E0(this.k)), this.k.translatedToLanguage)) {
                         TLRPC.Message message4 = this.k;
                         TLRPC.TL_textWithEntities tL_textWithEntities5 = message4.translatedText;
                         if (tL_textWithEntities5 != null) {
-                            synchronized (aicVar.w) {
-                                thc thcVar = (thc) aicVar.w.get(E0(message4) + "_" + message4.id);
+                            synchronized (bicVar.w) {
+                                thc thcVar = (thc) bicVar.w.get(E0(message4) + "_" + message4.id);
                                 tL_textWithEntities = thcVar == null ? null : thcVar.d;
                             }
                             if (tL_textWithEntities5 == tL_textWithEntities) {

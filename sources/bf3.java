@@ -9,7 +9,7 @@ import java.util.Iterator;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class bf3 implements e77 {
     public final ko2 a;
@@ -198,7 +198,7 @@ public final class bf3 implements e77 {
                 List list2 = list;
                 lv5 lv5Var2 = lv5Var;
                 i07 a3 = j07Var2.a();
-                uaf.p((g07Var2.b == null || g07Var2.a != null) ? z : i);
+                vaf.p((g07Var2.b == null || g07Var2.a != null) ? z : i);
                 k07 k07Var3 = uri2 != null ? new k07(uri2, str, g07Var2.a != null ? new h07(g07Var2) : uri, b07Var, list2, str2, lv5Var2, j) : uri;
                 if (str4 == null) {
                     str4 = "";
@@ -229,7 +229,7 @@ public final class bf3 implements e77 {
                     vj2 vj2Var = this.b;
                     e78 e78Var = new e78(g92Var, (byte) 24);
                     b57 b57Var = new b57();
-                    klf klfVar = new klf((byte) 17);
+                    llf llfVar = new llf((byte) 17);
                     if (this.c.g(is4Var)) {
                         hs4 a4 = is4Var.a();
                         a4.s = yn7.n("application/x-media3-cues");
@@ -248,10 +248,10 @@ public final class bf3 implements e77 {
                     i07 i07Var = new i07();
                     l07 l07Var3 = l07.d;
                     Uri parse = uri4 == null ? uri : Uri.parse(uri4);
-                    uaf.p((g07Var4.b == null || g07Var4.a != null) ? z : i);
+                    vaf.p((g07Var4.b == null || g07Var4.a != null) ? z : i);
                     p07 p07Var3 = new p07("", new f07(d07Var), parse != null ? new k07(parse, null, g07Var4.a != null ? new h07(g07Var4) : uri, null, list3, null, gk9Var, -9223372036854775807L) : uri, new j07(i07Var), x07.M, l07Var3);
                     p07Var3.b.getClass();
-                    bi0VarArr[i3] = new g79(p07Var3, vj2Var, e78Var, b57Var.G(p07Var3), klfVar, TLObject.FLAG_20, is4Var2);
+                    bi0VarArr[i3] = new g79(p07Var3, vj2Var, e78Var, b57Var.G(p07Var3), llfVar, TLObject.FLAG_20, is4Var2);
                 }
                 d = new sa7(bi0VarArr);
             }
@@ -259,9 +259,9 @@ public final class bf3 implements e77 {
             if (f07Var2.b != 0 || f07Var2.d != Long.MIN_VALUE || f07Var2.f) {
                 oy oyVar = new oy(d);
                 f07 f07Var3 = p07Var2.e;
-                uaf.p(!oyVar.b);
+                vaf.p(!oyVar.b);
                 oyVar.d = f07Var3.a();
-                uaf.p(!oyVar.b);
+                vaf.p(!oyVar.b);
                 oyVar.b = z;
                 d = new yl2(oyVar);
             }

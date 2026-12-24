@@ -28,7 +28,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public boolean E;
@@ -180,7 +180,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             frameLayout = frameLayout2;
         } else {
             ScrollView scrollView = new ScrollView(context);
-            scrollView.addView(frameLayout2, n6f.c(-2.0f, -1));
+            scrollView.addView(frameLayout2, o6f.c(-2.0f, -1));
             scrollView.setFillViewport(true);
             frameLayout = scrollView;
         }
@@ -188,11 +188,11 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
         byte b4 = 2;
         w88Var.setDelegate(new cx0(this, b4));
         this.fragmentView = w88Var;
-        w88Var.addView(frameLayout, n6f.l(1.0f, -1, 0));
+        w88Var.addView(frameLayout, o6f.l(1.0f, -1, 0));
         a83 a83Var = new a83(context);
         this.w = a83Var;
         a83Var.setVisibility(p0() ? 0 : 8);
-        w88Var.addView(this.w, n6f.o(-1, xw7.G3));
+        w88Var.addView(this.w, o6f.o(-1, xw7.G3));
         if (b2 == 0) {
             setHasOwnBackground(true);
             this.simpleActionBar.setTitle(wi6.M0(2131747250, null));
@@ -205,7 +205,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             this.c.setVerticalScrollBarEnabled(false);
             this.c.setItemAnimator(null);
             this.c.setLayoutAnimation(null);
-            frameLayout2.addView(this.c, n6f.c(-1.0f, -1));
+            frameLayout2.addView(this.c, o6f.c(-1.0f, -1));
             bi9 bi9Var2 = this.c;
             o82 o82Var = new o82(this, context, r15);
             this.b = o82Var;
@@ -233,7 +233,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             LinearLayout linearLayout = new LinearLayout(context);
             linearLayout.setOrientation(1);
             linearLayout.setGravity(1);
-            frameLayout2.addView(linearLayout, n6f.c(-1.0f, -1));
+            frameLayout2.addView(linearLayout, o6f.c(-1.0f, -1));
             fd9 fd9Var = new fd9(context);
             this.a = fd9Var;
             fd9Var.setFocusable(false);
@@ -246,7 +246,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
                 if (point.x < point.y) {
                     i = 0;
                     fd9Var2.setVisibility(i);
-                    linearLayout.addView(this.a, n6f.r(xw7.E1, xw7.E1, 1));
+                    linearLayout.addView(this.a, o6f.r(xw7.E1, xw7.E1, 1));
                     TextView textView = new TextView(context);
                     this.d = textView;
                     int i2 = p0c.A6;
@@ -265,13 +265,13 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
                     }
                     this.d.setTextSize(1, 18.0f);
                     this.d.setGravity(1);
-                    linearLayout.addView(this.d, n6f.t(-2, -2, 1, 0, 16, 0, 0));
+                    linearLayout.addView(this.d, o6f.t(-2, -2, 1, 0, 16, 0, 0));
                     lzb lzbVar = new lzb(context);
                     this.e = lzbVar;
                     lzbVar.setFactory(new in3(context, b4));
                     this.e.setInAnimation(context, R.anim.alpha_in);
                     this.e.setOutAnimation(context, R.anim.alpha_out);
-                    linearLayout.addView(this.e, n6f.t(-2, -2, 1, 20, 8, 20, 0));
+                    linearLayout.addView(this.e, o6f.t(-2, -2, 1, 20, 8, 20, 0));
                     TextView textView3 = new TextView(context);
                     textView3.setTextSize(1, 14.0f);
                     r1c.X(textView3, p0c.xi, null);
@@ -281,7 +281,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
                     textView3.setOnClickListener(new v17(context, r15));
                     textView3.setVisibility(b2 == 2 ? (byte) 0 : (byte) 8);
                     textView3.setText(wi6.M0(2131750544, null));
-                    frameLayout2.addView(textView3, n6f.d(-1, 56.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
+                    frameLayout2.addView(textView3, o6f.d(-1, 56.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
                     on9.b(textView3);
                     TextView textView4 = new TextView(context);
                     this.r = textView4;
@@ -290,7 +290,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
                     this.r.setText(wi6.M0(2131747245, null));
                     this.r.setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
                     bm.X3(this.r, false, 1.0f, true, false);
-                    frameLayout2.addView(this.r, n6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
+                    frameLayout2.addView(this.r, o6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
                     n48 n48Var = new n48(context, null);
                     this.f = n48Var;
                     n48Var.setText(wi6.M0(2131751072, null));
@@ -323,7 +323,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
                     LinearLayout linearLayout2 = new LinearLayout(context);
                     linearLayout2.setOrientation(0);
                     linearLayout2.setGravity(16);
-                    linearLayout2.addView(this.h, n6f.l(1.0f, 0, -2));
+                    linearLayout2.addView(this.h, o6f.l(1.0f, 0, -2));
                     ImageView imageView = new ImageView(context);
                     this.s = imageView;
                     imageView.setImageResource(R.drawable.msg_message);
@@ -335,9 +335,9 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
                     AtomicBoolean atomicBoolean = new AtomicBoolean(false);
                     this.h.addTextChangedListener(new c00(this, atomicBoolean, b6));
                     this.s.setOnClickListener(new sy5(this, atomicBoolean, (byte) 18));
-                    linearLayout2.addView(this.s, n6f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
-                    this.f.addView(linearLayout2, n6f.c(-2.0f, -1));
-                    frameLayout3.addView(this.f, n6f.t(-1, -2, 1, 32, 0, 32, 0));
+                    linearLayout2.addView(this.s, o6f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
+                    this.f.addView(linearLayout2, o6f.c(-2.0f, -1));
+                    frameLayout3.addView(this.f, o6f.t(-1, -2, 1, 32, 0, 32, 0));
                     this.h.setOnEditorActionListener(new t6(this, (byte) 17));
                     this.h.addTextChangedListener(new y88(this, (byte) 0));
                     this.h.setCustomSelectionActionModeCallback(new z88((byte) 0));
@@ -351,15 +351,15 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
                         ym2Var.addTextChangedListener(new y88(this, (byte) 1));
                         ym2Var.setOnFocusChangeListener(new n15(this, ym2Var, b3));
                     }
-                    frameLayout3.addView(this.n, n6f.d(-2, -2.0f, 1, 40.0f, 10.0f, 40.0f, 0.0f));
-                    linearLayout.addView(frameLayout3, n6f.t(-1, -2, 1, 0, 32, 0, 72));
+                    frameLayout3.addView(this.n, o6f.d(-2, -2.0f, 1, 40.0f, 10.0f, 40.0f, 0.0f));
+                    linearLayout.addView(frameLayout3, o6f.t(-1, -2, 1, 0, 32, 0, 72));
                     if (b2 == 1) {
                         frameLayout2.setTag(Integer.valueOf(p0c.X5));
                     }
                     wt4 wt4Var = new wt4(this.resourceProvider, context, false);
                     this.x = wt4Var;
                     on9.b(wt4Var);
-                    frameLayout2.addView(this.x, n6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
+                    frameLayout2.addView(this.x, o6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
                     this.x.setOnClickListener(new v17(this, (byte) 9));
                     vfc vfcVar = new vfc(context);
                     vfcVar.setTransformType(1);
@@ -367,7 +367,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
                     vfcVar.setColor(p0c.v0(null, p0c.I9, false));
                     vfcVar.setDrawBackground(false);
                     this.x.setContentDescription(wi6.M0(2131747847, null));
-                    this.x.addView(vfcVar, n6f.e(56, 56, 17));
+                    this.x.addView(vfcVar, o6f.e(56, 56, 17));
                     wt4 wt4Var2 = this.x;
                     wt4Var2.a(wt4Var2);
                     z0();
@@ -375,7 +375,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             }
             i = 8;
             fd9Var2.setVisibility(i);
-            linearLayout.addView(this.a, n6f.r(xw7.E1, xw7.E1, 1));
+            linearLayout.addView(this.a, o6f.r(xw7.E1, xw7.E1, 1));
             TextView textView5 = new TextView(context);
             this.d = textView5;
             int i22 = p0c.A6;
@@ -385,13 +385,13 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             }
             this.d.setTextSize(1, 18.0f);
             this.d.setGravity(1);
-            linearLayout.addView(this.d, n6f.t(-2, -2, 1, 0, 16, 0, 0));
+            linearLayout.addView(this.d, o6f.t(-2, -2, 1, 0, 16, 0, 0));
             lzb lzbVar2 = new lzb(context);
             this.e = lzbVar2;
             lzbVar2.setFactory(new in3(context, b4));
             this.e.setInAnimation(context, R.anim.alpha_in);
             this.e.setOutAnimation(context, R.anim.alpha_out);
-            linearLayout.addView(this.e, n6f.t(-2, -2, 1, 20, 8, 20, 0));
+            linearLayout.addView(this.e, o6f.t(-2, -2, 1, 20, 8, 20, 0));
             TextView textView32 = new TextView(context);
             textView32.setTextSize(1, 14.0f);
             r1c.X(textView32, p0c.xi, null);
@@ -401,7 +401,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             textView32.setOnClickListener(new v17(context, r15));
             textView32.setVisibility(b2 == 2 ? (byte) 0 : (byte) 8);
             textView32.setText(wi6.M0(2131750544, null));
-            frameLayout2.addView(textView32, n6f.d(-1, 56.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
+            frameLayout2.addView(textView32, o6f.d(-1, 56.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
             on9.b(textView32);
             TextView textView42 = new TextView(context);
             this.r = textView42;
@@ -410,7 +410,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             this.r.setText(wi6.M0(2131747245, null));
             this.r.setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
             bm.X3(this.r, false, 1.0f, true, false);
-            frameLayout2.addView(this.r, n6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
+            frameLayout2.addView(this.r, o6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
             n48 n48Var2 = new n48(context, null);
             this.f = n48Var2;
             n48Var2.setText(wi6.M0(2131751072, null));
@@ -438,7 +438,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             LinearLayout linearLayout22 = new LinearLayout(context);
             linearLayout22.setOrientation(0);
             linearLayout22.setGravity(16);
-            linearLayout22.addView(this.h, n6f.l(1.0f, 0, -2));
+            linearLayout22.addView(this.h, o6f.l(1.0f, 0, -2));
             ImageView imageView3 = new ImageView(context);
             this.s = imageView3;
             imageView3.setImageResource(R.drawable.msg_message);
@@ -450,9 +450,9 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             AtomicBoolean atomicBoolean2 = new AtomicBoolean(false);
             this.h.addTextChangedListener(new c00(this, atomicBoolean2, b62));
             this.s.setOnClickListener(new sy5(this, atomicBoolean2, (byte) 18));
-            linearLayout22.addView(this.s, n6f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
-            this.f.addView(linearLayout22, n6f.c(-2.0f, -1));
-            frameLayout3.addView(this.f, n6f.t(-1, -2, 1, 32, 0, 32, 0));
+            linearLayout22.addView(this.s, o6f.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
+            this.f.addView(linearLayout22, o6f.c(-2.0f, -1));
+            frameLayout3.addView(this.f, o6f.t(-1, -2, 1, 32, 0, 32, 0));
             this.h.setOnEditorActionListener(new t6(this, (byte) 17));
             this.h.addTextChangedListener(new y88(this, (byte) 0));
             this.h.setCustomSelectionActionModeCallback(new z88((byte) 0));
@@ -461,14 +461,14 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             lm6Var2.b(4, 10);
             while (r10 < r7) {
             }
-            frameLayout3.addView(this.n, n6f.d(-2, -2.0f, 1, 40.0f, 10.0f, 40.0f, 0.0f));
-            linearLayout.addView(frameLayout3, n6f.t(-1, -2, 1, 0, 32, 0, 72));
+            frameLayout3.addView(this.n, o6f.d(-2, -2.0f, 1, 40.0f, 10.0f, 40.0f, 0.0f));
+            linearLayout.addView(frameLayout3, o6f.t(-1, -2, 1, 0, 32, 0, 72));
             if (b2 == 1) {
             }
             wt4 wt4Var3 = new wt4(this.resourceProvider, context, false);
             this.x = wt4Var3;
             on9.b(wt4Var3);
-            frameLayout2.addView(this.x, n6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
+            frameLayout2.addView(this.x, o6f.d(56, 56.0f, (!wi6.a0 ? 3 : 5) | 80, 20.0f, 0.0f, 20.0f, 14.0f));
             this.x.setOnClickListener(new v17(this, (byte) 9));
             vfc vfcVar2 = new vfc(context);
             vfcVar2.setTransformType(1);
@@ -476,7 +476,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements tw7
             vfcVar2.setColor(p0c.v0(null, p0c.I9, false));
             vfcVar2.setDrawBackground(false);
             this.x.setContentDescription(wi6.M0(2131747847, null));
-            this.x.addView(vfcVar2, n6f.e(56, 56, 17));
+            this.x.addView(vfcVar2, o6f.e(56, 56, 17));
             wt4 wt4Var22 = this.x;
             wt4Var22.a(wt4Var22);
             z0();

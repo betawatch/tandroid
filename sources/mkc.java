@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mkc implements frb {
     public final m88 a = new m88();
@@ -94,7 +94,7 @@ public final class mkc implements frb {
         int i5 = 1;
         int i6 = 0;
         int i7 = 2;
-        uaf.f(m88Var.a() >= 2);
+        vaf.f(m88Var.a() >= 2);
         int H = m88Var.H();
         if (H == 0) {
             y = "";
@@ -126,11 +126,11 @@ public final class mkc implements frb {
             int m = m88Var.m();
             int m2 = m88Var.m();
             if (m2 == 1937013100) {
-                uaf.f(m88Var.a() >= i7 ? i5 : i6);
+                vaf.f(m88Var.a() >= i7 ? i5 : i6);
                 int H2 = m88Var.H();
                 int i11 = i6;
                 while (i11 < H2) {
-                    uaf.f(m88Var.a() >= 12 ? i5 : i6);
+                    vaf.f(m88Var.a() >= 12 ? i5 : i6);
                     int H3 = m88Var.H();
                     int H4 = m88Var.H();
                     m88Var.O(i7);
@@ -162,7 +162,7 @@ public final class mkc implements frb {
                 i3 = i7;
             } else if (m2 == 1952608120 && this.b) {
                 i3 = 2;
-                uaf.f(m88Var.a() >= 2);
+                vaf.f(m88Var.a() >= 2);
                 f = spc.h(m88Var.H() / this.h, 0.0f, 0.95f);
             } else {
                 i3 = 2;

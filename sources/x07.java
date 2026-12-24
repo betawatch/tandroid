@@ -9,7 +9,7 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class x07 {
     public static final x07 M = new x07(new v07());
@@ -319,7 +319,7 @@ public final class x07 {
         if (bundle.containsKey(str5)) {
             long j = bundle.getLong(str5);
             Long valueOf2 = Long.valueOf(j);
-            uaf.f(j >= 0);
+            vaf.f(j >= 0);
             v07Var.h = valueOf2;
         }
         String str6 = Y;

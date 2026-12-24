@@ -1,63 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class rnf extends xxf {
-    private static final rnf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-
-    static {
-        rnf rnfVar = new rnf();
-        zzb = rnfVar;
-        xxf.e(rnf.class, rnfVar);
-    }
-
-    public static pnf l() {
-        return (pnf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(rnf rnfVar, int i) {
-        rnfVar.zzd |= 2;
-        rnfVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(rnf rnfVar, int i) {
-        rnfVar.zzd |= 4;
-        rnfVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(rnf rnfVar, int i) {
-        rnfVar.zzd |= 8;
-        rnfVar.zzh = i;
-    }
-
-    public static /* synthetic */ void p(rnf rnfVar, int i) {
-        rnfVar.zze = i - 1;
-        rnfVar.zzd |= 1;
-    }
-
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class rnf {
+    public ruf a(xuf xufVar) {
+        ruf rufVar;
+        ruf rufVar2 = ruf.d;
+        synchronized (xufVar) {
+            rufVar = xufVar.b;
+            if (rufVar != rufVar2) {
+                xufVar.b = rufVar2;
+            }
         }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", nm5.x, "zzf", "zzg", "zzh"});
+        return rufVar;
+    }
+
+    public vuf b(xuf xufVar) {
+        vuf vufVar;
+        vuf vufVar2 = vuf.c;
+        synchronized (xufVar) {
+            vufVar = xufVar.c;
+            if (vufVar != vufVar2) {
+                xufVar.c = vufVar2;
+            }
         }
-        if (i2 == 3) {
-            return new rnf();
+        return vufVar;
+    }
+
+    public void c(vuf vufVar, vuf vufVar2) {
+        vufVar.b = vufVar2;
+    }
+
+    public void d(vuf vufVar, Thread thread) {
+        vufVar.a = thread;
+    }
+
+    public boolean e(xuf xufVar, ruf rufVar, ruf rufVar2) {
+        synchronized (xufVar) {
+            if (xufVar.b != rufVar) {
+                return false;
+            }
+            xufVar.b = rufVar2;
+            return true;
         }
-        if (i2 == 4) {
-            return new pnf(zzb);
+    }
+
+    public boolean f(xuf xufVar, Object obj, Object obj2) {
+        synchronized (xufVar) {
+            if (xufVar.a != obj) {
+                return false;
+            }
+            xufVar.a = obj2;
+            return true;
         }
-        if (i2 != 5) {
-            return null;
+    }
+
+    public boolean g(xuf xufVar, vuf vufVar, vuf vufVar2) {
+        synchronized (xufVar) {
+            if (xufVar.c != vufVar) {
+                return false;
+            }
+            xufVar.c = vufVar2;
+            return true;
         }
-        return zzb;
     }
 }

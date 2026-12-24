@@ -44,7 +44,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x3b implements Runnable {
     public final /* synthetic */ byte a;
@@ -138,24 +138,24 @@ public final /* synthetic */ class x3b implements Runnable {
     }
 
     private final void b() {
-        aic aicVar = (aic) this.b;
+        bic bicVar = (bic) this.b;
         fc7 fc7Var = (fc7) this.c;
         b31 b31Var = (b31) this.d;
         ir2 ir2Var = (ir2) this.e;
         fc7Var.k.originalLanguage = "und";
-        aicVar.getMessagesStorage().c2(b31Var.a, fc7Var.k);
-        aicVar.M.remove(b31Var);
+        bicVar.getMessagesStorage().c2(b31Var.a, fc7Var.k);
+        bicVar.M.remove(b31Var);
         ir2Var.a("und");
     }
 
     private final void c() {
-        aic aicVar = (aic) this.b;
+        bic bicVar = (bic) this.b;
         TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.c;
         String str = (String) this.d;
-        yhc yhcVar = (yhc) this.e;
+        zhc zhcVar = (zhc) this.e;
         storyItem.detectedLng = str;
-        aicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
-        aicVar.K.remove(yhcVar);
+        bicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
+        bicVar.K.remove(zhcVar);
     }
 
     private final void d() {
@@ -460,14 +460,14 @@ public final /* synthetic */ class x3b implements Runnable {
                     u35Var.y.setVisibility(8);
                     u35Var.setRibbonColor(-3065286);
                     mf0 mf0Var = u35Var.E;
-                    FrameLayout.LayoutParams e = n6f.e(42, 42, 17);
+                    FrameLayout.LayoutParams e = o6f.e(42, 42, 17);
                     u35Var.F = e;
                     mf0Var.setLayoutParams(e);
                     int i8 = i7 + 1;
                     boolean z3 = i8 >= arrayList3.size();
                     LinearLayout linearLayout = n5bVar.O;
                     n5bVar.P[i7] = u35Var;
-                    linearLayout.addView(u35Var, n6f.q(74, 74, 0.0f, 51, 0, 0, z3 ? 0 : 6, 0));
+                    linearLayout.addView(u35Var, o6f.q(74, 74, 0.0f, 51, 0, 0, z3 ? 0 : 6, 0));
                     i7 = i8;
                 }
                 return;
@@ -595,7 +595,7 @@ public final /* synthetic */ class x3b implements Runnable {
                 ArrayList arrayList5 = new ArrayList();
                 ol8Var.M1 = arrayList5;
                 arrayList5.addAll(vector.objects);
-                ol8Var.i1.setLayoutParams(n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+                ol8Var.i1.setLayoutParams(o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
                 ol8Var.m1.setVisibility(8);
                 ol8Var.z1[0].setVisibility(8);
                 ol8Var.j1.f();

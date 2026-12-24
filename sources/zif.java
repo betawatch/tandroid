@@ -1,231 +1,72 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class zif extends lma {
-    public final /* synthetic */ byte b = 0;
-    public final AbstractMap c;
+public final class zif extends c4 {
+    public static final Parcelable.Creator<zif> CREATOR = new fjf((byte) 6);
+    public final int a;
+    public final Bundle b;
 
-    public zif(x0g x0gVar, ur2 ur2Var) {
-        super((byte) 1);
-        ur2Var.getClass();
-        this.c = ur2Var;
+    public zif(int i, Bundle bundle) {
+        this.a = i;
+        this.b = bundle;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        switch (this.b) {
-            case 0:
-                ((e3) this.c).clear();
-                break;
-            default:
-                Iterator it = iterator();
-                while (true) {
-                    iqf iqfVar = (iqf) it;
-                    if (!iqfVar.hasNext()) {
-                        break;
-                    } else {
-                        iqfVar.next();
-                        iqfVar.remove();
-                    }
-                }
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    return ((ur2) ((e3) abstractMap).d).entrySet().contains(obj);
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
-                }
-            default:
-                return ((ur2) abstractMap).containsKey(obj);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        switch (this.b) {
-            case 1:
-                return ((ur2) this.c).keySet().containsAll(collection);
-            default:
-                return super.containsAll(collection);
-        }
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
     public final boolean equals(Object obj) {
-        switch (this.b) {
-            case 1:
-                return this == obj || ((ur2) this.c).keySet().equals(obj);
-            default:
-                return super.equals(obj);
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        switch (this.b) {
-            case 1:
-                return ((ur2) this.c).keySet().hashCode();
-            default:
-                return super.hashCode();
+        if (!(obj instanceof zif)) {
+            return false;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return ((e3) abstractMap).isEmpty();
-            default:
-                return ((ur2) abstractMap).isEmpty();
+        zif zifVar = (zif) obj;
+        Bundle bundle = zifVar.b;
+        if (this.a != zifVar.a) {
+            return false;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return new d3((e3) abstractMap, (byte) 0);
-            default:
-                return new iqf(this, ((ur2) abstractMap).entrySet().iterator());
+        Bundle bundle2 = this.b;
+        if (bundle2 == null) {
+            return bundle == null;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Object obj2;
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                if (contains(obj)) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    entry.getClass();
-                    Object key = entry.getKey();
-                    ur2 ur2Var = ((x0g) ((e3) abstractMap).e).c;
-                    ur2Var.getClass();
-                    try {
-                        obj2 = ur2Var.remove(key);
-                    } catch (ClassCastException | NullPointerException unused) {
-                        obj2 = null;
-                    }
-                    Collection collection = (Collection) obj2;
-                    if (collection != null) {
-                        collection.size();
-                        collection.clear();
-                    }
-                    break;
-                }
-                break;
-            default:
-                Collection collection2 = (Collection) ((ur2) abstractMap).remove(obj);
-                if (collection2 != null) {
-                    int size = collection2.size();
-                    collection2.clear();
-                    if (size > 0) {
-                        break;
-                    }
-                }
-                break;
+        if (bundle == null || bundle2.size() != bundle.size()) {
+            return false;
+        }
+        for (String str : bundle2.keySet()) {
+            if (!bundle.containsKey(str) || !p9f.a(bundle2.getString(str), bundle.getString(str))) {
+                return false;
+            }
         }
         return true;
     }
 
-    @Override // lma, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        switch (this.b) {
-            case 0:
-                try {
-                    if (collection != null) {
-                        return xjf.a(this, collection);
-                    }
-                    throw null;
-                } catch (UnsupportedOperationException unused) {
-                    Iterator it = collection.iterator();
-                    boolean z = false;
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
-                    }
-                    return z;
+    public final int hashCode() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(Integer.valueOf(this.a));
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            for (String str : bundle.keySet()) {
+                arrayList.add(str);
+                String string = bundle.getString(str);
+                if (string != null) {
+                    arrayList.add(string);
                 }
-            default:
-                return super.removeAll(collection);
+            }
         }
+        return Arrays.hashCode(arrayList.toArray(new Object[0]));
     }
 
-    @Override // lma, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        int ceil;
-        switch (this.b) {
-            case 0:
-                try {
-                    if (collection != null) {
-                        return super.retainAll(collection);
-                    }
-                    throw null;
-                } catch (UnsupportedOperationException unused) {
-                    int size = collection.size();
-                    if (size >= 3) {
-                        ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    } else {
-                        if (size < 0) {
-                            vi6.i(nu9.k(size, "expectedSize cannot be negative but was: "));
-                            return false;
-                        }
-                        ceil = size + 1;
-                    }
-                    HashSet hashSet = new HashSet(ceil);
-                    for (Object obj : collection) {
-                        if (contains(obj) && (obj instanceof Map.Entry)) {
-                            hashSet.add(((Map.Entry) obj).getKey());
-                        }
-                    }
-                    x0g x0gVar = (x0g) ((e3) this.c).e;
-                    zif zifVar = x0gVar.a;
-                    if (zifVar == null) {
-                        zifVar = new zif(x0gVar, x0gVar.c);
-                        x0gVar.a = zifVar;
-                    }
-                    return zifVar.retainAll(hashSet);
-                }
-            default:
-                return super.retainAll(collection);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.b;
-        AbstractMap abstractMap = this.c;
-        switch (b) {
-            case 0:
-                return ((ur2) ((e3) abstractMap).d).size();
-            default:
-                return ((ur2) abstractMap).size();
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zif(e3 e3Var) {
-        super((byte) 1);
-        this.c = e3Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        vcf.b(parcel, 2, this.b);
+        vcf.s(parcel, r);
     }
 }

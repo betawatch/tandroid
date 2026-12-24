@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class o7d extends e {
     public final ArrayList a;
@@ -45,9 +45,9 @@ public final class o7d extends e {
             ArrayList arrayList = this.a;
             boolean z = true;
             int size = (arrayList.size() + 1) / 2;
-            this.d.addView(h7d.j0(0, size, this.resourceProvider, context, arrayList), n6f.p(0, -2, 1.0f, 48));
-            this.d.addView(new View(context), n6f.o(10, 0));
-            this.d.addView(h7d.j0(size, arrayList.size(), this.resourceProvider, context, arrayList), n6f.p(0, -2, 1.0f, 48));
+            this.d.addView(h7d.j0(0, size, this.resourceProvider, context, arrayList), o6f.p(0, -2, 1.0f, 48));
+            this.d.addView(new View(context), o6f.o(10, 0));
+            this.d.addView(h7d.j0(size, arrayList.size(), this.resourceProvider, context, arrayList), o6f.p(0, -2, 1.0f, 48));
             l61 l61Var = this.e;
             if (l61Var != null) {
                 if (arrayList.size() != 12 && arrayList.size() != 24) {
@@ -73,7 +73,7 @@ public final class o7d extends e {
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setClipToPadding(false);
         this.b.setPadding(0, bm.M(96.0f), 0, 0);
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setPadding(bm.M(36.0f), 0, bm.M(36.0f), bm.M(24.0f));
@@ -110,31 +110,31 @@ public final class o7d extends e {
                 }
             }
         });
-        frameLayout.addView(this.c, n6f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout.addView(this.c, o6f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         mf0Var.setAspectFit(true);
         mf0Var.getImageReceiver().d = bm.u0();
         uz6.e0(bm.u0()).g2(mf0Var, "RestrictedEmoji", "📝", "100_100");
         mf0Var.getImageReceiver().M(1);
-        linearLayout.addView(mf0Var, n6f.t(100, 100, 1, 0, 0, 0, 12));
+        linearLayout.addView(mf0Var, o6f.t(100, 100, 1, 0, 0, 0, 12));
         TextView textView = new TextView(context);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
         textView.setGravity(1);
         r1c.X(textView, i, this.resourceProvider);
         textView.setText(wi6.M0(this.h ? 2131742617 : 2131742540, null));
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 1, 32, 0, 32, 10), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 1, 32, 0, 32, 10), context);
         j.setTextSize(1, 14.0f);
         j.setGravity(1);
         r1c.X(j, p0c.t6, this.resourceProvider);
         j.setText(wi6.M0(this.h ? 2131742616 : 2131742539, null));
-        linearLayout.addView(j, n6f.t(-1, -2, 1, 32, 0, 32, 8));
+        linearLayout.addView(j, o6f.t(-1, -2, 1, 32, 0, 32, 8));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.d = linearLayout2;
         linearLayout2.setOrientation(0);
         this.d.setGravity(1);
-        linearLayout.addView(this.d, n6f.t(-1, -2, 1, 4, 24, 4, 0));
-        linearLayout.addView(new View(context), n6f.l(1.0f, -1, 0));
+        linearLayout.addView(this.d, o6f.t(-1, -2, 1, 4, 24, 4, 0));
+        linearLayout.addView(new View(context), o6f.l(1.0f, -1, 0));
         l61 l61Var = new l61(this.resourceProvider, context, true);
         this.e = l61Var;
         l61Var.f();
@@ -160,7 +160,7 @@ public final class o7d extends e {
                 }
             }
         });
-        linearLayout.addView(this.e, n6f.t(-1, 48, 1, 0, 24, 0, 0));
+        linearLayout.addView(this.e, o6f.t(-1, 48, 1, 0, 24, 0, 0));
         a0();
         return this.fragmentView;
     }

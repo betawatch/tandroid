@@ -1,53 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class lmf extends xxf {
-    private static final lmf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        lmf lmfVar = new lmf();
-        zzb = lmfVar;
-        xxf.e(lmf.class, lmfVar);
-    }
-
-    public static imf l() {
-        return (imf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(lmf lmfVar, String str) {
-        str.getClass();
-        lmfVar.zzd |= 1;
-        lmfVar.zze = str;
-    }
-
-    public static /* synthetic */ void n(lmf lmfVar, String str) {
-        str.getClass();
-        lmfVar.zzd |= 2;
-        lmfVar.zzf = str;
-    }
-
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class lmf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String k;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                k = "null";
+            } else {
+                try {
+                    k = obj.toString();
+                } catch (Exception e) {
+                    String x = ho4.x(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(x), (Throwable) e);
+                    k = o40.k("<", x, " threw ", e.getClass().getName(), ">");
+                }
+            }
+            objArr[i2] = k;
+            i2++;
         }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-        if (i2 == 3) {
-            return new lmf();
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
         }
-        if (i2 == 4) {
-            return new imf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return sb.toString();
     }
 }

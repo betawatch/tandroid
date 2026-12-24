@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class lka {
     public static final gk9 d;
@@ -24,7 +24,7 @@ public final class lka {
         d = gk9Var;
         e = lv5.u(40010);
         Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        i9f.a(7, objArr);
+        j9f.a(7, objArr);
         f = lv5.o(7, objArr);
         g = gk9Var;
         String str = spc.a;
@@ -34,7 +34,7 @@ public final class lka {
     }
 
     public lka(int i2) {
-        uaf.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
+        vaf.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
         this.a = i2;
         this.b = "";
         this.c = Bundle.EMPTY;

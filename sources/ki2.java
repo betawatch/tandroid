@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ki2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -105,15 +105,15 @@ public final /* synthetic */ class ki2 implements Runnable {
                                             LinearLayout linearLayout = new LinearLayout(context);
                                             linearLayout.setOrientation(1);
                                             linearLayout.setGravity(1);
-                                            frameLayout.addView(linearLayout, n6f.c(-2.0f, -1));
-                                            linearLayout.addView(new y5d(xw7.E1, context, false), n6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, -8));
+                                            frameLayout.addView(linearLayout, o6f.c(-2.0f, -1));
+                                            linearLayout.addView(new y5d(xw7.E1, context, false), o6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, -8));
                                             TextView textView = new TextView(context);
                                             textView.setText(wi6.M0(2131742586, null));
                                             r1c.X(textView, p0c.d5, resourcesProvider);
                                             textView.setTextSize(1, 17.0f);
                                             textView.setTypeface(bm.r1("fonts/rmedium.ttf"));
                                             textView.setGravity(17);
-                                            TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 1, 0, 0, 0, 6), context);
+                                            TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 1, 0, 0, 0, 6), context);
                                             TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
                                             double d = pk7.u1(currentAccount).n4.k.i;
                                             j.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? wi6.M0(2131742585, null) : wi6.a0(null, null, 2131742584, c.y(1000000000L, false), String.format(wi6.D0().y, "%.2f", Double.valueOf(d))));
@@ -121,7 +121,7 @@ public final /* synthetic */ class ki2 implements Runnable {
                                             j.setTextSize(1, 14.0f);
                                             j.setGravity(17);
                                             j.setLineSpacing(bm.M(1.0f), 1.0f);
-                                            linearLayout.addView(j, n6f.t(-1, -2, 1, 0, 0, 0, 24));
+                                            linearLayout.addView(j, o6f.t(-1, -2, 1, 0, 0, 0, 24));
                                             l4d l4dVar = new l4d(context, resourcesProvider);
                                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(wi6.M0(2131742583, null));
                                             gp2 gp2Var = new gp2(R.drawable.mini_attach, 2);
@@ -136,12 +136,12 @@ public final /* synthetic */ class ki2 implements Runnable {
                                             int i3 = p0c.h6;
                                             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
                                             r1c.s(imageView, i3, resourcesProvider, mode);
-                                            linearLayout.addView(l4dVar, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            linearLayout.addView(l4dVar, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
                                             l4d l4dVar2 = new l4d(context, resourcesProvider);
                                             l4dVar2.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
                                             l4dVar2.a(R.drawable.wallet_intro_trade, wi6.M0(2131742376, null), wi6.M0(2131742581, null));
                                             r1c.s(l4dVar2.b, i3, resourcesProvider, mode);
-                                            linearLayout.addView(l4dVar2, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            linearLayout.addView(l4dVar2, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
                                             l4d l4dVar3 = new l4d(context, resourcesProvider);
                                             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(wi6.M0(2131742582, null));
                                             gp2 gp2Var2 = new gp2(R.drawable.wallet_intro_chats, 2);
@@ -158,11 +158,11 @@ public final /* synthetic */ class ki2 implements Runnable {
                                             l4dVar3.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
                                             l4dVar3.a(R.drawable.wallet_intro_store, wi6.M0(2131742396, null), spannableStringBuilder2);
                                             r1c.s(l4dVar3.b, p0c.h6, resourcesProvider, PorterDuff.Mode.SRC_IN);
-                                            linearLayout.addView(l4dVar3, n6f.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
+                                            linearLayout.addView(l4dVar3, o6f.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
                                             l61 i5 = m0c.i(24, resourcesProvider, context, true);
                                             i5.setText(wi6.M0(2131742571, null));
-                                            linearLayout.addView(i5, n6f.t(-1, 48, 1, 0, 0, 0, 0));
-                                            bdf.b(i5, 0.02f, 1.1f);
+                                            linearLayout.addView(i5, o6f.t(-1, 48, 1, 0, 0, 0, 0));
+                                            cdf.b(i5, 0.02f, 1.1f);
                                             g.N = frameLayout;
                                             ry0[] ry0VarArr = {g};
                                             ry0VarArr[0].n0(true);

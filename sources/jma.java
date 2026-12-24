@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.RandomAccess;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class jma extends AbstractCollection implements Set {
     public final Set a;
@@ -21,7 +21,7 @@ public class jma extends AbstractCollection implements Set {
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean add(Object obj) {
-        uaf.f(this.b.apply(obj));
+        vaf.f(this.b.apply(obj));
         return this.a.add(obj);
     }
 
@@ -29,7 +29,7 @@ public class jma extends AbstractCollection implements Set {
     public final boolean addAll(Collection collection) {
         Iterator it = collection.iterator();
         while (it.hasNext()) {
-            uaf.f(this.b.apply(it.next()));
+            vaf.f(this.b.apply(it.next()));
         }
         return this.a.addAll(collection);
     }
@@ -59,10 +59,10 @@ public class jma extends AbstractCollection implements Set {
                     try {
                         list.set(i, obj);
                     } catch (IllegalArgumentException unused) {
-                        s4f.c(list, cu8Var, i, i2);
+                        t4f.c(list, cu8Var, i, i2);
                         return;
                     } catch (UnsupportedOperationException unused2) {
-                        s4f.c(list, cu8Var, i, i2);
+                        t4f.c(list, cu8Var, i, i2);
                         return;
                     }
                 }
@@ -101,19 +101,19 @@ public class jma extends AbstractCollection implements Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean equals(Object obj) {
-        return jdf.a(this, obj);
+        return kdf.a(this, obj);
     }
 
     @Override // java.util.Collection, java.util.Set
     public final int hashCode() {
-        return jdf.c(this);
+        return kdf.c(this);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean isEmpty() {
         Iterator it = this.a.iterator();
         cu8 cu8Var = this.b;
-        uaf.l(cu8Var, "predicate");
+        vaf.l(cu8Var, "predicate");
         int i = 0;
         while (true) {
             if (!it.hasNext()) {

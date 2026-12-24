@@ -5,7 +5,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bt3 extends LinearLayout {
     public final TextView a;
@@ -20,15 +20,15 @@ public final class bt3 extends LinearLayout {
         this.a = textView;
         xu2.r(textView, 1, 15.0f);
         r1c.X(textView, p0c.A6, k0cVar);
-        addView(textView, n6f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        addView(textView, o6f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.s6, k0cVar);
         textView2.setTextSize(1, 14.0f);
-        addView(textView2, n6f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        addView(textView2, o6f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
         LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, k0cVar);
         this.c = limitPreviewView;
-        addView(limitPreviewView, n6f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+        addView(limitPreviewView, o6f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
     public final void a(at3 at3Var) {

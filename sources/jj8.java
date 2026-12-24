@@ -25,7 +25,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.BubbleActivity;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jj8 extends FrameLayout implements qj4, unb {
     public final ImageView A0;
@@ -201,7 +201,7 @@ public final class jj8 extends FrameLayout implements qj4, unb {
             rx5 rx5Var = new rx5((byte) 1, context, this);
             this.j0 = rx5Var;
             if (z2) {
-                addView(rx5Var, n6f.e(-1, -1, 51));
+                addView(rx5Var, o6f.e(-1, -1, 51));
             }
             rx5Var.setVisibility(4);
             rx5Var.setSurfaceTextureListener(new fj8(this, z2, an0Var));
@@ -228,7 +228,7 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         this.p0 = zi8Var;
         zi8Var.setVisibility(4);
         if (z2) {
-            addView(zi8Var, n6f.e(-1, -1, 51));
+            addView(zi8Var, o6f.e(-1, -1, 51));
         }
         zi8Var.setDelegate(new cj8(this));
         bj8 bj8Var = new bj8(context, xy4Var);
@@ -236,14 +236,14 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         bj8Var.setDelegate(new cj8(this));
         bj8Var.setVisibility(4);
         if (z2) {
-            addView(bj8Var, n6f.e(-1, -1, 51));
+            addView(bj8Var, o6f.e(-1, -1, 51));
         }
         FrameLayout frameLayout = new FrameLayout(context);
         this.g0 = frameLayout;
-        addView(frameLayout, n6f.e(-1, (!z2 ? 40 : 0) + xw7.P2, 83));
+        addView(frameLayout, o6f.e(-1, (!z2 ? 40 : 0) + xw7.P2, 83));
         FrameLayout frameLayout2 = new FrameLayout(context);
         frameLayout2.setBackgroundColor(-16777216);
-        frameLayout.addView(frameLayout2, n6f.e(-1, 48, 83));
+        frameLayout.addView(frameLayout2, o6f.e(-1, 48, 83));
         TextView textView = new TextView(context);
         this.i0 = textView;
         textView.setTextSize(1, 14.0f);
@@ -253,7 +253,7 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         textView.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
         textView.setText(wi6.M0(2131752564, null).toUpperCase());
         textView.setTypeface(bm.o());
-        frameLayout2.addView(textView, n6f.e(-2, -1, 51));
+        frameLayout2.addView(textView, o6f.e(-2, -1, 51));
         TextView textView2 = new TextView(context);
         this.h0 = textView2;
         textView2.setTextSize(1, 14.0f);
@@ -264,9 +264,9 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         textView2.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
         textView2.setText(wi6.M0(2131751310, null).toUpperCase());
         textView2.setTypeface(bm.o());
-        frameLayout2.addView(textView2, n6f.e(-2, -1, 53));
+        frameLayout2.addView(textView2, o6f.e(-2, -1, 53));
         LinearLayout linearLayout = new LinearLayout(context);
-        frameLayout2.addView(linearLayout, n6f.e(-2, -1, 1));
+        frameLayout2.addView(linearLayout, o6f.e(-2, -1, 1));
         ImageView imageView = new ImageView(context);
         this.A0 = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -274,7 +274,7 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         imageView.setImageResource(R.drawable.msg_photo_settings);
         r1c.s(imageView, i6, k0cVar, PorterDuff.Mode.MULTIPLY);
         imageView.setBackgroundDrawable(p0c.d0(1090519039, 1, -1));
-        linearLayout.addView(imageView, n6f.o(56, 48));
+        linearLayout.addView(imageView, o6f.o(56, 48));
         final byte b2 = 0;
         imageView.setOnClickListener(new View.OnClickListener(this) { // from class: dj8
             public final /* synthetic */ jj8 b;
@@ -318,7 +318,7 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(R.drawable.msg_photo_blur);
         imageView2.setBackgroundDrawable(p0c.d0(1090519039, 1, -1));
-        linearLayout.addView(imageView2, n6f.o(56, 48));
+        linearLayout.addView(imageView2, o6f.o(56, 48));
         imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: dj8
             public final /* synthetic */ jj8 b;
 
@@ -364,7 +364,7 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         imageView3.setScaleType(scaleType);
         imageView3.setImageResource(R.drawable.msg_photo_curve);
         imageView3.setBackgroundDrawable(p0c.d0(1090519039, 1, -1));
-        linearLayout.addView(imageView3, n6f.o(56, 48));
+        linearLayout.addView(imageView3, o6f.o(56, 48));
         final byte b3 = 2;
         imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: dj8
             public final /* synthetic */ jj8 b;
@@ -411,21 +411,21 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         ij8Var.setClipToPadding(false);
         ij8Var.setOverScrollMode(2);
         ij8Var.setAdapter(new o82(this, context, (byte) 10));
-        frameLayout.addView(ij8Var, n6f.e(-1, (!z2 ? 60 : 0) + xw7.E1, 51));
+        frameLayout.addView(ij8Var, o6f.e(-1, (!z2 ? 60 : 0) + xw7.E1, 51));
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.u0 = frameLayout3;
         frameLayout3.setVisibility(4);
-        frameLayout.addView(frameLayout3, n6f.d(-1, 78.0f, 1, 0.0f, (!z2 ? 40 : 0) + 40, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout3, o6f.d(-1, 78.0f, 1, 0.0f, (!z2 ? 40 : 0) + 40, 0.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
-        frameLayout3.addView(linearLayout2, n6f.e(-2, -2, 1));
+        frameLayout3.addView(linearLayout2, o6f.e(-2, -2, 1));
         int i7 = 0;
         while (i7 < 4) {
             FrameLayout frameLayout4 = new FrameLayout(context);
             frameLayout4.setTag(Integer.valueOf(i7));
             this.v0[i7] = new RadioButton(context);
             this.v0[i7].setSize(bm.M(20.0f));
-            frameLayout4.addView(this.v0[i7], n6f.e(30, 30, 49));
+            frameLayout4.addView(this.v0[i7], o6f.e(30, 30, 49));
             TextView textView3 = new TextView(context);
             textView3.setTextSize(1, 12.0f);
             textView3.setGravity(16);
@@ -450,8 +450,8 @@ public final class jj8 extends FrameLayout implements qj4, unb {
                 textView3.setTextColor(-12734994);
                 this.v0[i7].b(-12734994, -12734994);
             }
-            frameLayout4.addView(textView3, n6f.d(-2, -2.0f, 49, 0.0f, 38.0f, 0.0f, 0.0f));
-            linearLayout2.addView(frameLayout4, n6f.k(i7 == 0 ? 0.0f : 30.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+            frameLayout4.addView(textView3, o6f.d(-2, -2.0f, 49, 0.0f, 38.0f, 0.0f, 0.0f));
+            linearLayout2.addView(frameLayout4, o6f.k(i7 == 0 ? 0.0f : 30.0f, 0.0f, 0.0f, 0.0f, -2, -2));
             final byte b4 = 0;
             frameLayout4.setOnClickListener(new View.OnClickListener(this) { // from class: ej8
                 public final /* synthetic */ jj8 b;
@@ -517,14 +517,14 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         FrameLayout frameLayout5 = new FrameLayout(context);
         this.o0 = frameLayout5;
         frameLayout5.setVisibility(4);
-        this.g0.addView(frameLayout5, n6f.d(xw7.C4, 60.0f, 1, 0.0f, (!z2 ? 40 : 0) + 40, 0.0f, 0.0f));
+        this.g0.addView(frameLayout5, o6f.d(xw7.C4, 60.0f, 1, 0.0f, (!z2 ? 40 : 0) + 40, 0.0f, 0.0f));
         TextView textView4 = new TextView(context);
         this.r0 = textView4;
         textView4.setCompoundDrawablePadding(bm.M(2.0f));
         textView4.setTextSize(1, 13.0f);
         textView4.setGravity(1);
         textView4.setText(wi6.M0(2131753660, null));
-        frameLayout5.addView(textView4, n6f.c(60.0f, 80));
+        frameLayout5.addView(textView4, o6f.c(60.0f, 80));
         textView4.setOnClickListener(new View.OnClickListener(this) { // from class: ej8
             public final /* synthetic */ jj8 b;
 
@@ -590,7 +590,7 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         textView5.setTextSize(1, 13.0f);
         textView5.setGravity(1);
         textView5.setText(wi6.M0(2131753659, null));
-        frameLayout5.addView(textView5, n6f.d(80, 80.0f, 51, 100.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout5.addView(textView5, o6f.d(80, 80.0f, 51, 100.0f, 0.0f, 0.0f, 0.0f));
         final byte b5 = 2;
         textView5.setOnClickListener(new View.OnClickListener(this) { // from class: ej8
             public final /* synthetic */ jj8 b;
@@ -657,7 +657,7 @@ public final class jj8 extends FrameLayout implements qj4, unb {
         textView6.setTextSize(1, 13.0f);
         textView6.setGravity(1);
         textView6.setText(wi6.M0(2131753661, null));
-        frameLayout5.addView(textView6, n6f.d(80, 80.0f, 51, 200.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout5.addView(textView6, o6f.d(80, 80.0f, 51, 200.0f, 0.0f, 0.0f, 0.0f));
         final byte b6 = 3;
         textView6.setOnClickListener(new View.OnClickListener(this) { // from class: ej8
             public final /* synthetic */ jj8 b;

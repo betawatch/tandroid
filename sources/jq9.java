@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.AnimatedArrowDrawable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class jq9 extends FrameLayout implements h0c, pyb {
     public final k0c a;
@@ -36,7 +36,7 @@ public final class jq9 extends FrameLayout implements h0c, pyb {
         g19 g19Var = new g19((byte) 2, context, this);
         this.b = g19Var;
         g19Var.setOnClickListener(new aw8(this, (byte) 13));
-        addView(g19Var, n6f.e(53, -1, 51));
+        addView(g19Var, o6f.e(53, -1, 51));
         wq9 wq9Var = new wq9(context, k0cVar);
         this.d = wq9Var;
         wq9Var.setAllowNewlines(false);
@@ -45,7 +45,7 @@ public final class jq9 extends FrameLayout implements h0c, pyb {
         wq9Var.setPadding(0, bm.M(14.0f), 0, bm.M(12.66f));
         wq9Var.setListener(new gq9(this));
         wq9Var.setDelegate(new gh9((Object) this, (byte) 4));
-        addView(wq9Var, n6f.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
+        addView(wq9Var, o6f.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
         updateColors();
     }
 

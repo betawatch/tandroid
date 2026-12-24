@@ -24,7 +24,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class tg9 extends View implements mo4 {
     public boolean A0;
@@ -252,7 +252,7 @@ public final class tg9 extends View implements mo4 {
     }
 
     public final boolean c(float f, float f2, float f3, float f4, float f5, boolean z) {
-        return this.s0 ? (!z || f4 - f2 <= ((float) bm.M(100.0f))) && Math.abs(f3 - f) <= f5 : s7f.a(f, f2, f3, f4) <= f5;
+        return this.s0 ? (!z || f4 - f2 <= ((float) bm.M(100.0f))) && Math.abs(f3 - f) <= f5 : t7f.a(f, f2, f3, f4) <= f5;
     }
 
     public final void d(float f) {
@@ -696,7 +696,7 @@ public final class tg9 extends View implements mo4 {
                 drawable = drawable2;
                 gnVar = gnVar2;
                 b61Var = b61Var4;
-                float min2 = Math.min(1.0f, (f24 * 2.0f) / f63) * Math.min(i5 * 2.4f, s7f.a(pointF4.x, pointF4.y, pointF6.x, pointF6.y) / f63);
+                float min2 = Math.min(1.0f, (f24 * 2.0f) / f63) * Math.min(i5 * 2.4f, t7f.a(pointF4.x, pointF4.y, pointF6.x, pointF6.y) / f63);
                 float f71 = V12 * min2;
                 float f72 = f23 * min2;
                 a(pointF4.x, pointF4.y, d8 - 1.5707963705062866d, f71, this.U0);

@@ -11,7 +11,7 @@ import android.view.ViewGroup;
 import android.widget.ScrollView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class su4 extends ScrollView {
     public final int a;
@@ -31,7 +31,7 @@ public class su4 extends ScrollView {
         ru4 ru4Var = new ru4(this, context);
         this.d = ru4Var;
         setVerticalScrollBarEnabled(false);
-        addView(ru4Var, n6f.c(-2.0f, -1));
+        addView(ru4Var, o6f.c(-2.0f, -1));
     }
 
     public void a(wj5 wj5Var) {

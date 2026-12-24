@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class iqd extends c4 {
     public static final Parcelable.Creator<iqd> CREATOR = new ynd((byte) 19);
@@ -25,7 +25,7 @@ public final class iqd extends c4 {
             return false;
         }
         iqd iqdVar = (iqd) obj;
-        return o9f.a(this.a, iqdVar.a) && o9f.a(this.b, iqdVar.b) && o9f.a(this.c, iqdVar.c) && this.d == iqdVar.d;
+        return p9f.a(this.a, iqdVar.a) && p9f.a(this.b, iqdVar.b) && p9f.a(this.c, iqdVar.c) && this.d == iqdVar.d;
     }
 
     public final int hashCode() {
@@ -47,15 +47,15 @@ public final class iqd extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         ste steVar = this.a;
-        ucf.c(parcel, 1, steVar == null ? null : steVar.p());
+        vcf.c(parcel, 1, steVar == null ? null : steVar.p());
         ste steVar2 = this.b;
-        ucf.c(parcel, 2, steVar2 == null ? null : steVar2.p());
+        vcf.c(parcel, 2, steVar2 == null ? null : steVar2.p());
         ste steVar3 = this.c;
-        ucf.c(parcel, 3, steVar3 != null ? steVar3.p() : null);
-        ucf.q(parcel, 4, 4);
+        vcf.c(parcel, 3, steVar3 != null ? steVar3.p() : null);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.d);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

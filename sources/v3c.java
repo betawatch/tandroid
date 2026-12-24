@@ -26,7 +26,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class v3c extends FrameLayout implements tw7, h0c {
     public ValueAnimator E;
@@ -93,9 +93,9 @@ public class v3c extends FrameLayout implements tw7, h0c {
         mf0Var.getImageReceiver().v0 = false;
         mf0Var.getImageReceiver().L(0);
         if (i2 == 0 || i2 == 3 || i2 == 2) {
-            addView(mf0Var, n6f.d(28, 28.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
+            addView(mf0Var, o6f.d(28, 28.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
         } else {
-            addView(mf0Var, n6f.d(36, 36.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
+            addView(mf0Var, o6f.d(36, 36.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
         }
         paint.setStrokeWidth(bm.M(2.0f));
         paint.setStyle(Paint.Style.STROKE);

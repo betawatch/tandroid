@@ -10,7 +10,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class e45 extends ry0 {
     public static final /* synthetic */ int h1 = 0;
@@ -26,14 +26,14 @@ public abstract class e45 extends ry0 {
         fd9Var.setAutoRepeat(true);
         fd9Var.f(R.raw.utyan_gigagroup, xw7.E1, xw7.E1, null);
         fd9Var.d();
-        k.addView(fd9Var, n6f.t(xw7.p2, xw7.p2, 49, 17, 30, 17, 0));
+        k.addView(fd9Var, o6f.t(xw7.p2, xw7.p2, 49, 17, 30, 17, 0));
         TextView textView = new TextView(activity);
         vu8.w(textView, 1, 24.0f);
         vu8.y(textView, p0c.d5, null, null, 2131749243);
-        k.addView(textView, n6f.t(-2, -2, 49, 17, 18, 17, 0));
+        k.addView(textView, o6f.t(-2, -2, 49, 17, 18, 17, 0));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        k.addView(linearLayout, n6f.t(-2, -2, 1, 0, 12, 0, 0));
+        k.addView(linearLayout, o6f.t(-2, -2, 1, 0, 12, 0, 0));
         int i2 = 0;
         while (true) {
             byte b = 2;
@@ -46,7 +46,7 @@ public abstract class e45 extends ry0 {
                 float[] fArr = new float[1];
                 fArr[i3] = 4.0f;
                 view.setBackground(g0c.f(i4, fArr));
-                d45Var.addView(view, n6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                d45Var.addView(view, o6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
                 TextView textView2 = new TextView(activity);
                 d45Var.b = textView2;
                 textView2.setLines(1);
@@ -55,21 +55,21 @@ public abstract class e45 extends ry0 {
                 textView2.setEllipsize(TextUtils.TruncateAt.END);
                 textView2.setGravity(17);
                 xu2.s(textView2, p0c.Bi, null, 1, 14.0f);
-                d45Var.addView(textView2, n6f.e(-2, -2, 17));
+                d45Var.addView(textView2, o6f.e(-2, -2, 17));
                 d45Var.setBackground(null);
                 d45Var.setText(wi6.M0(2131749244, null));
                 view.setOnClickListener(new p25(this, activity, eVar, b));
-                k.addView(d45Var, n6f.t(-1, 50, 51, 0, 29, 0, 0));
+                k.addView(d45Var, o6f.t(-1, 50, 51, 0, 29, 0, 0));
                 TextView textView3 = new TextView(activity);
                 textView3.setTextSize(1, 14.0f);
                 vu8.y(textView3, p0c.h5, null, null, 2131749249);
                 textView3.setGravity(17);
-                k.addView(textView3, n6f.t(-2, 48, 49, 17, 0, 17, 16));
+                k.addView(textView3, o6f.t(-2, 48, 49, 17, 0, 17, 16));
                 textView3.setOnClickListener(new th3(this, (byte) 29));
                 return;
             }
             LinearLayout k2 = xu2.k(activity, i);
-            linearLayout.addView(k2, n6f.t(-2, -2, wi6.a0 ? 5 : 3, 0, 8, 0, 0));
+            linearLayout.addView(k2, o6f.t(-2, -2, wi6.a0 ? 5 : 3, 0, 8, 0, 0));
             ImageView imageView = new ImageView(activity);
             int i5 = p0c.l5;
             r1c.s(imageView, i5, null, PorterDuff.Mode.MULTIPLY);
@@ -88,11 +88,11 @@ public abstract class e45 extends ry0 {
                 textView4.setText(wi6.M0(2131749245, null));
             }
             if (wi6.a0) {
-                k2.addView(textView4, n6f.o(-2, -2));
-                k2.addView(imageView, n6f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
+                k2.addView(textView4, o6f.o(-2, -2));
+                k2.addView(imageView, o6f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
             } else {
-                k2.addView(imageView, n6f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
-                k2.addView(textView4, n6f.o(-2, -2));
+                k2.addView(imageView, o6f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                k2.addView(textView4, o6f.o(-2, -2));
             }
             i2++;
             i = i6;

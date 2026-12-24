@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class oo5 implements t3a {
     public final int a;
@@ -21,7 +21,7 @@ public final class oo5 implements t3a {
     }
 
     public final void b() {
-        uaf.f(this.c == -1);
+        vaf.f(this.c == -1);
         so5 so5Var = this.b;
         so5Var.f();
         so5Var.b0.getClass();
@@ -154,7 +154,7 @@ public final class oo5 implements t3a {
                         is4 is4Var3 = (is4) fn4Var.c;
                         is4Var3.getClass();
                         if (i2 == so5Var.S) {
-                            int b = o4f.b(so5Var.M[i2].E());
+                            int b = p4f.b(so5Var.M[i2].E());
                             while (i3 < arrayList.size() && ((sn5) arrayList.get(i3)).w != b) {
                                 i3++;
                             }

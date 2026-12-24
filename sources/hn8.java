@@ -9,7 +9,7 @@ import android.text.Spanned;
 import android.text.style.ClickableSpan;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hn8 extends j1b {
     public final zyb V;
@@ -73,11 +73,11 @@ public final class hn8 extends j1b {
             }
         };
         this.V = zybVar;
-        fhf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
+        ghf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
         setLinkTextColor(-8796932);
         setTextColor(-1);
         setHighlightColor(872415231);
-        setGravity(n6f.y() | 16);
+        setGravity(o6f.y() | 16);
         setTextSize(1, 16.0f);
         setOnClickListener(new v17(fn8Var, (byte) 20));
     }
@@ -183,7 +183,7 @@ public final class hn8 extends j1b {
             this.W = rc9.g(getLayout(), this.W);
             boolean z = getLayout() != null && (getLayout().getText() instanceof Spanned) && ((qc9[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), qc9.class)).length > 0;
             this.a0 = z;
-            fhf.a(this, 16.0f, 8.0f, (z ? 32 : 0) + 16, 8.0f);
+            ghf.a(this, 16.0f, 8.0f, (z ? 32 : 0) + 16, 8.0f);
             this.b0 = getLayout();
         }
     }

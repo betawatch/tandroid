@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class km4 implements lm4 {
     public static final Object l = new Object();
@@ -295,17 +295,17 @@ public final class km4 implements lm4 {
     public final void h() {
         dm4 dm4Var = this.a;
         dm4Var.a();
-        raf.g(dm4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        saf.g(dm4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
         dm4Var.a();
-        raf.g(dm4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        saf.g(dm4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
         dm4Var.a();
-        raf.g(dm4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
+        saf.g(dm4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
         dm4Var.a();
         String str = dm4Var.c.b;
         Pattern pattern = gqc.b;
-        raf.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
+        saf.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
         dm4Var.a();
-        raf.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", gqc.b.matcher(dm4Var.c.a).matches());
+        saf.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", gqc.b.matcher(dm4Var.c.a).matches());
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:4:0x0018, code lost:
@@ -349,9 +349,9 @@ public final class km4 implements lm4 {
                     }
                 }
             }
-            return TextUtils.isEmpty(str2) ? qof.m0() : str2;
+            return TextUtils.isEmpty(str2) ? rof.m0() : str2;
         }
-        return qof.m0();
+        return rof.m0();
     }
 
     public final rb0 j(rb0 rb0Var) {

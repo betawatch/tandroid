@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gq2 extends e implements uu5, tw7, nb4 {
     public RadialProgressView E;
@@ -208,7 +208,7 @@ public final class gq2 extends e implements uu5, tw7, nb4 {
         cu0Var.setInputType(cu0Var.getInputType() | TLObject.FLAG_14);
         cu0Var.setPadding(bm.M(4.0f), bm.M(10.0f), bm.M(4.0f), bm.M(11.0f));
         cu0Var.setMinHeight(bm.M(50.0f));
-        kdVar.addView(cu0Var, n6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 13.0f, 0.0f));
+        kdVar.addView(cu0Var, o6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 13.0f, 0.0f));
         this.r = kdVar;
         cu0Var.setText(l);
         ((cu0) this.r.b).setSelection(l.length());
@@ -223,17 +223,17 @@ public final class gq2 extends e implements uu5, tw7, nb4 {
         this.I.setVisibility(8);
         this.I.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
         this.I.setOnClickListener(new u81(this, (byte) 18));
-        bdf.a(this.I);
-        this.actionBar.addView(this.I, n6f.d(-2, 56.0f, 85, 0.0f, 0.0f, 12.0f, 0.0f));
+        cdf.a(this.I);
+        this.actionBar.addView(this.I, o6f.d(-2, 56.0f, 85, 0.0f, 0.0f, 12.0f, 0.0f));
         k91 k91Var = new k91(this, context);
         this.w = k91Var;
-        this.s.addView(k91Var, n6f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+        this.s.addView(k91Var, o6f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.E = radialProgressView;
         radialProgressView.setSize(bm.M(30.0f));
         this.E.setProgressColor(-1);
         this.E.setNoProgress(false);
-        this.s.addView(this.E, n6f.d(64, 64.0f, 81, 0.0f, 0.0f, 0.0f, 32.0f));
+        this.s.addView(this.E, o6f.d(64, 64.0f, 81, 0.0f, 0.0f, 0.0f, 32.0f));
         f0(false, false);
         pmc pmcVar = new pmc(this, new cq2(this, b), new dq2(this), new dq2(this));
         this.e = pmcVar;
@@ -244,8 +244,8 @@ public final class gq2 extends e implements uu5, tw7, nb4 {
         jmcVar.s = true;
         pmcVar2.z1();
         this.actionBar.setBackground(null);
-        this.d.addView(this.e, n6f.c(-1.0f, -1));
-        this.d.addView(this.actionBar, n6f.e(-1, -2, 48));
+        this.d.addView(this.e, o6f.c(-1.0f, -1));
+        this.d.addView(this.actionBar, o6f.e(-1, -2, 48));
         m91 m91Var2 = this.d;
         dq2 dq2Var = new dq2(this);
         WeakHashMap weakHashMap = cvc.a;

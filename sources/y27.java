@@ -8,7 +8,7 @@ import androidx.mediarouter.app.MediaRouteVolumeSlider;
 import java.util.HashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class y27 extends cj9 {
     public s37 v;
@@ -26,11 +26,11 @@ public abstract class y27 extends cj9 {
         this.x = mediaRouteVolumeSlider;
         Context context = g37Var.E;
         Drawable a = q5e.a(context, R.drawable.mr_cast_mute_button);
-        if (d8f.h(context)) {
+        if (e8f.h(context)) {
             a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
         imageButton.setImageDrawable(a);
-        if (d8f.h(context)) {
+        if (e8f.h(context)) {
             color = context.getColor(R.color.mr_cast_progressbar_progress_and_thumb_light);
             color2 = context.getColor(R.color.mr_cast_progressbar_background_light);
         } else {

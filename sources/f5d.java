@@ -26,7 +26,7 @@ import java.util.Locale;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public class f5d extends FrameLayout implements tw7 {
     public static Typeface l0;
@@ -184,7 +184,7 @@ public class f5d extends FrameLayout implements tw7 {
         setAdditionalTilt(this.r);
         setUseGyroscope(this.s);
         this.E.setOnClickListener(this.G);
-        addView(this.E, 0, n6f.c(-2.0f, -1));
+        addView(this.E, 0, o6f.c(-2.0f, -1));
         jy0 jy0Var = new jy0((byte) 10, context, this);
         this.H = jy0Var;
         Typeface typeface = m0;
@@ -204,19 +204,19 @@ public class f5d extends FrameLayout implements tw7 {
         jy0Var.setEllipsize(TextUtils.TruncateAt.END);
         jy0Var.setMaxLines(1);
         jy0Var.setSingleLine();
-        this.F.addView(jy0Var, n6f.d(-1, -2.0f, 83, 24.0f, 0.0f, 64.0f, 17.2f));
+        this.F.addView(jy0Var, o6f.d(-1, -2.0f, 83, 24.0f, 0.0f, 64.0f, 17.2f));
         g19 g19Var = new g19((byte) 17, context, this);
         this.I = g19Var;
-        this.F.addView(g19Var, n6f.c(-1.0f, -1));
+        this.F.addView(g19Var, o6f.c(-1.0f, -1));
         View view = new View(context);
         this.M = view;
-        this.F.addView(view, n6f.d(1, 1.0f, 19, 24.0f, 0.0f, 0.0f, 0.0f));
+        this.F.addView(view, o6f.d(1, 1.0f, 19, 24.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.N = linearLayout;
         linearLayout.setOrientation(1);
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
-        FrameLayout.LayoutParams d = n6f.d(-1, -2.0f, 51, 24.0f, 71.0f, 24.0f, 0.0f);
+        FrameLayout.LayoutParams d = o6f.d(-1, -2.0f, 51, 24.0f, 71.0f, 24.0f, 0.0f);
         this.R = d;
         this.F.addView(linearLayout, d);
         b5d b5dVar = new b5d(this, context, b);
@@ -228,7 +228,7 @@ public class f5d extends FrameLayout implements tw7 {
         b5dVar.setTextSize(bm.M(23.0f));
         b5dVar.setTextColor(-1);
         b5dVar.setIgnoreRTL(true);
-        linearLayout.addView(b5dVar, n6f.o(-1, 28));
+        linearLayout.addView(b5dVar, o6f.o(-1, 28));
         b5d b5dVar2 = new b5d(this, context, b2);
         this.P = b5dVar2;
         b5dVar2.c.m(0.35f, 320L, 3.5f, a73Var);
@@ -240,11 +240,11 @@ public class f5d extends FrameLayout implements tw7 {
         b5dVar2.setTextDirection(3);
         b5dVar2.setGravity(19);
         b5dVar2.setIgnoreRTL(true);
-        linearLayout.addView(b5dVar2, n6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 16));
+        linearLayout.addView(b5dVar2, o6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 16));
         zwa zwaVar = new zwa(this, context);
         this.Q = zwaVar;
         zwaVar.setVisibility(8);
-        this.F.addView(zwaVar, n6f.d(-2, 18.0f, 51, 20.0f, 16.0f, 0.0f, 0.0f));
+        this.F.addView(zwaVar, o6f.d(-2, 18.0f, 51, 20.0f, 16.0f, 0.0f, 0.0f));
     }
 
     public static String d(String str) {

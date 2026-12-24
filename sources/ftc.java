@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ftc {
     public static final LinkedHashSet l = new LinkedHashSet();
@@ -182,12 +182,12 @@ public final class ftc {
             mn8 mn8Var = photoViewer.f0;
             w78 w78Var3 = this.f;
             wn8 wn8Var = photoViewer.i3;
-            mn8Var.addView(w78Var3, wn8Var != null ? mn8Var.indexOfChild(wn8Var) : -1, n6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
+            mn8Var.addView(w78Var3, wn8Var != null ? mn8Var.indexOfChild(wn8Var) : -1, o6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
         } else if (w78Var.getParent() == null) {
             mn8 mn8Var2 = photoViewer.f0;
             w78 w78Var4 = this.f;
             wn8 wn8Var2 = photoViewer.i3;
-            mn8Var2.addView(w78Var4, wn8Var2 != null ? mn8Var2.indexOfChild(wn8Var2) : -1, n6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
+            mn8Var2.addView(w78Var4, wn8Var2 != null ? mn8Var2.indexOfChild(wn8Var2) : -1, o6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 0.0f));
         }
         wjb wjbVar2 = this.b;
         this.j = 0.0f;

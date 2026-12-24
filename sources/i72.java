@@ -16,7 +16,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class i72 extends jh9 {
     public final Context c;
@@ -475,7 +475,7 @@ public final class i72 extends jh9 {
             spannableStringBuilder.setSpan(new gp2(R.drawable.camera, 0), 0, 1, 33);
             spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) wi6.M0(2131750395, null));
             l61Var.i(spannableStringBuilder, false, true);
-            frameLayout.addView(l61Var, n6f.d(-2, 44.0f, 81, 10.0f, 0.0f, 10.0f, 12.0f));
+            frameLayout.addView(l61Var, o6f.d(-2, 44.0f, 81, 10.0f, 0.0f, 10.0f, 12.0f));
             return new lh9(frameLayout);
         }
         gi8 gi8Var = new gi8(context);
@@ -486,18 +486,18 @@ public final class i72 extends jh9 {
         int i2 = p0c.U9;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         r1c.s(imageView, i2, k0cVar, mode);
-        gi8Var.addView(imageView, n6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+        gi8Var.addView(imageView, o6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
         ImageView imageView2 = new ImageView(context);
         gi8Var.b = imageView2;
         imageView2.setScaleType(scaleType);
         r1c.s(imageView2, p0c.V9, k0cVar, mode);
-        gi8Var.addView(imageView2, n6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+        gi8Var.addView(imageView2, o6f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
         TextView textView = new TextView(context);
         gi8Var.c = textView;
         r1c.X(textView, p0c.W9, k0cVar);
         textView.setTextSize(1, 12.0f);
         textView.setGravity(17);
-        gi8Var.addView(textView, n6f.d(-2, -2.0f, 17, 5.0f, 13.0f, 5.0f, 0.0f));
+        gi8Var.addView(textView, o6f.d(-2, -2.0f, 17, 5.0f, 13.0f, 5.0f, 0.0f));
         gi8Var.d = bm.M(80.0f);
         return new lh9(gi8Var);
     }

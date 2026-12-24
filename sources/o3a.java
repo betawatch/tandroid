@@ -3,7 +3,7 @@
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class o3a extends b2 {
     public o3a() {
@@ -14,8 +14,8 @@ public final class o3a extends b2 {
     public final void getBox(WritableByteChannel writableByteChannel) {
         writableByteChannel.write(e());
         ByteBuffer allocate = ByteBuffer.allocate(8);
-        r4f.f(0, allocate);
-        r4f.e(0, allocate);
+        s4f.f(0, allocate);
+        s4f.e(0, allocate);
         allocate.putInt(this.b.size());
         writableByteChannel.write((ByteBuffer) allocate.rewind());
         d(writableByteChannel);

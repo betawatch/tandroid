@@ -26,7 +26,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class hu4 {
     public final bu4 A;
@@ -755,7 +755,7 @@ public abstract class hu4 {
                     Object obj3 = arrayList3.get(i22);
                     i22++;
                     if (obj3 != null) {
-                        gic.e();
+                        xhc.e();
                         return;
                     }
                     Iterator it = linkedHashSet.iterator();
@@ -769,7 +769,7 @@ public abstract class hu4 {
                     Object obj4 = arrayList3.get(i23);
                     i23++;
                     if (obj4 != null) {
-                        gic.e();
+                        xhc.e();
                         return;
                     }
                     Iterator it2 = linkedHashSet.iterator();
@@ -835,7 +835,7 @@ public abstract class hu4 {
             return;
         }
         arrayList3.get(0).getClass();
-        gic.e();
+        xhc.e();
     }
 
     public final et4 C(int i) {
@@ -1915,7 +1915,7 @@ public abstract class hu4 {
             if (((HashMap) ue3Var.b).remove(au4Var) == null) {
                 ((Runnable) ue3Var.c).run();
             } else {
-                gic.e();
+                xhc.e();
             }
         }
         this.w = null;

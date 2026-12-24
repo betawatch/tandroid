@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class b54 extends FrameLayout implements h0c, nb4 {
     public ValueAnimator E;
@@ -70,13 +70,13 @@ public abstract class b54 extends FrameLayout implements h0c, nb4 {
         sj sjVar = svc.a;
         frameLayout.setOutlineProvider(new qvc(0, M));
         if (i == 2) {
-            addView(frameLayout, n6f.d(-1, 36.0f, xw7.D1, 10.0f, 8.0f, 10.0f, 8.0f));
+            addView(frameLayout, o6f.d(-1, 36.0f, xw7.D1, 10.0f, 8.0f, 10.0f, 8.0f));
         } else {
-            addView(frameLayout, n6f.d(-1, 36.0f, xw7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
+            addView(frameLayout, o6f.d(-1, 36.0f, xw7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
         }
         k9a k9aVar = new k9a((byte) 14, context, (Object) this);
         this.s = k9aVar;
-        frameLayout.addView(k9aVar, n6f.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(k9aVar, o6f.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         z6a z6aVar = new z6a();
         this.c = z6aVar;
@@ -133,7 +133,7 @@ public abstract class b54 extends FrameLayout implements h0c, nb4 {
                 }
             }
         });
-        frameLayout.addView(imageView, n6f.e(36, 36, 51));
+        frameLayout.addView(imageView, o6f.e(36, 36, 51));
         z44 z44Var2 = new z44(this, context, i);
         this.d = z44Var2;
         z44Var2.setTextSize(1, 16.0f);
@@ -150,7 +150,7 @@ public abstract class b54 extends FrameLayout implements h0c, nb4 {
         z44Var2.setCursorSize(bm.M(20.0f));
         z44Var2.setCursorWidth(1.5f);
         z44Var2.setTranslationY(bm.M(-2.0f));
-        k9aVar.addView(z44Var2, n6f.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
+        k9aVar.addView(z44Var2, o6f.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
         z44Var2.addTextChangedListener(new d7(this, (byte) 20));
         if (n54Var.v0) {
             View view3 = new View(context);
@@ -164,7 +164,7 @@ public abstract class b54 extends FrameLayout implements h0c, nb4 {
             r1c.k(this, e, p.a, p.b, 4, 0.0f, k0cVar, PorterDuff.Mode.MULTIPLY);
             view3.setBackground(e);
             view3.setAlpha(0.0f);
-            k9aVar.addView(view3, n6f.e(18, -1, 3));
+            k9aVar.addView(view3, o6f.e(18, -1, 3));
         } else {
             z44Var = z44Var2;
             scaleType = scaleType2;
@@ -230,7 +230,7 @@ public abstract class b54 extends FrameLayout implements h0c, nb4 {
                 }
             }
         });
-        frameLayout.addView(imageView2, n6f.e(36, 36, 53));
+        frameLayout.addView(imageView2, o6f.e(36, 36, 53));
         if (i != 1 || (n54Var.d2 && znc.h(znc.t0).p())) {
             a54 a54Var = new a54(this, context, i == 0 ? i2 : 0, n54Var.a2, i);
             this.r = a54Var;
@@ -326,7 +326,7 @@ public abstract class b54 extends FrameLayout implements h0c, nb4 {
                     }
                 }
             });
-            frameLayout.addView(a54Var, n6f.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
+            frameLayout.addView(a54Var, o6f.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
         }
     }
 

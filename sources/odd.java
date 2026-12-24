@@ -3,7 +3,7 @@
 import java.lang.reflect.InvocationTargetException;
 import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class odd {
     public static final qdd a;
@@ -11,7 +11,7 @@ public abstract class odd {
     static {
         qdd bm2Var;
         try {
-            bm2Var = new rdd(uz0.a(WebViewProviderFactoryBoundaryInterface.class, qhf.a()), (byte) 0);
+            bm2Var = new rdd(uz0.a(WebViewProviderFactoryBoundaryInterface.class, rhf.a()), (byte) 0);
         } catch (ClassNotFoundException unused) {
             bm2Var = new bm2((byte) 2);
         } catch (IllegalAccessException e) {

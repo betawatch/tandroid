@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ft5 {
     public final String a;
@@ -26,7 +26,7 @@ public final class ft5 {
             return false;
         }
         ft5 ft5Var = (ft5) obj;
-        return o9f.a(this.a, ft5Var.a) && Float.compare(this.b, ft5Var.b) == 0 && this.c == ft5Var.c && o9f.a(this.d, ft5Var.d);
+        return p9f.a(this.a, ft5Var.a) && Float.compare(this.b, ft5Var.b) == 0 && this.c == ft5Var.c && p9f.a(this.d, ft5Var.d);
     }
 
     public final int hashCode() {

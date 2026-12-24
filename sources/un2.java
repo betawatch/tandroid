@@ -27,7 +27,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class un2 extends FrameLayout implements f16 {
     public final int E;
@@ -582,11 +582,11 @@ public abstract class un2 extends FrameLayout implements f16 {
                 bm.h3(qn2Var2, ViewConfiguration.getLongPressTimeout());
             }
         } else if (motionEvent.getAction() == 2) {
-            if (s7f.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > bm.e * 1.2f && (qn2Var = this.j0) != null) {
+            if (t7f.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > bm.e * 1.2f && (qn2Var = this.j0) != null) {
                 bm.r(qn2Var);
                 this.j0 = null;
             }
-            if (!this.f0 && getFilledProgress() >= 1.0f && this.h0 != null && tn2Var != null && s7f.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > bm.e * 1.2f) {
+            if (!this.f0 && getFilledProgress() >= 1.0f && this.h0 != null && tn2Var != null && t7f.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > bm.e * 1.2f) {
                 this.f0 = z;
                 this.i0 = this.h0;
                 this.d0 = 0.0f;
@@ -1201,7 +1201,7 @@ public abstract class un2 extends FrameLayout implements f16 {
         }
         this.d = cameraView;
         if (cameraView != null) {
-            addView(cameraView, n6f.e(-1, -1, xw7.D1));
+            addView(cameraView, o6f.e(-1, -1, xw7.D1));
         }
         CameraView cameraView3 = this.d;
         if (cameraView3 != null) {

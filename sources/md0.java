@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class md0 extends FrameLayout implements tw7 {
     public static final /* synthetic */ int G = 0;
@@ -48,10 +48,10 @@ public abstract class md0 extends FrameLayout implements tw7 {
         View view = new View(context);
         this.w = view;
         view.setOnClickListener(new k1(this, (byte) 16));
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
         kd kdVar = new kd((byte) 2, context, this);
         this.b = kdVar;
-        addView(kdVar, n6f.c(-1.0f, -1));
+        addView(kdVar, o6f.c(-1.0f, -1));
         ed0 ed0Var = new ed0(context, k0cVar);
         this.c = ed0Var;
         float M = bm.M(12.0f);
@@ -59,7 +59,7 @@ public abstract class md0 extends FrameLayout implements tw7 {
         ed0Var.setOutlineProvider(new qvc(0, M));
         ed0Var.setElevation(bm.M(4.0f));
         ed0Var.setClipToOutline(true);
-        kdVar.addView(ed0Var, n6f.e(0, 0, 1));
+        kdVar.addView(ed0Var, o6f.e(0, 0, 1));
         if (Build.VERSION.SDK_INT >= 28) {
             ed0Var.setOutlineSpotShadowColor(TLObject.FLAG_31);
             ed0Var.setOutlineAmbientShadowColor(TLObject.FLAG_31);
@@ -72,7 +72,7 @@ public abstract class md0 extends FrameLayout implements tw7 {
         c.S.e = true;
         c.s(bm.M(12.0f));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        kdVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, n6f.h(-2.0f, -2.0f, 8388611));
+        kdVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, o6f.h(-2.0f, -2.0f, 8388611));
     }
 
     public final void a(hd0 hd0Var) {
@@ -161,7 +161,7 @@ public abstract class md0 extends FrameLayout implements tw7 {
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = t7f.a(floatValue, 0.0f, 1.0f);
+                        float a = u7f.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
                         kdVar.setScaleX(f);
                         kdVar.setScaleY(f);
@@ -206,7 +206,7 @@ public abstract class md0 extends FrameLayout implements tw7 {
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = t7f.a(floatValue, 0.0f, 1.0f);
+                        float a = u7f.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
                         kdVar.setScaleX(f);
                         kdVar.setScaleY(f);

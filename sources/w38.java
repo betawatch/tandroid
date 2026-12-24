@@ -43,7 +43,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w38 implements Runnable {
     public final /* synthetic */ byte a;
@@ -324,7 +324,7 @@ public final /* synthetic */ class w38 implements Runnable {
                 cib cibVar2 = new cib(vg8Var.getContext(), vg8Var.Y0);
                 vg8Var.f0 = cibVar2;
                 cibVar2.setPadding(M, M, M, M);
-                vg8Var.e0.addView(vg8Var.f0, n6f.e(40, 40, 3));
+                vg8Var.e0.addView(vg8Var.f0, o6f.e(40, 40, 3));
                 qm qmVar2 = vg8Var.P2;
                 if (qmVar2 != null) {
                     qmVar2.o(vg8Var);

@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gy7 extends ry0 implements tw7 {
     public final fy7 h1;
@@ -36,10 +36,10 @@ public final class gy7 extends ry0 implements tw7 {
         n1c M2 = r1c.M(i2);
         fd9Var.setBackground(I);
         r1c.j(fd9Var, I, M2, null, null);
-        frameLayout.addView(fd9Var, n6f.e(72, 72, 17));
+        frameLayout.addView(fd9Var, o6f.e(72, 72, 17));
         fy7 fy7Var = new fy7(context);
         this.h1 = fy7Var;
-        frameLayout.addView(fy7Var, n6f.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
+        frameLayout.addView(fy7Var, o6f.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
         fy7Var.a(0);
         final Object[] objArr = 0 == true ? 1 : 0;
         frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: ey7
@@ -73,7 +73,7 @@ public final class gy7 extends ry0 implements tw7 {
                 }
             }
         });
-        i.addView(frameLayout, n6f.o(-1, xw7.u1));
+        i.addView(frameLayout, o6f.o(-1, xw7.u1));
         TextView textView = new TextView(context);
         int i3 = p0c.d5;
         r1c.X(textView, i3, null);
@@ -82,17 +82,17 @@ public final class gy7 extends ry0 implements tw7 {
         textView.setGravity(1);
         textView.setText(wi6.M0(2131747479, null));
         textView.setPadding(bm.M(30.0f), 0, bm.M(30.0f), 0);
-        i.addView(textView, n6f.o(-1, -2));
+        i.addView(textView, o6f.o(-1, -2));
         TextView textView2 = new TextView(context);
         r1c.X(textView2, i3, null);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
         textView2.setText(wi6.M0(2131747480, null));
         textView2.setPadding(bm.M(30.0f), bm.M(10.0f), bm.M(30.0f), bm.M(21.0f));
-        i.addView(textView2, n6f.o(-1, -2));
-        i.addView(new b6(R.drawable.msg_message_s, context, wi6.M0(2131747483, null)), n6f.o(-1, -2));
-        i.addView(new b6(R.drawable.msg_members_list2, context, wi6.M0(2131747482, null)), n6f.o(-1, -2));
-        i.addView(new b6(R.drawable.msg_customize_s, context, wi6.M0(2131747481, null)), n6f.o(-1, -2));
+        i.addView(textView2, o6f.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_message_s, context, wi6.M0(2131747483, null)), o6f.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_members_list2, context, wi6.M0(2131747482, null)), o6f.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_customize_s, context, wi6.M0(2131747481, null)), o6f.o(-1, -2));
         this.N = i;
         H(p0c.b5);
         TextView textView3 = new TextView(context);
@@ -137,7 +137,7 @@ public final class gy7 extends ry0 implements tw7 {
                 }
             }
         });
-        i.addView(textView3, n6f.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
+        i.addView(textView3, o6f.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
         for (int i4 = 0; i4 < 4; i4++) {
             try {
                 xw7.f(i4).b(this, 2);

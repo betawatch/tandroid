@@ -22,7 +22,7 @@ import android.view.textclassifier.TextClassifier;
 import android.widget.EditText;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hq extends EditText implements d28, b6c {
     public final xy4 a;
@@ -100,7 +100,7 @@ public final class hq extends EditText implements d28, b6c {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return wef.d(super.getCustomSelectionActionModeCallback());
+        return xef.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
@@ -151,7 +151,7 @@ public final class hq extends EditText implements d28, b6c {
         m5e.a(editorInfo, onCreateInputConnection, this);
         if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = cvc.g(this)) != null) {
             wx3.b(editorInfo, g);
-            onCreateInputConnection = j4f.a(onCreateInputConnection, editorInfo, new c45((Object) this, (byte) 13));
+            onCreateInputConnection = k4f.a(onCreateInputConnection, editorInfo, new c45((Object) this, (byte) 13));
         }
         return this.e.D(onCreateInputConnection, editorInfo);
     }
@@ -248,7 +248,7 @@ public final class hq extends EditText implements d28, b6c {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(wef.e(callback, this));
+        super.setCustomSelectionActionModeCallback(xef.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {

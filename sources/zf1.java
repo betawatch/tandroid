@@ -9,7 +9,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zf1 extends FrameLayout implements h0c {
     public final EditTextBoldCursor a;
@@ -60,9 +60,9 @@ public final class zf1 extends FrameLayout implements h0c {
         r1c.X(textView, i, null);
         textView.setGravity((wi6.a0 ? 5 : 3) | 48);
         textView.setTranslationY(-bm.M(3.0f));
-        linearLayout.addView(textView, n6f.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
-        linearLayout.addView(editTextBoldCursor, n6f.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
-        addView(linearLayout, n6f.e(-1, -1, 48));
+        linearLayout.addView(textView, o6f.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, o6f.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, o6f.e(-1, -1, 48));
         if (j != 0) {
             editTextBoldCursor.setAlpha(0.6f);
             textView.setAlpha(0.6f);

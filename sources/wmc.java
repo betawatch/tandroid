@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wmc extends sz0 {
     public static final /* synthetic */ int T1 = 0;
@@ -32,7 +32,7 @@ public final class wmc extends sz0 {
         jc5Var.O = new es0(this, (byte) 20);
         this.j1.setLayoutManager(jc5Var);
         this.j1.setPadding(bm.M(8.0f) + this.s0, 0, bm.M(8.0f) + this.s0, bm.M(80.0f));
-        this.j1.setItemSelectorColorProvider(new gic((byte) 6));
+        this.j1.setItemSelectorColorProvider(new xhc((byte) 7));
         this.j1.setOnItemClickListener(new ztb(this, (byte) 11));
         this.j1.l(new kab(this, (byte) 9));
         FrameLayout frameLayout = new FrameLayout(activity);
@@ -41,8 +41,8 @@ public final class wmc extends sz0 {
         l61Var.i(wi6.M0(2131747424, null), false, true);
         l61Var.setOnClickListener(new umc(this, (byte) 0));
         float f2 = f + 16.0f;
-        frameLayout.addView(l61Var, n6f.d(-1, 48.0f, xw7.D1, f2, 16.0f, f2, 16.0f));
-        this.b.addView(frameLayout, n6f.e(-1, -2, 87));
+        frameLayout.addView(l61Var, o6f.d(-1, 48.0f, xw7.D1, f2, 16.0f, f2, 16.0f));
+        this.b.addView(frameLayout, o6f.e(-1, -2, 87));
         this.S1.O(false);
         vmcVar.a();
     }

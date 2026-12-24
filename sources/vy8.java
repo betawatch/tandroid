@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class vy8 {
     public static final uy8 Companion = new uy8();
@@ -9,7 +9,7 @@ public final class vy8 {
 
     public /* synthetic */ vy8(int i, int i2, String str) {
         if (3 != (i & 3)) {
-            paf.a(i, 3, ty8.a.d());
+            qaf.a(i, 3, ty8.a.d());
             throw null;
         }
         this.a = i2;

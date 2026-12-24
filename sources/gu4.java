@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gu4 implements eu4 {
     public final /* synthetic */ hu4 a;
@@ -57,7 +57,7 @@ public final class gu4 implements eu4 {
                 Object obj3 = arrayList3.get(i3);
                 i3++;
                 if (obj3 != null) {
-                    gic.e();
+                    xhc.e();
                     return false;
                 }
                 Iterator it = linkedHashSet.iterator();

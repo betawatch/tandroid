@@ -1,46 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class gke extends p6f {
+public final class gke extends q6f {
     private static final gke zzd;
-    private static volatile fff zze;
-    private m8f zzc = wff.d;
+    private static volatile gff zze;
+    private n8f zzc = xff.d;
 
     static {
         gke gkeVar = new gke();
         zzd = gkeVar;
-        p6f.g(gke.class, gkeVar);
+        q6f.g(gke.class, gkeVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [fff, java.lang.Object] */
-    @Override // p6f
+    /* JADX WARN: Type inference failed for: r2v12, types: [gff, java.lang.Object] */
+    @Override // q6f
     public final Object d(int i) {
-        fff fffVar;
+        gff gffVar;
         switch (ple.a[i - 1]) {
             case 1:
                 return new gke();
             case 2:
                 return new dke(zzd);
             case 3:
-                return new uff(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", yke.class});
+                return new vff(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", yke.class});
             case 4:
                 return zzd;
             case 5:
-                fff fffVar2 = zze;
-                if (fffVar2 != null) {
-                    return fffVar2;
+                gff gffVar2 = zze;
+                if (gffVar2 != null) {
+                    return gffVar2;
                 }
                 synchronized (gke.class) {
-                    fff fffVar3 = zze;
-                    fffVar = fffVar3;
-                    if (fffVar3 == null) {
-                        ?? k6fVar = new k6f();
-                        zze = k6fVar;
-                        fffVar = k6fVar;
+                    gff gffVar3 = zze;
+                    gffVar = gffVar3;
+                    if (gffVar3 == null) {
+                        ?? l6fVar = new l6f();
+                        zze = l6fVar;
+                        gffVar = l6fVar;
                     }
                 }
-                return fffVar;
+                return gffVar;
             case 6:
                 return (byte) 1;
             default:

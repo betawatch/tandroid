@@ -15,7 +15,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class af implements vpc {
     public final /* synthetic */ byte a = 0;
@@ -79,23 +79,23 @@ public final /* synthetic */ class af implements vpc {
                         ad0Var.q(f);
                         mf0Var.setRoundRadius(bm.M(30.0f));
                         mf0Var.g(f, ad0Var);
-                        frameLayout.addView(mf0Var, n6f.d(60, 60.0f, 17, -48.0f, 15.0f, 0.0f, 12.0f));
+                        frameLayout.addView(mf0Var, o6f.d(60, 60.0f, 17, -48.0f, 15.0f, 0.0f, 12.0f));
                         ImageView imageView = new ImageView(context);
                         imageView.setImageResource(R.drawable.msg_arrow_avatar);
                         r1c.s(imageView, p0c.X6, eVar.getResourceProvider(), PorterDuff.Mode.SRC_IN);
-                        frameLayout.addView(imageView, n6f.d(24, 24.0f, 17, 0.0f, 15.0f, 0.0f, 12.0f));
+                        frameLayout.addView(imageView, o6f.d(24, 24.0f, 17, 0.0f, 15.0f, 0.0f, 12.0f));
                         li liVar = new li(context);
                         ad0 ad0Var2 = new ad0((k0c) null);
                         ad0Var2.q(user2);
                         liVar.setRoundRadius(bm.M(30.0f));
                         liVar.g(user2, ad0Var2);
-                        frameLayout.addView(liVar, n6f.d(60, 60.0f, 17, 48.0f, 15.0f, 0.0f, 12.0f));
+                        frameLayout.addView(liVar, o6f.d(60, 60.0f, 17, 48.0f, 15.0f, 0.0f, 12.0f));
                         mf0 mf0Var2 = new mf0(context);
                         ad0 ad0Var3 = new ad0((k0c) null);
                         ad0Var3.p(chat);
                         mf0Var2.setRoundRadius(bm.M(12.0f));
                         mf0Var2.g(chat, ad0Var3);
-                        frameLayout.addView(mf0Var2, n6f.d(24, 24.0f, 17, 72.0f, 26.0f, 0.0f, 0.0f));
+                        frameLayout.addView(mf0Var2, o6f.d(24, 24.0f, 17, 72.0f, 26.0f, 0.0f, 0.0f));
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
                         de deVar = alertDialog$Builder.a;
                         deVar.M0 = -1.0f;

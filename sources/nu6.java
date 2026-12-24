@@ -23,7 +23,7 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class nu6 extends ei0 {
     public static final byte[] Z0 = {0, 0, 1, 103, 66, -64, 11, -38, 37, -112, 0, 0, 1, 104, -50, 15, 19, 32, 0, 0, 1, 101, -120, -124, 13, -50, 113, 24, -96, 0, 47, -65, 28, 49, -61, 39, 93, 120};
@@ -346,7 +346,7 @@ public abstract class nu6 extends ei0 {
         int i;
         int i2;
         int i3;
-        uaf.p(!this.K0);
+        vaf.p(!this.K0);
         ji0 ji0Var2 = this.P;
         if (ji0Var2.i()) {
             ByteBuffer byteBuffer = ji0Var2.c;
@@ -372,7 +372,7 @@ public abstract class nu6 extends ei0 {
         boolean z = this.y0;
         ic3 ic3Var = this.O;
         if (z) {
-            uaf.p(ji0Var.h(ic3Var));
+            vaf.p(ji0Var.h(ic3Var));
             this.y0 = false;
         }
         if (this.z0) {
@@ -387,7 +387,7 @@ public abstract class nu6 extends ei0 {
                 return false;
             }
         }
-        uaf.p(!this.J0);
+        vaf.p(!this.J0);
         fn4 fn4Var = this.c;
         fn4Var.k();
         ic3Var.clear();
@@ -468,7 +468,7 @@ public abstract class nu6 extends ei0 {
                                 if (bArr != null) {
                                     g18.d(byteBuffer3, 0L, 0, 1, true);
                                     i3 = limit;
-                                    byteBuffer3.put(wgf.a(bArr.length));
+                                    byteBuffer3.put(xgf.a(bArr.length));
                                     byteBuffer3.put(bArr);
                                     i2 = position;
                                     byteBuffer3.putInt(22, spc.p(byteBuffer3.arrayOffset(), bArr.length + 28, 0, byteBuffer3.array()));
@@ -483,7 +483,7 @@ public abstract class nu6 extends ei0 {
                                 i2 = position;
                                 i3 = limit;
                             }
-                            int b = g18Var.c + ((int) ((u9f.b(byteBuffer2.get(0), byteBuffer2.limit() > 1 ? byteBuffer2.get(1) : (byte) 0) * 48000) / 1000000));
+                            int b = g18Var.c + ((int) ((v9f.b(byteBuffer2.get(0), byteBuffer2.limit() > 1 ? byteBuffer2.get(1) : (byte) 0) * 48000) / 1000000));
                             g18Var.c = b;
                             g18.d(byteBuffer3, b, g18Var.b, i8, false);
                             for (int i10 = 0; i10 < i8; i10++) {
@@ -1200,7 +1200,7 @@ public abstract class nu6 extends ei0 {
         }
         y0(this.X);
         if (this.W != null) {
-            uaf.p(this.Z == null);
+            vaf.p(this.Z == null);
             ku3 ku3Var = this.W;
             uv4 h = ku3Var.h();
             HashSet hashSet = q07.a;

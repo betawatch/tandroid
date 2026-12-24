@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class be implements Runnable {
     public final /* synthetic */ byte a;
@@ -102,7 +102,7 @@ public final /* synthetic */ class be implements Runnable {
                 xy4 xy4Var = ((j94) x40Var).a.C;
                 i94 i94Var = new i94(i10);
                 xy4Var.getClass();
-                uaf.p(Looper.myLooper() == ((ktb) xy4Var.c).a.getLooper());
+                vaf.p(Looper.myLooper() == ((ktb) xy4Var.c).a.getLooper());
                 xy4Var.a++;
                 xy4Var.m(new d40(xy4Var, i94Var, (byte) 6));
                 xy4Var.t(Integer.valueOf(i10));

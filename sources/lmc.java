@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tlgen.TLMethod_account_createBusinessChatLink;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class lmc extends e {
     public za a;
@@ -145,7 +145,7 @@ public abstract class lmc extends e {
         }
         za zaVar = new za((e) this, (e) this, (vpc) new bbb(this, (byte) 11), (aqc) new kmc(this), (bqc) new kmc(this), (byte) 5);
         this.a = zaVar;
-        this.b.addView(zaVar, n6f.c(-1.0f, -1));
+        this.b.addView(zaVar, o6f.c(-1.0f, -1));
         wa4 wa4Var = this.b;
         this.fragmentView = wa4Var;
         return wa4Var;

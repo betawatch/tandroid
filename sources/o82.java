@@ -36,7 +36,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProxyListActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class o82 extends ai9 {
     public final /* synthetic */ byte c;
@@ -2013,26 +2013,26 @@ public final class o82 extends ai9 {
                         i19 = dataSettingsActivity.saveToGalleryPeerRow;
                         if (i == i19) {
                             M03 = wi6.M0(2131745509, null);
-                            d4a d4aVar = ycf.a;
+                            d4a d4aVar = zcf.a;
                             i31 = ((e) dataSettingsActivity).currentAccount;
                             c = d4aVar.c(i31);
-                            a = ycf.a.a();
+                            a = zcf.a.a();
                         } else {
                             i20 = dataSettingsActivity.saveToGalleryGroupsRow;
                             if (i == i20) {
                                 M03 = wi6.M0(2131745516, null);
-                                d4a d4aVar2 = ycf.b;
+                                d4a d4aVar2 = zcf.b;
                                 i30 = ((e) dataSettingsActivity).currentAccount;
                                 c = d4aVar2.c(i30);
-                                a = ycf.b.a();
+                                a = zcf.b.a();
                             } else {
                                 i21 = dataSettingsActivity.saveToGalleryChannelsRow;
                                 if (i == i21) {
                                     M03 = wi6.M0(2131745518, null);
-                                    d4a d4aVar3 = ycf.c;
+                                    d4a d4aVar3 = zcf.c;
                                     i29 = ((e) dataSettingsActivity).currentAccount;
                                     c = d4aVar3.c(i29);
-                                    z3 = ycf.c.a();
+                                    z3 = zcf.c.a();
                                     z2 = false;
                                     str = M03;
                                     charSequence = c;
@@ -2704,7 +2704,7 @@ public final class o82 extends ai9 {
                     q9aVar.setReportChanges(true);
                     q9aVar.setDelegate(new gm3(gp4Var, b5));
                     q9aVar.setImportantForAccessibility(2);
-                    gp4Var.addView(q9aVar, n6f.d(-1, 38.0f, 83, 5.0f, 29.0f, 47.0f, 0.0f));
+                    gp4Var.addView(q9aVar, o6f.d(-1, 38.0f, 83, 5.0f, 29.0f, 47.0f, 0.0f));
                     frameLayout = gp4Var;
                 }
                 frameLayout.setLayoutParams(new oi9(-1, -2));
@@ -2799,14 +2799,14 @@ public final class o82 extends ai9 {
                     textView2.setMaxLines(1);
                     textView2.setSingleLine(true);
                     textView2.setEllipsize(TextUtils.TruncateAt.END);
-                    ui8Var.addView(textView2, n6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+                    ui8Var.addView(textView2, o6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
                     TextView textView3 = new TextView(context8);
                     ui8Var.b = textView3;
                     r1c.X(textView3, p0c.ig, k0cVar7);
                     textView3.setTextSize(1, 12.0f);
                     textView3.setGravity(5);
                     textView3.setSingleLine(true);
-                    ui8Var.addView(textView3, n6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+                    ui8Var.addView(textView3, o6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
                     wi8 wi8Var = new wi8(context8);
                     Paint paint = new Paint();
                     wi8Var.a = paint;
@@ -2819,7 +2819,7 @@ public final class o82 extends ai9 {
                     paint.setColor(-11711155);
                     paint2.setColor(-1);
                     ui8Var.c = wi8Var;
-                    ui8Var.addView(wi8Var, n6f.d(-1, 40.0f, 19, 96.0f, 0.0f, 24.0f, 0.0f));
+                    ui8Var.addView(wi8Var, o6f.d(-1, 40.0f, 19, 96.0f, 0.0f, 24.0f, 0.0f));
                     ui8Var.setSeekBarDelegate(new e78(this, b3));
                     ti8Var = ui8Var;
                 } else {
@@ -2842,7 +2842,7 @@ public final class o82 extends ai9 {
                     frameLayout3.setLayoutParams(new oi9(-1, -2));
                     RadialProgressView radialProgressView = new RadialProgressView(context9, null);
                     radialProgressView.setProgressColor(-11371101);
-                    frameLayout3.addView(radialProgressView, n6f.c(-1.0f, -1));
+                    frameLayout3.addView(radialProgressView, o6f.c(-1.0f, -1));
                     viewGroup2 = frameLayout3;
                 } else if (i == 2) {
                     viewGroup2 = new jqa(1, null, context9);
@@ -2868,27 +2868,27 @@ public final class o82 extends ai9 {
                 mf0 mf0Var = new mf0(context10);
                 wj8Var.a = mf0Var;
                 mf0Var.setRoundRadius(bm.M(4.0f));
-                wj8Var.addView(mf0Var, n6f.c(-1.0f, -1));
+                wj8Var.addView(mf0Var, o6f.c(-1.0f, -1));
                 FrameLayout frameLayout4 = new FrameLayout(context10);
                 wj8Var.b = frameLayout4;
-                wj8Var.addView(frameLayout4, n6f.e(42, 42, 53));
+                wj8Var.addView(frameLayout4, o6f.e(42, 42, 53));
                 vj8 vj8Var = new vj8(context10);
                 wj8Var.e = vj8Var;
                 vj8Var.setWillNotDraw(false);
                 vj8Var.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
-                wj8Var.addView(vj8Var, n6f.e(-1, 16, 83));
-                vj8Var.addView(ho4.k(context10, R.drawable.ic_video), n6f.e(-2, -2, 19));
+                wj8Var.addView(vj8Var, o6f.e(-1, 16, 83));
+                vj8Var.addView(ho4.k(context10, R.drawable.ic_video), o6f.e(-2, -2, 19));
                 TextView textView4 = new TextView(context10);
                 wj8Var.d = textView4;
                 textView4.setTextColor(-1);
                 textView4.setTextSize(1, 12.0f);
                 textView4.setImportantForAccessibility(2);
-                vj8Var.addView(textView4, n6f.d(-2, -2.0f, 19, 18.0f, -0.7f, 0.0f, 0.0f));
+                vj8Var.addView(textView4, o6f.d(-2, -2.0f, 19, 18.0f, -0.7f, 0.0f, 0.0f));
                 yi2 yi2Var2 = new yi2(24, null, context10);
                 wj8Var.c = yi2Var2;
                 yi2Var2.setDrawBackgroundAsArc(11);
                 yi2Var2.b(p0c.Q9, p0c.R9, p0c.P9);
-                wj8Var.addView(yi2Var2, n6f.d(26, 26.0f, 51, 55.0f, 4.0f, 0.0f, 0.0f));
+                wj8Var.addView(yi2Var2, o6f.d(26, 26.0f, 51, 55.0f, 4.0f, 0.0f, 0.0f));
                 yi2Var2.setVisibility(0);
                 wj8Var.setFocusable(true);
                 frameLayout4.setOnClickListener(new v17(this, (byte) 21));
@@ -2928,7 +2928,7 @@ public final class o82 extends ai9 {
                     hvaVar.k1.setTextSize(1, 14.0f);
                     hvaVar.k1.setGravity(17);
                     hvaVar.k1.setPadding(0, 0, 0, bm.M(8.0f));
-                    y19Var.addView(hvaVar.k1, n6f.c(40.0f, -1));
+                    y19Var.addView(hvaVar.k1, o6f.c(40.0f, -1));
                     frameLayout2 = y19Var;
                 } else {
                     frameLayout2 = new eva(54, hvaVar.H0, context12, false);

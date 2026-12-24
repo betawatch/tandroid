@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class k79 extends db1 implements g46 {
     public final boolean a;
@@ -14,7 +14,7 @@ public abstract class k79 extends db1 implements g46 {
     /* renamed from: b, reason: merged with bridge method [inline-methods] */
     public final g46 getReflected() {
         if (this.a) {
-            gic.g("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+            xhc.g("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
             return null;
         }
         d46 compute = compute();

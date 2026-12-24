@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jj2 implements z83, s55, re2, j0a, ab4, bb4, OnFailureListener {
     public final /* synthetic */ byte a;
@@ -224,10 +224,10 @@ public final class jj2 implements z83, s55, re2, j0a, ab4, bb4, OnFailureListene
                 }
                 break;
             case 11:
-                ((bhf) this.c).b.set(this.b);
+                ((chf) this.c).b.set(this.b);
                 break;
             case 12:
-                ((bhf) this.c).b.set(this.b);
+                ((chf) this.c).b.set(this.b);
                 break;
             default:
                 ((AtomicLong) ((zob) this.c).c).set(this.b);
@@ -409,7 +409,7 @@ public final class jj2 implements z83, s55, re2, j0a, ab4, bb4, OnFailureListene
     public jj2(sd3 sd3Var, long j) {
         this.a = (byte) 8;
         this.c = sd3Var;
-        uaf.f(sd3Var.d >= j);
+        vaf.f(sd3Var.d >= j);
         this.b = j;
     }
 

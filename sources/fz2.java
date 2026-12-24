@@ -34,7 +34,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class fz2 {
     public static TextPaint f0;
@@ -181,7 +181,7 @@ public final class fz2 {
                     g16Var.q(a);
                     qg9Var2.setText(wi6.G(I1.voters, "PollVotesCount", new Object[0]));
                     qg9Var2.a.d(I1.recent_voters, false);
-                    qg9Var2.setLayoutParams(n6f.o(-1, 48));
+                    qg9Var2.setLayoutParams(o6f.o(-1, 48));
                     int i4 = p0c.C5;
                     tx9 W = p0c.W(p0c.u0(i4, this.c0), 12, 0);
                     n1c M = r1c.M(i4);
@@ -195,14 +195,14 @@ public final class fz2 {
                     f = 0.06f;
                     r1c.i(l8Var, r1c.K(0.06f, i3), this.c0);
                     i = -1;
-                    l8Var.setLayoutParams(n6f.o(-1, 8));
+                    l8Var.setLayoutParams(o6f.o(-1, 8));
                     actionBarPopupWindow$ActionBarPopupWindowLayout.addView(l8Var);
                 }
             }
             qg9Var2 = qg9Var;
             qg9Var2.setText(wi6.G(I1.voters, "PollVotesCount", new Object[0]));
             qg9Var2.a.d(I1.recent_voters, false);
-            qg9Var2.setLayoutParams(n6f.o(-1, 48));
+            qg9Var2.setLayoutParams(o6f.o(-1, 48));
             int i42 = p0c.C5;
             tx9 W2 = p0c.W(p0c.u0(i42, this.c0), 12, 0);
             n1c M2 = r1c.M(i42);
@@ -216,7 +216,7 @@ public final class fz2 {
             f = 0.06f;
             r1c.i(l8Var2, r1c.K(0.06f, i3), this.c0);
             i = -1;
-            l8Var2.setLayoutParams(n6f.o(-1, 8));
+            l8Var2.setLayoutParams(o6f.o(-1, 8));
             actionBarPopupWindow$ActionBarPopupWindowLayout.addView(l8Var2);
         } else {
             f = 0.06f;
@@ -242,7 +242,7 @@ public final class fz2 {
             View l8Var3 = new l8(actionBarPopupWindow$ActionBarPopupWindowLayout2.getContext(), this.c0);
             l8Var3.setTag(R.id.fit_width_tag, 1);
             r1c.i(l8Var3, r1c.K(f2, p0c.y8), this.c0);
-            l8Var3.setLayoutParams(n6f.o(i2, 8));
+            l8Var3.setLayoutParams(o6f.o(i2, 8));
             actionBarPopupWindow$ActionBarPopupWindowLayout2.addView(l8Var3);
         }
         return z || z2 || z3;
@@ -1135,7 +1135,7 @@ public final class fz2 {
         k9a k9aVar = new k9a(this, activity);
         this.z = k9aVar;
         k9aVar.setFocusable(false);
-        this.y.addView(this.z, n6f.e(-1, -1, 51));
+        this.y.addView(this.z, o6f.e(-1, -1, 51));
         this.z.setOnTouchListener(new c7(this, (byte) 3));
         pk7.u1(this.r);
         this.I = pk7.d1().getInt("kbd_height", bm.M(200.0f));

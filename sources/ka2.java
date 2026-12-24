@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ka2 implements vpc {
     public final /* synthetic */ byte a;
@@ -1211,20 +1211,20 @@ public final /* synthetic */ class ka2 implements vpc {
                     fd9Var.setAutoRepeat(true);
                     fd9Var.f(R.raw.utyan_streaming, xw7.w1, xw7.w1, null);
                     fd9Var.d();
-                    u1Var3.addView(fd9Var, n6f.t(xw7.w1, xw7.w1, 49, 0, 24, 0, 0));
+                    u1Var3.addView(fd9Var, o6f.t(xw7.w1, xw7.w1, 49, 0, 24, 0, 0));
                     TextView textView = new TextView(context);
                     textView.setTypeface(bm.o());
                     textView.setText(wi6.a0(null, null, 2131743915, new Object[0]));
                     textView.setTextSize(1, 20.0f);
                     r1c.X(textView, p0c.A6, k0cVar);
-                    u1Var3.addView(textView, n6f.t(-2, -2, 1, 0, 14, 0, 7));
+                    u1Var3.addView(textView, o6f.t(-2, -2, 1, 0, 14, 0, 7));
                     TextView textView2 = new TextView(context);
                     textView2.setTextSize(1, 14.0f);
                     textView2.setGravity(1);
                     r1c.X(textView2, p0c.d5, k0cVar);
                     textView2.setText(wi6.a0(null, null, 2131742709, new Object[0]));
                     textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-                    u1Var3.addView(textView2, n6f.t(-2, -2, 1, 28, 0, 28, 17));
+                    u1Var3.addView(textView2, o6f.t(-2, -2, 1, 28, 0, 28, 17));
                     n43Var.X1 = u1Var3;
                     u1Var2 = u1Var3;
                 }

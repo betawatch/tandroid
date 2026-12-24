@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class md extends FrameLayout {
     public final TextView a;
@@ -28,7 +28,7 @@ public final class md extends FrameLayout {
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(imageView, p0c.D5, k0cVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, n6f.e(-2, 40, (wi6.a0 ? 5 : 3) | 16));
+        addView(imageView, o6f.e(-2, 40, (wi6.a0 ? 5 : 3) | 16));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setLines(1);
@@ -37,7 +37,7 @@ public final class md extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         r1c.X(textView, p0c.d5, k0cVar);
         textView.setTextSize(1, 16.0f);
-        addView(textView, n6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
+        addView(textView, o6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(int i, CharSequence charSequence) {

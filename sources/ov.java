@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ov extends WebChromeClient {
     public final /* synthetic */ byte a;
@@ -80,7 +80,7 @@ public final class ov extends WebChromeClient {
                     ly3Var.j1 = view;
                     ly3Var.b.setVisibility(4);
                     frameLayout.setVisibility(0);
-                    frameLayout.addView(view, n6f.c(-1.0f, -1));
+                    frameLayout.addView(view, o6f.c(-1.0f, -1));
                     ly3Var.l1 = customViewCallback;
                     break;
                 } else {

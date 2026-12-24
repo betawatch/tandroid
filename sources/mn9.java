@@ -7,7 +7,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mn9 extends TextView {
     public final gp2 a;
@@ -25,7 +25,7 @@ public final class mn9 extends TextView {
         setPadding(bm.M(11.0f), 0, bm.M(11.0f), 0);
         setGravity(17);
         setTypeface(bm.o());
-        bdf.a(this);
+        cdf.a(this);
         gp2 gp2Var = new gp2(R.drawable.arrows_select, 0);
         this.a = gp2Var;
         gp2Var.H = 0.8f;

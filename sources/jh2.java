@@ -12,7 +12,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jh2 extends FrameLayout implements h0c {
     public final TextView a;
@@ -31,20 +31,20 @@ public final class jh2 extends FrameLayout implements h0c {
         int i = p0c.rf;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         r1c.x(frameLayout, background, i, k0cVar, mode);
-        addView(frameLayout, n6f.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
+        addView(frameLayout, o6f.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setImageResource(R.drawable.ic_ab_new);
         imageView.setColorFilter(new PorterDuffColorFilter(a(p0c.pf), mode));
         imageView.setPadding(0, bm.M(2.0f), 0, 0);
-        frameLayout.addView(imageView, n6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        frameLayout.addView(imageView, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setPadding(0, 0, 0, bm.M(1.0f));
         textView.setTextSize(1, 14.0f);
         r1c.X(textView, p0c.g1(k0cVar) ? p0c.Bi : p0c.qf, k0cVar);
         textView.setTypeface(bm.o());
-        addView(textView, n6f.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
         if (p0c.g1(k0cVar)) {
             int i2 = p0c.xi;
             r1c.B(frameLayout, p0c.Z(0, a(i2)), r1c.M(i2), k0cVar);

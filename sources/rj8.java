@@ -33,7 +33,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class rj8 extends e implements tw7 {
     public int E;
@@ -253,7 +253,7 @@ public final class rj8 extends e implements tw7 {
         this.N = nj8Var;
         bi9Var2.setLayoutManager(nj8Var);
         this.N.O = new es0(this, (byte) 13);
-        this.g0.addView(this.L, n6f.e(-1, -1, 51));
+        this.g0.addView(this.L, o6f.e(-1, -1, 51));
         bi9 bi9Var3 = this.L;
         o82 o82Var = new o82(this, context, (byte) 11);
         this.M = o82Var;
@@ -286,7 +286,7 @@ public final class rj8 extends e implements tw7 {
             tebVar2.d.setText(wi6.M0(2131747766, null));
         }
         this.O.e(false, false);
-        this.g0.addView(this.O, n6f.d(-1, -1.0f, 51, 0.0f, 126.0f, 0.0f, 0.0f));
+        this.g0.addView(this.O, o6f.d(-1, -1.0f, 51, 0.0f, 126.0f, 0.0f, 0.0f));
         this.L.setOnScrollListener(new eq7(this, b2));
         if (mv6Var == null) {
             p0();
@@ -296,13 +296,13 @@ public final class rj8 extends e implements tw7 {
             this.d0 = view;
             view.setBackgroundResource(R.drawable.header_shadow_reverse);
             this.d0.setTranslationY(bm.M(48.0f));
-            this.g0.addView(this.d0, n6f.d(-1, 3.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
+            this.g0.addView(this.d0, o6f.d(-1, 3.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
             FrameLayout frameLayout = new FrameLayout(context);
             this.a0 = frameLayout;
             r1c.h(i, null, frameLayout);
             this.a0.setVisibility(4);
             this.a0.setTranslationY(bm.M(48.0f));
-            this.g0.addView(this.a0, n6f.e(-1, 48, 83));
+            this.g0.addView(this.a0, o6f.e(-1, 48, 83));
             this.a0.setOnTouchListener(new s52((byte) 16));
             nx3 nx3Var = this.e0;
             if (nx3Var != null) {
@@ -316,7 +316,7 @@ public final class rj8 extends e implements tw7 {
             zw3 editText = this.e0.getEditText();
             editText.setMaxLines(1);
             editText.setSingleLine(true);
-            this.a0.addView(this.e0, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 84.0f, 0.0f));
+            this.a0.addView(this.e0, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 84.0f, 0.0f));
             Editable editable = this.d;
             if (editable != null) {
                 this.e0.setText(editable);
@@ -330,7 +330,7 @@ public final class rj8 extends e implements tw7 {
             this.b0.setScaleX(0.2f);
             this.b0.setScaleY(0.2f);
             this.b0.setAlpha(0.0f);
-            this.g0.addView(this.b0, n6f.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
+            this.g0.addView(this.b0, o6f.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
             this.f0 = new ImageView(context);
             this.f0.setBackgroundDrawable(p0c.g0(bm.M(56.0f), p0c.v0(null, p0c.M5, false), p0c.v0(null, p0c.N5, false)));
             this.f0.setImageResource(R.drawable.attach_send);
@@ -339,7 +339,7 @@ public final class rj8 extends e implements tw7 {
             this.f0.setScaleType(ImageView.ScaleType.CENTER);
             byte b4 = 9;
             this.f0.setOutlineProvider(new sj(b4));
-            this.b0.addView(this.f0, n6f.d(56, 56.0f, 51, 2.0f, 0.0f, 0.0f, 0.0f));
+            this.b0.addView(this.f0, o6f.d(56, 56.0f, 51, 2.0f, 0.0f, 0.0f, 0.0f));
             this.f0.setOnClickListener(new v17(this, (byte) 18));
             this.f0.setOnLongClickListener(new yt(this, b4));
             float M = bm.M(12.0f);
@@ -351,7 +351,7 @@ public final class rj8 extends e implements tw7 {
             wbVar.setAlpha(0.0f);
             this.c0.setScaleX(0.2f);
             this.c0.setScaleY(0.2f);
-            this.g0.addView(this.c0, n6f.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
+            this.g0.addView(this.c0, o6f.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
             if (this.U != 0) {
                 this.e0.setVisibility(8);
             }

@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class uhf implements m08 {
-    public static final uhf a = new uhf();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class uhf {
+    public static int a(int i) {
+        if (i == 1) {
+            return 0;
         }
-        throw null;
+        if (i == 2) {
+            return 1;
+        }
+        if (i == 4) {
+            return 2;
+        }
+        if (i == 8) {
+            return 3;
+        }
+        if (i == 16) {
+            return 4;
+        }
+        if (i == 32) {
+            return 5;
+        }
+        if (i == 64) {
+            return 6;
+        }
+        if (i == 128) {
+            return 7;
+        }
+        if (i == 256) {
+            return 8;
+        }
+        if (i == 512) {
+            return 9;
+        }
+        vi6.i(nu9.k(i, "type needs to be >= FIRST and <= LAST, type="));
+        return 0;
     }
 }

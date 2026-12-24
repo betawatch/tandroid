@@ -26,7 +26,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.utils.twidget.WidgetEngineService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class a extends Application {
     public static volatile boolean E = true;
@@ -34,7 +34,7 @@ public abstract class a extends Application {
     public static boolean G = false;
     public static volatile long H = 0;
     public static b I = null;
-    public static kif J = null;
+    public static lif J = null;
     public static ue3 K = null;
     public static a a = null;
     public static volatile Context b = null;
@@ -155,14 +155,14 @@ public abstract class a extends Application {
     }
 
     public static IMapsProvider j() {
-        kif kifVar = J;
-        if (kifVar != null) {
-            return kifVar;
+        lif lifVar = J;
+        if (lifVar != null) {
+            return lifVar;
         }
         a.getClass();
-        kif kifVar2 = new kif((byte) 20);
-        J = kifVar2;
-        return kifVar2;
+        lif lifVar2 = new lif((byte) 20);
+        J = lifVar2;
+        return lifVar2;
     }
 
     public static PushListenerController.IPushListenerServiceProvider k() {
@@ -321,7 +321,7 @@ public abstract class a extends Application {
             e5.printStackTrace();
         }
         hqa.s();
-        ndf.a = b.getSharedPreferences("webview_bots", 0);
+        odf.a = b.getSharedPreferences("webview_bots", 0);
         int i = 0;
         while (true) {
             b2 = 4;
@@ -480,9 +480,9 @@ public abstract class a extends Application {
             int i3 = 0;
             while (true) {
                 if (i3 >= length) {
-                    m6f.b(k96.h);
+                    n6f.b(k96.h);
                     break;
-                } else if (m6f.a(values[i3])) {
+                } else if (n6f.a(values[i3])) {
                     break;
                 } else {
                     i3++;

@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.Map;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class yzf extends lma {
     public final /* synthetic */ e3 b;
@@ -72,7 +72,7 @@ public final class yzf extends lma {
     public final boolean removeAll(Collection collection) {
         try {
             if (collection != null) {
-                return ekf.a(this, collection);
+                return fkf.a(this, collection);
             }
             throw null;
         } catch (UnsupportedOperationException unused) {

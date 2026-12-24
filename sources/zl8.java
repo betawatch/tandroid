@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zl8 extends ed1 {
     private final Path t1;
@@ -115,7 +115,7 @@ public final class zl8 extends ed1 {
             this.N.getAdapter().f0 = false;
         }
         this.N.getAdapter().g0 = false;
-        this.N.setLayoutParams(n6f.e(-1, -1, 51));
+        this.N.setLayoutParams(o6f.e(-1, -1, 51));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:10:0x0037  */

@@ -21,7 +21,7 @@ import java.util.HashSet;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zb2 extends FrameLayout implements h0c {
     public float E;
@@ -62,10 +62,10 @@ public final class zb2 extends FrameLayout implements h0c {
         this.Q = 1.0f;
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        addView(frameLayout, n6f.e(-1, -2, 80));
+        addView(frameLayout, o6f.e(-1, -2, 80));
         kd kdVar = new kd((byte) 13, context, (Object) this);
         this.d = kdVar;
-        addView(kdVar, n6f.e(-1, -2, 80));
+        addView(kdVar, o6f.e(-1, -2, 80));
         this.b = new wb((byte) 8, context, this);
     }
 

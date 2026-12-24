@@ -36,7 +36,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class hm8 implements ltc, bad, atc, im0, mob, ouc, m9a, bk, aq9, vq9, jpa, l18, lia, jta, z83, n78, iu6, p9a, rd2, n97, ml2, l6a {
     public final /* synthetic */ byte a;
@@ -332,11 +332,11 @@ public class hm8 implements ltc, bad, atc, im0, mob, ouc, m9a, bk, aq9, vq9, jpa
         int i = jSONObject.getInt("settings_version");
         if (i != 3) {
             Log.e("FirebaseCrashlytics", "Could not determine SettingsJsonTransform for settings version " + i + ". Using default settings values.", null);
-            bm2Var = new qof((byte) 17);
+            bm2Var = new rof((byte) 17);
         } else {
             bm2Var = new bm2((byte) 26);
         }
-        return bm2Var.g0((kif) this.b, jSONObject);
+        return bm2Var.g0((lif) this.b, jSONObject);
     }
 
     @Override // z83

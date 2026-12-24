@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.util.Log;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class FlagProviderImpl extends u6e {
     public boolean a;
@@ -24,7 +24,7 @@ public class FlagProviderImpl extends u6e {
         SharedPreferences sharedPreferences = this.b;
         Boolean valueOf = Boolean.valueOf(z);
         try {
-            valueOf = (Boolean) nkf.a(new tnd(sharedPreferences, str, valueOf, (byte) 0));
+            valueOf = (Boolean) okf.a(new tnd(sharedPreferences, str, valueOf, (byte) 0));
         } catch (Exception e) {
             String valueOf2 = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf2.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf2) : new String("Flag value not available, returning default: "));
@@ -40,7 +40,7 @@ public class FlagProviderImpl extends u6e {
         SharedPreferences sharedPreferences = this.b;
         Integer valueOf = Integer.valueOf(i);
         try {
-            valueOf = (Integer) nkf.a(new tnd(sharedPreferences, str, valueOf, (byte) 4));
+            valueOf = (Integer) okf.a(new tnd(sharedPreferences, str, valueOf, (byte) 4));
         } catch (Exception e) {
             String valueOf2 = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf2.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf2) : new String("Flag value not available, returning default: "));
@@ -56,7 +56,7 @@ public class FlagProviderImpl extends u6e {
         SharedPreferences sharedPreferences = this.b;
         Long valueOf = Long.valueOf(j);
         try {
-            valueOf = (Long) nkf.a(new tnd(sharedPreferences, str, valueOf, (byte) 5));
+            valueOf = (Long) okf.a(new tnd(sharedPreferences, str, valueOf, (byte) 5));
         } catch (Exception e) {
             String valueOf2 = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf2.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf2) : new String("Flag value not available, returning default: "));
@@ -70,7 +70,7 @@ public class FlagProviderImpl extends u6e {
             return str2;
         }
         try {
-            return (String) nkf.a(new tnd(this.b, str, str2, (byte) 6));
+            return (String) okf.a(new tnd(this.b, str, str2, (byte) 6));
         } catch (Exception e) {
             String valueOf = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf) : new String("Flag value not available, returning default: "));
@@ -85,7 +85,7 @@ public class FlagProviderImpl extends u6e {
             return;
         }
         try {
-            this.b = alf.a(context.createPackageContext("com.google.android.gms", 0));
+            this.b = blf.a(context.createPackageContext("com.google.android.gms", 0));
             this.a = true;
         } catch (PackageManager.NameNotFoundException unused) {
         } catch (Exception e) {

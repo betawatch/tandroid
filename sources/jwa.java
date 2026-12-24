@@ -2,7 +2,7 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jwa extends ng0 {
     public int i;
@@ -49,7 +49,7 @@ public final class jwa extends ng0 {
                     cub.a();
                     return;
                 }
-                uaf.p(this.o < this.n.length);
+                vaf.p(this.o < this.n.length);
                 int limit4 = byteBuffer.limit();
                 int position2 = byteBuffer.position() + 1;
                 while (true) {
@@ -81,7 +81,7 @@ public final class jwa extends ng0 {
                 byteBuffer.get(this.n, i5, min);
                 int i7 = this.p + min;
                 this.p = i7;
-                uaf.p(i7 <= this.n.length);
+                vaf.p(i7 <= this.n.length);
                 boolean z3 = z2 && position3 < i6;
                 n(z3);
                 if (z3) {
@@ -134,7 +134,7 @@ public final class jwa extends ng0 {
 
     public final int m(int i) {
         int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
-        uaf.p(length >= 0);
+        vaf.p(length >= 0);
         int min = (int) Math.min((i * 0.2f) + 0.5f, length);
         int i2 = this.i;
         return (min / i2) * i2;
@@ -151,7 +151,7 @@ public final class jwa extends ng0 {
                     o(i, 3);
                     length = i;
                 } else {
-                    uaf.p(i >= bArr.length / 2);
+                    vaf.p(i >= bArr.length / 2);
                     length = this.n.length / 2;
                     o(length, 0);
                 }
@@ -169,10 +169,10 @@ public final class jwa extends ng0 {
                 o(m, 1);
             }
             if (!(length % this.i == 0)) {
-                cub.b(ydf.a("bytesConsumed is not aligned to frame size: %s", Integer.valueOf(length)));
+                cub.b(zdf.a("bytesConsumed is not aligned to frame size: %s", Integer.valueOf(length)));
                 return;
             }
-            uaf.p(i >= m);
+            vaf.p(i >= m);
             this.p -= length;
             int i2 = this.o + length;
             this.o = i2;
@@ -186,7 +186,7 @@ public final class jwa extends ng0 {
         if (i == 0) {
             return;
         }
-        uaf.f(this.p >= i);
+        vaf.f(this.p >= i);
         int i3 = this.o;
         if (i2 == 2) {
             int i4 = this.p;
@@ -218,10 +218,10 @@ public final class jwa extends ng0 {
                 System.arraycopy(this.n, 0, this.q, length3, i - length3);
             }
         }
-        uaf.c(i, "sizeToOutput is not aligned to frame size: %s", i % this.i == 0);
-        uaf.p(this.o < this.n.length);
+        vaf.c(i, "sizeToOutput is not aligned to frame size: %s", i % this.i == 0);
+        vaf.p(this.o < this.n.length);
         byte[] bArr5 = this.q;
-        uaf.c(i, "byteOutput size is not aligned to frame size %s", i % this.i == 0);
+        vaf.c(i, "byteOutput size is not aligned to frame size %s", i % this.i == 0);
         if (i2 != 3) {
             int i8 = (i / this.i) - 1;
             for (int i9 = 0; i9 < i; i9 += 2) {

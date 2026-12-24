@@ -15,7 +15,7 @@ import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ovb extends View {
     public static final avb U = new avb(0);
@@ -452,7 +452,7 @@ public final class ovb extends View {
                         textPaint = null;
                         charSequence = null;
                     }
-                    b = kef.b(charSequence, textPaint, ivbVar2.a, ivbVar2.a(), i6, max2, e2.e);
+                    b = lef.b(charSequence, textPaint, ivbVar2.a, ivbVar2.a(), i6, max2, e2.e);
                 }
                 yubVarArr[i7] = b;
                 arrayList.add(b);
@@ -460,7 +460,7 @@ public final class ovb extends View {
             i7++;
             i4 = 0;
         }
-        int[] a3 = kef.a(this.b, size2, 0, arrayList);
+        int[] a3 = lef.a(this.b, size2, 0, arrayList);
         for (int i10 = 0; i10 < childCount2; i10++) {
             hvb e3 = e(i10);
             yub yubVar = yubVarArr[i10];

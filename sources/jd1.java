@@ -19,7 +19,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class jd1 extends ad1 {
     public static final int[] Q1 = {21600, 43200, 86400, 172800};
@@ -134,7 +134,7 @@ public abstract class jd1 extends ad1 {
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setContentDescription(wi6.M0(2131754731, null));
-        addView(imageView, n6f.d(44, 44.0f, 85, 0.0f, 0.0f, 11.0f, 6.0f));
+        addView(imageView, o6f.d(44, 44.0f, 85, 0.0f, 0.0f, 11.0f, 6.0f));
         imageView.setOnClickListener(new u81(onbVar, (byte) 6));
         ImageView imageView2 = new ImageView(activity);
         this.T0 = imageView2;
@@ -145,7 +145,7 @@ public abstract class jd1 extends ad1 {
         imageView2.setScaleType(scaleType);
         imageView2.setContentDescription(wi6.M0(2131744068, null));
         A(86400, false);
-        addView(imageView2, n6f.d(44, 44.0f, 85, 0.0f, 0.0f, 51.0f, 6.0f));
+        addView(imageView2, o6f.d(44, 44.0f, 85, 0.0f, 0.0f, 51.0f, 6.0f));
         imageView2.setOnClickListener(new c0(onbVar, frameLayout, n83Var, (byte) 13));
     }
 
@@ -362,7 +362,7 @@ public abstract class jd1 extends ad1 {
             hd1Var3.r = new fd1(onbVar, b);
             knb knbVar = xnbVar.i0;
             xnbVar.r1 = hd1Var3;
-            knbVar.addView(hd1Var3, n6f.c(-1.0f, -1));
+            knbVar.addView(hd1Var3, o6f.c(-1.0f, -1));
             return true;
         }
         return true;

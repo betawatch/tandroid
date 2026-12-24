@@ -5,7 +5,7 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pmd extends c4 {
     public static final Parcelable.Creator<pmd> CREATOR = new fkd((byte) 15);
@@ -53,20 +53,20 @@ public final class pmd extends c4 {
             IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
             obj2 = queryLocalInterface2 instanceof tp5 ? (tp5) queryLocalInterface2 : new mxf(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
         }
-        return o9f.a(mxfVar, obj2);
+        return p9f.a(mxfVar, obj2);
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        ucf.f(parcel, 2, this.b);
-        ucf.k(parcel, 3, this.c, i);
-        ucf.q(parcel, 4, 4);
+        vcf.f(parcel, 2, this.b);
+        vcf.k(parcel, 3, this.c, i);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

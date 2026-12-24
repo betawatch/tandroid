@@ -6,7 +6,7 @@ import android.os.Parcelable;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class n27 {
     public final Bundle a;
@@ -21,14 +21,14 @@ public final class n27 {
         Bundle bundle = new Bundle();
         this.a = bundle;
         if (str == null) {
-            hed.f("id must not be null");
+            hed.e("id must not be null");
             throw null;
         }
         bundle.putString("id", str);
         if (str2 != null) {
             bundle.putString("name", str2);
         } else {
-            hed.f("name must not be null");
+            hed.e("name must not be null");
             throw null;
         }
     }

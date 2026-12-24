@@ -9,7 +9,7 @@ import android.os.SystemClock;
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class et6 extends TextView {
     public final Matrix a;
@@ -50,7 +50,7 @@ public final class et6 extends TextView {
         int M = bm.M(40.0f);
         float f = this.f;
         float f2 = measuredWidth;
-        float a = f < f2 ? t7f.a(f / bm.M(10.0f), 0.0f, 1.0f) : 0.0f;
+        float a = f < f2 ? u7f.a(f / bm.M(10.0f), 0.0f, 1.0f) : 0.0f;
         Matrix matrix = this.a;
         matrix.reset();
         float M2 = bm.M(10.0f);

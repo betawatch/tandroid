@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class sk7 extends FrameLayout {
     public final k0c a;
@@ -47,7 +47,7 @@ public final class sk7 extends FrameLayout {
             this.c[i].setTextSize(1, 14.0f);
             int i2 = 8;
             this.c[i].setVisibility(i == 0 ? 0 : 8);
-            addView(this.c[i], n6f.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
+            addView(this.c[i], o6f.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
             this.d[i] = new TextView(context);
             r1c.X(this.d[i], p0c.t6, k0cVar);
             this.d[i].setTextSize(1, 12.0f);
@@ -56,12 +56,12 @@ public final class sk7 extends FrameLayout {
                 i2 = 0;
             }
             textView.setVisibility(i2);
-            addView(this.d[i], n6f.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
+            addView(this.d[i], o6f.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
             i++;
         }
         ImageView k = ho4.k(context, R.drawable.msg_arrowright);
         r1c.s(k, p0c.J5, k0cVar, PorterDuff.Mode.SRC_IN);
-        addView(k, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
+        addView(k, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
     }
 
     public final boolean a(mhb mhbVar) {

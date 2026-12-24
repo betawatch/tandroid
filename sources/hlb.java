@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class hlb extends ry0 implements tw7 {
     public final int h1;
@@ -33,7 +33,7 @@ public final class hlb extends ry0 implements tw7 {
         this.l1 = glbVar;
         bi9Var.setAdapter(glbVar);
         bi9Var.setLayoutManager(new cc6());
-        this.b.addView(bi9Var, n6f.e(-1, -1, xw7.D1));
+        this.b.addView(bi9Var, o6f.e(-1, -1, xw7.D1));
         bi9Var.setOnItemClickListener(new ph9() { // from class: dlb
             @Override // ph9
             public final void e(int i3, View view) {
@@ -66,7 +66,7 @@ public final class hlb extends ry0 implements tw7 {
         r1c.h(p0c.b5, k0cVar, textView);
         textView.setTypeface(bm.o());
         textView.setText(wi6.M0(z ? 2131743995 : 2131743996, null));
-        this.b.addView(textView, n6f.c(-2.0f, -1));
+        this.b.addView(textView, o6f.c(-2.0f, -1));
     }
 
     @Override // ry0

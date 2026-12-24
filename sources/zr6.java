@@ -20,7 +20,7 @@ import org.telegram.tlgen.TLMethod_upload_getCdnFileHashes;
 import org.telegram.tlgen.TLMethod_upload_getFile;
 import org.telegram.tlgen.TLMethod_upload_reuploadCdnFile;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zr6 {
     public static final xr3 q = sr6.a();

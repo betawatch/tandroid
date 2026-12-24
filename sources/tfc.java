@@ -32,7 +32,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class tfc {
     public static HashMap Q;
@@ -505,8 +505,8 @@ public abstract class tfc {
     }
 
     public static void a(Path path, int i, int i2, int i3, int i4, float f, float f2) {
-        float a = t7f.a(f, 0.0f, 1.0f);
-        float a2 = t7f.a(f2, 0.0f, 1.0f) - a;
+        float a = u7f.a(f, 0.0f, 1.0f);
+        float a2 = u7f.a(f2, 0.0f, 1.0f) - a;
         if (a2 <= 0.0f) {
             return;
         }
@@ -537,8 +537,8 @@ public abstract class tfc {
         if (i == i3 && i2 == i4) {
             return;
         }
-        float a = t7f.a(f, 0.0f, 1.0f);
-        if (t7f.a(f2, 0.0f, 1.0f) - a <= 0.0f) {
+        float a = u7f.a(f, 0.0f, 1.0f);
+        if (u7f.a(f2, 0.0f, 1.0f) - a <= 0.0f) {
             return;
         }
         path.moveTo(bm.Y1(a, i, i3), bm.Y1(a, i2, i4));

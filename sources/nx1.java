@@ -27,7 +27,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nx1 implements cqc {
     public final /* synthetic */ byte a;
@@ -213,7 +213,7 @@ public final /* synthetic */ class nx1 implements cqc {
                 if (((Boolean) obj).booleanValue()) {
                     return;
                 }
-                om3Var.showDialog(new gy7(activity, !haf.a(), new zj3(activity, (byte) 0)));
+                om3Var.showDialog(new gy7(activity, !iaf.a(), new zj3(activity, (byte) 0)));
                 return;
             case 16:
                 final dr3 dr3Var = (dr3) obj3;

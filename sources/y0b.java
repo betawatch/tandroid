@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class y0b extends Path {
     public final /* synthetic */ View a;
@@ -82,7 +82,7 @@ public class y0b extends Path {
                 d1bVar.t = fw3.c;
                 int width = d1bVar.getBounds().width() / bm.M(6.0f);
                 byte b2 = d1b.B;
-                b = t7f.b(width * b2, b2, d1b.A);
+                b = u7f.b(width * b2, b2, d1b.A);
                 stack = d1bVar.c;
                 d1bVar.d = b;
                 while (d1bVar.h.size() + stack.size() < b) {
@@ -113,7 +113,7 @@ public class y0b extends Path {
         d1bVar.t = fw3.c;
         int width2 = d1bVar.getBounds().width() / bm.M(6.0f);
         byte b22 = d1b.B;
-        b = t7f.b(width2 * b22, b22, d1b.A);
+        b = u7f.b(width2 * b22, b22, d1b.A);
         stack = d1bVar.c;
         d1bVar.d = b;
         while (d1bVar.h.size() + stack.size() < b) {

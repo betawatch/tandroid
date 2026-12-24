@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wcc extends oa {
     public final /* synthetic */ ycc d;
@@ -77,17 +77,17 @@ public final class wcc extends oa {
             zac zacVar = new zac(context);
             mf0 mf0Var = new mf0(context);
             zacVar.b = mf0Var;
-            zacVar.addView(mf0Var, n6f.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
+            zacVar.addView(mf0Var, o6f.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
             TextView textView = new TextView(context);
             zacVar.c = textView;
             xu2.s(textView, p0c.A6, null, 1, 16.0f);
             textView.setMaxLines(1);
-            zacVar.addView(textView, n6f.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
+            zacVar.addView(textView, o6f.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
             TextView textView2 = new TextView(context);
             zacVar.d = textView2;
             r1c.X(textView2, p0c.s6, null);
             textView2.setTextSize(1, 14.0f);
-            zacVar.addView(textView2, n6f.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
+            zacVar.addView(textView2, o6f.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
             r1c.h(p0c.X5, null, zacVar);
             view = zacVar;
         } else {

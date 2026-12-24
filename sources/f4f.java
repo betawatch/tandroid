@@ -1,21 +1,12 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class f4f {
-    public static final Object a(Object obj, Object obj2) {
-        if (obj == null) {
-            return obj2;
-        }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+    public static umd a(Context context) {
+        saf.h(context);
+        return new umd(context, new ond());
     }
 }

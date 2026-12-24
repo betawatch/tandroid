@@ -17,7 +17,7 @@ import org.telegram.tlgen.TLMethod_messages_importChatInvite;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class j36 extends ry0 {
     public static final /* synthetic */ int p1 = 0;
@@ -102,10 +102,10 @@ public final class j36 extends ry0 {
                 imageView.setOnClickListener(new uf5(this, (byte) 18));
                 int M = bm.M(8.0f);
                 imageView.setPadding(M, M, M, M);
-                frameLayout.addView(imageView, n6f.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
+                frameLayout.addView(imageView, o6f.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
                 mf0 mf0Var = new mf0(context);
                 mf0Var.setRoundRadius(bm.M(45.0f));
-                linearLayout.addView(mf0Var, n6f.t(90, 90, 49, 0, 27, 0, 0));
+                linearLayout.addView(mf0Var, o6f.t(90, 90, 49, 0, 27, 0, 0));
                 chatInvite = this.k1;
                 if (chatInvite == null) {
                     if (chatInvite.chat != null) {
@@ -162,7 +162,7 @@ public final class j36 extends ry0 {
                 r1c.W(xxaVar, i3, k0cVar);
                 xxaVar.l(str4, false);
                 xxaVar.setGravity(17);
-                linearLayout.addView(xxaVar, n6f.t(-2, -2, 49, 10, 10, 10, i <= 0 ? 0 : 20));
+                linearLayout.addView(xxaVar, o6f.t(-2, -2, 49, 10, 10, 10, i <= 0 ? 0 : 20));
                 if (!z) {
                     s4aVar = p0c.d1;
                 } else {
@@ -188,26 +188,26 @@ public final class j36 extends ry0 {
                             lowerCase = wi6.M0(2131748310, null).toLowerCase();
                         }
                         textView.setText(lowerCase);
-                        linearLayout.addView(textView, n6f.t(-2, -2, 49, 10, 0, 10, !isEmpty ? 0 : i2));
+                        linearLayout.addView(textView, o6f.t(-2, -2, 49, 10, 0, 10, !isEmpty ? 0 : i2));
                         if (!isEmpty) {
                             TextView textView2 = new TextView(context);
                             textView2.setGravity(17);
                             textView2.setText(str3);
                             r1c.X(textView2, i3, k0cVar);
                             textView2.setTextSize(1, 15.0f);
-                            linearLayout.addView(textView2, n6f.t(-1, -2, 48, 24, 10, 24, 20));
+                            linearLayout.addView(textView2, o6f.t(-1, -2, 48, 24, 10, 24, 20));
                         }
                         chatInvite2 = this.k1;
                         if (chatInvite2 != null || chatInvite2.request_needed) {
                             FrameLayout frameLayout2 = new FrameLayout(getContext());
-                            linearLayout.addView(frameLayout2, n6f.o(-1, -2));
+                            linearLayout.addView(frameLayout2, o6f.o(-1, -2));
                             RadialProgressView radialProgressView = new RadialProgressView(getContext(), k0cVar);
                             this.n1 = radialProgressView;
                             int i5 = p0c.xi;
                             radialProgressView.setProgressColorKey(i5);
                             radialProgressView.setSize(bm.M(32.0f));
                             radialProgressView.setVisibility(4);
-                            frameLayout2.addView(radialProgressView, n6f.e(48, 48, 17));
+                            frameLayout2.addView(radialProgressView, o6f.e(48, 48, 17));
                             TextView textView3 = new TextView(getContext());
                             this.m1 = textView3;
                             int M2 = bm.M(24.0f);
@@ -281,13 +281,13 @@ public final class j36 extends ry0 {
                                     }
                                 }
                             });
-                            frameLayout2.addView(textView3, n6f.t(-1, 48, 8388611, 14, 0, 14, 0));
+                            frameLayout2.addView(textView3, o6f.t(-1, 48, 8388611, 14, 0, 14, 0));
                             TextView textView4 = new TextView(getContext());
                             textView4.setGravity(17);
                             textView4.setTextSize(1, 14.0f);
                             textView4.setText(wi6.M0(z4 ? 2131745762 : 2131745758, null));
                             r1c.X(textView4, i4, k0cVar);
-                            linearLayout.addView(textView4, n6f.t(-1, -2, 48, 24, 17, 24, 15));
+                            linearLayout.addView(textView4, o6f.t(-1, -2, 48, 24, 17, 24, 15));
                         }
                         byte b = 3;
                         if (chatInvite2.participants.isEmpty()) {
@@ -304,7 +304,7 @@ public final class j36 extends ry0 {
                                 sd0Var.b(i7, znc.t0, this.k1.participants.get(i7));
                             }
                             sd0Var.a(false);
-                            linearLayout.addView(sd0Var, n6f.t((int) (((min - 1) * 25.699999f) + 38.0f), 44, 17, 0, 2, 0, 4));
+                            linearLayout.addView(sd0Var, o6f.t((int) (((min - 1) * 25.699999f) + 38.0f), 44, 17, 0, 2, 0, 4));
                             TextView textView5 = new TextView(context);
                             textView5.setTextSize(1, 13.0f);
                             r1c.X(textView5, p0c.l5, k0cVar);
@@ -328,12 +328,12 @@ public final class j36 extends ry0 {
                                         format = String.format(wi6.J0(max, "RequestToJoinMembersAll"), z0(textView5, this.k1, 0), z0(textView5, this.k1, 1), Integer.valueOf(max));
                                     }
                                     textView5.setText(format);
-                                    linearLayout.addView(textView5, n6f.t(-2, -2, 49, 10, 0, 10, 24));
+                                    linearLayout.addView(textView5, o6f.t(-2, -2, 49, 10, 0, 10, 24));
                                 }
                             }
                             f = 24.0f;
                             textView5.setText(format);
-                            linearLayout.addView(textView5, n6f.t(-2, -2, 49, 10, 0, 10, 24));
+                            linearLayout.addView(textView5, o6f.t(-2, -2, 49, 10, 0, 10, 24));
                         }
                         TLRPC.ChatInvite chatInvite8 = this.k1;
                         if ((chatInvite8.channel && !chatInvite8.megagroup) || (bf2.T(chatInvite8.chat) && !this.k1.chat.megagroup)) {
@@ -350,13 +350,13 @@ public final class j36 extends ry0 {
                         n1c M7 = r1c.M(i9);
                         textView6.setBackground(h02);
                         r1c.j(textView6, h02, M6, M7, k0cVar);
-                        bdf.b(textView6, 0.02f, 1.2f);
+                        cdf.b(textView6, 0.02f, 1.2f);
                         textView6.setEllipsize(TextUtils.TruncateAt.END);
                         textView6.setGravity(17);
                         textView6.setSingleLine(true);
                         textView6.setText(wi6.M0(z5 ? 2131746254 : 2131746253, null));
                         xu2.s(textView6, p0c.Bi, k0cVar, 1, 14.0f);
-                        linearLayout.addView(textView6, n6f.t(-1, 48, 8388611, 14, 0, 14, 14));
+                        linearLayout.addView(textView6, o6f.t(-1, 48, 8388611, 14, 0, 14, 14));
                         textView6.setOnClickListener(new xz(this, j, b));
                         return;
                     }
@@ -377,21 +377,21 @@ public final class j36 extends ry0 {
                 if (z4) {
                 }
                 textView7.setText(lowerCase);
-                linearLayout.addView(textView7, n6f.t(-2, -2, 49, 10, 0, 10, !isEmpty ? 0 : i2));
+                linearLayout.addView(textView7, o6f.t(-2, -2, 49, 10, 0, 10, !isEmpty ? 0 : i2));
                 if (!isEmpty) {
                 }
                 chatInvite2 = this.k1;
                 if (chatInvite2 != null) {
                 }
                 FrameLayout frameLayout22 = new FrameLayout(getContext());
-                linearLayout.addView(frameLayout22, n6f.o(-1, -2));
+                linearLayout.addView(frameLayout22, o6f.o(-1, -2));
                 RadialProgressView radialProgressView2 = new RadialProgressView(getContext(), k0cVar);
                 this.n1 = radialProgressView2;
                 int i52 = p0c.xi;
                 radialProgressView2.setProgressColorKey(i52);
                 radialProgressView2.setSize(bm.M(32.0f));
                 radialProgressView2.setVisibility(4);
-                frameLayout22.addView(radialProgressView2, n6f.e(48, 48, 17));
+                frameLayout22.addView(radialProgressView2, o6f.e(48, 48, 17));
                 TextView textView32 = new TextView(getContext());
                 this.m1 = textView32;
                 int M22 = bm.M(24.0f);
@@ -465,13 +465,13 @@ public final class j36 extends ry0 {
                         }
                     }
                 });
-                frameLayout22.addView(textView32, n6f.t(-1, 48, 8388611, 14, 0, 14, 0));
+                frameLayout22.addView(textView32, o6f.t(-1, 48, 8388611, 14, 0, 14, 0));
                 TextView textView42 = new TextView(getContext());
                 textView42.setGravity(17);
                 textView42.setTextSize(1, 14.0f);
                 textView42.setText(wi6.M0(z4 ? 2131745762 : 2131745758, null));
                 r1c.X(textView42, i42, k0cVar);
-                linearLayout.addView(textView42, n6f.t(-1, -2, 48, 24, 17, 24, 15));
+                linearLayout.addView(textView42, o6f.t(-1, -2, 48, 24, 17, 24, 15));
             }
             TLRPC.Chat chat5 = (TLRPC.Chat) tLObject;
             this.l1 = chat5;
@@ -495,10 +495,10 @@ public final class j36 extends ry0 {
         imageView2.setOnClickListener(new uf5(this, (byte) 18));
         int M8 = bm.M(8.0f);
         imageView2.setPadding(M8, M8, M8, M8);
-        frameLayout3.addView(imageView2, n6f.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
+        frameLayout3.addView(imageView2, o6f.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
         mf0 mf0Var2 = new mf0(context);
         mf0Var2.setRoundRadius(bm.M(45.0f));
-        linearLayout2.addView(mf0Var2, n6f.t(90, 90, 49, 0, 27, 0, 0));
+        linearLayout2.addView(mf0Var2, o6f.t(90, 90, 49, 0, 27, 0, 0));
         chatInvite = this.k1;
         if (chatInvite == null) {
         }
@@ -509,7 +509,7 @@ public final class j36 extends ry0 {
         r1c.W(xxaVar2, i32, k0cVar);
         xxaVar2.l(str4, false);
         xxaVar2.setGravity(17);
-        linearLayout2.addView(xxaVar2, n6f.t(-2, -2, 49, 10, 10, 10, i <= 0 ? 0 : 20));
+        linearLayout2.addView(xxaVar2, o6f.t(-2, -2, 49, 10, 10, 10, i <= 0 ? 0 : 20));
         if (!z) {
         }
         xxaVar2.i(s4aVar);
@@ -527,21 +527,21 @@ public final class j36 extends ry0 {
         if (z4) {
         }
         textView72.setText(lowerCase);
-        linearLayout2.addView(textView72, n6f.t(-2, -2, 49, 10, 0, 10, !isEmpty ? 0 : i2));
+        linearLayout2.addView(textView72, o6f.t(-2, -2, 49, 10, 0, 10, !isEmpty ? 0 : i2));
         if (!isEmpty) {
         }
         chatInvite2 = this.k1;
         if (chatInvite2 != null) {
         }
         FrameLayout frameLayout222 = new FrameLayout(getContext());
-        linearLayout2.addView(frameLayout222, n6f.o(-1, -2));
+        linearLayout2.addView(frameLayout222, o6f.o(-1, -2));
         RadialProgressView radialProgressView22 = new RadialProgressView(getContext(), k0cVar);
         this.n1 = radialProgressView22;
         int i522 = p0c.xi;
         radialProgressView22.setProgressColorKey(i522);
         radialProgressView22.setSize(bm.M(32.0f));
         radialProgressView22.setVisibility(4);
-        frameLayout222.addView(radialProgressView22, n6f.e(48, 48, 17));
+        frameLayout222.addView(radialProgressView22, o6f.e(48, 48, 17));
         TextView textView322 = new TextView(getContext());
         this.m1 = textView322;
         int M222 = bm.M(24.0f);
@@ -615,13 +615,13 @@ public final class j36 extends ry0 {
                 }
             }
         });
-        frameLayout222.addView(textView322, n6f.t(-1, 48, 8388611, 14, 0, 14, 0));
+        frameLayout222.addView(textView322, o6f.t(-1, 48, 8388611, 14, 0, 14, 0));
         TextView textView422 = new TextView(getContext());
         textView422.setGravity(17);
         textView422.setTextSize(1, 14.0f);
         textView422.setText(wi6.M0(z4 ? 2131745762 : 2131745758, null));
         r1c.X(textView422, i422, k0cVar);
-        linearLayout2.addView(textView422, n6f.t(-1, -2, 48, 24, 17, 24, 15));
+        linearLayout2.addView(textView422, o6f.t(-1, -2, 48, 24, 17, 24, 15));
     }
 
     public static void A0(Context context, e eVar, j41 j41Var, boolean z) {

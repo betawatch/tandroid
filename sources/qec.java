@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qec {
     public final boolean a;
@@ -21,7 +21,7 @@ public final class qec {
     public qec(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
         char c = 0;
         int i4 = 1;
-        uaf.f((i == 0) ^ (bArr2 == null));
+        vaf.f((i == 0) ^ (bArr2 == null));
         this.a = z;
         this.b = str;
         this.d = i;

@@ -5,7 +5,7 @@ import android.util.LongSparseArray;
 import android.view.View;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class xkc {
     public final int a;
@@ -37,7 +37,7 @@ public abstract class xkc {
 
     public View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
         o5 o5Var = new o5(i, k0cVar, context);
-        o5Var.setLayoutParams(n6f.c(-2.0f, -1));
+        o5Var.setLayoutParams(o6f.c(-2.0f, -1));
         return o5Var;
     }
 

@@ -6,7 +6,7 @@ import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hpe extends it2 {
     public ThickLanguageIdentifier d;
@@ -22,7 +22,7 @@ public final class hpe extends it2 {
 
     @Override // it2
     public final void d() {
-        raf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
+        saf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
         if (this.d == null) {
             this.f.getClass();
             ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
@@ -33,7 +33,7 @@ public final class hpe extends it2 {
 
     @Override // it2
     public final void e() {
-        raf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
+        saf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
         ThickLanguageIdentifier thickLanguageIdentifier = this.d;
         if (thickLanguageIdentifier != null) {
             thickLanguageIdentifier.c();
@@ -50,7 +50,7 @@ public final class hpe extends it2 {
             return "und";
         }
         ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-        raf.h(thickLanguageIdentifier);
+        saf.h(thickLanguageIdentifier);
         ArrayList a = thickLanguageIdentifier.a(str);
         int size = a.size();
         int i = 0;

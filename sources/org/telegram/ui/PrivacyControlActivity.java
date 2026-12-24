@@ -26,7 +26,7 @@ import org.telegram.tlgen.TLMethod_photos_uploadProfilePhoto;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implements tw7, uu5 {
     public TLRPC.Photo A0;
@@ -205,7 +205,7 @@ public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implemen
                         int size = tL_privacyValueAllowChatParticipants.chats.size();
                         int i3 = 0;
                         while (i3 < size) {
-                            i3 = odf.c(i3, 1, -tL_privacyValueAllowChatParticipants.chats.get(i3).longValue(), this.I);
+                            i3 = pdf.c(i3, 1, -tL_privacyValueAllowChatParticipants.chats.get(i3).longValue(), this.I);
                         }
                     } else if (privacyRule instanceof TLRPC.TL_privacyValueAllowUsers) {
                         this.I.addAll(((TLRPC.TL_privacyValueAllowUsers) privacyRule).users);
@@ -267,7 +267,7 @@ public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implemen
                         if (i5 >= size2) {
                             break;
                         }
-                        i5 = odf.c(i5, 1, -tL_privacyValueAllowChatParticipants2.chats.get(i5).longValue(), this.I);
+                        i5 = pdf.c(i5, 1, -tL_privacyValueAllowChatParticipants2.chats.get(i5).longValue(), this.I);
                         zArr6 = zArr;
                         v2 = v2;
                         tL_privacyValueAllowChatParticipants2 = tL_privacyValueAllowChatParticipants2;
@@ -283,7 +283,7 @@ public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implemen
                         TLRPC.TL_privacyValueDisallowChatParticipants tL_privacyValueDisallowChatParticipants = (TLRPC.TL_privacyValueDisallowChatParticipants) privacyRule2;
                         int i6 = 0;
                         for (int size3 = tL_privacyValueDisallowChatParticipants.chats.size(); i6 < size3; size3 = size3) {
-                            i6 = odf.c(i6, 1, -tL_privacyValueDisallowChatParticipants.chats.get(i6).longValue(), this.J);
+                            i6 = pdf.c(i6, 1, -tL_privacyValueDisallowChatParticipants.chats.get(i6).longValue(), this.J);
                             zArr5 = zArr5;
                         }
                     } else {
@@ -1365,7 +1365,7 @@ public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implemen
         this.c.setSectionsDrawBackground(true);
         this.c.setVerticalScrollBarEnabled(false);
         ((qe3) this.c.getItemAnimator()).C = false;
-        frameLayout.addView(this.c, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.c, o6f.c(-1.0f, -1));
         if (this.d != null) {
             in5 in5Var = new in5(context, 1);
             in5Var.q(true);
@@ -1376,7 +1376,7 @@ public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implemen
             this.e = in5Var;
             in5Var.setPadding(bm.M(19.0f), 0, bm.M(19.0f), 0);
             this.e.l(getBaseSimpleGlass().c);
-            frameLayout.addView(this.e, n6f.e(-1, xw7.f2, 55));
+            frameLayout.addView(this.e, o6f.e(-1, xw7.f2, 55));
             this.c.l(new eq7(this, b));
         }
         this.c.setAdapter(this.a);

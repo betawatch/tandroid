@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yk4 extends ry0 implements tw7 {
     public static final /* synthetic */ int s1 = 0;
@@ -75,7 +75,7 @@ public final class yk4 extends ry0 implements tw7 {
         r1c.l(cvVar, 21, p0c.u5, null);
         cvVar.setOnScrollListener(new zq2(this, (byte) 13));
         cvVar.setOnItemClickListener(new wk4(this, b));
-        this.b.addView(cvVar, n6f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
+        this.b.addView(cvVar, o6f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
         TextView textView = new TextView(parentActivity);
         this.k1 = textView;
         textView.setLines(1);
@@ -89,7 +89,7 @@ public final class yk4 extends ry0 implements tw7 {
         textView.setGravity(16);
         textView.setText(wi6.M0(2131750749, null));
         textView.setTypeface(bm.o());
-        this.b.addView(textView, n6f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
+        this.b.addView(textView, o6f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
         xw7.e().b(this, xw7.q4);
     }
 

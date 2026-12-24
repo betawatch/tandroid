@@ -111,7 +111,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uz6 extends zg0 {
     public static final Pattern U1 = Pattern.compile("\\*\\*(.+?)\\*\\*");
@@ -1917,7 +1917,7 @@ public final class uz6 extends zg0 {
         pgbVar.n(linearLayout);
         TextView textView = new TextView(parentActivity);
         r1c.X(textView, p0c.A6, null);
-        textView.setGravity(n6f.y());
+        textView.setGravity(o6f.y());
         textView.setTextSize(1, 16.0f);
         textView.setPadding(bm.M(23.0f), bm.M(10.0f), bm.M(23.0f), 0);
         if (stickerSetCovered.set.masks) {
@@ -1925,7 +1925,7 @@ public final class uz6 extends zg0 {
         } else {
             textView.setText(wi6.M0(2131754112, null));
         }
-        linearLayout.addView(textView, n6f.o(-2, -2));
+        linearLayout.addView(textView, o6f.o(-2, -2));
         bi9 bi9Var = new bi9(parentActivity, null);
         deVar.getContext();
         bi9Var.setLayoutManager(new cc6(1, false));
@@ -1933,7 +1933,7 @@ public final class uz6 extends zg0 {
         bi9Var.setVerticalScrollBarEnabled(false);
         bi9Var.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
         bi9Var.setGlowColor(-657673);
-        linearLayout.addView(bi9Var, n6f.k(0.0f, 10.0f, 0.0f, 0.0f, -1, -2));
+        linearLayout.addView(bi9Var, o6f.k(0.0f, 10.0f, 0.0f, 0.0f, -1, -2));
         pgbVar.g(wi6.M0(2131751997, null), new ila((byte) 19));
         if (eVar2 != null) {
             pgbVar.j(wi6.M0(2131745079, null), new eea(pgbVar, (byte) 20));

@@ -23,7 +23,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vdd extends e {
     public WebView a;
@@ -127,7 +127,7 @@ public final class vdd extends e {
         this.actionBar.setSubtitle("@" + this.e);
         kz2 kz2Var = new kz2(context, 1);
         this.c = kz2Var;
-        this.b.addView(kz2Var, n6f.c(-1.0f, -1));
+        this.b.addView(kz2Var, o6f.c(-1.0f, -1));
         this.c.setAlpha(0.0f);
         this.c.setScaleX(0.1f);
         this.c.setScaleY(0.1f);
@@ -146,7 +146,7 @@ public final class vdd extends e {
         CookieManager.getInstance().setAcceptThirdPartyCookies(this.a, true);
         this.a.addJavascriptInterface(new udd(this), "TelegramWebviewProxy");
         this.a.setWebViewClient(new pv(this, (byte) 4));
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         return this.fragmentView;
     }
 

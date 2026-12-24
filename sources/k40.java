@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class k40 {
     public boolean a;
@@ -57,7 +57,7 @@ public final class k40 {
         k40[] k40VarArr = (k40[]) this.e;
         njaVar.getClass();
         q36 q36Var = (q36) this.c;
-        yhd b = yhf.b(q36Var, njaVar);
+        yhd b = zhf.b(q36Var, njaVar);
         char c = b.a;
         t41 t41Var = (t41) this.b;
         t41Var.k(c);
@@ -80,7 +80,7 @@ public final class k40 {
 
     public final zc3 b() {
         Context context = (Context) this.b;
-        uaf.p(!this.a);
+        vaf.p(!this.a);
         this.a = true;
         if (((b57) this.d) == null) {
             this.d = new b57(new w30[0]);
@@ -113,8 +113,8 @@ public final class k40 {
             }
             this.f = new v50(xcdVar);
         } else {
-            uaf.p(vc3Var == null);
-            uaf.p(((mo7) this.e) == null);
+            vaf.p(vc3Var == null);
+            vaf.p(((mo7) this.e) == null);
         }
         return new zc3(this);
     }
@@ -228,7 +228,7 @@ public final class k40 {
         int ordinal = ((tk2) ue3Var.d).ordinal();
         if (ordinal != 0) {
             if (ordinal == 1) {
-                gdf e = h46Var.d().e();
+                hdf e = h46Var.d().e();
                 if (ry5.a(e, zpb.b) || ry5.a(e, zpb.e)) {
                     nja d = h46Var.d();
                     d.getClass();

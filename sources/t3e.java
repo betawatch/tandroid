@@ -2,21 +2,21 @@
 
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class t3e extends c6f {
+public final class t3e extends d6f {
     public final /* synthetic */ TaskCompletionSource b;
 
     public t3e(TaskCompletionSource taskCompletionSource) {
         this.b = taskCompletionSource;
     }
 
-    @Override // ibf
+    @Override // jbf
     public final void t(ape apeVar) {
-        nef.a(apeVar.a, Boolean.TRUE, this.b);
+        oef.a(apeVar.a, Boolean.TRUE, this.b);
     }
 
-    @Override // ibf
+    @Override // jbf
     public final void zze() {
     }
 }

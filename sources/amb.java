@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class amb extends FrameLayout implements h0c {
     public boolean E;
@@ -250,7 +250,7 @@ public final class amb extends FrameLayout implements h0c {
         float f3;
         int i = (wi6.a0 ? 5 : 3) | 16;
         boolean z = this.s;
-        this.c.setLayoutParams(n6f.d(40, 40.0f, i, z ? 53.0f : 16.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        this.c.setLayoutParams(o6f.d(40, 40.0f, i, z ? 53.0f : 16.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
         boolean z2 = wi6.a0;
         int i2 = (z2 ? 5 : 3) | 16;
         float f4 = 20.0f;
@@ -264,7 +264,7 @@ public final class amb extends FrameLayout implements h0c {
         } else {
             f2 = 20.0f;
         }
-        this.d.setLayoutParams(n6f.d(-1, -2.0f, i2, f, 0.0f, f2, 0.0f));
+        this.d.setLayoutParams(o6f.d(-1, -2.0f, i2, f, 0.0f, f2, 0.0f));
         boolean z3 = wi6.a0;
         int i3 = (z3 ? 5 : 3) | 16;
         if (z3) {
@@ -275,9 +275,9 @@ public final class amb extends FrameLayout implements h0c {
         if (z3) {
             f4 = this.s ? 105 : 68;
         }
-        this.e.setLayoutParams(n6f.d(-1, -2.0f, i3, f3, 0.0f, f4, 0.0f));
-        this.f.setLayoutParams(n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
-        this.h.setLayoutParams(n6f.d(22, 22.0f, (wi6.a0 ? 5 : 3) | 16, 14.0f, 0.0f, 15.0f, 0.0f));
+        this.e.setLayoutParams(o6f.d(-1, -2.0f, i3, f3, 0.0f, f4, 0.0f));
+        this.f.setLayoutParams(o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
+        this.h.setLayoutParams(o6f.d(22, 22.0f, (wi6.a0 ? 5 : 3) | 16, 14.0f, 0.0f, 15.0f, 0.0f));
     }
 
     public final SpannableStringBuilder g(CharSequence charSequence) {

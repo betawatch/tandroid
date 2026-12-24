@@ -15,7 +15,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class uw8 extends ViewGroup {
     public final Paint E;
@@ -62,14 +62,14 @@ public class uw8 extends ViewGroup {
         r1c.X(textView, p0c.A6, null);
         textView.setTypeface(bm.o());
         textView.setSingleLine();
-        addView(textView, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 0.0f, 8.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.r = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setTextColor(-1);
         textView2.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
         textView2.setTypeface(bm.o());
-        addView(textView2, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
+        addView(textView2, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
         TextView textView3 = new TextView(context);
         this.d = textView3;
         textView3.setTextSize(1, 14.0f);
@@ -77,19 +77,19 @@ public class uw8 extends ViewGroup {
         r1c.X(textView3, i2, null);
         textView3.getPaint().setStrikeThruText(true);
         textView3.setSingleLine();
-        addView(textView3, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
+        addView(textView3, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
         TextView textView4 = new TextView(context);
         this.e = textView4;
         textView4.setTextSize(1, 14.0f);
         r1c.X(textView4, i2, null);
         textView4.setSingleLine();
-        addView(textView4, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
+        addView(textView4, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
         TextView textView5 = new TextView(context);
         this.c = textView5;
         textView5.setTextSize(1, 15.0f);
         r1c.X(textView5, i2, null);
         textView5.setSingleLine();
-        addView(textView5, n6f.e(-2, -2, 8388613));
+        addView(textView5, o6f.e(-2, -2, 8388613));
         setPadding(bm.M(4.0f), bm.M(8.0f), bm.M(4.0f), bm.M(8.0f));
         setClipToPadding(false);
         setWillNotDraw(false);

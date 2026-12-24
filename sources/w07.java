@@ -14,7 +14,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class w07 extends c4 {
     public static final b0e e;
@@ -295,13 +295,13 @@ public final class w07 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.p(parcel, 2, this.a);
-        ucf.b(parcel, 3, this.b);
+        int r = vcf.r(parcel, 20293);
+        vcf.p(parcel, 2, this.a);
+        vcf.b(parcel, 3, this.b);
         int i2 = this.c;
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(i2);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 
     public w07(ArrayList arrayList, Bundle bundle, int i) {

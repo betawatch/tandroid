@@ -6,7 +6,7 @@ import android.view.KeyEvent;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j87 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -49,7 +49,7 @@ public final /* synthetic */ class j87 implements ValueAnimator.AnimatorUpdateLi
                 n87Var.setTranslationY((1.0f - o87Var.y) * f2);
                 int i2 = (int) ((1.0f - o87Var.y) * f);
                 o87Var.h.N(i2, i2);
-                float a = t7f.a((o87Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                float a = u7f.a((o87Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
                 o87Var.c.setAlpha((int) (a * 255.0f));
                 o87Var.d.setAlpha(a);
                 o87Var.e.setAlpha(a);

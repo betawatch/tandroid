@@ -25,7 +25,7 @@ import org.webrtc.Logging;
 import org.webrtc.ThreadUtils;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 class WebRtcAudioRecord {
     private static final int AUDIO_RECORD_START = 0;
@@ -61,7 +61,7 @@ class WebRtcAudioRecord {
     private final JavaAudioDeviceModule.AudioRecordStateCallback stateCallback;
     private final ThreadUtils.ThreadChecker threadChecker;
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     private class AudioRecordThread extends Thread {
         private volatile boolean keepAlive;
 
@@ -115,7 +115,7 @@ class WebRtcAudioRecord {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     interface Natives {
         void cacheDirectBufferAddress(long j, WebRtcAudioRecord webRtcAudioRecord, ByteBuffer byteBuffer);
 
@@ -338,7 +338,7 @@ class WebRtcAudioRecord {
         Iterator<AudioRecordingConfiguration> it = list.iterator();
         Logging.d(TAG, "AudioRecordingConfigurations: ");
         while (it.hasNext()) {
-            AudioRecordingConfiguration b = gic.b(it.next());
+            AudioRecordingConfiguration b = xhc.b(it.next());
             StringBuilder sb = new StringBuilder("  client audio source=");
             sb.append(WebRtcAudioUtils.audioSourceToString(b.getClientAudioSource()));
             sb.append(", client session id=");
@@ -529,7 +529,7 @@ class WebRtcAudioRecord {
         assertTrue(!list.isEmpty());
         Iterator<AudioRecordingConfiguration> it = list.iterator();
         while (it.hasNext()) {
-            AudioRecordingConfiguration b = gic.b(it.next());
+            AudioRecordingConfiguration b = xhc.b(it.next());
             AudioDeviceInfo audioDevice = b.getAudioDevice();
             if (audioDevice != null && b.getClientAudioSource() == i && b.getClientAudioSessionId() == i2 && b.getClientFormat().getEncoding() == audioFormat.getEncoding() && b.getClientFormat().getSampleRate() == audioFormat.getSampleRate() && b.getClientFormat().getChannelMask() == audioFormat.getChannelMask() && b.getClientFormat().getChannelIndexMask() == audioFormat.getChannelIndexMask() && b.getFormat().getEncoding() != 0 && b.getFormat().getSampleRate() > 0 && (b.getFormat().getChannelMask() != 0 || b.getFormat().getChannelIndexMask() != 0)) {
                 if (checkDeviceMatch(audioDevice, audioDeviceInfo)) {

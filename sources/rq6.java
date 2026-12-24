@@ -33,7 +33,7 @@ import org.webrtc.MediaSource;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rq6 implements nb4, yr6, sn4, fkb, h57, cw2, z67, w67, NativeLifecycleLock.NativeDisposer, rh9, bk, kq7, ps6, aqc, ku5, l6a, vd, d18, xlc, td1 {
     public final /* synthetic */ byte a;
@@ -80,7 +80,7 @@ public final /* synthetic */ class rq6 implements nb4, yr6, sn4, fkb, h57, cw2, 
 
     @Override // ps6
     public final Object c(Object obj, Object obj2) {
-        return e7f.b((List) ((Collection) obj2), new ls6(((xq7) this.b).f, obj));
+        return f7f.b((List) ((Collection) obj2), new ls6(((xq7) this.b).f, obj));
     }
 
     @Override // h57

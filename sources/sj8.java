@@ -13,7 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class sj8 extends FrameLayout {
     public final /* synthetic */ byte a = 1;
@@ -29,11 +29,11 @@ public final class sj8 extends FrameLayout {
         this.f = uj8Var;
         View mf0Var = new mf0(context);
         this.b = mf0Var;
-        addView(mf0Var, n6f.c(-1.0f, -1));
+        addView(mf0Var, o6f.c(-1.0f, -1));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setBackgroundResource(R.drawable.album_shadow);
-        addView(linearLayout, n6f.e(-1, 60, 83));
+        addView(linearLayout, o6f.e(-1, 60, 83));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 13.0f);
@@ -43,7 +43,7 @@ public final class sj8 extends FrameLayout {
         textView.setEllipsize(truncateAt);
         textView.setMaxLines(1);
         textView.setGravity(80);
-        TextView j = nu9.j(linearLayout, textView, n6f.m(1.0f, 0, -1, 8, 0, 5), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.m(1.0f, 0, -1, 8, 0, 5), context);
         this.d = j;
         j.setTextSize(1, 13.0f);
         j.setTextColor(-1);
@@ -51,11 +51,11 @@ public final class sj8 extends FrameLayout {
         j.setEllipsize(truncateAt);
         j.setMaxLines(1);
         j.setGravity(80);
-        linearLayout.addView(j, n6f.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
+        linearLayout.addView(j, o6f.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
         View view = new View(context);
         this.e = view;
         view.setBackgroundDrawable(p0c.L0(false));
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
     }
 
     @Override // android.view.ViewGroup, android.view.View

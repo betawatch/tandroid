@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class eg5 extends ai9 {
     public int E;
@@ -416,7 +416,7 @@ public final class eg5 extends ai9 {
                 cg5Var.a = mf0Var;
                 mf0Var.setRoundRadius(bm.M(24.0f));
                 boolean z = wi6.a0;
-                cg5Var.addView(mf0Var, n6f.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 6.0f, z ? 11.0f : 0.0f, 0.0f));
+                cg5Var.addView(mf0Var, o6f.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 6.0f, z ? 11.0f : 0.0f, 0.0f));
                 xxa xxaVar = new xxa(launchActivity);
                 cg5Var.b = xxaVar;
                 r1c.W(xxaVar, p0c.Wg, null);
@@ -424,7 +424,7 @@ public final class eg5 extends ai9 {
                 xxaVar.setTextSize(16);
                 xxaVar.setGravity((wi6.a0 ? 5 : 3) | 48);
                 boolean z2 = wi6.a0;
-                cg5Var.addView(xxaVar, n6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 54.0f : 67.0f, 10.0f, z2 ? 67.0f : 54.0f, 0.0f));
+                cg5Var.addView(xxaVar, o6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 54.0f : 67.0f, 10.0f, z2 ? 67.0f : 54.0f, 0.0f));
                 xxa xxaVar2 = new xxa(launchActivity);
                 cg5Var.c = xxaVar2;
                 xxaVar2.setTextSize(15);
@@ -432,7 +432,7 @@ public final class eg5 extends ai9 {
                 xxaVar2.setTextColor(p0c.v0(null, cg5Var.n, false));
                 xxaVar2.l(wi6.M0(2131748777, null), false);
                 boolean z3 = wi6.a0;
-                cg5Var.addView(xxaVar2, n6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 54.0f : 67.0f, 32.0f, z3 ? 67.0f : 54.0f, 0.0f));
+                cg5Var.addView(xxaVar2, o6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 54.0f : 67.0f, 32.0f, z3 ? 67.0f : 54.0f, 0.0f));
                 ImageView imageView = new ImageView(launchActivity);
                 cg5Var.d = imageView;
                 imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -440,7 +440,7 @@ public final class eg5 extends ai9 {
                 imageView.setImportantForAccessibility(2);
                 imageView.setPadding(0, 0, bm.M(4.0f), 0);
                 imageView.setColorFilter(new PorterDuffColorFilter(p0c.v0(null, cg5Var.n, false), PorterDuff.Mode.MULTIPLY));
-                cg5Var.addView(imageView, n6f.d(48, -1.0f, (wi6.a0 ? 3 : 5) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+                cg5Var.addView(imageView, o6f.d(48, -1.0f, (wi6.a0 ? 3 : 5) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
                 cg5Var.setWillNotDraw(false);
                 cg5Var.setFocusable(true);
                 view = cg5Var;

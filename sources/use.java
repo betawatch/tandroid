@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class use {
     public static final lz2 a(a03 a03Var) {
@@ -12,6 +12,6 @@ public abstract class use {
 
     public static final Object b(ow4 ow4Var, nz2 nz2Var) {
         d5a d5aVar = new d5a(nz2Var, nz2Var.getContext());
-        return tgf.a(d5aVar, d5aVar, ow4Var);
+        return ugf.a(d5aVar, d5aVar, ow4Var);
     }
 }

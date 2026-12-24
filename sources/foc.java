@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class foc extends LinearLayout implements h0c {
     public final k0c a;
@@ -31,23 +31,23 @@ public final class foc extends LinearLayout implements h0c {
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        addView(imageView, n6f.t(40, 40, 19, 12, 0, 12, 0));
+        addView(imageView, o6f.t(40, 40, 19, 12, 0, 12, 0));
         LinearLayout linearLayout = new LinearLayout(context);
         this.c = linearLayout;
         linearLayout.setOrientation(1);
         linearLayout.setPadding(0, bm.M(10.0f), 0, bm.M(10.0f));
-        addView(linearLayout, n6f.q(0, -2, 1.0f, 23, 0, 0, 32, 0));
+        addView(linearLayout, o6f.q(0, -2, 1.0f, 23, 0, 0, 32, 0));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 16.0f);
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 7, 0, 0, 0, 0), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 7, 0, 0, 0, 0), context);
         this.e = j;
         j.setTextSize(1, 13.0f);
-        linearLayout.addView(j, n6f.s(-1, -2, 7, 0.0f, 4.33f, 0.0f, 0.0f));
+        linearLayout.addView(j, o6f.s(-1, -2, 7, 0.0f, 4.33f, 0.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setScaleType(scaleType);
-        addView(imageView2, n6f.t(40, 40, 21, 12, 0, 12, 0));
+        addView(imageView2, o6f.t(40, 40, 21, 12, 0, 12, 0));
     }
 
     @Override // android.widget.LinearLayout, android.view.View

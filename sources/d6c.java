@@ -2,10 +2,14 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class d6c extends ng0 {
     public final /* synthetic */ byte i;
+
+    public /* synthetic */ d6c(byte b) {
+        this.i = b;
+    }
 
     public static void m(int i, ByteBuffer byteBuffer) {
         float f = (float) (i * 4.656612875245797E-10d);
@@ -43,7 +47,7 @@ public final class d6c extends ng0 {
                 } else if (i3 == 21) {
                     l = l((i2 / 3) << 2);
                     while (position < limit) {
-                        m(o4f.c(byteBuffer.get(position + 2), byteBuffer.get(position + 1), byteBuffer.get(position), (byte) 0), l);
+                        m(p4f.c(byteBuffer.get(position + 2), byteBuffer.get(position + 1), byteBuffer.get(position), (byte) 0), l);
                         position += 3;
                     }
                 } else if (i3 == 22) {
@@ -61,7 +65,7 @@ public final class d6c extends ng0 {
                 } else if (i3 == 1342177280) {
                     l = l((i2 / 3) << 2);
                     while (position < limit) {
-                        m(o4f.c(byteBuffer.get(position), byteBuffer.get(position + 1), byteBuffer.get(position + 2), (byte) 0), l);
+                        m(p4f.c(byteBuffer.get(position), byteBuffer.get(position + 1), byteBuffer.get(position + 2), (byte) 0), l);
                         position += 3;
                     }
                 } else if (i3 == 1610612736) {

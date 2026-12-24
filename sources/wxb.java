@@ -18,7 +18,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class wxb extends FrameLayout implements h0c {
     public final dg1 a;
@@ -55,7 +55,7 @@ public class wxb extends FrameLayout implements h0c {
         r1c.G(dg1Var, this.c, k0cVar);
         dg1Var.setImportantForAccessibility(2);
         float f = i;
-        addView(dg1Var, n6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
+        addView(dg1Var, o6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
         this.n = wi6.a0;
         setWillNotDraw(false);
     }

@@ -24,7 +24,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zh8 extends ry0 {
     public static final /* synthetic */ int E1 = 0;
@@ -205,16 +205,16 @@ public final class zh8 extends ry0 {
                 this.i1 = rh8Var;
                 rh8Var.setClipToPadding(false);
                 rh8Var.setVerticalScrollBarEnabled(false);
-                qh8Var.addView(rh8Var, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 77.0f));
+                qh8Var.addView(rh8Var, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 77.0f));
                 LinearLayout linearLayout = new LinearLayout(parentActivity);
                 this.j1 = linearLayout;
                 linearLayout.setOrientation(1);
-                rh8Var.addView(linearLayout, n6f.x(-1, -1, 51));
+                rh8Var.addView(linearLayout, o6f.x(-1, -1, 51));
                 rh8Var.setOnScrollChangeListener(new oh8(this));
                 i = this.u1;
                 for (i2 = 0; i2 < i; i2++) {
                     ViewGroup l0 = this.h1.l0(parentActivity, i2);
-                    this.j1.addView(l0, n6f.o(-1, -2));
+                    this.j1.addView(l0, o6f.o(-1, -2));
                     if ((i2 >= this.v1 && i2 < this.w1) || (i2 >= this.x1 && i2 < this.y1)) {
                         l0.setBackgroundDrawable(p0c.L0(false));
                         l0.setOnClickListener(new ue((Object) this, i2, (Object) l0, (byte) 12));
@@ -279,19 +279,19 @@ public final class zh8 extends ry0 {
                 } else {
                     sh8Var.setTitle(wi6.M0(2131754442, null));
                 }
-                this.b.addView(sh8Var, n6f.c(-2.0f, -1));
+                this.b.addView(sh8Var, o6f.c(-2.0f, -1));
                 sh8Var.setActionBarMenuOnItemClick(new th8(this));
                 View view = new View(parentActivity);
                 this.l1 = view;
                 view.setAlpha(0.0f);
                 int i8 = p0c.P5;
                 r1c.h(i8, k0cVar, view);
-                this.b.addView(view, n6f.c(1.0f, -1));
+                this.b.addView(view, o6f.c(1.0f, -1));
                 View view2 = new View(parentActivity);
                 this.m1 = view2;
                 r1c.h(i8, k0cVar, view2);
                 view2.setAlpha(0.0f);
-                this.b.addView(view2, n6f.d(-1, 1.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
+                this.b.addView(view2, o6f.d(-1, 1.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
                 TextView textView = new TextView(parentActivity);
                 this.n1 = textView;
                 textView.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
@@ -314,7 +314,7 @@ public final class zh8 extends ry0 {
                 n1c M3 = r1c.M(i10);
                 textView.setBackground(h0);
                 r1c.j(textView, h0, M2, M3, k0cVar);
-                qh8Var.addView(textView, n6f.d(-1, 48.0f, 83, 14.0f, 14.0f, 14.0f, 14.0f));
+                qh8Var.addView(textView, o6f.d(-1, 48.0f, 83, 14.0f, 14.0f, 14.0f, 14.0f));
                 textView.setOnClickListener(new sy5(this, k0cVar, (byte) 23));
             }
         }
@@ -344,11 +344,11 @@ public final class zh8 extends ry0 {
         this.i1 = rh8Var2;
         rh8Var2.setClipToPadding(false);
         rh8Var2.setVerticalScrollBarEnabled(false);
-        qh8Var2.addView(rh8Var2, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 77.0f));
+        qh8Var2.addView(rh8Var2, o6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 77.0f));
         LinearLayout linearLayout2 = new LinearLayout(parentActivity2);
         this.j1 = linearLayout2;
         linearLayout2.setOrientation(1);
-        rh8Var2.addView(linearLayout2, n6f.x(-1, -1, 51));
+        rh8Var2.addView(linearLayout2, o6f.x(-1, -1, 51));
         rh8Var2.setOnScrollChangeListener(new oh8(this));
         i = this.u1;
         while (i2 < i) {
@@ -365,19 +365,19 @@ public final class zh8 extends ry0 {
         sh8Var2.setAlpha(0.0f);
         if (this.z1) {
         }
-        this.b.addView(sh8Var2, n6f.c(-2.0f, -1));
+        this.b.addView(sh8Var2, o6f.c(-2.0f, -1));
         sh8Var2.setActionBarMenuOnItemClick(new th8(this));
         View view3 = new View(parentActivity2);
         this.l1 = view3;
         view3.setAlpha(0.0f);
         int i82 = p0c.P5;
         r1c.h(i82, k0cVar, view3);
-        this.b.addView(view3, n6f.c(1.0f, -1));
+        this.b.addView(view3, o6f.c(1.0f, -1));
         View view22 = new View(parentActivity2);
         this.m1 = view22;
         r1c.h(i82, k0cVar, view22);
         view22.setAlpha(0.0f);
-        this.b.addView(view22, n6f.d(-1, 1.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
+        this.b.addView(view22, o6f.d(-1, 1.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
         TextView textView2 = new TextView(parentActivity2);
         this.n1 = textView2;
         textView2.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
@@ -397,7 +397,7 @@ public final class zh8 extends ry0 {
         n1c M32 = r1c.M(i102);
         textView2.setBackground(h02);
         r1c.j(textView2, h02, M22, M32, k0cVar);
-        qh8Var2.addView(textView2, n6f.d(-1, 48.0f, 83, 14.0f, 14.0f, 14.0f, 14.0f));
+        qh8Var2.addView(textView2, o6f.d(-1, 48.0f, 83, 14.0f, 14.0f, 14.0f, 14.0f));
         textView2.setOnClickListener(new sy5(this, k0cVar, (byte) 23));
     }
 

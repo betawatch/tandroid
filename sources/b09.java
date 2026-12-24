@@ -32,7 +32,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b09 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -282,20 +282,20 @@ public final /* synthetic */ class b09 implements View.OnClickListener {
                         ui uiVar = new ui(context4, uz7Var, ijVar, jjVar, (byte) 4);
                         uiVar.setOrientation(1);
                         FrameLayout frameLayout = new FrameLayout(context4);
-                        uiVar.addView(frameLayout, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+                        uiVar.addView(frameLayout, o6f.t(-1, -2, 51, 22, 0, 0, 4));
                         TextView textView = new TextView(context4);
                         textView.setText(wi6.M0(2131745110, null));
                         textView.setTextColor(v0);
                         xu2.r(textView, 1, 20.0f);
-                        frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+                        frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                         textView.setOnTouchListener(new s8((byte) 7));
                         LinearLayout linearLayout = new LinearLayout(context4);
                         linearLayout.setOrientation(0);
                         linearLayout.setWeightSum(1.0f);
-                        uiVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+                        uiVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
                         Calendar calendar = Calendar.getInstance();
                         ac acVar = new ac(context4, (byte) 4);
-                        linearLayout.addView(uz7Var, n6f.l(0.5f, 0, xw7.s4));
+                        linearLayout.addView(uz7Var, o6f.l(0.5f, 0, xw7.s4));
                         uz7Var.setMinValue(0);
                         uz7Var.setMaxValue(365);
                         uz7Var.setWrapSelectorWheel(false);
@@ -304,14 +304,14 @@ public final /* synthetic */ class b09 implements View.OnClickListener {
                         uz7Var.setOnValueChangedListener(cfVar);
                         ijVar.setMinValue(0);
                         ijVar.setMaxValue(23);
-                        linearLayout.addView(ijVar, n6f.l(0.2f, 0, xw7.s4));
+                        linearLayout.addView(ijVar, o6f.l(0.2f, 0, xw7.s4));
                         ijVar.setFormatter(new vg((byte) 5));
                         ijVar.setOnValueChangedListener(cfVar);
                         jjVar.setMinValue(0);
                         jjVar.setMaxValue(59);
                         jjVar.setValue(0);
                         jjVar.setFormatter(new vg((byte) 6));
-                        linearLayout.addView(jjVar, n6f.l(0.3f, 0, xw7.s4));
+                        linearLayout.addView(jjVar, o6f.l(0.3f, 0, xw7.s4));
                         jjVar.setOnValueChangedListener(cfVar);
                         if (currentTimeMillis <= 0 || currentTimeMillis == 2147483646) {
                             yaaVar = yaaVar2;
@@ -344,7 +344,7 @@ public final /* synthetic */ class b09 implements View.OnClickListener {
                         int M = bm.M(8.0f);
                         acVar.setBackgroundDrawable(p0c.h0(M, M, M, M, v04, v05, v05));
                         acVar.setText(wi6.M0(2131745112, null));
-                        uiVar.addView(acVar, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+                        uiVar.addView(acVar, o6f.t(-1, 48, 83, 16, 15, 16, 16));
                         mnd mndVar4 = mndVar;
                         mndVar2 = mndVar4;
                         acVar.setOnClickListener(new rg(uz7Var, ijVar, jjVar, calendar, n2aVar, mndVar4, (byte) 1));

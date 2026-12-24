@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class dma extends ai9 {
     public final Context c;
@@ -352,7 +352,7 @@ public final class dma extends ai9 {
                 int i2 = 21;
                 if (z) {
                     boolean z2 = wi6.a0;
-                    kkaVar.addView(linearLayout, n6f.d(-1, 30.0f, (z2 ? 5 : 3) | 48, z2 ? 15 : 49, 11.0f, z2 ? 49 : 15, 0.0f));
+                    kkaVar.addView(linearLayout, o6f.d(-1, 30.0f, (z2 ? 5 : 3) | 48, z2 ? 15 : 49, 11.0f, z2 ? 49 : 15, 0.0f));
                     ad0 ad0Var = new ad0((k0c) null);
                     kkaVar.n = ad0Var;
                     ad0Var.s(bm.M(10.0f));
@@ -360,21 +360,21 @@ public final class dma extends ai9 {
                     kkaVar.h = mf0Var;
                     mf0Var.setRoundRadius(bm.M(10.0f));
                     boolean z3 = wi6.a0;
-                    kkaVar.addView(mf0Var, n6f.d(20, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 0 : 21, 13.0f, z3 ? 21 : 0, 0.0f));
+                    kkaVar.addView(mf0Var, o6f.d(20, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 0 : 21, 13.0f, z3 ? 21 : 0, 0.0f));
                 } else {
                     mf0 mf0Var2 = new mf0(context);
                     kkaVar.f = mf0Var2;
                     mf0Var2.setRoundRadius(bm.M(10.0f));
                     boolean z4 = wi6.a0;
-                    kkaVar.addView(mf0Var2, n6f.d(42, 42.0f, (z4 ? 5 : 3) | 48, z4 ? 0 : 16, 9.0f, z4 ? 16 : 0, 0.0f));
+                    kkaVar.addView(mf0Var2, o6f.d(42, 42.0f, (z4 ? 5 : 3) | 48, z4 ? 0 : 16, 9.0f, z4 ? 16 : 0, 0.0f));
                     kkaVar.n = new ad0((k0c) null);
                     mf0 mf0Var3 = new mf0(context);
                     kkaVar.h = mf0Var3;
                     mf0Var3.setRoundRadius(bm.M(10.0f));
                     boolean z5 = wi6.a0;
-                    kkaVar.addView(mf0Var3, n6f.d(42, 42.0f, (z5 ? 5 : 3) | 48, z5 ? 0 : 16, 9.0f, z5 ? 16 : 0, 0.0f));
+                    kkaVar.addView(mf0Var3, o6f.d(42, 42.0f, (z5 ? 5 : 3) | 48, z5 ? 0 : 16, 9.0f, z5 ? 16 : 0, 0.0f));
                     boolean z6 = wi6.a0;
-                    kkaVar.addView(linearLayout, n6f.d(-1, 30.0f, (z6 ? 5 : 3) | 48, z6 ? 15 : 72, 6.333f, z6 ? 72 : 15, 0.0f));
+                    kkaVar.addView(linearLayout, o6f.d(-1, 30.0f, (z6 ? 5 : 3) | 48, z6 ? 15 : 72, 6.333f, z6 ? 72 : 15, 0.0f));
                 }
                 TextView textView = new TextView(context);
                 kkaVar.b = textView;
@@ -393,11 +393,11 @@ public final class dma extends ai9 {
                 textView2.setTextSize(1, !z ? 12.0f : 13.0f);
                 textView2.setGravity((wi6.a0 ? 3 : 5) | 48);
                 if (wi6.a0) {
-                    linearLayout.addView(textView2, n6f.t(-2, -1, 51, 0, 2, 0, 0));
-                    linearLayout.addView(textView, n6f.q(0, -1, 1.0f, 53, 10, 0, 0, 0));
+                    linearLayout.addView(textView2, o6f.t(-2, -1, 51, 0, 2, 0, 0));
+                    linearLayout.addView(textView, o6f.q(0, -1, 1.0f, 53, 10, 0, 0, 0));
                 } else {
-                    linearLayout.addView(textView, n6f.q(0, -1, 1.0f, 51, 0, 0, 10, 0));
-                    linearLayout.addView(textView2, n6f.t(-2, -1, 53, 0, 2, 0, 0));
+                    linearLayout.addView(textView, o6f.q(0, -1, 1.0f, 51, 0, 0, 10, 0));
+                    linearLayout.addView(textView2, o6f.t(-2, -1, 53, 0, 2, 0, 0));
                 }
                 if (!wi6.a0) {
                     i2 = z ? 21 : 72;
@@ -414,7 +414,7 @@ public final class dma extends ai9 {
                 textView3.setGravity((wi6.a0 ? 5 : 3) | 48);
                 float f = i2;
                 float f2 = r7;
-                kkaVar.addView(textView3, n6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 48, f, !z ? 28.0f : 36.0f, f2, 0.0f));
+                kkaVar.addView(textView3, o6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 48, f, !z ? 28.0f : 36.0f, f2, 0.0f));
                 TextView textView4 = new TextView(context);
                 kkaVar.e = textView4;
                 r1c.X(textView4, p0c.u6, null);
@@ -422,7 +422,7 @@ public final class dma extends ai9 {
                 textView4.setSingleLine(true);
                 textView4.setEllipsize(truncateAt);
                 textView4.setGravity((wi6.a0 ? 5 : 3) | 48);
-                kkaVar.addView(textView4, n6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 48, f, !z ? 46.0f : 59.0f, f2, 0.0f));
+                kkaVar.addView(textView4, o6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 48, f, !z ? 46.0f : 59.0f, f2, 0.0f));
                 frameLayout = kkaVar;
             } else {
                 frameLayout = new fzb(context);

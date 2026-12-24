@@ -2,7 +2,7 @@
 
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xxd extends xmc implements ListIterator {
     public final int b;
@@ -13,7 +13,7 @@ public final class xxd extends xmc implements ListIterator {
     public xxd(jyd jydVar, int i) {
         super((byte) 9);
         int size = jydVar.size();
-        ojf.b(i, size);
+        pjf.b(i, size);
         this.b = size;
         this.c = i;
         this.d = jydVar;

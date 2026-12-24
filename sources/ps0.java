@@ -18,7 +18,7 @@ import org.telegram.tlgen.TLMethod_bots_deletePreviewMedia;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class ps0 extends FrameLayout implements h0c, tw7 {
     public static LongSparseArray F;
@@ -78,12 +78,12 @@ public abstract class ps0 extends FrameLayout implements h0c, tw7 {
         this.n = bs0Var;
         bs0Var.setAllowDisallowInterceptTouch(true);
         bs0Var.setAdapter(new io0((byte) 1, context, lraVar));
-        addView(bs0Var, n6f.e(-1, -1, xw7.D1));
+        addView(bs0Var, o6f.e(-1, -1, xw7.D1));
         nwc n = bs0Var.n(9, true);
         this.r = n;
         n.r = 12;
         n.setPreTabClick(new mh0(lraVar, (byte) 10));
-        addView(n, n6f.e(-1, 42, 48));
+        addView(n, o6f.e(-1, 42, 48));
         i(false);
     }
 

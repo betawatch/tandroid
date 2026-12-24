@@ -5,7 +5,7 @@ import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class a41 extends w21 {
     public final sd0 a;
@@ -20,12 +20,12 @@ public final class a41 extends w21 {
         this.a = sd0Var;
         sd0Var.setStyle(11);
         sd0Var.setAvatarsTextSize(bm.M(18.0f));
-        addView(sd0Var, n6f.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
+        addView(sd0Var, o6f.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
         if (z) {
             LinearLayout linearLayout = new LinearLayout(getContext());
             this.d = linearLayout;
             linearLayout.setOrientation(1);
-            addView(linearLayout, n6f.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
+            addView(linearLayout, o6f.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
             h31 h31Var2 = new h31(context, null, (byte) 2);
             this.b = h31Var2;
             xw7.i(h31Var2);
@@ -45,7 +45,7 @@ public final class a41 extends w21 {
             ud6Var.setSingleLine(false);
             ud6Var.setMaxLines(3);
             r1c.G(ud6Var, p0c.pj, k0cVar);
-            linearLayout.addView(ud6Var, n6f.t(-2, -2, 0, 0, 0, 0, 0));
+            linearLayout.addView(ud6Var, o6f.t(-2, -2, 0, 0, 0, 0, 0));
             h31Var = h31Var2;
         } else {
             h31Var = new h31(context, null, (byte) 1);
@@ -56,7 +56,7 @@ public final class a41 extends w21 {
             h31Var.setEllipsize(TextUtils.TruncateAt.END);
             h31Var.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
             h31Var.setGravity(wi6.a0 ? 5 : 3);
-            addView(h31Var, n6f.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
+            addView(h31Var, o6f.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
         }
         r1c.G(h31Var, p0c.pj, k0cVar);
         setTextColor(getThemedColor(p0c.qj));

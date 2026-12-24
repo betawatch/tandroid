@@ -2,7 +2,7 @@
 
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class v2 extends xmc implements ListIterator {
     public final int b;
@@ -10,7 +10,7 @@ public abstract class v2 extends xmc implements ListIterator {
 
     public v2(int i, int i2) {
         super((byte) 0);
-        uaf.m(i2, i);
+        vaf.m(i2, i);
         this.b = i;
         this.c = i2;
     }

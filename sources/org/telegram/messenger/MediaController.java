@@ -70,7 +70,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class MediaController implements AudioManager.OnAudioFocusChangeListener, tw7, SensorEventListener {
     public static final ConcurrentHashMap K1 = new ConcurrentHashMap();
@@ -589,7 +589,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     */
     public static void h0(boolean z) {
         AudioManager audioManager = (AudioManager) a.b.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
-        if (hqa.p0 && !haf.d("android.permission.BLUETOOTH_CONNECT")) {
+        if (hqa.p0 && !iaf.d("android.permission.BLUETOOTH_CONNECT")) {
             hqa.p0 = false;
             hqa.z();
         }
@@ -2948,7 +2948,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 this.J0 = imageView;
                 imageView.setScaleType(ImageView.ScaleType.FIT_XY);
                 this.J0.setImageBitmap(d);
-                this.M0.addView(this.J0, n6f.c(-1.0f, -1));
+                this.M0.addView(this.J0, o6f.c(-1.0f, -1));
             }
             n();
         }

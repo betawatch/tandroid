@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class cyf {
-    public static zhf a;
+    public static aif a;
 
     public static synchronized uxf a(ixf ixfVar) {
         uxf uxfVar;
         synchronized (cyf.class) {
-            zhf zhfVar = a;
-            if (zhfVar == null) {
-                zhfVar = new zhf((byte) 4);
-                a = zhfVar;
+            aif aifVar = a;
+            if (aifVar == null) {
+                aifVar = new aif((byte) 4);
+                a = aifVar;
             }
-            uxfVar = (uxf) zhfVar.c(ixfVar);
+            uxfVar = (uxf) aifVar.c(ixfVar);
         }
         return uxfVar;
     }

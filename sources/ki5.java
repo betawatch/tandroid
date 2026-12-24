@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class ki5 extends FrameLayout {
     public boolean A0;
@@ -137,15 +137,15 @@ public abstract class ki5 extends FrameLayout {
         GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{0, fp2.p(-16777216, xw7.y1)});
         this.b0 = gradientDrawable;
         view.setBackground(gradientDrawable);
-        addView(view, n6f.c(120.0f, -1));
+        addView(view, o6f.c(120.0f, -1));
         View view2 = new View(launchActivity);
         this.o0 = view2;
         GradientDrawable gradientDrawable2 = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0, fp2.p(-16777216, xw7.y1)});
         this.c0 = gradientDrawable2;
         view2.setBackground(gradientDrawable2);
         view2.setVisibility(8);
-        addView(view2, n6f.e(xw7.p2, -1, 5));
-        addView(j51Var, n6f.e(56, -1, 51));
+        addView(view2, o6f.e(xw7.p2, -1, 5));
+        addView(j51Var, o6f.e(56, -1, 51));
         final Object[] objArr = 0 == true ? 1 : 0;
         j51Var.setOnClickListener(new View.OnClickListener() { // from class: gi5
             @Override // android.view.View.OnClickListener
@@ -209,7 +209,7 @@ public abstract class ki5 extends FrameLayout {
         s63Var.invalidateSelf();
         e7Var.setImageDrawable(s63Var);
         e7Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        addView(e7Var, n6f.e(56, -1, 51));
+        addView(e7Var, o6f.e(56, -1, 51));
         TextView textView = new TextView(launchActivity);
         this.e0 = textView;
         textView.setTextColor(-1);
@@ -222,8 +222,8 @@ public abstract class ki5 extends FrameLayout {
         textView2.setTextSize(1, 15.0f);
         textView2.setTypeface(bm.o());
         textView2.setText(wi6.M0(2131752573, null));
-        addView(textView, n6f.e(-2, -2, 51));
-        addView(textView2, n6f.e(-2, -2, 51));
+        addView(textView, o6f.e(-2, -2, 51));
+        addView(textView2, o6f.e(-2, -2, 51));
         ImageView imageView = new ImageView(launchActivity);
         this.w = imageView;
         imageView.setVisibility(4);
@@ -234,7 +234,7 @@ public abstract class ki5 extends FrameLayout {
         imageView.setPadding(M4, M4, M4, M4);
         imageView.setBackground(p0c.d0(fp2.p(-1, 55), 1, -1));
         imageView.setOnClickListener(new bh3(de5Var, jg5Var, (byte) 28));
-        addView(imageView, n6f.d(32, 32.0f, 53, 12.0f, 12.0f, 12.0f, 12.0f));
+        addView(imageView, o6f.d(32, 32.0f, 53, 12.0f, 12.0f, 12.0f, 12.0f));
         k9a k9aVar = new k9a(de5Var, launchActivity, p0c.Z(bm.M(18.0f), fp2.p(p0c.v0(null, p0c.ch, false), xw7.h3)), (byte) 19);
         this.J = k9aVar;
         sd0 sd0Var = new sd0(launchActivity, true);
@@ -242,21 +242,21 @@ public abstract class ki5 extends FrameLayout {
         sd0Var.setStyle(10);
         k9aVar.setClipChildren(false);
         k9aVar.setClipToPadding(false);
-        k9aVar.addView(sd0Var, n6f.d(100, 32.0f, 16, 0.0f, 0.0f, 0.0f, 0.0f));
+        k9aVar.addView(sd0Var, o6f.d(100, 32.0f, 16, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView3 = new TextView(launchActivity);
         this.L = textView3;
         textView3.setTextSize(1, 14.0f);
         textView3.setTextColor(-1);
         textView3.setLines(1);
         textView3.setEllipsize(TextUtils.TruncateAt.END);
-        k9aVar.addView(textView3, n6f.e(-2, -2, 16));
-        addView(k9aVar, n6f.d(-2, 36.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
+        k9aVar.addView(textView3, o6f.e(-2, -2, 16));
+        addView(k9aVar, o6f.d(-2, 36.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
         this.a = ViewConfiguration.get(getContext()).getScaledTouchSlop();
         for (int i = 0; i < 2; i++) {
             this.L0[i] = new lt1(de5Var, launchActivity);
             this.L0[i].setHideAnimationType(2);
             this.L0[i].setAdditionalTranslationY(bm.M(10.0f));
-            addView(this.L0[i], n6f.d(-1, -2.0f, 80, 16.0f, 0.0f, 0.0f, 8.0f));
+            addView(this.L0[i], o6f.d(-1, -2.0f, 80, 16.0f, 0.0f, 0.0f, 8.0f));
         }
         this.g0.setVisibility(8);
         setIsTablet(jg5.r5);

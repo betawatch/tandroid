@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class qae extends dae implements List, RandomAccess {
     public static final iae b = new iae(wae.e, 0);
@@ -46,7 +46,7 @@ public abstract class qae extends dae implements List, RandomAccess {
             if (size == list.size()) {
                 if (list instanceof RandomAccess) {
                     for (int i = 0; i < size; i++) {
-                        if (qkf.a(get(i), list.get(i))) {
+                        if (rkf.a(get(i), list.get(i))) {
                         }
                     }
                     return true;
@@ -55,7 +55,7 @@ public abstract class qae extends dae implements List, RandomAccess {
                 Iterator it = list.iterator();
                 while (true) {
                     if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !qkf.a(listIterator.next(), it.next())) {
+                        if (!it.hasNext() || !rkf.a(listIterator.next(), it.next())) {
                             break;
                         }
                     } else if (!it.hasNext()) {
@@ -117,7 +117,7 @@ public abstract class qae extends dae implements List, RandomAccess {
     @Override // java.util.List
     /* renamed from: m */
     public qae subList(int i, int i2) {
-        rkf.b(i, i2, size());
+        skf.b(i, i2, size());
         int i3 = i2 - i;
         return i3 == size() ? this : i3 == 0 ? wae.e : new jae(this, i, i3);
     }
@@ -129,7 +129,7 @@ public abstract class qae extends dae implements List, RandomAccess {
         if (i >= 0 && i <= size) {
             return isEmpty() ? b : new iae(this, i);
         }
-        xu3.e(rkf.c(i, size, "index"));
+        xu3.e(skf.c(i, size, "index"));
         return null;
     }
 

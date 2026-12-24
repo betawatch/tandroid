@@ -26,14 +26,14 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xj2 extends gs7 {
     public static final zj2 l;
     public static final HashMap m;
     public final ExtendedDefaultDataSourceFactory e;
     public final i32 f;
-    public final qof g;
+    public final rof g;
     public final HashMap h;
     public Pair i;
     public boolean j;
@@ -56,7 +56,7 @@ public final class xj2 extends gs7 {
         this.j = false;
         this.k = new AtomicInteger();
         this.f = new i32((byte) 13);
-        this.g = new qof((byte) 19);
+        this.g = new rof((byte) 19);
         this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 

@@ -36,7 +36,7 @@ import org.telegram.ui.Components.AnimatedFileNative;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lz6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -146,7 +146,7 @@ public final /* synthetic */ class lz6 implements Runnable {
                 dk.c0(((pia) this.c).currentAccount, (TLRPC.TL_error) this.b, null, (TLMethod_messages_forwardMessages) this.d, new Object[0]);
                 return;
             case 5:
-                aic aicVar = (aic) this.c;
+                bic bicVar = (bic) this.c;
                 ArrayList arrayList2 = (ArrayList) this.b;
                 ArrayList arrayList3 = (ArrayList) this.d;
                 int i5 = 0;
@@ -166,7 +166,7 @@ public final /* synthetic */ class lz6 implements Runnable {
                     z3 = z3;
                 }
                 if (z3) {
-                    xw7.f(aicVar.currentAccount).k(2, 0);
+                    xw7.f(bicVar.currentAccount).k(2, 0);
                     return;
                 }
                 return;
@@ -263,7 +263,7 @@ public final /* synthetic */ class lz6 implements Runnable {
                         if (q40Var.e) {
                             b94 b94Var = new b94(q40Var.a);
                             int i6 = ctc.n0;
-                            uaf.p(!b94Var.A);
+                            vaf.p(!b94Var.A);
                             b94Var.C = false;
                             o94 a = b94Var.a();
                             q40Var.A = a;
@@ -280,7 +280,7 @@ public final /* synthetic */ class lz6 implements Runnable {
                             if (g07Var.b != null && g07Var.a == null) {
                                 z = false;
                             }
-                            uaf.p(z);
+                            vaf.p(z);
                             o94Var.q0(new p07("", new f07(d07Var), fromFile != null ? new k07(fromFile, null, g07Var.a != null ? new h07(g07Var) : null, null, list, null, gk9Var, -9223372036854775807L) : null, new j07(i07Var), x07.M, l07Var));
                             q40Var.A.a();
                         }

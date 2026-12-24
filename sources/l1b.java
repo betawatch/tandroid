@@ -5,7 +5,7 @@ import android.util.AndroidRuntimeException;
 import android.view.Choreographer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class l1b {
     public static final qv3 o = new qv3((byte) 1);
@@ -66,7 +66,7 @@ public final class l1b {
 
     public final void b(sv3 sv3Var) {
         if (this.f) {
-            gic.g("Error: Update listeners must be added beforethe animation.");
+            xhc.g("Error: Update listeners must be added beforethe animation.");
             return;
         }
         ArrayList arrayList = this.l;
@@ -166,16 +166,16 @@ public final class l1b {
     public final void h() {
         m1b m1bVar = this.m;
         if (m1bVar == null) {
-            gic.g("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
+            xhc.g("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
             return;
         }
         double d = (float) m1bVar.i;
         if (d > this.g) {
-            gic.g("Final position of the spring cannot be greater than the max value.");
+            xhc.g("Final position of the spring cannot be greater than the max value.");
             return;
         }
         if (d < this.h) {
-            gic.g("Final position of the spring cannot be less than the min value.");
+            xhc.g("Final position of the spring cannot be less than the min value.");
             return;
         }
         double abs = Math.abs(this.j * 0.75f);

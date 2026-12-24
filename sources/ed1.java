@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class ed1 extends ad1 {
     public boolean S0;
@@ -98,7 +98,7 @@ public abstract class ed1 extends ad1 {
             f2 = 0.0f;
         }
         float f4 = f2;
-        addView(imageView, n6f.d(44, 44.0f, i, 14.0f, f3, 0.0f, f));
+        addView(imageView, o6f.d(44, 44.0f, i, 14.0f, f3, 0.0f, f));
         ImageView imageView2 = new ImageView(context);
         this.V0 = imageView2;
         byte b2 = 5;
@@ -108,14 +108,14 @@ public abstract class ed1 extends ad1 {
         imageView2.setBackground(p0c.d0(1090519039, 1, bm.M(18.0f)));
         imageView2.setScaleType(scaleType);
         E(false, false);
-        addView(imageView2, n6f.d(44, 44.0f, (z ? 48 : 80) | 5, 0.0f, z ? 6.0f : f4, 10.0f, z ? f4 : 6.0f));
+        addView(imageView2, o6f.d(44, 44.0f, (z ? 48 : 80) | 5, 0.0f, z ? 6.0f : f4, 10.0f, z ? f4 : 6.0f));
         in5 in5Var = new in5(context, z ? 1 : 3);
         this.d1 = in5Var;
         in5Var.r(12.0f);
         in5Var.setPadding(bm.M(12.0f), bm.M(z ? 8.0f : f4), bm.M(12.0f), bm.M(z ? f4 : 8.0f));
         in5Var.o(1.0f, -21.0f);
         in5Var.q(true);
-        addView(in5Var, n6f.e(-1, 80, (z ? 48 : 80) | 5));
+        addView(in5Var, o6f.e(-1, 80, (z ? 48 : 80) | 5));
         ImageView imageView3 = new ImageView(context);
         this.Z0 = imageView3;
         sc scVar = new sc(context);
@@ -124,9 +124,9 @@ public abstract class ed1 extends ad1 {
         imageView3.setScaleType(scaleType);
         imageView3.setColorFilter(new PorterDuffColorFilter(-1140850689, PorterDuff.Mode.MULTIPLY));
         imageView3.setBackground(p0c.d0(1090519039, 1, bm.M(16.0f)));
-        addView(imageView3, n6f.d(44, 44.0f, 53, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(imageView3, o6f.d(44, 44.0f, 53, 8.0f, 0.0f, 8.0f, 0.0f));
         imageView3.setContentDescription(wi6.M0(2131755003, null));
-        bdf.a(imageView3);
+        cdf.a(imageView3);
         this.f.getEditText().addTextChangedListener(new d7(this, b));
         imageView3.setVisibility(8);
         imageView3.setAlpha(0.0f);
@@ -223,7 +223,7 @@ public abstract class ed1 extends ad1 {
                 in5Var3.q(true);
                 this.a1.u(wi6.M0(2131754989, null));
                 this.a1.p(1.0f, ((-imageView.getWidth()) / 2.0f) + bm.M(4.0f));
-                addView(this.a1, n6f.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
+                addView(this.a1, o6f.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
                 in5 in5Var4 = this.a1;
                 in5Var4.r0 = new f41(this, in5Var3, (byte) 15);
                 in5Var4.d = 4000L;

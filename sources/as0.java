@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class as0 {
     public static final HashMap g = new HashMap();
@@ -190,7 +190,7 @@ public final class as0 {
                         case 0:
                             zArr2[0] = true;
                             if (!as0Var.a()) {
-                                haf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, dv0Var2, (byte) 5));
+                                iaf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, dv0Var2, (byte) 5));
                                 break;
                             } else {
                                 as0Var.d = true;
@@ -242,7 +242,7 @@ public final class as0 {
                     case 0:
                         zArr2[0] = true;
                         if (!as0Var.a()) {
-                            haf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, dv0Var2, (byte) 5));
+                            iaf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, dv0Var2, (byte) 5));
                             break;
                         } else {
                             as0Var.d = true;
@@ -390,7 +390,7 @@ public final class as0 {
                         switch (b3) {
                             case 0:
                                 if (!as0Var.a()) {
-                                    haf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, vk8Var2, (byte) 6));
+                                    iaf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, vk8Var2, (byte) 6));
                                     break;
                                 } else {
                                     as0Var.d = true;
@@ -436,7 +436,7 @@ public final class as0 {
                     switch (b3) {
                         case 0:
                             if (!as0Var.a()) {
-                                haf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, vk8Var2, (byte) 6));
+                                iaf.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new y0(as0Var, vk8Var2, (byte) 6));
                                 break;
                             } else {
                                 as0Var.d = true;

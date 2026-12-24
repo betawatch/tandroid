@@ -12,7 +12,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class ExecutorsRegistrar implements ComponentRegistrar {
     public static final m96 a = new m96(new et2((byte) 1));
@@ -38,7 +38,7 @@ public class ExecutorsRegistrar implements ComponentRegistrar {
         HashSet hashSet3 = new HashSet();
         hashSet.add(kb9Var);
         for (int i = 0; i < 2; i++) {
-            vaf.a(kb9VarArr[i], "Null interface");
+            waf.a(kb9VarArr[i], "Null interface");
         }
         Collections.addAll(hashSet, kb9VarArr);
         os2 os2Var = new os2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new xu3((byte) 11), hashSet3);
@@ -49,7 +49,7 @@ public class ExecutorsRegistrar implements ComponentRegistrar {
         HashSet hashSet6 = new HashSet();
         hashSet4.add(kb9Var2);
         for (int i2 = 0; i2 < 2; i2++) {
-            vaf.a(kb9VarArr2[i2], "Null interface");
+            waf.a(kb9VarArr2[i2], "Null interface");
         }
         Collections.addAll(hashSet4, kb9VarArr2);
         os2 os2Var2 = new os2(null, new HashSet(hashSet4), new HashSet(hashSet5), 0, 0, new xu3((byte) 12), hashSet6);
@@ -60,7 +60,7 @@ public class ExecutorsRegistrar implements ComponentRegistrar {
         HashSet hashSet9 = new HashSet();
         hashSet7.add(kb9Var3);
         for (int i3 = 0; i3 < 2; i3++) {
-            vaf.a(kb9VarArr3[i3], "Null interface");
+            waf.a(kb9VarArr3[i3], "Null interface");
         }
         Collections.addAll(hashSet7, kb9VarArr3);
         os2 os2Var3 = new os2(null, new HashSet(hashSet7), new HashSet(hashSet8), 0, 0, new xu3((byte) 13), hashSet9);

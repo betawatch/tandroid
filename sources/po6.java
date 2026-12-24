@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class po6 extends FrameLayout {
     public static final /* synthetic */ int G = 0;
@@ -40,12 +40,12 @@ public final class po6 extends FrameLayout {
         View view2 = new View(getContext());
         this.d = view2;
         view2.setOnClickListener(new mo6(this));
-        addView(view2, n6f.c(-1.0f, -1));
+        addView(view2, o6f.c(-1.0f, -1));
         View view3 = new View(getContext());
         this.e = view3;
         view3.setBackgroundColor(TLObject.FLAG_30);
         view3.setAlpha(0.0f);
-        addView(view3, n6f.c(-1.0f, -1));
+        addView(view3, o6f.c(-1.0f, -1));
         vfc vfcVar = new vfc(getContext());
         this.f = vfcVar;
         vfcVar.setTransformType(1);
@@ -53,7 +53,7 @@ public final class po6 extends FrameLayout {
         vfcVar.setDrawBackground(false);
         wt4 wt4Var = new wt4(null, context, false);
         this.h = wt4Var;
-        wt4Var.addView(vfcVar, n6f.e(56, 56, 17));
+        wt4Var.addView(vfcVar, o6f.e(56, 56, 17));
         wt4Var.a(vfcVar);
         wt4Var.setOnClickListener(new View.OnClickListener() { // from class: no6
             @Override // android.view.View.OnClickListener
@@ -72,22 +72,22 @@ public final class po6 extends FrameLayout {
             }
         });
         wt4Var.setContentDescription(wi6.M0(2131751310, null));
-        addView(wt4Var, n6f.e(56, 56, 51));
+        addView(wt4Var, o6f.e(56, 56, 51));
         FrameLayout frameLayout = new FrameLayout(context);
         this.x = frameLayout;
-        addView(frameLayout, n6f.d(-1, 140.0f, 49, 24.0f, 0.0f, 24.0f, 0.0f));
+        addView(frameLayout, o6f.d(-1, 140.0f, 49, 24.0f, 0.0f, 24.0f, 0.0f));
         TextView textView = new TextView(context);
         this.n = textView;
         textView.setText(wi6.M0(2131751772, null));
         textView.setTextSize(1, 14.0f);
         textView.setSingleLine();
-        TextView m = vu8.m(frameLayout, textView, n6f.d(-1, -2.0f, wi6.a0 ? 5 : 3, 24.0f, 20.0f, 24.0f, 0.0f), context);
+        TextView m = vu8.m(frameLayout, textView, o6f.d(-1, -2.0f, wi6.a0 ? 5 : 3, 24.0f, 20.0f, 24.0f, 0.0f), context);
         this.r = m;
         m.setText(str);
         m.setTextSize(1, 18.0f);
         m.setTypeface(bm.o());
         m.setSingleLine();
-        frameLayout.addView(m, n6f.d(-1, -2.0f, wi6.a0 ? 5 : 3, 24.0f, 48.0f, 24.0f, 0.0f));
+        frameLayout.addView(m, o6f.d(-1, -2.0f, wi6.a0 ? 5 : 3, 24.0f, 48.0f, 24.0f, 0.0f));
         int M = bm.M(16.0f);
         TextView textView2 = new TextView(context);
         this.s = textView2;
@@ -102,7 +102,7 @@ public final class po6 extends FrameLayout {
         textView2.setTypeface(typeface);
         int i2 = M / 2;
         textView2.setPadding(M, i2, M, i2);
-        TextView m2 = vu8.m(frameLayout, textView2, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 8.0f, 8.0f, 8.0f, 8.0f), context);
+        TextView m2 = vu8.m(frameLayout, textView2, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 80, 8.0f, 8.0f, 8.0f, 8.0f), context);
         this.w = m2;
         m2.setText(wi6.M0(2131752108, null));
         m2.setSingleLine();
@@ -127,7 +127,7 @@ public final class po6 extends FrameLayout {
         });
         m2.setTypeface(typeface);
         m2.setPadding(M, i2, M, i2);
-        frameLayout.addView(m2, n6f.d(-2, -2.0f, (wi6.a0 ? 3 : 5) | 80, 8.0f, 8.0f, 8.0f, 8.0f));
+        frameLayout.addView(m2, o6f.d(-2, -2.0f, (wi6.a0 ? 3 : 5) | 80, 8.0f, 8.0f, 8.0f, 8.0f));
         rwc.b(view, viewGroup, pointF);
         wt4Var.setTranslationX(pointF.x);
         wt4Var.setTranslationY(pointF.y);

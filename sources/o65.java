@@ -17,7 +17,7 @@ import android.util.Log;
 import android.util.TypedValue;
 import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class o65 extends p65 {
     public static final Object d = new Object();
@@ -53,7 +53,7 @@ public final class o65 extends p65 {
             if (activity instanceof ht4) {
                 iu4 u = ((ht4) activity).u();
                 dsb dsbVar = new dsb();
-                raf.i(alertDialog, "Cannot display null dialog");
+                saf.i(alertDialog, "Cannot display null dialog");
                 alertDialog.setOnCancelListener(null);
                 alertDialog.setOnDismissListener(null);
                 dsbVar.B0 = alertDialog;
@@ -71,7 +71,7 @@ public final class o65 extends p65 {
         }
         FragmentManager fragmentManager = activity.getFragmentManager();
         p74 p74Var = new p74();
-        raf.i(alertDialog, "Cannot display null dialog");
+        saf.i(alertDialog, "Cannot display null dialog");
         alertDialog.setOnCancelListener(null);
         alertDialog.setOnDismissListener(null);
         p74Var.a = alertDialog;
@@ -126,7 +126,7 @@ public final class o65 extends p65 {
         String e2 = (i == 6 || i == 19) ? tld.e(context, "common_google_play_services_resolution_required_text", tld.d(context)) : tld.b(context, i);
         Resources resources = context.getResources();
         Object systemService = context.getSystemService("notification");
-        raf.h(systemService);
+        saf.h(systemService);
         NotificationManager notificationManager = (NotificationManager) systemService;
         kx7 kx7Var = new kx7(context, null);
         kx7Var.t = true;
@@ -162,8 +162,8 @@ public final class o65 extends p65 {
             kx7Var.g = pendingIntent;
             kx7Var.d(e2);
         }
-        if (maf.a()) {
-            raf.k(maf.a());
+        if (naf.a()) {
+            saf.k(naf.a());
             synchronized (d) {
             }
             NotificationChannel notificationChannel = notificationManager.getNotificationChannel("com.google.android.gms.availability");

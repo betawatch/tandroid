@@ -6,7 +6,7 @@ import android.os.Looper;
 import android.os.Message;
 import android.os.RemoteException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class g57 extends Handler {
     public boolean a;
@@ -49,7 +49,7 @@ public final class g57 extends Handler {
         c77 c77Var = i57Var2.g;
         boolean z3 = true;
         if (message.what != 1) {
-            hed.d(message.what, "Invalid message what=");
+            hed.c(message.what, "Invalid message what=");
             return;
         }
         xq8 xq8Var = i57Var2.s;
@@ -104,7 +104,7 @@ public final class g57 extends Handler {
                     iv2 iv2Var3 = (iv2) ptVar2.get(g47Var2);
                     mq8 mq8Var = iv2Var3 != null ? iv2Var3.e : null;
                     i57Var2.t();
-                    mq8 a = e8f.a(mq8Var, i57Var2.t.q());
+                    mq8 a = f8f.a(mq8Var, i57Var2.t.q());
                     lv5Var = M;
                     try {
                         f47 f47Var = g47Var2.e;

@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class l5 extends FrameLayout {
     public final xxa a;
@@ -30,7 +30,7 @@ public final class l5 extends FrameLayout {
         mf0 mf0Var = new mf0(activity);
         this.c = mf0Var;
         mf0Var.setRoundRadius(bm.M(18.0f));
-        addView(mf0Var, n6f.d(36, 36.0f, 51, 10.0f, 10.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(36, 36.0f, 51, 10.0f, 10.0f, 0.0f, 0.0f));
         xxa xxaVar = new xxa(activity);
         this.a = xxaVar;
         xxaVar.setTextSize(15);
@@ -39,17 +39,17 @@ public final class l5 extends FrameLayout {
         xxaVar.setMaxLines(1);
         xxaVar.setGravity(19);
         if (!z) {
-            addView(xxaVar, n6f.d(-1, -1.0f, 51, 61.0f, 0.0f, 52.0f, 0.0f));
+            addView(xxaVar, o6f.d(-1, -1.0f, 51, 61.0f, 0.0f, 52.0f, 0.0f));
             r1c.W(xxaVar, p0c.y8, null);
             ImageView imageView = new ImageView(activity);
             this.d = imageView;
             imageView.setImageResource(R.drawable.account_check);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             r1c.s(imageView, p0c.B9, null, PorterDuff.Mode.MULTIPLY);
-            addView(imageView, n6f.d(40, -1.0f, 53, 0.0f, 0.0f, 6.0f, 0.0f));
+            addView(imageView, o6f.d(40, -1.0f, 53, 0.0f, 0.0f, 6.0f, 0.0f));
             return;
         }
-        addView(xxaVar, n6f.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
+        addView(xxaVar, o6f.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
         r1c.W(xxaVar, p0c.Wg, null);
         xxaVar.l(wi6.M0(2131742859, null), false);
         TextView textView = new TextView(activity);
@@ -60,7 +60,7 @@ public final class l5 extends FrameLayout {
         textView.setMaxWidth(bm.M(320.0f));
         textView.setGravity(51);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, n6f.d(-2, -2.0f, 51, 61.0f, 27.0f, 8.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 51, 61.0f, 27.0f, 8.0f, 0.0f));
     }
 
     public int getAccountNumber() {

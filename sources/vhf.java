@@ -1,27 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class vhf implements rgf {
-    public final m96 a;
-    public final jff b;
+public final class vhf implements m08 {
+    public static final vhf a = new vhf();
 
-    public vhf(Context context, jff jffVar) {
-        this.b = jffVar;
-        z61 z61Var = z61.e;
-        iic.b(context);
-        fic c = iic.a().c(z61Var);
-        if (z61.d.contains(new m64("json"))) {
-            new m96(new lhf(c, (byte) 0));
-        }
-        this.a = new m96(new lhf(c, (byte) 1));
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
     }
 
-    @Override // rgf
-    public final void a(oy oyVar) {
-        this.b.getClass();
-        ((hic) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), fx8.b, null), new gic((byte) 0));
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

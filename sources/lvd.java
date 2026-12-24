@@ -5,7 +5,7 @@ import android.os.RemoteException;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lvd implements pk9 {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final /* synthetic */ class lvd implements pk9 {
                 String str2 = this.d;
                 n0g n0gVar = (n0g) obj;
                 TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                raf.j("Not connected to device", fydVar.G == 2);
+                saf.j("Not connected to device", fydVar.G == 2);
                 cqd cqdVar = (cqd) n0gVar.k();
                 Parcel R = cqdVar.R();
                 R.writeString(str);
@@ -52,7 +52,7 @@ public final /* synthetic */ class lvd implements pk9 {
                 TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
                 HashMap hashMap = fydVar2.C;
                 long incrementAndGet = fydVar2.r.incrementAndGet();
-                raf.j("Not connected to device", fydVar2.G == 2);
+                saf.j("Not connected to device", fydVar2.G == 2);
                 try {
                     hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
                     cqd cqdVar2 = (cqd) n0gVar2.k();

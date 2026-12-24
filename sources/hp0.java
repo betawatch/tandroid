@@ -14,7 +14,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hp0 extends sz0 implements tw7 {
     public final ArrayList O1;
@@ -123,7 +123,7 @@ public final class hp0 extends sz0 implements tw7 {
         this.h2 = p8Var;
         p8Var.setOnClickListener(new fp0(this, prepaidGiveaway, j, eVar));
         a1(false);
-        this.b.addView(p8Var, n6f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(p8Var, o6f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         vo0.l(this.a, M0, new ap0(this, b));
         xw7.f(this.a).b(this, xw7.D3);
     }

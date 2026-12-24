@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bb1 extends FrameLayout {
     public final c0d a;
@@ -45,10 +45,10 @@ public final class bb1 extends FrameLayout {
         if (view != null) {
             view.setVisibility(8);
         }
-        addView(c0dVar, n6f.c(-1.0f, -1));
+        addView(c0dVar, o6f.c(-1.0f, -1));
         wa1 wa1Var = new wa1(launchActivity);
         this.b = wa1Var;
-        addView(wa1Var, n6f.c(-1.0f, -1));
+        addView(wa1Var, o6f.c(-1.0f, -1));
         TextView textView = new TextView(launchActivity);
         this.c = textView;
         textView.setTextColor(-1);
@@ -57,7 +57,7 @@ public final class bb1 extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(1);
         textView.setShadowLayer(bm.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        addView(textView, n6f.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
+        addView(textView, o6f.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
         TextView textView2 = new TextView(launchActivity);
         this.d = textView2;
         textView2.setTextColor(-1275068417);
@@ -66,17 +66,17 @@ public final class bb1 extends FrameLayout {
         textView2.setGravity(1);
         textView2.setShadowLayer(bm.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
         textView2.setVisibility(8);
-        addView(textView2, n6f.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
         za1 za1Var = new za1(launchActivity);
         this.f = za1Var;
-        addView(za1Var, n6f.c(-1.0f, -1));
+        addView(za1Var, o6f.c(-1.0f, -1));
         za1Var.a();
         ImageView imageView = new ImageView(launchActivity);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setColorFilter(-1);
         imageView.setBackground(p0c.I(bm.M(28.0f), 1711276032));
-        addView(imageView, n6f.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
     }
 
     public static boolean a(VoIPService voIPService) {

@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class y6e {
     public static final Object a(kg3[] kg3VarArr, lsb lsbVar) {
@@ -12,7 +12,7 @@ public abstract class y6e {
             return w54.a;
         }
         he0 he0Var = new he0(kg3VarArr);
-        gc1 gc1Var = new gc1(1, l4f.a(lsbVar));
+        gc1 gc1Var = new gc1(1, m4f.a(lsbVar));
         gc1Var.s();
         int length = kg3VarArr.length;
         fe0[] fe0VarArr = new fe0[length];
@@ -20,7 +20,7 @@ public abstract class y6e {
             kg3 kg3Var = kg3VarArr[i];
             kg3Var.start();
             fe0 fe0Var = new fe0(he0Var, gc1Var);
-            fe0Var.f = x4f.c(kg3Var, true, fe0Var);
+            fe0Var.f = y4f.c(kg3Var, true, fe0Var);
             fe0VarArr[i] = fe0Var;
         }
         ge0 ge0Var = new ge0(fe0VarArr);
@@ -55,7 +55,7 @@ public abstract class y6e {
                 Object obj = je0Var.b;
                 i = je0Var.c;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     it = collection.iterator();
                 } else {
                     if (i != 1) {
@@ -63,7 +63,7 @@ public abstract class y6e {
                         return null;
                     }
                     it = je0Var.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 while (it.hasNext()) {
                     f26 f26Var = (f26) it.next();
@@ -110,7 +110,7 @@ public abstract class y6e {
                 Object obj = ie0Var.d;
                 i = ie0Var.e;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     i2 = 0;
                     f26VarArr2 = f26VarArr;
                     length = f26VarArr.length;
@@ -124,7 +124,7 @@ public abstract class y6e {
                     length = ie0Var.c;
                     i2 = ie0Var.b;
                     f26[] f26VarArr3 = (f26[]) ie0Var.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                     f26VarArr2 = f26VarArr3;
                     i2++;
                     if (i2 < length) {

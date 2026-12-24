@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_prolongWebView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ax0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -76,7 +76,7 @@ public final /* synthetic */ class ax0 implements Runnable {
                 float swipeOffsetY = sx0Var.getSwipeOffsetY();
                 Paint paint = by0Var.Q;
                 if (swipeOffsetY > 0.0f) {
-                    paint.setAlpha((int) ((1.0f - t7f.a(sx0Var.getSwipeOffsetY() / sx0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
+                    paint.setAlpha((int) ((1.0f - u7f.a(sx0Var.getSwipeOffsetY() / sx0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
                 } else {
                     paint.setAlpha(64);
                 }

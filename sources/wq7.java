@@ -10,7 +10,7 @@ import java.util.RandomAccess;
 import java.util.Set;
 import java.util.SortedMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wq7 extends r3 implements Serializable {
     public final transient Map e;
@@ -18,7 +18,7 @@ public final class wq7 extends r3 implements Serializable {
     public transient vq7 h;
 
     public wq7(Map map) {
-        uaf.f(map.isEmpty());
+        vaf.f(map.isEmpty());
         this.e = map;
     }
 

@@ -32,7 +32,7 @@ import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p implements vpc {
     public final /* synthetic */ byte a;
@@ -168,7 +168,7 @@ public final /* synthetic */ class p implements vpc {
                 in5Var2.h = bm.M(300.0f);
                 in5Var2.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
                 in5Var2.p(0.0f, x - bm.M(4.0f));
-                frameLayout2.addView(in5Var2, n6f.e(-1, 100, 55));
+                frameLayout2.addView(in5Var2, o6f.e(-1, 100, 55));
                 in5Var2.x();
                 break;
             case 4:
@@ -715,7 +715,7 @@ public final /* synthetic */ class p implements vpc {
                 in5Var4.h = bm.M(300.0f);
                 in5Var4.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
                 in5Var4.p(0.0f, x2 - bm.M(4.0f));
-                frameLayout3.addView(in5Var4, n6f.e(-1, 100, 55));
+                frameLayout3.addView(in5Var4, o6f.e(-1, 100, 55));
                 in5Var4.x();
                 break;
             default:

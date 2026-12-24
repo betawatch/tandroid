@@ -15,7 +15,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class k0a extends e74 {
     public float A0;
@@ -57,7 +57,7 @@ public final class k0a extends e74 {
         }
         TextureView textureView = new TextureView(context);
         this.w0 = textureView;
-        addView(textureView, n6f.c(-1.0f, -1));
+        addView(textureView, o6f.c(-1.0f, -1));
         this.u0 = new gn(this, 0L, 500L, a73Var);
         k();
         setWillNotDraw(false);

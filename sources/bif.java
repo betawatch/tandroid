@@ -1,25 +1,25 @@
 // default package
 
-import org.xmlpull.v1.XmlPullParser;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class bif {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
-            }
+    public static boolean a() {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) a.b.getSystemService("appops");
+            Class cls = Integer.TYPE;
+            return ((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke(appOpsManager, 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0;
+        } catch (Exception e) {
+            zf4.g(e, true);
+            return true;
         }
-        return null;
     }
 
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
+    public static boolean b() {
+        return !TextUtils.isEmpty(bm.n1("ro.miui.ui.version.name"));
     }
 }

@@ -14,7 +14,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class ot9 {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -2562,7 +2562,7 @@ public abstract class ot9 {
                             nt9 nt9Var2 = null;
                             if (!trim.isEmpty()) {
                                 int i5 = 0;
-                                while (i5 < trim.length() && !ocf.a(trim.charAt(i5))) {
+                                while (i5 < trim.length() && !pcf.a(trim.charAt(i5))) {
                                     i5++;
                                 }
                                 String lowerCase = trim.substring(0, i5).toLowerCase();
@@ -2570,16 +2570,16 @@ public abstract class ot9 {
                                     nt9Var2 = new nt9();
                                     nt9Var2.a = lowerCase;
                                     while (i5 < trim.length()) {
-                                        while (i5 < trim.length() && ocf.a(trim.charAt(i5))) {
+                                        while (i5 < trim.length() && pcf.a(trim.charAt(i5))) {
                                             i5++;
                                         }
                                         if (i5 < trim.length()) {
                                             int i6 = i5;
-                                            while (i6 < trim.length() && trim.charAt(i6) != '=' && !ocf.a(trim.charAt(i6))) {
+                                            while (i6 < trim.length() && trim.charAt(i6) != '=' && !pcf.a(trim.charAt(i6))) {
                                                 i6++;
                                             }
                                             String lowerCase2 = trim.substring(i5, i6).toLowerCase();
-                                            while (i6 < trim.length() && ocf.a(trim.charAt(i6))) {
+                                            while (i6 < trim.length() && pcf.a(trim.charAt(i6))) {
                                                 i6++;
                                             }
                                             if (i6 >= trim.length() || trim.charAt(i6) != '=') {
@@ -2592,7 +2592,7 @@ public abstract class ot9 {
                                                     }
                                                     if (i6 < trim.length() || !(trim.charAt(i6) == '\"' || trim.charAt(i6) == c)) {
                                                         i2 = i6;
-                                                        while (i2 < trim.length() && !ocf.a(trim.charAt(i2))) {
+                                                        while (i2 < trim.length() && !pcf.a(trim.charAt(i2))) {
                                                             i2++;
                                                         }
                                                         str2 = trim.substring(i6, i2);
@@ -2609,7 +2609,7 @@ public abstract class ot9 {
                                                             i++;
                                                         }
                                                     }
-                                                } while (ocf.a(trim.charAt(i6)));
+                                                } while (pcf.a(trim.charAt(i6)));
                                                 if (i6 < trim.length()) {
                                                 }
                                                 i2 = i6;

@@ -10,7 +10,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.TreeMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class cdd {
     public final oza a;
@@ -417,7 +417,7 @@ public final class cdd {
                                                                     String[] split4 = str3.trim().split("\\s*;\\s*");
                                                                     if (split4.length != 0) {
                                                                         String str4 = split4[0];
-                                                                        if (bff.a(str4)) {
+                                                                        if (cff.a(str4)) {
                                                                             if ("permessage-deflate".equals(str4)) {
                                                                                 ah8 ah8Var = new ah8(str4);
                                                                                 ah8Var.c = 32768;
@@ -430,7 +430,7 @@ public final class cdd {
                                                                                 String[] split5 = split4[i7].split("\\s*=\\s*", 2);
                                                                                 if (split5.length != 0 && split5[0].length() != 0) {
                                                                                     String str5 = split5[0];
-                                                                                    if (bff.a(str5)) {
+                                                                                    if (cff.a(str5)) {
                                                                                         if (split5.length != 2 || (str = split5[b]) == null) {
                                                                                             str = null;
                                                                                         } else {
@@ -457,12 +457,12 @@ public final class cdd {
                                                                                                 }
                                                                                             }
                                                                                         }
-                                                                                        if (str == null || bff.a(str)) {
-                                                                                            if (!bff.a(str5)) {
+                                                                                        if (str == null || cff.a(str)) {
+                                                                                            if (!cff.a(str5)) {
                                                                                                 vi6.i("'key' is not a valid token.");
                                                                                                 return null;
                                                                                             }
-                                                                                            if (str != null && !bff.a(str)) {
+                                                                                            if (str != null && !cff.a(str)) {
                                                                                                 vi6.i("'value' is not a valid token.");
                                                                                                 return null;
                                                                                             }

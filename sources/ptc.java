@@ -49,7 +49,7 @@ import org.webrtc.EglBase;
 import org.webrtc.EglBase14;
 import org.webrtc.Logging;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ptc implements Runnable {
     public final /* synthetic */ byte a;
@@ -587,34 +587,34 @@ public final /* synthetic */ class ptc implements Runnable {
                     TLRPC.User f3 = znc.h(iArr6[0]).f();
                     ad0Var.q(f3);
                     mf0Var.g(f3, ad0Var);
-                    frameLayout2.addView(mf0Var, n6f.e(28, 28, xw7.z1));
+                    frameLayout2.addView(mf0Var, o6f.e(28, 28, xw7.z1));
                     ImageView imageView = new ImageView(context2);
                     imageView.setScaleType(ImageView.ScaleType.CENTER);
                     r1c.s(imageView, p0c.l5, resourceProvider, PorterDuff.Mode.SRC_IN);
                     imageView.setImageResource(R.drawable.arrows_select);
-                    frameLayout2.addView(imageView, n6f.d(18, 18.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
-                    frameLayout.addView(frameLayout2, n6f.e(52, 28, 17));
+                    frameLayout2.addView(imageView, o6f.d(18, 18.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+                    frameLayout.addView(frameLayout2, o6f.e(52, 28, 17));
                     frameLayout.setPadding(bm.M(8.0f), bm.M(4.0f), bm.M(8.0f), 0);
-                    wadVar.addView(frameLayout, n6f.q(-2, -2, 0.0f, 51, 6, 4, 6, 0));
-                    bdf.a(frameLayout);
+                    wadVar.addView(frameLayout, o6f.q(-2, -2, 0.0f, 51, 6, 4, 6, 0));
+                    cdf.a(frameLayout);
                     if (arrayList.size() <= 1) {
                         frameLayout.setVisibility(8);
                     }
                     LinearLayout i13 = nu9.i(context2, 1);
-                    wadVar.addView(i13, n6f.e(-1, -1, xw7.D1));
+                    wadVar.addView(i13, o6f.e(-1, -1, xw7.D1));
                     mf0 mf0Var2 = new mf0(context2);
-                    i13.addView(mf0Var2, n6f.s(xw7.N1, xw7.N1, 49, 32.0f, 32.0f, 32.0f, 9.66f));
+                    i13.addView(mf0Var2, o6f.s(xw7.N1, xw7.N1, 49, 32.0f, 32.0f, 32.0f, 9.66f));
                     uz6.e0(i10).g2(mf0Var2, "Utya3D", "😎", "130_130");
                     int i14 = p0c.d5;
-                    TextView b3 = sef.b(context2, 20.0f, i14, true, resourceProvider);
+                    TextView b3 = tef.b(context2, 20.0f, i14, true, resourceProvider);
                     nu9.q(b3, 17, null, 2131742318);
-                    i13.addView(b3, n6f.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
-                    TextView b4 = sef.b(context2, 14.0f, i14, false, null);
+                    i13.addView(b3, o6f.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
+                    TextView b4 = tef.b(context2, 14.0f, i14, false, null);
                     nu9.q(b4, 17, null, 2131742319);
-                    i13.addView(b4, n6f.t(-1, -2, 49, 32, 0, 32, 24));
+                    i13.addView(b4, o6f.t(-1, -2, 49, 32, 0, 32, 24));
                     l61 i15 = m0c.i(24, resourceProvider, context2, true);
                     i15.setText(wi6.M0(2131747847, null));
-                    i13.addView(i15, n6f.t(-1, 48, 7, 12, 12, 12, 8));
+                    i13.addView(i15, o6f.t(-1, 48, 7, 12, 12, 12, 8));
                     int i16 = p0c.U6;
                     g.q0(i16);
                     g.H(i16);

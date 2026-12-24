@@ -15,7 +15,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class p66 extends ai9 {
     public final /* synthetic */ byte c;
@@ -273,13 +273,13 @@ public final class p66 extends ai9 {
                             textView2.setGravity((z5 ? 5 : 3) | 16);
                             kxbVar.removeView(textView2);
                             boolean z6 = wi6.a0;
-                            kxbVar.addView(textView2, n6f.d(-1, -1.0f, (z6 ? 5 : 3) | 48, z6 ? 70.0f : kxbVar.F, 0.0f, z6 ? kxbVar.F : 70.0f, 0.0f));
+                            kxbVar.addView(textView2, o6f.d(-1, -1.0f, (z6 ? 5 : 3) | 48, z6 ? 70.0f : kxbVar.F, 0.0f, z6 ? kxbVar.F : 70.0f, 0.0f));
                             textView.setGravity(wi6.a0 ? 5 : 3);
                             kxbVar.removeView(textView);
                             boolean z7 = wi6.a0;
-                            kxbVar.addView(textView, n6f.d(-2, -2.0f, (z7 ? 5 : 3) | 48, z7 ? 64.0f : kxbVar.F, 36.0f, z7 ? kxbVar.F : 64.0f, 0.0f));
+                            kxbVar.addView(textView, o6f.d(-2, -2.0f, (z7 ? 5 : 3) | 48, z7 ? 64.0f : kxbVar.F, 36.0f, z7 ? kxbVar.F : 64.0f, 0.0f));
                             kxbVar.removeView(view2);
-                            kxbVar.addView(view2, n6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+                            kxbVar.addView(view2, o6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
                         }
                         i2 = languageSelectActivity.manualTranslationPosition;
                         if (i4 != i2) {
@@ -440,7 +440,7 @@ public final class p66 extends ai9 {
                     TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
                     textView.setEllipsize(truncateAt);
                     boolean z = wi6.a0;
-                    kybVar.addView(textView, n6f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 64.0f, 0.0f, z ? 64.0f : 21.0f, 0.0f));
+                    kybVar.addView(textView, o6f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 64.0f, 0.0f, z ? 64.0f : 21.0f, 0.0f));
                     TextView textView2 = new TextView(context);
                     kybVar.b = textView2;
                     r1c.X(textView2, p0c.t6, null);
@@ -452,12 +452,12 @@ public final class p66 extends ai9 {
                     textView2.setPadding(0, 0, 0, 0);
                     textView2.setEllipsize(truncateAt);
                     boolean z2 = wi6.a0;
-                    kybVar.addView(textView2, n6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21.0f : 64.0f, 36.0f, z2 ? 64.0f : 21.0f, 0.0f));
+                    kybVar.addView(textView2, o6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21.0f : 64.0f, 36.0f, z2 ? 64.0f : 21.0f, 0.0f));
                     RadioButton radioButton = new RadioButton(context);
                     kybVar.c = radioButton;
                     radioButton.setSize(bm.M(20.0f));
                     r1c.O(radioButton, p0c.a7, p0c.b7, null);
-                    kybVar.addView(radioButton, n6f.d(20, 20.0f, (wi6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+                    kybVar.addView(radioButton, o6f.d(20, 20.0f, (wi6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
                     kybVar.h = wi6.a0;
                     kybVar.setClipChildren(false);
                     view = kybVar;

@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class dw extends FrameLayout implements pyb, ax {
     public final up5 a;
@@ -38,7 +38,7 @@ public final class dw extends FrameLayout implements pyb, ax {
         bw bwVar = new bw(this, activity, up5Var);
         this.d = bwVar;
         bwVar.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        addView(bwVar, n6f.c(-2.0f, -1));
+        addView(bwVar, o6f.c(-2.0f, -1));
         cw cwVar = new cw(this, activity, up5Var, ayVar);
         this.e = cwVar;
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -1);

@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.tlgen.TLMethod_channels_updateUsername;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class nh7 implements RequestDelegate {
     public final /* synthetic */ byte a = 3;
@@ -202,7 +202,7 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                         ImageReceiver imageReceiver = mf0Var.getImageReceiver();
                         TLRPC.Document document3 = document;
                         fbb.f1(imageReceiver, document3, xw7.p2);
-                        linearLayout.addView(mf0Var, n6f.t(xw7.p2, xw7.p2, 1, 0, 0, 0, 0));
+                        linearLayout.addView(mf0Var, o6f.t(xw7.p2, xw7.p2, 1, 0, 0, 0, 0));
                         TextView textView = new TextView(o6bVar3.getContext());
                         textView.setTextSize(1, 20.0f);
                         r1c.X(textView, p0c.Bi, o6bVar3.H0);
@@ -216,13 +216,13 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                         textView.setBackground(Z);
                         r1c.j(textView, Z, M4, null, k0cVar);
                         textView.setGravity(17);
-                        linearLayout.addView(textView, n6f.t(-2, 42, 1, 0, 12, 0, 15));
+                        linearLayout.addView(textView, o6f.t(-2, 42, 1, 0, 12, 0, 15));
                         textView.setText(str4);
                         TextView textView2 = new TextView(o6bVar3.getContext());
                         textView2.setTextSize(1, 14.0f);
                         r1c.X(textView2, p0c.d5, o6bVar3.H0);
                         textView2.setGravity(17);
-                        linearLayout.addView(textView2, n6f.t(-2, -2, 1, 16, 0, 16, 19));
+                        linearLayout.addView(textView2, o6f.t(-2, -2, 1, 16, 0, 16, 19));
                         boolean z3 = uniqueStarGiftValueInfo.value_is_average;
                         String str7 = str2;
                         if (z3) {
@@ -241,7 +241,7 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                         frameLayout.setClipToPadding(false);
                         p pVar2 = new p(o6bVar3, new in5[1], frameLayout, (byte) 28);
                         vvb vvbVar3 = new vvb(o6bVar3.getContext(), o6bVar3.H0);
-                        frameLayout.addView(vvbVar3, n6f.e(-1, -1, xw7.D1));
+                        frameLayout.addView(vvbVar3, o6f.e(-1, -1, xw7.D1));
                         vvbVar3.g(wi6.M0(2131749275, null), wi6.f0(uniqueStarGiftValueInfo.initial_sale_date), null, null);
                         String M0 = wi6.M0(2131749276, null);
                         StringBuilder sb3 = new StringBuilder("⭐️");
@@ -274,7 +274,7 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                                     TableRow f4 = vvbVar2.f(wi6.M0(2131749278, str5), mj0.h().e(uniqueStarGiftValueInfo.average_price, uniqueStarGiftValueInfo.currency), "?", d4bVar2, null);
                                     f4.setOnClickListener(new wsa(d4bVar2, (byte) 8));
                                 }
-                                linearLayout.addView(frameLayout, n6f.t(-1, -2, 7, 0, 0, 0, 12));
+                                linearLayout.addView(frameLayout, o6f.t(-1, -2, 7, 0, 0, 0, 12));
                                 if (uniqueStarGiftValueInfo.listed_count <= 0) {
                                     f = 1.0f;
                                     f2 = 2.0f;
@@ -293,7 +293,7 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                                     charSequence = "e";
                                     str6 = null;
                                     l61Var.setOnClickListener(new xg(o6bVar2, str7, j, (byte) 6));
-                                    linearLayout.addView(l61Var, n6f.t(-1, 42, 7, 0, 0, 0, 2));
+                                    linearLayout.addView(l61Var, o6f.t(-1, 42, 7, 0, 0, 0, 2));
                                 } else {
                                     str6 = str5;
                                     charSequence = "e";
@@ -313,7 +313,7 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                                     spannableStringBuilder2.append((CharSequence) wi6.M0(2131749268, str6));
                                     l61Var2.i(bm.I2(spannableStringBuilder2, false, bm.M(f2), bm.M(f)), false, z);
                                     l61Var2.setOnClickListener(new b09(o6bVar2, uniqueStarGiftValueInfo, (byte) 22));
-                                    linearLayout.addView(l61Var2, n6f.t(-1, 42, 7, 0, 0, 0, 0));
+                                    linearLayout.addView(l61Var2, o6f.t(-1, 42, 7, 0, 0, 0, 0));
                                 }
                                 g.N = linearLayout;
                                 g.show();
@@ -325,7 +325,7 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                         }
                         if (TLObject.hasFlag(uniqueStarGiftValueInfo.flags, 8)) {
                         }
-                        linearLayout.addView(frameLayout, n6f.t(-1, -2, 7, 0, 0, 0, 12));
+                        linearLayout.addView(frameLayout, o6f.t(-1, -2, 7, 0, 0, 0, 12));
                         if (uniqueStarGiftValueInfo.listed_count <= 0) {
                         }
                         if (uniqueStarGiftValueInfo.fragment_listed_count > 0) {
@@ -336,12 +336,12 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                 });
                 break;
             default:
-                final aic aicVar = (aic) obj5;
+                final bic bicVar = (bic) obj5;
                 final fc7 fc7Var = (fc7) obj4;
                 final b31 b31Var = (b31) obj3;
                 final xk8 xk8Var = (xk8) obj2;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                aicVar.getClass();
+                bicVar.getClass();
                 boolean z = tLObject instanceof TLRPC.TL_messages_translateResult;
                 final String str5 = this.c;
                 final long j2 = this.d;
@@ -356,23 +356,23 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                             b31 b31Var2 = b31Var;
                             String str6 = str5;
                             fc7 fc7Var2 = fc7Var;
-                            aic aicVar2 = aicVar;
-                            aicVar2.getClass();
+                            bic bicVar2 = bicVar;
+                            bicVar2.getClass();
                             switch (b3) {
                                 case 0:
                                     TLRPC.Message message = fc7Var2.k;
                                     message.translatedToLanguage = str6;
                                     message.translatedText = null;
-                                    aicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                    aicVar2.N.remove(b31Var2);
+                                    bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
+                                    bicVar2.N.remove(b31Var2);
                                     bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
                                     break;
                                 default:
                                     TLRPC.Message message2 = fc7Var2.k;
                                     message2.translatedToLanguage = str6;
                                     message2.translatedText = null;
-                                    aicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                    aicVar2.N.remove(b31Var2);
+                                    bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
+                                    bicVar2.N.remove(b31Var2);
                                     bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
                                     break;
                             }
@@ -382,7 +382,7 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                 } else {
                     ArrayList<TLRPC.TL_textWithEntities> arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
                     if (arrayList.size() > 0) {
-                        bm.g3(new wj3(aicVar, fc7Var, str5, tL_textWithEntities, arrayList.get(0), b31Var, xk8Var, j2));
+                        bm.g3(new wj3(bicVar, fc7Var, str5, tL_textWithEntities, arrayList.get(0), b31Var, xk8Var, j2));
                         break;
                     } else {
                         final byte b3 = 0;
@@ -395,23 +395,23 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
                                 b31 b31Var2 = b31Var;
                                 String str6 = str5;
                                 fc7 fc7Var2 = fc7Var;
-                                aic aicVar2 = aicVar;
-                                aicVar2.getClass();
+                                bic bicVar2 = bicVar;
+                                bicVar2.getClass();
                                 switch (b32) {
                                     case 0:
                                         TLRPC.Message message = fc7Var2.k;
                                         message.translatedToLanguage = str6;
                                         message.translatedText = null;
-                                        aicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                        aicVar2.N.remove(b31Var2);
+                                        bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
+                                        bicVar2.N.remove(b31Var2);
                                         bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
                                         break;
                                     default:
                                         TLRPC.Message message2 = fc7Var2.k;
                                         message2.translatedToLanguage = str6;
                                         message2.translatedText = null;
-                                        aicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
-                                        aicVar2.N.remove(b31Var2);
+                                        bicVar2.getMessagesStorage().c2(b31Var2.a, fc7Var2.k);
+                                        bicVar2.N.remove(b31Var2);
                                         bm.h3(xk8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
                                         break;
                                 }
@@ -443,8 +443,8 @@ public final /* synthetic */ class nh7 implements RequestDelegate {
         this.d = j;
     }
 
-    public /* synthetic */ nh7(aic aicVar, fc7 fc7Var, String str, b31 b31Var, xk8 xk8Var, long j, TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.b = aicVar;
+    public /* synthetic */ nh7(bic bicVar, fc7 fc7Var, String str, b31 b31Var, xk8 xk8Var, long j, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.b = bicVar;
         this.e = fc7Var;
         this.c = str;
         this.f = b31Var;

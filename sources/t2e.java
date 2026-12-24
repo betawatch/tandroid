@@ -15,7 +15,7 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class t2e extends j1e implements NavigableMap, Map {
     public static final t2e f;
@@ -65,7 +65,7 @@ public final class t2e extends j1e implements NavigableMap, Map {
             Object[] objArr = {key};
             for (int i3 = 0; i3 < 1; i3++) {
                 if (objArr[i3] == null) {
-                    hed.f(nu9.k(i3, "at index "));
+                    hed.e(nu9.k(i3, "at index "));
                     return null;
                 }
             }
@@ -73,7 +73,7 @@ public final class t2e extends j1e implements NavigableMap, Map {
             Object[] objArr2 = {value};
             while (i2 < 1) {
                 if (objArr2[i2] == null) {
-                    hed.f(nu9.k(i2, "at index "));
+                    hed.e(nu9.k(i2, "at index "));
                     return null;
                 }
                 i2++;
@@ -88,7 +88,7 @@ public final class t2e extends j1e implements NavigableMap, Map {
                 Objects.requireNonNull(entry2);
                 Object key2 = entry2.getKey();
                 Object value2 = entry2.getValue();
-                akf.a(key2, value2);
+                bkf.a(key2, value2);
                 objArr3[i2] = key2;
                 objArr4[i2] = value2;
                 i2++;
@@ -101,7 +101,7 @@ public final class t2e extends j1e implements NavigableMap, Map {
             objArr3[0] = key3;
             Object value3 = entry3.getValue();
             objArr4[0] = value3;
-            akf.a(objArr3[0], value3);
+            bkf.a(objArr3[0], value3);
             while (i < length) {
                 Map.Entry entry4 = entryArr[i - 1];
                 Objects.requireNonNull(entry4);
@@ -109,7 +109,7 @@ public final class t2e extends j1e implements NavigableMap, Map {
                 Objects.requireNonNull(entry5);
                 Object key4 = entry5.getKey();
                 Object value4 = entry5.getValue();
-                akf.a(key4, value4);
+                bkf.a(key4, value4);
                 objArr3[i] = key4;
                 objArr4[i] = value4;
                 if (i4eVar.compare(key3, key4) == 0) {
@@ -186,7 +186,7 @@ public final class t2e extends j1e implements NavigableMap, Map {
         if (this.c.s.compare(obj, obj2) <= 0) {
             return headMap(obj2, z2).tailMap(obj, z);
         }
-        vi6.i(vjf.a("expected fromKey <= toKey but %s > %s", obj, obj2));
+        vi6.i(wjf.a("expected fromKey <= toKey but %s > %s", obj, obj2));
         return null;
     }
 

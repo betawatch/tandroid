@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mn4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -120,18 +120,18 @@ public final /* synthetic */ class mn4 implements Runnable {
                             Trace.beginSection("EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface");
                             Context context = tr4Var.a;
                             es4[] es4VarArr = {d};
-                            ogf ogfVar = okc.a;
-                            cgf.a("TypefaceCompat.createFromFontInfo");
+                            pgf pgfVar = okc.a;
+                            dgf.a("TypefaceCompat.createFromFontInfo");
                             try {
                                 Typeface b3 = okc.a.b(context, es4VarArr, 0);
                                 Trace.endSection();
-                                MappedByteBuffer d2 = pgf.d(tr4Var.a, d.a);
+                                MappedByteBuffer d2 = qgf.d(tr4Var.a, d.a);
                                 if (d2 == null || b3 == null) {
                                     throw new RuntimeException("Unable to open file.");
                                 }
                                 try {
                                     Trace.beginSection("EmojiCompat.MetadataRepo.create");
-                                    xcd xcdVar = new xcd(b3, i8f.a(d2));
+                                    xcd xcdVar = new xcd(b3, j8f.a(d2));
                                     Trace.endSection();
                                     synchronized (tr4Var.c) {
                                         mye myeVar = tr4Var.h;

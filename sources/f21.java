@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class f21 implements hg1 {
     public static final /* synthetic */ long E;
@@ -398,7 +398,7 @@ public class f21 implements hg1 {
             }
             if (D != 2) {
                 if (D == 3) {
-                    gc1 a = o9e.a(l4f.a(nz2Var));
+                    gc1 a = o9e.a(m4f.a(nz2Var));
                     try {
                         int D2 = D(zk1Var, i3, obj, j2, a, false);
                         if (D2 != 0) {
@@ -788,13 +788,13 @@ public class f21 implements hg1 {
                                 break;
                             }
                             if (zk1Var5.k(i3, l2, h21.l)) {
-                                obj = f4f.a(obj, l2);
+                                obj = g4f.a(obj, l2);
                                 zk1Var5.m(i3, true);
                                 break;
                             }
                         } else {
                             if (zk1Var5.k(i3, l2, h21.l)) {
-                                obj = f4f.a(obj, ((m2d) l2).a);
+                                obj = g4f.a(obj, ((m2d) l2).a);
                                 zk1Var5.m(i3, true);
                                 break;
                             }
@@ -877,10 +877,10 @@ public class f21 implements hg1 {
                 g21 g21Var = g21.a;
                 while (true) {
                     b2 = mg3.b(zk1Var, j2, g21Var);
-                    if (ddf.b(b2)) {
+                    if (edf.b(b2)) {
                         break;
                     }
-                    daa a = ddf.a(b2);
+                    daa a = edf.a(b2);
                     while (true) {
                         daa daaVar = (daa) cy.a.getObjectVolatile(this, j);
                         if (daaVar.d >= a.d) {
@@ -902,12 +902,12 @@ public class f21 implements hg1 {
                     }
                 }
                 zk1 zk1Var2 = null;
-                if (ddf.b(b2)) {
+                if (edf.b(b2)) {
                     t();
                     w(j2, zk1Var);
                     p(1L);
                 } else {
-                    zk1 zk1Var3 = (zk1) ddf.a(b2);
+                    zk1 zk1Var3 = (zk1) edf.a(b2);
                     long j3 = zk1Var3.d;
                     if (j3 > j2) {
                         long j4 = h21.b * j3;
@@ -997,10 +997,10 @@ public class f21 implements hg1 {
         g21 g21Var = g21.a;
         loop0: while (true) {
             b2 = mg3.b(zk1Var, j, g21Var);
-            if (ddf.b(b2)) {
+            if (edf.b(b2)) {
                 break;
             }
-            daa a = ddf.a(b2);
+            daa a = edf.a(b2);
             while (true) {
                 Unsafe unsafe3 = cy.a;
                 long j3 = x;
@@ -1023,14 +1023,14 @@ public class f21 implements hg1 {
                 }
             }
         }
-        if (ddf.b(b2)) {
+        if (edf.b(b2)) {
             t();
             if (zk1Var.d * h21.b < o()) {
                 zk1Var.b();
                 return null;
             }
         } else {
-            zk1 zk1Var4 = (zk1) ddf.a(b2);
+            zk1 zk1Var4 = (zk1) edf.a(b2);
             long j4 = zk1Var4.d;
             if (!v() && j <= j() / h21.b) {
                 while (true) {
@@ -1087,10 +1087,10 @@ public class f21 implements hg1 {
         g21 g21Var = g21.a;
         loop0: while (true) {
             b2 = mg3.b(zk1Var, j, g21Var);
-            if (ddf.b(b2)) {
+            if (edf.b(b2)) {
                 break;
             }
-            daa a = ddf.a(b2);
+            daa a = edf.a(b2);
             while (true) {
                 Unsafe unsafe2 = cy.a;
                 long j3 = E;
@@ -1114,7 +1114,7 @@ public class f21 implements hg1 {
             }
         }
         zk1 zk1Var4 = null;
-        if (ddf.b(b2)) {
+        if (edf.b(b2)) {
             f21Var.t();
             if (zk1Var.d * h21.b >= f21Var.m()) {
                 return null;
@@ -1122,7 +1122,7 @@ public class f21 implements hg1 {
             zk1Var.b();
             return null;
         }
-        zk1 zk1Var5 = (zk1) ddf.a(b2);
+        zk1 zk1Var5 = (zk1) edf.a(b2);
         long j4 = zk1Var5.d;
         if (j4 <= j) {
             return zk1Var5;
@@ -1293,7 +1293,7 @@ public class f21 implements hg1 {
                                     }
                                     l2d l2dVar = l2 instanceof m2d ? ((m2d) l2).a : (l2d) l2;
                                     if (e2.k(i3, l2, h21.l)) {
-                                        obj = f4f.a(obj, l2dVar);
+                                        obj = g4f.a(obj, l2dVar);
                                         e2.n(i3, null);
                                         e2.i();
                                         break;
@@ -1491,7 +1491,7 @@ public class f21 implements hg1 {
     }
 
     public final Object x(nz2 nz2Var, Object obj) {
-        gc1 gc1Var = new gc1(1, l4f.a(nz2Var));
+        gc1 gc1Var = new gc1(1, m4f.a(nz2Var));
         gc1Var.s();
         gc1Var.resumeWith(new ap9(n()));
         Object q = gc1Var.q();

@@ -16,7 +16,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class esd {
     public static final String v;
@@ -137,7 +137,7 @@ public final class esd {
             if (i != 0) {
                 jSONObject.put("jump", i);
             }
-            String b = y7f.b(num);
+            String b = z7f.b(num);
             if (b != null) {
                 jSONObject.put("repeatMode", b);
             }
@@ -249,7 +249,7 @@ public final class esd {
                 return;
             }
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (sk9Var.h()) {
                     throw null;

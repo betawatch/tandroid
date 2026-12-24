@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tlgen.TLMethod_stories_getAllStories;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w57 implements Runnable {
     public final /* synthetic */ byte a;
@@ -56,7 +56,7 @@ public final /* synthetic */ class w57 implements Runnable {
                 i57 i57Var = ((z57) ((b64) obj3).d).j;
                 i57Var.t();
                 br8 br8Var = i57Var.t;
-                e8f.b(br8Var, (h47) obj2);
+                f8f.b(br8Var, (h47) obj2);
                 int h = br8Var.h();
                 if (z3) {
                     if (h == 1) {

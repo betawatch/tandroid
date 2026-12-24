@@ -101,7 +101,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class om3 extends e implements tw7, ap4, nb4, pq6 {
     public static boolean F4;
@@ -875,7 +875,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             byte b = 1;
             if (this.Y2 == 0 && this.a3 == 0 && Build.VERSION.SDK_INT >= 33 && gy7.A0(parentActivity)) {
                 if (z) {
-                    showDialog(new gy7(parentActivity, !haf.a(), new zj3(parentActivity, b)));
+                    showDialog(new gy7(parentActivity, !iaf.a(), new zj3(parentActivity, b)));
                     return;
                 }
                 arrayList.add("android.permission.POST_NOTIFICATIONS");
@@ -1044,7 +1044,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                     vk3Var.getClass();
                 } else {
                     vk3Var.v2 = cqaVar2;
-                    vk3Var.addView(cqaVar2, 0, n6f.e(-1, 48, 51));
+                    vk3Var.addView(cqaVar2, 0, o6f.e(-1, 48, 51));
                     vk3Var.V3 = false;
                     vk3Var.T();
                 }
@@ -2043,7 +2043,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 ad0 ad0Var = new ad0((k0c) null);
                 ad0Var.q(f);
                 zl3 zl3Var = new zl3(this, getParentActivity(), z);
-                linearLayout.addView(zl3Var, n6f.t(34, 34, 16, 12, 0, 0, 0));
+                linearLayout.addView(zl3Var, o6f.t(34, 34, 16, 12, 0, 0, 0));
                 mf0 mf0Var = new mf0(getParentActivity());
                 if (z) {
                     mf0Var.setScaleX(0.833f);
@@ -2052,16 +2052,16 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 mf0Var.setRoundRadius(bm.M(16.0f));
                 mf0Var.getImageReceiver().d = intValue;
                 mf0Var.g(f, ad0Var);
-                zl3Var.addView(mf0Var, n6f.t(32, 32, 17, 1, 1, 1, 1));
+                zl3Var.addView(mf0Var, o6f.t(32, 32, 17, 1, 1, 1, 1));
                 TextView textView = new TextView(getParentActivity());
                 textView.setTextSize(1, 16.0f);
                 r1c.X(textView, p0c.d5, getResourceProvider());
                 textView.setText(moc.r(f));
                 textView.setMaxLines(2);
                 textView.setEllipsize(TextUtils.TruncateAt.END);
-                linearLayout.addView(textView, n6f.q(0, -2, 1.0f, 16, 13, 0, 14, 0));
+                linearLayout.addView(textView, o6f.q(0, -2, 1.0f, 16, 13, 0, 14, 0));
                 linearLayout.setOnClickListener(new ue((Object) this, intValue, (Object) K, (byte) 7));
-                K.r(linearLayout, n6f.o(xw7.G3, 48));
+                K.r(linearLayout, o6f.o(xw7.G3, 48));
             }
         }
         ShapeDrawable Z = p0c.Z(bm.M(24.0f), getThemedColor(p0c.X5));
@@ -2460,7 +2460,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         in5Var3.i(getThemedColor(p0c.oj));
         this.r0 = in5Var3;
         in5Var3.setTranslationY((-this.m4) - this.o4);
-        ((ViewGroup) this.fragmentView).addView(this.r0, n6f.d(-1, 240.0f, 87, 12.0f, 0.0f, 68.0f, 40.0f));
+        ((ViewGroup) this.fragmentView).addView(this.r0, o6f.d(-1, 240.0f, 87, 12.0f, 0.0f, 68.0f, 40.0f));
         this.r0.x();
     }
 
@@ -3525,7 +3525,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             ad0Var.s(bm.M(12.0f));
             mf0 mf0Var = new mf0(parentActivity);
             mf0Var.setRoundRadius(bm.M(20.0f));
-            frameLayout.addView(mf0Var, n6f.d(40, 40.0f, (wi6.a0 ? 5 : 3) | 48, 22.0f, 5.0f, 22.0f, 0.0f));
+            frameLayout.addView(mf0Var, o6f.d(40, 40.0f, (wi6.a0 ? 5 : 3) | 48, 22.0f, 5.0f, 22.0f, 0.0f));
             TextView textView2 = new TextView(parentActivity);
             xu2.s(textView2, p0c.y8, null, 1, 20.0f);
             textView2.setLines(1);
@@ -3535,8 +3535,8 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             textView2.setEllipsize(TextUtils.TruncateAt.END);
             textView2.setText(wi6.M0(2131748917, null));
             boolean z = wi6.a0;
-            frameLayout.addView(textView2, n6f.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 76, 11.0f, z ? 76 : 21, 0.0f));
-            frameLayout.addView(textView, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 24.0f, 57.0f, 24.0f, 9.0f));
+            frameLayout.addView(textView2, o6f.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 76, 11.0f, z ? 76 : 21, 0.0f));
+            frameLayout.addView(textView, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 24.0f, 57.0f, 24.0f, 9.0f));
             if (user == null) {
                 ad0Var.p(chat);
                 mf0Var.g(chat, ad0Var);
@@ -3827,7 +3827,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             float f3 = ynVar.f;
             ynVar.h = f2;
             ynVar.setTranslationY(f3 + f2);
-            this.G3.setAlpha(t7f.a(currentActionBarHeight, 0.0f, 1.0f));
+            this.G3.setAlpha(u7f.a(currentActionBarHeight, 0.0f, 1.0f));
             this.G3.setVisibility(currentActionBarHeight <= 0.0f ? 4 : 0);
         }
         a3();
@@ -3909,7 +3909,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         if (this.Y == null) {
             return;
         }
-        float a = 1.0f - t7f.a(((-this.O) - r3()) / bm.M(48.0f), 0.0f, 1.0f);
+        float a = 1.0f - u7f.a(((-this.O) - r3()) / bm.M(48.0f), 0.0f, 1.0f);
         float max = (this.T0 != 2 ? 1.0f : 0.0f) * (1.0f - this.c.e) * (1.0f - Math.max(this.w3, this.h.e)) * Math.max(this.b.e, (1.0f - t3()) * a);
         this.Y.setAlpha(max);
         this.Y.setVisibility(max > 0.0f ? 0 : 8);
@@ -4431,7 +4431,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             }
             t7 t7Var2 = this.n0;
             r1c.R(t7Var2, t7Var2.getBackground(), null, r1c.M(i2), getResourceProvider());
-            this.actionBar.addView(this.n0, n6f.d(-2, -2.0f, 53, 0.0f, 0.0f, 10.0f, 0.0f));
+            this.actionBar.addView(this.n0, o6f.d(-2, -2.0f, 53, 0.0f, 0.0f, 10.0f, 0.0f));
             this.n0.setOnClickListener(new rj3(this, b4));
             this.n0.setAlpha(0.0f);
             this.n0.setVisibility(8);
@@ -4562,7 +4562,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 this.d3 = mf0Var;
                 mf0Var.setRoundRadius(bm.M(11.0f));
                 this.d3.g(this.b3, this.e3);
-                this.actionBar.addView(this.d3, n6f.d(32, 32.0f, 83, 58.0f, 0.0f, 0.0f, 12.0f));
+                this.actionBar.addView(this.d3, o6f.d(32, 32.0f, 83, 58.0f, 0.0f, 0.0f, 12.0f));
             } else {
                 om omVar = new om(bm.M(26.0f), null);
                 this.F3 = omVar;
@@ -4603,7 +4603,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             ad0Var.s(bm.M(12.0f));
             mf0 mf0Var2 = new mf0(context2);
             mf0Var2.setRoundRadius(bm.M(18.0f));
-            this.F1.addView(mf0Var2, n6f.e(36, 36, 17));
+            this.F1.addView(mf0Var2, o6f.e(36, 36, 17));
             this.F1.setOnClickListener(new rj3(this, b7));
             this.F1.setOnLongClickListener(new xj3(this, (byte) 2));
             TLRPC.User f3 = getUserConfig().f();
@@ -4623,14 +4623,14 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         int i9 = 0;
         while (i9 < i8) {
             nm3 nm3Var = new nm3(this, context2);
-            hm3Var.addView(nm3Var, n6f.c(-1.0f, -1));
+            hm3Var.addView(nm3Var, o6f.c(-1.0f, -1));
             nm3Var.s = this.T0;
             this.f0[i9] = nm3Var;
             po4 po4Var = new po4(context2);
             nm3Var.x = po4Var;
             po4Var.setViewType(7);
             nm3Var.x.setVisibility(b3);
-            nm3Var.addView(nm3Var.x, n6f.e(-2, -2, i6));
+            nm3Var.addView(nm3Var.x, o6f.e(-2, -2, i6));
             km3 km3Var = new km3(this, context2, nm3Var);
             nm3Var.a = km3Var;
             this.glassEngine.b(km3Var);
@@ -4652,7 +4652,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             ok3Var.i1(1);
             nm3Var.a.setLayoutManager(nm3Var.c);
             nm3Var.a.setVerticalScrollbarPosition(wi6.a0 ? 1 : 2);
-            nm3Var.addView(nm3Var.a, n6f.c(-1.0f, -1));
+            nm3Var.addView(nm3Var.a, o6f.c(-1.0f, -1));
             nm3Var.a.setOnItemClickListener(new g92((Object) this, (Object) nm3Var, (byte) 25));
             nm3Var.a.setOnItemLongClickListener(new a57((Object) this, (Object) nm3Var, (byte) 22));
             nm3Var.f = new mm3(this, nm3Var);
@@ -4717,11 +4717,11 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         this.M1 = qm3Var;
         int i12 = p0c.X5;
         qm3Var.setColor(p0c.t0(i12));
-        hm3Var3.addView(this.M1, n6f.e(-1, 100, 48));
+        hm3Var3.addView(this.M1, o6f.e(-1, 100, 48));
         this.C0 = hm3Var3.getChildCount();
         a7a a7aVar = new a7a((Activity) getContext());
         this.a0 = a7aVar;
-        hm3Var3.addView(a7aVar, n6f.d(-1, 50.0f, 48, 4.0f, 0.0f, 4.0f, 0.0f));
+        hm3Var3.addView(a7aVar, o6f.d(-1, 50.0f, 48, 4.0f, 0.0f, 4.0f, 0.0f));
         a7a a7aVar2 = this.a0;
         vm0 o = v7e.o(this.resourceProvider);
         ?? r5 = this.x4;
@@ -4735,7 +4735,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         ol4 ol4Var2 = this.c0;
         ol4Var2.i3 = false;
         ol4Var2.setOnItemClickListener(new tj3(this, b2));
-        this.a0.addView(this.c0, n6f.e(-1, -1, 48));
+        this.a0.addView(this.c0, o6f.e(-1, -1, 48));
         wt4 wt4Var = new wt4(this.resourceProvider, context2, true);
         this.v0 = wt4Var;
         wt4Var.setContentDescription(wi6.L0(2131744036));
@@ -4758,7 +4758,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             in5Var.i(getThemedColor(p0c.oj));
             in5Var.r0 = new yj3(this, (byte) 13);
             this.q0 = in5Var;
-            hm3Var3.addView(in5Var, n6f.d(-1, 160.0f, 87, 0.0f, 0.0f, 80.0f, 0.0f));
+            hm3Var3.addView(in5Var, o6f.d(-1, 160.0f, 87, 0.0f, 0.0f, 80.0f, 0.0f));
         }
         D5();
         this.b0 = null;
@@ -4804,9 +4804,9 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 f2 = 0.0f;
                 this.D1.getSendButton().setAlpha(0.0f);
                 this.D1.setViewParentForEmoji(this.C1);
-                this.B1.addView(this.D1, n6f.d(-1, -2.0f, 83, 7.0f, 0.0f, 7.0f, 0.0f));
-                hm3Var3.addView(this.A1.getFadeView(), n6f.c(-1.0f, -1));
-                hm3Var3.addView(this.A1, n6f.c(-1.0f, -1));
+                this.B1.addView(this.D1, o6f.d(-1, -2.0f, 83, 7.0f, 0.0f, 7.0f, 0.0f));
+                hm3Var3.addView(this.A1.getFadeView(), o6f.c(-1.0f, -1));
+                hm3Var3.addView(this.A1, o6f.c(-1.0f, -1));
                 if (z3() || this.G2 != null || this.H2 != null) {
                     D2(this.b4);
                     this.b4 = null;
@@ -4825,7 +4825,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 xk3Var2.Q = M4;
                 xk3 xk3Var3 = this.E1;
                 xk3Var3.t0 = true;
-                hm3Var3.addView(xk3Var3, n6f.e(xw7.u1, 50, 85));
+                hm3Var3.addView(xk3Var3, o6f.e(xw7.u1, 50, 85));
                 this.E1.setScrimViewBackgroundColor(getThemedColor(i12));
                 this.E1.setOnClickListener(new rj3(this, b));
                 this.E1.setOnLongClickListener(new xj3(this, (byte) 0));
@@ -4841,7 +4841,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                     this.A0.setPadding(0, bm.M(7.0f), 0, bm.M(7.0f));
                     this.A0.setBlurredBackground(b12);
                     this.A0.l(new yj3(this, (byte) 2), new yj3(this, b));
-                    hm3Var3.addView(this.A0, n6f.d(-1, -2.0f, 48, 4.0f, 0.0f, 4.0f, 0.0f));
+                    hm3Var3.addView(this.A0, o6f.d(-1, -2.0f, 48, 4.0f, 0.0f, 4.0f, 0.0f));
                 }
                 am3Var = this.Y;
                 if (am3Var != null) {
@@ -4860,15 +4860,15 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 if (this.n2 && this.T0 == 3) {
                     pk7.u1(this.currentAccount).K1();
                 }
-                hm3Var3.addView(this.actionBar, n6f.c(-2.0f, -1));
+                hm3Var3.addView(this.actionBar, o6f.c(-2.0f, -1));
                 if (!this.n2) {
                     yn ynVar = new yn(context2);
                     this.G3 = ynVar;
-                    hm3Var3.addView(ynVar, n6f.e(20, 20, 51));
+                    hm3Var3.addView(ynVar, o6f.e(20, 20, 51));
                 }
                 am3Var2 = this.Y;
                 if (am3Var2 != null) {
-                    hm3Var3.addView(am3Var2, n6f.d(-1, 48.0f, 48, 7.0f, -2.0f, 7.0f, 0.0f));
+                    hm3Var3.addView(am3Var2, o6f.d(-1, 48.0f, 48, 7.0f, -2.0f, 7.0f, 0.0f));
                 }
                 this.y0 = hm3Var3.getChildCount();
                 UndoView[] undoViewArr = this.z0;
@@ -4893,7 +4893,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                     this.L0.setImportantForAccessibility(2);
                     this.L0.setOnClickListener(new rj3(this, (byte) 6));
                     this.L0.setVisibility(8);
-                    hm3Var3.addView(this.L0, n6f.c(-1.0f, -1));
+                    hm3Var3.addView(this.L0, o6f.c(-1.0f, -1));
                 }
                 this.h1.setColor(getThemedColor(i12));
                 this.s3 = false;
@@ -4924,12 +4924,12 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                 this.H3 = new fl3(this, context2, hm3Var3, context2);
                 t5(true, false);
                 this.H3.setOpenProgress(f2);
-                hm3Var3.addView(this.F0, n6f.c(81.0f, -1));
-                hm3Var3.addView(this.H3, n6f.c(-1.0f, -1));
+                hm3Var3.addView(this.F0, o6f.c(81.0f, -1));
+                hm3Var3.addView(this.H3, o6f.c(-1.0f, -1));
                 this.G0 = new pm3(context2);
                 rm3Var = this.L1;
                 if (rm3Var != null) {
-                    hm3Var3.addView(rm3Var, n6f.d(-1, -2.0f, 48, 0.0f, -14.0f, 0.0f, 0.0f));
+                    hm3Var3.addView(rm3Var, o6f.d(-1, -2.0f, 48, 0.0f, -14.0f, 0.0f, 0.0f));
                 }
                 if (this.a3 != 0 && this.T0 != 3 && bf2.c(this.b3)) {
                     gp2 gp2Var = new gp2(R.drawable.filled_add_album);
@@ -4946,8 +4946,8 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                     j02Var.setupColorKey(p0c.U6);
                     this.x0.setFadeZoneBottom(bm.M(f) + bm.n);
                     this.x0.setFadeHeightBottom(bm.M(24.0f));
-                    hm3Var3.addView(this.x0, n6f.g());
-                    hm3Var3.addView(this.w0, n6f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
+                    hm3Var3.addView(this.x0, o6f.g());
+                    hm3Var3.addView(this.w0, o6f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
                 }
                 F5(false);
                 w5(false);
@@ -5035,7 +5035,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         if (this.n2) {
             pk7.u1(this.currentAccount).K1();
         }
-        hm3Var3.addView(this.actionBar, n6f.c(-2.0f, -1));
+        hm3Var3.addView(this.actionBar, o6f.c(-2.0f, -1));
         if (!this.n2) {
         }
         am3Var2 = this.Y;
@@ -5062,7 +5062,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             this.L0.setImportantForAccessibility(2);
             this.L0.setOnClickListener(new rj3(this, (byte) 6));
             this.L0.setVisibility(8);
-            hm3Var3.addView(this.L0, n6f.c(-1.0f, -1));
+            hm3Var3.addView(this.L0, o6f.c(-1.0f, -1));
         }
         this.h1.setColor(getThemedColor(i12));
         this.s3 = false;
@@ -5077,8 +5077,8 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         this.H3 = new fl3(this, context2, hm3Var3, context2);
         t5(true, false);
         this.H3.setOpenProgress(f2);
-        hm3Var3.addView(this.F0, n6f.c(81.0f, -1));
-        hm3Var3.addView(this.H3, n6f.c(-1.0f, -1));
+        hm3Var3.addView(this.F0, o6f.c(81.0f, -1));
+        hm3Var3.addView(this.H3, o6f.c(-1.0f, -1));
         this.G0 = new pm3(context2);
         rm3Var = this.L1;
         if (rm3Var != null) {
@@ -5098,8 +5098,8 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             j02Var2.setupColorKey(p0c.U6);
             this.x0.setFadeZoneBottom(bm.M(f) + bm.n);
             this.x0.setFadeHeightBottom(bm.M(24.0f));
-            hm3Var3.addView(this.x0, n6f.g());
-            hm3Var3.addView(this.w0, n6f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
+            hm3Var3.addView(this.x0, o6f.g());
+            hm3Var3.addView(this.w0, o6f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
         }
         F5(false);
         w5(false);
@@ -5343,7 +5343,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                         c8Var5.setMinimumWidth(xw7.p2);
                         c8Var5.setOnClickListener(new th3(actionBarPopupWindow$ActionBarPopupWindowLayoutArr5, (byte) 1));
                         linearLayout2.addView(c8Var5);
-                        linearLayout2.addView(l8Var, n6f.o(-1, 8));
+                        linearLayout2.addView(l8Var, o6f.o(-1, 8));
                         linearLayout2.addView(nl3Var4);
                         actionBarPopupWindow$ActionBarPopupWindowLayoutArr = actionBarPopupWindow$ActionBarPopupWindowLayoutArr5;
                         linearLayout = linearLayout2;
@@ -6112,23 +6112,23 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                                     fd9Var.f(R.raw.db_migration_placeholder, xw7.f2, xw7.f2, null);
                                     fd9Var.getAnimatedDrawable().G(1);
                                     fd9Var.d();
-                                    i30.addView(fd9Var, n6f.r(xw7.f2, xw7.f2, 1));
+                                    i30.addView(fd9Var, o6f.r(xw7.f2, xw7.f2, 1));
                                     TextView textView = new TextView(context);
                                     xu2.p(24.0f, 1, 2131747371, textView, null);
                                     int i31 = p0c.A6;
                                     r1c.X(textView, i31, null);
                                     textView.setGravity(1);
-                                    TextView j = nu9.j(i30, textView, n6f.q(-1, -2, 0.0f, 0, 50, 32, 50, 0), context);
+                                    TextView j = nu9.j(i30, textView, o6f.q(-1, -2, 0.0f, 0, 50, 32, 50, 0), context);
                                     j.setLineSpacing(bm.M(2.0f), 1.0f);
                                     xu2.p(14.0f, 1, 2131747370, j, null);
                                     r1c.X(j, i31, null);
                                     j.setGravity(1);
-                                    TextView j2 = nu9.j(i30, j, n6f.q(-1, -2, 0.0f, 0, 36, 20, 36, 0), context);
+                                    TextView j2 = nu9.j(i30, j, o6f.q(-1, -2, 0.0f, 0, 36, 20, 36, 0), context);
                                     xu2.p(14.0f, 1, 2131747369, j2, null);
                                     r1c.X(j2, i31, null);
                                     j2.setGravity(1);
-                                    i30.addView(j2, n6f.q(-1, -2, 0.0f, 0, 36, 24, 36, 0));
-                                    tb3Var3.addView(i30, n6f.e(-1, -2, 16));
+                                    i30.addView(j2, o6f.q(-1, -2, 0.0f, 0, 36, 24, 36, 0));
+                                    tb3Var3.addView(i30, o6f.e(-1, -2, 16));
                                     r1c.h(p0c.X5, null, tb3Var3);
                                     tb3Var3.setOnTouchListener(new sb3());
                                     this.X3 = tb3Var3;
@@ -6538,7 +6538,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                                 c8Var.l(charSequence, b5, "24_24", f3, tL_attachMenuBot2);
                                 mf0 mf0Var = c8Var.h;
                                 if (mf0Var != null) {
-                                    mf0Var.setLayoutParams(n6f.e(24, 24, (wi6.a0 ? 5 : 3) | 16));
+                                    mf0Var.setLayoutParams(o6f.e(24, 24, (wi6.a0 ? 5 : 3) | 16));
                                 }
                             } else {
                                 i3 = size;
@@ -6566,9 +6566,9 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                                 i5 = K.j0;
                                 if (i5 <= 0) {
                                     c8Var.setMinimumWidth(bm.M(i5));
-                                    K.r(c8Var, n6f.o(K.j0, -2));
+                                    K.r(c8Var, o6f.o(K.j0, -2));
                                 } else {
-                                    K.r(c8Var, n6f.o(-1, -2));
+                                    K.r(c8Var, o6f.o(-1, -2));
                                 }
                                 b4 = b;
                                 arrayList3 = arrayList2;
@@ -6704,7 +6704,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             }
         }
         byte b = 6;
-        arrayList.addAll(rdf.a(new b20(this, b), p0c.q8, i3));
+        arrayList.addAll(sdf.a(new b20(this, b), p0c.q8, i3));
         int i4 = 0;
         while (i4 < 3) {
             if (i4 == 2) {
@@ -6883,20 +6883,20 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             }
             arrayList.add(new t1c(v7aVar.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.A6));
             arrayList.add(new t1c(v7aVar.e, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.s6));
-            arrayList.addAll(rdf.a(new b20(ul3Var3, (byte) 17), p0c.s8));
+            arrayList.addAll(sdf.a(new b20(ul3Var3, (byte) 17), p0c.s8));
         }
         mn3 mn3Var = this.O1;
         byte b2 = 18;
         if (mn3Var != null) {
-            arrayList.addAll(rdf.a(new b20(new uf3(mn3Var, (byte) 4), b2), p0c.X5, p0c.A6, p0c.s6));
+            arrayList.addAll(sdf.a(new b20(new uf3(mn3Var, (byte) 4), b2), p0c.X5, p0c.A6, p0c.s6));
         }
         ulc ulcVar = this.P1;
         if (ulcVar != null) {
-            arrayList.addAll(rdf.a(new b20(new uf3(ulcVar, (byte) 5), b2), p0c.X5, p0c.A6, p0c.s6, p0c.C6, p0c.k7));
+            arrayList.addAll(sdf.a(new b20(new uf3(ulcVar, (byte) 5), b2), p0c.X5, p0c.A6, p0c.s6, p0c.C6, p0c.k7));
         }
         o9 o9Var = this.N1;
         if (o9Var != null) {
-            arrayList.addAll(rdf.a(new b20(new uf3(o9Var, b), b2), p0c.X5, p0c.A6, p0c.s6, p0c.C6, p0c.k7));
+            arrayList.addAll(sdf.a(new b20(new uf3(o9Var, b), b2), p0c.X5, p0c.A6, p0c.s6, p0c.C6, p0c.k7));
         }
         return arrayList;
     }
@@ -6920,7 +6920,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             int i = p0c.t8;
             r1c.R(imageView2, p0c.d0(getThemedColor(i), 1, -1), null, r1c.M(i), getResourceProvider());
             this.i1.setOnClickListener(new rj3(this, b));
-            t.addView(this.i1, n6f.r(54, 54, 16));
+            t.addView(this.i1, o6f.r(54, 54, 16));
             arrayList.add(this.i1);
         }
         NumberTextView numberTextView = new NumberTextView(t.getContext());
@@ -6928,14 +6928,14 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         numberTextView.setTextSize(18);
         this.j1.setTypeface(bm.o());
         this.j1.setTextColor(getThemedColor(p0c.s8));
-        t.addView(this.j1, n6f.m(1.0f, 0, -1, this.X ? 18 : 72, 0, 0));
+        t.addView(this.j1, o6f.m(1.0f, 0, -1, this.X ? 18 : 72, 0, 0));
         this.j1.setOnTouchListener(new s52((byte) 3));
         this.m1 = t.f(100, R.drawable.msg_pin, bm.M(48.0f));
         this.n1 = t.f(xw7.o1, R.drawable.msg_mute, bm.M(48.0f));
         this.o1 = t.f(xw7.r1, R.drawable.msg_archive, bm.M(48.0f));
         this.l1 = t.g(xw7.m1, R.drawable.msg_delete, bm.M(48.0f), wi6.M0(2131751554, null));
         t7 g = t.g(0, R.drawable.ic_ab_other, bm.M(48.0f), wi6.M0(2131754834, null));
-        t.addView(new View(getParentActivity()), n6f.o(5, -1));
+        t.addView(new View(getParentActivity()), o6f.o(5, -1));
         this.s1 = g.e(xw7.p1, R.drawable.msg_archive, wi6.M0(2131754157, null));
         this.p1 = g.e(xw7.s1, R.drawable.msg_pin, wi6.M0(2131751409, null));
         this.q1 = g.e(xw7.t1, R.drawable.msg_addfolder, wi6.M0(2131750768, null));
@@ -7217,7 +7217,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
         }
         for (int i = 0; i < 2; i++) {
             undoViewArr[i] = new pl3(this, parentActivity);
-            FrameLayout.LayoutParams d = n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f);
+            FrameLayout.LayoutParams d = o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f);
             d.bottomMargin = this.m4 + this.o4 + d.bottomMargin;
             hm3 hm3Var = (hm3) this.fragmentView;
             UndoView undoView = undoViewArr[i];
@@ -7500,7 +7500,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
                     if (nwcVar != null && ul3Var != null && !z5 && this.a3 == 0) {
                         nwc n = ul3Var.n(-2, false);
                         this.b0 = n;
-                        this.a0.addView(n, 0, n6f.e(-1, -1, xw7.D1));
+                        this.a0.addView(n, 0, o6f.e(-1, -1, xw7.D1));
                     } else if (this.a0 != null && z5 && this.a3 == 0) {
                         bm.F2(nwcVar);
                         this.b0 = null;
@@ -8869,7 +8869,7 @@ public class om3 extends e implements tw7, ap4, nb4, pq6 {
             }
         } else {
             om3Var = this;
-            if (!om3Var.n2 && om3Var.Y2 == 0 && om3Var.a3 == 0 && aif.b() && !aif.a()) {
+            if (!om3Var.n2 && om3Var.Y2 == 0 && om3Var.a3 == 0 && bif.b() && !bif.a()) {
                 if (om3Var.getParentActivity() == null) {
                     return;
                 }

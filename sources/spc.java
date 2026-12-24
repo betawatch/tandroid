@@ -39,7 +39,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class spc {
     public static final String a;
@@ -660,7 +660,7 @@ public abstract class spc {
     }
 
     public static Object[] V(int i2, Object[] objArr) {
-        uaf.f(i2 <= objArr.length);
+        vaf.f(i2 <= objArr.length);
         return Arrays.copyOf(objArr, i2);
     }
 
@@ -726,17 +726,17 @@ public abstract class spc {
         int i2 = 0;
         if (j2 >= 1000000) {
             if (j2 % 1000000 == 0) {
-                long b2 = k7f.b(j2, 1000000L, RoundingMode.UNNECESSARY);
+                long b2 = l7f.b(j2, 1000000L, RoundingMode.UNNECESSARY);
                 while (i2 < jArr.length) {
-                    jArr[i2] = k7f.b(jArr[i2], b2, roundingMode);
+                    jArr[i2] = l7f.b(jArr[i2], b2, roundingMode);
                     i2++;
                 }
                 return;
             }
         } else if (1000000 % j2 == 0) {
-            long b3 = k7f.b(1000000L, j2, RoundingMode.UNNECESSARY);
+            long b3 = l7f.b(1000000L, j2, RoundingMode.UNNECESSARY);
             while (i2 < jArr.length) {
-                jArr[i2] = k7f.d(jArr[i2], b3);
+                jArr[i2] = l7f.d(jArr[i2], b3);
                 i2++;
             }
             return;
@@ -747,13 +747,13 @@ public abstract class spc {
             if (j4 != 0) {
                 if (j2 >= j4) {
                     if (j2 % j4 == 0) {
-                        jArr[i3] = k7f.b(1000000L, k7f.b(j2, j4, RoundingMode.UNNECESSARY), roundingMode);
+                        jArr[i3] = l7f.b(1000000L, l7f.b(j2, j4, RoundingMode.UNNECESSARY), roundingMode);
                     }
                     j3 = j2;
                     jArr[i3] = c0(j4, 1000000L, j3, roundingMode);
                 } else {
                     if (j4 % j2 == 0) {
-                        jArr[i3] = k7f.d(1000000L, k7f.b(j4, j2, RoundingMode.UNNECESSARY));
+                        jArr[i3] = l7f.d(1000000L, l7f.b(j4, j2, RoundingMode.UNNECESSARY));
                     }
                     j3 = j2;
                     jArr[i3] = c0(j4, 1000000L, j3, roundingMode);
@@ -789,17 +789,17 @@ public abstract class spc {
         }
         if (j4 >= j3) {
             if (j4 % j3 == 0) {
-                return k7f.b(j2, k7f.b(j4, j3, RoundingMode.UNNECESSARY), roundingMode);
+                return l7f.b(j2, l7f.b(j4, j3, RoundingMode.UNNECESSARY), roundingMode);
             }
         } else if (j3 % j4 == 0) {
-            return k7f.d(j2, k7f.b(j3, j4, RoundingMode.UNNECESSARY));
+            return l7f.d(j2, l7f.b(j3, j4, RoundingMode.UNNECESSARY));
         }
         if (j4 >= j2) {
             if (j4 % j2 == 0) {
-                return k7f.b(j3, k7f.b(j4, j2, RoundingMode.UNNECESSARY), roundingMode);
+                return l7f.b(j3, l7f.b(j4, j2, RoundingMode.UNNECESSARY), roundingMode);
             }
         } else if (j2 % j4 == 0) {
-            return k7f.d(j3, k7f.b(j2, j4, RoundingMode.UNNECESSARY));
+            return l7f.d(j3, l7f.b(j2, j4, RoundingMode.UNNECESSARY));
         }
         return c0(j2, j3, j4, roundingMode);
     }
@@ -841,20 +841,20 @@ public abstract class spc {
     public static long c0(long j2, long j3, long j4, RoundingMode roundingMode) {
         double d2;
         long j5;
-        long d3 = k7f.d(j2, j3);
+        long d3 = l7f.d(j2, j3);
         if (d3 != Long.MAX_VALUE && d3 != Long.MIN_VALUE) {
-            return k7f.b(d3, j4, roundingMode);
+            return l7f.b(d3, j4, roundingMode);
         }
-        long c2 = k7f.c(Math.abs(j3), Math.abs(j4));
+        long c2 = l7f.c(Math.abs(j3), Math.abs(j4));
         RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
-        long b2 = k7f.b(j3, c2, roundingMode2);
-        long b3 = k7f.b(j4, c2, roundingMode2);
-        long c3 = k7f.c(Math.abs(j2), Math.abs(b3));
-        long b4 = k7f.b(j2, c3, roundingMode2);
-        long b5 = k7f.b(b3, c3, roundingMode2);
-        long d4 = k7f.d(b4, b2);
+        long b2 = l7f.b(j3, c2, roundingMode2);
+        long b3 = l7f.b(j4, c2, roundingMode2);
+        long c3 = l7f.c(Math.abs(j2), Math.abs(b3));
+        long b4 = l7f.b(j2, c3, roundingMode2);
+        long b5 = l7f.b(b3, c3, roundingMode2);
+        long d4 = l7f.d(b4, b2);
         if (d4 != Long.MAX_VALUE && d4 != Long.MIN_VALUE) {
-            return k7f.b(d4, b5, roundingMode);
+            return l7f.b(d4, b5, roundingMode);
         }
         double d5 = b4 * (b2 / b5);
         if (d5 > 9.223372036854776E18d) {
@@ -868,7 +868,7 @@ public abstract class spc {
         }
         switch (xs3.a[roundingMode.ordinal()]) {
             case 1:
-                q7f.b(txe.a(d5));
+                r7f.b(txe.a(d5));
                 d2 = d5;
                 if (!((-9.223372036854776E18d) - d2 >= 1.0d) || !(d2 < 9.223372036854776E18d)) {
                     return (long) d2;
@@ -1033,7 +1033,7 @@ public abstract class spc {
                         }
                         i3++;
                     }
-                    uaf.o("Cannot call lowerCase() on a mixed-case alphabet", !z);
+                    vaf.o("Cannot call lowerCase() on a mixed-case alphabet", !z);
                     char[] cArr2 = new char[cArr.length];
                     for (int i4 = 0; i4 < cArr.length; i4++) {
                         char c3 = cArr[i4];
@@ -1057,7 +1057,7 @@ public abstract class spc {
                                     char c4 = (char) i5;
                                     char c5 = (char) i6;
                                     if (!(b3 == -1)) {
-                                        cub.b(ydf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                        cub.b(zdf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
                                         return null;
                                     }
                                     copyOf[i6] = b2;
@@ -1074,12 +1074,12 @@ public abstract class spc {
             fh0Var = ch0Var == dh0Var.a ? dh0Var : new dh0(ch0Var);
             dh0Var.c = fh0Var;
         }
-        uaf.n(0, length, bArr.length);
+        vaf.n(0, length, bArr.length);
         ch0 ch0Var3 = fh0Var.a;
         int i7 = ch0Var3.e;
         int i8 = ch0Var3.f;
         RoundingMode roundingMode = RoundingMode.CEILING;
-        StringBuilder sb = new StringBuilder(k4f.b(length, i8) * i7);
+        StringBuilder sb = new StringBuilder(l4f.b(length, i8) * i7);
         try {
             fh0Var.b(sb, bArr, length);
             return sb.toString();

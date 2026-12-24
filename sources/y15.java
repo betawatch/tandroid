@@ -25,7 +25,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class y15 extends FrameLayout {
     public static final a73 i0 = new a73(0.33d, 1.0d, 0.68d, 1.0d);
@@ -125,7 +125,7 @@ public final class y15 extends FrameLayout {
         if (runnable != null) {
             frameLayout.setOnClickListener(new u15(this, runnable, (byte) 0));
         }
-        this.d.addView(frameLayout, n6f.o(-1, i));
+        this.d.addView(frameLayout, o6f.o(-1, i));
     }
 
     public final void b(float f) {
@@ -428,10 +428,10 @@ public final class y15 extends FrameLayout {
         c8Var.d(i, u0);
         c8Var.setBackground(p0c.d0(p0c.p1(0.08f, i), 2, -1));
         c8Var.setOnClickListener(new w15(this, (byte) 1));
-        linearLayout.addView(c8Var, n6f.o(-1, 44));
+        linearLayout.addView(c8Var, o6f.o(-1, 44));
         View view = new View(getContext());
         view.setBackgroundColor(p0c.p1(0.06f, i));
-        linearLayout.addView(view, n6f.o(-1, 8));
+        linearLayout.addView(view, o6f.o(-1, 8));
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
             View view2 = (View) arrayList.get(i2);
             Runnable runnable = (Runnable) arrayList2.get(i2);
@@ -439,7 +439,7 @@ public final class y15 extends FrameLayout {
             if (runnable != null) {
                 view2.setOnClickListener(new u15(this, runnable, (byte) 1));
             }
-            linearLayout.addView(view2, n6f.o(-1, 44));
+            linearLayout.addView(view2, o6f.o(-1, 44));
         }
         this.e = this.d;
         i(linearLayout, true);

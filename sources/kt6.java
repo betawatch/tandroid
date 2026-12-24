@@ -2,7 +2,7 @@
 
 import android.util.Pair;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kt6 extends whd {
     public final boolean l;
@@ -146,7 +146,7 @@ public final class kt6 extends whd {
     /* renamed from: C, reason: merged with bridge method [inline-methods] */
     public final ht6 c(f77 f77Var, ue3 ue3Var, long j) {
         ht6 ht6Var = new ht6(f77Var, ue3Var, j);
-        uaf.p(ht6Var.d == null);
+        vaf.p(ht6Var.d == null);
         bi0 bi0Var = this.k;
         ht6Var.d = bi0Var;
         if (!this.r) {

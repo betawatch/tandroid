@@ -2,11 +2,11 @@
 
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class n2f {
     public static final Logger e = Logger.getLogger(n2f.class.getName());
-    public static final boolean f = ljf.e;
+    public static final boolean f = mjf.e;
     public dgd a;
     public final byte[] b;
     public final int c;
@@ -24,18 +24,18 @@ public final class n2f {
     public static int f(String str) {
         int length;
         try {
-            length = tjf.a(str);
-        } catch (bkf unused) {
-            length = str.getBytes(i7f.a).length;
+            length = ujf.a(str);
+        } catch (ckf unused) {
+            length = str.getBytes(j7f.a).length;
         }
         return t(length) + length;
     }
 
-    public static int h(int i, swe sweVar, zff zffVar) {
+    public static int h(int i, swe sweVar, agf agfVar) {
         int t = t(i << 3) << 1;
         int c = sweVar.c();
         if (c == -1) {
-            c = zffVar.zzb(sweVar);
+            c = agfVar.zzb(sweVar);
             sweVar.b(c);
         }
         return t + c;
@@ -166,11 +166,11 @@ public final class n2f {
                 int i2 = this.d;
                 if (j3 == 0) {
                     this.d = i2 + 1;
-                    ljf.e(bArr, i2, (byte) j);
+                    mjf.e(bArr, i2, (byte) j);
                     return;
                 } else {
                     this.d = i2 + 1;
-                    ljf.e(bArr, i2, (byte) ((((int) j) & xw7.K1) | 128));
+                    mjf.e(bArr, i2, (byte) ((((int) j) & xw7.K1) | 128));
                     j >>>= 7;
                 }
             }
@@ -189,44 +189,44 @@ public final class n2f {
             int i3 = this.d;
             if (i2 == 0) {
                 this.d = i3 + 1;
-                ljf.e(bArr, i3, (byte) i);
+                mjf.e(bArr, i3, (byte) i);
                 return;
             }
             this.d = i3 + 1;
-            ljf.e(bArr, i3, (byte) (i | 128));
+            mjf.e(bArr, i3, (byte) (i | 128));
             int i4 = i >>> 7;
             int i5 = i4 & (-128);
             int i6 = this.d;
             if (i5 == 0) {
                 this.d = i6 + 1;
-                ljf.e(bArr, i6, (byte) i4);
+                mjf.e(bArr, i6, (byte) i4);
                 return;
             }
             this.d = i6 + 1;
-            ljf.e(bArr, i6, (byte) (i4 | 128));
+            mjf.e(bArr, i6, (byte) (i4 | 128));
             int i7 = i >>> 14;
             int i8 = i7 & (-128);
             int i9 = this.d;
             if (i8 == 0) {
                 this.d = i9 + 1;
-                ljf.e(bArr, i9, (byte) i7);
+                mjf.e(bArr, i9, (byte) i7);
                 return;
             }
             this.d = i9 + 1;
-            ljf.e(bArr, i9, (byte) (i7 | 128));
+            mjf.e(bArr, i9, (byte) (i7 | 128));
             int i10 = i >>> 21;
             int i11 = i10 & (-128);
             int i12 = this.d;
             if (i11 == 0) {
                 this.d = i12 + 1;
-                ljf.e(bArr, i12, (byte) i10);
+                mjf.e(bArr, i12, (byte) i10);
                 return;
             }
             this.d = i12 + 1;
-            ljf.e(bArr, i12, (byte) (i10 | 128));
+            mjf.e(bArr, i12, (byte) (i10 | 128));
             int i13 = this.d;
             this.d = i13 + 1;
-            ljf.e(bArr, i13, (byte) (i >>> 28));
+            mjf.e(bArr, i13, (byte) (i >>> 28));
             return;
         }
         while (true) {

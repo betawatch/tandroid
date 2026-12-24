@@ -41,7 +41,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ka9 extends FrameLayout {
     public static final a73 A0 = new a73(0.05d, 0.7d, 0.1d, 1.0d);
@@ -302,7 +302,7 @@ public final class ka9 extends FrameLayout {
         ka9Var.setPlainButton(true);
         ka9Var.setAccept(dqcVar);
         ka9Var.setOnGallery(new zz8((Object) lmcVar, (Object) ka9Var, (Object) dqcVar, (Object) cqcVar, (byte) 5));
-        overlayContainerView.addView(ka9Var, n6f.c(-1.0f, -1));
+        overlayContainerView.addView(ka9Var, o6f.c(-1.0f, -1));
         return ka9Var;
     }
 
@@ -310,9 +310,9 @@ public final class ka9 extends FrameLayout {
         jg0 jg0Var;
         try {
             Context context = a.b;
-            bbf bbfVar = new bbf();
-            bbfVar.a = 256;
-            jg0Var = new jg0(new pud(context, bbfVar));
+            cbf cbfVar = new cbf();
+            cbfVar.a = 256;
+            jg0Var = new jg0(new pud(context, cbfVar));
         } catch (Throwable th) {
             zf4.g(th, true);
             jg0Var = null;

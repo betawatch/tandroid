@@ -2,7 +2,7 @@
 
 import android.media.metrics.LogSessionId;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uq8 {
     public LogSessionId a;
@@ -17,7 +17,7 @@ public final class uq8 {
         LogSessionId logSessionId2;
         LogSessionId logSessionId3 = this.a;
         logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        uaf.p(logSessionId3.equals(logSessionId2));
+        vaf.p(logSessionId3.equals(logSessionId2));
         this.a = logSessionId;
     }
 }

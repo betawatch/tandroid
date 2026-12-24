@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class jj3 extends FrameLayout {
     public xxa E;
@@ -89,7 +89,7 @@ public final class jj3 extends FrameLayout {
             setClipChildren(false);
         }
         b();
-        addView(frameLayout, n6f.c(-2.0f, -1));
+        addView(frameLayout, o6f.c(-2.0f, -1));
         imageReceiver.o0(bm.M(48.0f) / 2);
         imageReceiver2.o0(bm.M(48.0f) / 2);
     }
@@ -114,7 +114,7 @@ public final class jj3 extends FrameLayout {
         this.E.setTextColor(this.c0.getTextColor());
         xw7.i(this.E);
         this.E.setMaxLines(1);
-        this.y.addView(this.E, n6f.d(-1, -2.0f, 0, 1.0f, 0.0f, 1.0f, 0.0f));
+        this.y.addView(this.E, o6f.d(-1, -2.0f, 0, 1.0f, 0.0f, 1.0f, 0.0f));
         this.r.o0(bm.M(48.0f) / 2);
         this.s.o0(bm.M(48.0f) / 2);
     }

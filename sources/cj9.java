@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class cj9 {
     public static final List u = Collections.EMPTY_LIST;
@@ -158,7 +158,7 @@ public abstract class cj9 {
         if (i2 < 0) {
             this.o = 0;
             boolean z2 = l21.a;
-            gic.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
+            xhc.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
         } else if (z) {
             if (i2 == 0) {
                 this.l &= -17;

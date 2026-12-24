@@ -35,7 +35,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class gp {
     public static boolean a;
@@ -64,7 +64,7 @@ public abstract class gp {
         }
         atomicInteger.incrementAndGet();
         double d2 = f2;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (e2.w()) {
             avd avdVar = new avd(e2, d2, (byte) 1);
             sk9.x(avdVar);
@@ -89,7 +89,7 @@ public abstract class gp {
         }
         atomicInteger.incrementAndGet();
         double d2 = f2;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (e2.w()) {
             avd avdVar = new avd(e2, d2, b2);
             sk9.x(avdVar);
@@ -157,7 +157,7 @@ public abstract class gp {
     public static Person G(ih8 ih8Var) {
         Person.Builder name = new Person.Builder().setName(ih8Var.a);
         IconCompat iconCompat = ih8Var.b;
-        return name.setIcon(iconCompat != null ? d4f.a(iconCompat, null) : null).setUri(ih8Var.c).setKey(ih8Var.d).setBot(ih8Var.e).setImportant(ih8Var.f).build();
+        return name.setIcon(iconCompat != null ? e4f.a(iconCompat, null) : null).setUri(ih8Var.c).setKey(ih8Var.d).setBot(ih8Var.e).setImportant(ih8Var.f).build();
     }
 
     public static boolean H() {
@@ -170,7 +170,7 @@ public abstract class gp {
                     Object invoke = Process.class.getDeclaredMethod("isIsolated", null).invoke(null, null);
                     Object[] objArr = new Object[0];
                     if (invoke == null) {
-                        throw new is2(ipf.a("expected a non-null reference", objArr));
+                        throw new is2(jpf.a("expected a non-null reference", objArr));
                     }
                     bool = (Boolean) invoke;
                 } catch (ReflectiveOperationException unused) {
@@ -248,7 +248,7 @@ public abstract class gp {
             try {
                 se1 c3 = se1.c(f());
                 if (c3 != null && (c2 = c3.b().c()) != null && c2.b()) {
-                    raf.e("Must be called from the main thread.");
+                    saf.e("Must be called from the main thread.");
                     return c2.j;
                 }
             } catch (Exception e2) {
@@ -316,13 +316,13 @@ public abstract class gp {
                     bufferedReader = new BufferedReader(new FileReader(sb2));
                     try {
                         String readLine = bufferedReader.readLine();
-                        raf.h(readLine);
+                        saf.h(readLine);
                         str2 = readLine.trim();
                     } catch (IOException unused) {
                     } catch (Throwable th) {
                         th = th;
                         bufferedReader2 = bufferedReader;
-                        v3f.a(bufferedReader2);
+                        w3f.a(bufferedReader2);
                         throw th;
                     }
                 } finally {
@@ -333,7 +333,7 @@ public abstract class gp {
             } catch (Throwable th2) {
                 th = th2;
             }
-            v3f.a(bufferedReader);
+            w3f.a(bufferedReader);
         }
         f = str2;
         return str2;
@@ -440,7 +440,7 @@ public abstract class gp {
         }
         atomicInteger.incrementAndGet();
         if (z) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             if (e2.w()) {
                 cpd cpdVar = new cpd(e2, (byte) 6);
                 sk9.x(cpdVar);
@@ -451,7 +451,7 @@ public abstract class gp {
             basePendingResult2.b(new xe1(b2));
             return;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         if (e2.w()) {
             cpd cpdVar2 = new cpd(e2, (byte) 5);
             sk9.x(cpdVar2);

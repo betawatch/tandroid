@@ -4,7 +4,7 @@ import j$.util.Objects;
 import java.math.RoundingMode;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zu3 implements dy3 {
     public final m88 a;
@@ -147,7 +147,7 @@ public final class zu3 implements dy3 {
                                 b2 = bArr[6];
                             }
                             i2 = b2 & 60;
-                            this.k = o4f.b(spc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
+                            this.k = p4f.b(spc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
                             m88Var2.N(0);
                             this.f.e(18, m88Var2);
                             this.g = (byte) 6;
@@ -157,7 +157,7 @@ public final class zu3 implements dy3 {
                             b = bArr[4];
                         }
                         i2 = b & 252;
-                        this.k = o4f.b(spc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
+                        this.k = p4f.b(spc.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
                         m88Var2.N(0);
                         this.f.e(18, m88Var2);
                         this.g = (byte) 6;
@@ -304,7 +304,7 @@ public final class zu3 implements dy3 {
                         this.g = (byte) 7;
                         break;
                     } else {
-                        uaf.p(this.s != -9223372036854775807L);
+                        vaf.p(this.s != -9223372036854775807L);
                         int i30 = this.m;
                         int i31 = this.o;
                         int i32 = i30 + (i31 == 2 ? this.n : 0);
@@ -345,7 +345,7 @@ public final class zu3 implements dy3 {
                             wecVar.g(is4Var);
                             this.r = false;
                         }
-                        uaf.p(this.s != -9223372036854775807L);
+                        vaf.p(this.s != -9223372036854775807L);
                         long j6 = this.s;
                         this.f.a(j6, 1, this.n, 0, null);
                         this.s += this.k;

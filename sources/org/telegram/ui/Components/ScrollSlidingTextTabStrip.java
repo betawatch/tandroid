@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements h0c {
     public static final /* synthetic */ int q0 = 0;
@@ -154,7 +154,7 @@ public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements h
         }
         textView.setText(sy3.m(charSequence, textView.getPaint().getFontMetricsInt(), false, null, 0));
         int M = bm.M(32.0f) + ((int) Math.ceil(in5.h(r7, textView.getPaint())));
-        this.a.addView(textView, n6f.o(0, -1));
+        this.a.addView(textView, o6f.o(0, -1));
         this.s += M;
         this.S.put(i2, M);
         updateColors();

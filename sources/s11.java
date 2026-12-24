@@ -37,7 +37,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class s11 {
     public static vj2 a;
@@ -273,9 +273,9 @@ public abstract class s11 {
         if (a57Var == null) {
             a = null;
         } else if (a == null) {
-            kif kifVar = new kif((byte) 14);
+            lif lifVar = new lif((byte) 14);
             yp5 yp5Var = (yp5) a57Var.b;
-            f83 f83Var = new f83(kifVar);
+            f83 f83Var = new f83(lifVar);
             try {
                 if (((wp5) yp5Var).a(f83Var)) {
                     vj2Var = new vj2((Object) f83Var, a57Var.c, (byte) 20);

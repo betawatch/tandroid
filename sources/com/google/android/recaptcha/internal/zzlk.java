@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzlk extends lsb implements ow4 {
     int zza;
@@ -83,10 +83,10 @@ final class zzlk extends lsb implements ow4 {
             if (ds2Var != null) {
                 ((es2) ds2Var).P(zza3);
             }
-            a = icf.a(zza3);
+            a = jcf.a(zza3);
         }
         if (i == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             zzhkVar = (zzhk) this.zzd;
             zzdj zzn = this.zzb.zzn();
             zzmc zzmcVar = zzmc.zzd;
@@ -95,11 +95,11 @@ final class zzlk extends lsb implements ow4 {
             zza = zzn.zza(zzmcVar, this);
         } else if (i == 1) {
             zzhkVar = (zzhk) this.zzd;
-            icf.b(obj);
+            jcf.b(obj);
             zza = obj;
         } else if (i == 2) {
             zzhkVar = (zzhk) this.zzd;
-            icf.b(obj);
+            jcf.b(obj);
             zza2 = obj;
             if (!((Boolean) zza2).booleanValue()) {
                 zzly zzlyVar2 = this.zzb;
@@ -112,18 +112,18 @@ final class zzlk extends lsb implements ow4 {
             this.zza = 5;
         } else if (i == 3) {
             zzhkVar = (zzhk) this.zzd;
-            icf.b(obj);
+            jcf.b(obj);
             zzu = obj;
             this.zzd = null;
             this.zza = 4;
         } else if (i == 4) {
-            icf.b(obj);
+            jcf.b(obj);
             ds2 zzz2 = this.zzb.zzz();
             this.zzd = null;
             this.zza = 5;
         } else {
             if (i != 5) {
-                icf.b(obj);
+                jcf.b(obj);
                 h = obj;
                 zzxx zzxxVar = (zzxx) h;
                 zzxw zzf = zzxx.zzf();
@@ -138,7 +138,7 @@ final class zzlk extends lsb implements ow4 {
                 a = zzf.zzk();
                 return new bp9(a);
             }
-            icf.b(obj);
+            jcf.b(obj);
             es2 a2 = uce.a();
             zzly zzlyVar3 = this.zzb;
             map2 = zzlyVar3.zzd;

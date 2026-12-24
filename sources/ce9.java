@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_getMessageReactionsList;
 import org.telegram.tlgen.TLMethod_messages_getMessageReadParticipants;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ce9 extends FrameLayout {
     public final po4 a;
@@ -44,29 +44,29 @@ public final class ce9 extends FrameLayout {
         po4Var.e(p0c.A8, p0c.c6, -1);
         po4Var.setViewType(13);
         po4Var.setIsSingleCell(false);
-        addView(po4Var, n6f.c(-1.0f, -2));
+        addView(po4Var, o6f.c(-1.0f, -2));
         TextView textView = new TextView(context);
         this.b = textView;
         r1c.X(textView, p0c.y8, null);
         textView.setTextSize(1, 16.0f);
         textView.setLines(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, n6f.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
+        addView(textView, o6f.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
         sd0 sd0Var = new sd0(context, false);
         this.c = sd0Var;
         sd0Var.setStyle(11);
         sd0Var.setAvatarsTextSize(bm.M(22.0f));
-        addView(sd0Var, n6f.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(sd0Var, o6f.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.d = imageView;
-        addView(imageView, n6f.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
         Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
         r1c.x(this, mutate, p0c.z8, null, PorterDuff.Mode.MULTIPLY);
         imageView.setImageDrawable(mutate);
         imageView.setVisibility(8);
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
-        addView(mf0Var, n6f.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
         textView.setAlpha(0.0f);
         sd0Var.setAlpha(0.0f);
         setBackground(p0c.L0(false));

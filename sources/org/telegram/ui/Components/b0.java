@@ -26,7 +26,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class b0 extends FrameLayout {
     public LinearGradient E;
@@ -73,7 +73,7 @@ public final class b0 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, n6f.e(-2, -2, 49));
+        addView(linearLayout, o6f.e(-2, -2, 49));
         int i = 0;
         while (i < 4) {
             this.n[i] = new EditTextBoldCursor(context);
@@ -100,7 +100,7 @@ public final class b0 extends FrameLayout {
             byte b = 5;
             this.n[i].setImeOptions((i == 3 ? 6 : 5) | TLObject.FLAG_28);
             this.n[i].setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
-            this.a.addView(this.n[i], n6f.k(0.0f, 0.0f, i != 3 ? 16.0f : 0.0f, 0.0f, 55, 36));
+            this.a.addView(this.n[i], o6f.k(0.0f, 0.0f, i != 3 ? 16.0f : 0.0f, 0.0f, 55, 36));
             this.n[i].addTextChangedListener(new a0(this, i));
             this.n[i].setOnEditorActionListener(new gi(b));
             i++;

@@ -1,19 +1,42 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class t4f {
-    public static final Object a(ir7 ir7Var, mu8 mu8Var, Serializable serializable) {
-        ir7Var.getClass();
-        mu8Var.getClass();
-        Object obj = ir7Var.a.get(mu8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        return it.hasNext() ? it.next() : str;
+    }
+
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (!(iterable instanceof List)) {
+            Iterator it = iterable.iterator();
+            do {
+                next = it.next();
+            } while (it.hasNext());
+            return next;
         }
-        return obj == null ? serializable : obj;
+        List list = (List) iterable;
+        if (!list.isEmpty()) {
+            return xr1.p(1, list);
+        }
+        ad5.n();
+        return null;
+    }
+
+    public static void c(List list, cu8 cu8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (cu8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

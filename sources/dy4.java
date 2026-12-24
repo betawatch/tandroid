@@ -26,7 +26,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class dy4 extends FrameLayout {
     public static int e0;
@@ -113,8 +113,8 @@ public final class dy4 extends FrameLayout {
         }
         FrameLayout frameLayout = new FrameLayout(context);
         this.J = frameLayout;
-        frameLayout.addView(cbVar, n6f.e(26, 26, 17));
-        addView(frameLayout, n6f.d(36, 36.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(cbVar, o6f.e(26, 26, 17));
+        addView(frameLayout, o6f.d(36, 36.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
         frameLayout.setVisibility(0);
         frameLayout.setImportantForAccessibility(2);
         cbVar.setImportantForAccessibility(2);

@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pq8 {
     public static final String j;
@@ -35,8 +35,8 @@ public final class pq8 {
     }
 
     public pq8(Object obj, int i, p07 p07Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
-        uaf.f(i >= 0);
-        uaf.f(i2 >= 0);
+        vaf.f(i >= 0);
+        vaf.f(i2 >= 0);
         this.a = obj;
         this.b = i;
         this.c = p07Var;

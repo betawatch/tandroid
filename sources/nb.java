@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class nb extends FrameLayout implements h0c {
     public final mf0 a;
@@ -33,7 +33,7 @@ public final class nb extends FrameLayout implements h0c {
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(24.0f));
         boolean z2 = wi6.a0;
-        addView(mf0Var, n6f.d(48, 48.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : i + 12, 6.0f, z2 ? i + 12 : 0.0f, 6.0f));
+        addView(mf0Var, o6f.d(48, 48.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : i + 12, 6.0f, z2 ? i + 12 : 0.0f, 6.0f));
         if (z) {
             yi2 yi2Var = new yi2(21, null, context);
             this.r = yi2Var;
@@ -41,7 +41,7 @@ public final class nb extends FrameLayout implements h0c {
             yi2Var.setDrawUnchecked(false);
             yi2Var.setDrawBackgroundAsArc(3);
             boolean z3 = wi6.a0;
-            addView(yi2Var, n6f.d(24, 24.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : i + 42, 32.0f, z3 ? i + 42 : 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : i + 42, 32.0f, z3 ? i + 42 : 0.0f, 0.0f));
         }
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
@@ -49,7 +49,7 @@ public final class nb extends FrameLayout implements h0c {
         xxaVar.setTextSize(17);
         xxaVar.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z4 = wi6.a0;
-        addView(xxaVar, n6f.d(-1, 20.0f, (z4 ? 5 : 3) | 48, z4 ? 62 : i + 73, 9.5f, z4 ? i + 73 : 62, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, (z4 ? 5 : 3) | 48, z4 ? 62 : i + 73, 9.5f, z4 ? i + 73 : 62, 0.0f));
         xxa xxaVar2 = new xxa(context);
         this.c = xxaVar2;
         xxaVar2.setTextSize(14);
@@ -58,7 +58,7 @@ public final class nb extends FrameLayout implements h0c {
         xxaVar2.setLinkTextColor(p0c.v0(null, p0c.D6, false));
         xxaVar2.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z5 = wi6.a0;
-        addView(xxaVar2, n6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? 62 : i + 73, 32.5f, z5 ? i + 73 : 62, 6.0f));
+        addView(xxaVar2, o6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? 62 : i + 73, 32.5f, z5 ? i + 73 : 62, 6.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -71,7 +71,7 @@ public final class nb extends FrameLayout implements h0c {
         r1c.j(imageView, d0, null, M, null);
         r1c.s(imageView, i2, null, PorterDuff.Mode.MULTIPLY);
         boolean z6 = wi6.a0;
-        addView(imageView, n6f.d(48, 48.0f, (z6 ? 3 : 5) | 48, z6 ? 7.0f : 0.0f, 6.0f, z6 ? 0.0f : 7.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, (z6 ? 3 : 5) | 48, z6 ? 7.0f : 0.0f, 6.0f, z6 ? 0.0f : 7.0f, 0.0f));
     }
 
     public final void a(TLRPC.Chat chat, boolean z) {

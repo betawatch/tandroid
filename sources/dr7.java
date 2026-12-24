@@ -11,7 +11,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class dr7 extends FrameLayout {
     public final RectF E;
@@ -121,7 +121,7 @@ public abstract class dr7 extends FrameLayout {
         zaVar.setClipToPadding(false);
         zaVar.setClipChildren(false);
         zaVar.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
-        addView(zaVar, n6f.e(-2, xw7.E1, 85));
+        addView(zaVar, o6f.e(-2, xw7.E1, 85));
         zaVar.H1(true);
         zaVar.M1(new vpc() { // from class: yq7
             @Override // vpc

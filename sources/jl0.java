@@ -38,7 +38,7 @@ import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jl0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -227,7 +227,7 @@ public final /* synthetic */ class jl0 implements Runnable {
                 while (true) {
                     l99[] l99VarArr = r2.F;
                     if (i5 >= l99VarArr.length) {
-                        r2.addView(linearLayout, n6f.d(-1, 56.0f, 80, 9.0f, 0.0f, 9.0f, 14.0f));
+                        r2.addView(linearLayout, o6f.d(-1, 56.0f, 80, 9.0f, 0.0f, 9.0f, 14.0f));
                         r2.G = 9.67f;
                         r2.b();
                         r2.getLayoutParams().height = bm.M(268.0f);
@@ -244,8 +244,8 @@ public final /* synthetic */ class jl0 implements Runnable {
                     int[] iArr2 = r2.M;
                     l99Var2.setBackground(p0c.X(fp2.f(0.25f, iArr2[1], iArr2[2]), 285212671, 16, 16));
                     r2.F[i5].setOnClickListener(new xn3(runnable, (byte) 4));
-                    bdf.b(r2.F[i5], 0.075f, 1.5f);
-                    LinearLayout.LayoutParams p = n6f.p(0, 56, 1.0f, xw7.D1);
+                    cdf.b(r2.F[i5], 0.075f, 1.5f);
+                    LinearLayout.LayoutParams p = o6f.p(0, 56, 1.0f, xw7.D1);
                     p.rightMargin = i5 != r2.F.length + (-1) ? bm.M(7.33f) : 0;
                     linearLayout.addView(r2.F[i5], p);
                     i5++;

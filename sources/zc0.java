@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class zc0 extends FrameLayout {
     public final yc0 E;
@@ -39,8 +39,8 @@ public abstract class zc0 extends FrameLayout {
         this.n = a;
         this.c = new mf0(context);
         this.d = new mf0(context);
-        addView(this.c, n6f.e(50, 50, 1));
-        addView(this.d, n6f.e(50, 50, 1));
+        addView(this.c, o6f.e(50, 50, 1));
+        addView(this.d, o6f.e(50, 50, 1));
         if (!a.document_id.isEmpty()) {
             qm qmVar = new qm(4, i, a.document_id.get(0).longValue());
             this.a = qmVar;
@@ -62,7 +62,7 @@ public abstract class zc0 extends FrameLayout {
         textView.setTypeface(bm.o());
         textView.setGravity(17);
         textView.setText(wi6.M0(2131743274, null));
-        addView(textView, n6f.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        addView(textView, o6f.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
     }
 
     public static TLRPC.TL_emojiList a(int i) {

@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class fj1 extends e implements tw7 {
     public TLRPC.EmojiStatus E;
@@ -1113,7 +1113,7 @@ public class fj1 extends e implements tw7 {
         bi9Var.setAdapter(si1Var);
         new jc5(3);
         this.N.setLayoutManager(new cc6());
-        frameLayout.addView(this.N, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, this.d ? 68.0f : 0.0f));
+        frameLayout.addView(this.N, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, this.d ? 68.0f : 0.0f));
         this.N.setOnItemClickListener(new l0(this, N0, (byte) 5));
         qe3 qe3Var = new qe3();
         qe3Var.n(350L);
@@ -1134,8 +1134,8 @@ public class fj1 extends e implements tw7 {
         } else {
             frameLayout2.setBackground(getBaseSimpleGlass().d(this.P));
         }
-        this.P.addView(this.Q, n6f.d(-1, 48.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
-        frameLayout.addView(this.P, n6f.e(-1, 68, 80));
+        this.P.addView(this.Q, o6f.d(-1, 48.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        frameLayout.addView(this.P, o6f.e(-1, 68, 80));
         setBulletinDelegate(new dz(this, (byte) 6));
         this.fragmentView = frameLayout;
         return frameLayout;

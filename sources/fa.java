@@ -3,7 +3,7 @@
 import android.net.Uri;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fa {
     public static final String h;
@@ -45,8 +45,8 @@ public final class fa {
     public fa(int i2, int[] iArr, p07[] p07VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
         Uri uri;
         int i3 = 0;
-        uaf.f(iArr.length == p07VarArr.length);
-        uaf.f(iArr.length == gaVarArr.length);
+        vaf.f(iArr.length == p07VarArr.length);
+        vaf.f(iArr.length == gaVarArr.length);
         this.a = i2;
         this.d = iArr;
         this.c = p07VarArr;

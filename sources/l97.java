@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class l97 extends FrameLayout implements tw7 {
     public final Rect E;
@@ -95,7 +95,7 @@ public abstract class l97 extends FrameLayout implements tw7 {
         this.e = x48Var;
         k97Var.setAdapter(x48Var);
         k97Var.setTranslationY(bm.M(6.0f));
-        addView(k97Var, n6f.c(-1.0f, -1));
+        addView(k97Var, o6f.c(-1.0f, -1));
         setReversed(false);
     }
 

@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class xc0 extends e {
     public static final int[][] f0 = {new int[]{-11302949, -11562789, -10430789, -11480359}, new int[]{-11229725, -12014137, -10234219, -10819908}, new int[]{-12927610, -11158198, -3355566, -5191850}, new int[]{-8164117, -5281560, -2200166, -2525971}, new int[]{-1287263, -1350281, -1337532, -885148}, new int[]{-1419145, -1936819, -742839, -1014448}, new int[]{-1017772, -1212871, -998847, -1003446}};
@@ -114,27 +114,27 @@ public final class xc0 extends e {
         r1c.X(textView2, i, null);
         this.V.setTextSize(1, 14.0f);
         this.V.setGravity(17);
-        this.r.addView(this.V, n6f.t(-1, -2, 0, 21, 10, 21, 10));
+        this.r.addView(this.V, o6f.t(-1, -2, 0, 21, 10, 21, 10));
         pc0 pc0Var = new pc0(this, getParentActivity());
         tc0 tc0Var = new tc0(this, getParentActivity());
         this.J = tc0Var;
         pc0Var.addView(tc0Var);
-        this.r.addView(pc0Var, n6f.t(-1, 48, 0, 12, 0, 12, 0));
+        this.r.addView(pc0Var, o6f.t(-1, 48, 0, 12, 0, 12, 0));
         TextView textView3 = new TextView(getParentActivity());
         this.U = textView3;
         textView3.setText(wi6.M0(2131752087, null));
         r1c.X(this.U, i, null);
         this.U.setTextSize(1, 14.0f);
         this.U.setGravity(17);
-        this.r.addView(this.U, n6f.t(-1, -2, 0, 21, 18, 21, 10));
+        this.r.addView(this.U, o6f.t(-1, -2, 0, 21, 18, 21, 10));
         qc0 qc0Var = new qc0(this, this, getParentActivity(), getThemedColor(p0c.A6));
         this.b = qc0Var;
         qc0Var.S = true;
         qc0Var.setAnimationsEnabled(this.fragmentBeginToShow);
         this.b.setClipChildren(false);
-        this.r.addView(this.b, n6f.t(-1, -1, 0, 12, 0, 12, 12));
+        this.r.addView(this.b, o6f.t(-1, -1, 0, 12, 0, 12, 12));
         this.r.setClipChildren(false);
-        nc0Var.addView(this.r, n6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 64.0f));
+        nc0Var.addView(this.r, o6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 64.0f));
         View view = new View(getParentActivity());
         this.e = view;
         view.setVisibility(8);
@@ -163,8 +163,8 @@ public final class xc0 extends e {
         this.y.i(this.s, false, true);
         this.y.setOnClickListener(new k1(this, (byte) 15));
         this.E = new FrameLayout(context);
-        nc0Var.addView(this.y, n6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
-        nc0Var.addView(this.E, n6f.d(-1, 80.0f, 80, 8.0f, 16.0f, 8.0f, 64.0f));
+        nc0Var.addView(this.y, o6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
+        nc0Var.addView(this.E, o6f.d(-1, 80.0f, 80, 8.0f, 16.0f, 8.0f, 64.0f));
         oh0 baseSimpleGlass = getBaseSimpleGlass();
         j39 j39Var = new j39(this.glassEngine, baseSimpleGlass);
         this.Z = j39Var;
@@ -183,7 +183,7 @@ public final class xc0 extends e {
         this.simpleActionBar.setButtonsGlassColorProvider(this.d0);
         baseSimpleGlass.p = new jc0(this, b2);
         v0();
-        nc0Var.addView(this.e, n6f.c(-1.0f, -1));
+        nc0Var.addView(this.e, o6f.c(-1.0f, -1));
         kc1 kc1Var = new kc1(nc0Var);
         this.K = kc1Var;
         kc1Var.h = new hc0(this, b2);

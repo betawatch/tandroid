@@ -15,7 +15,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class e53 extends g53 {
     public final Context e;
@@ -267,13 +267,13 @@ public final class e53 extends g53 {
                     if (optString.length() == 0) {
                         throw new JSONException("GetPublicKeyCredentialOption - rpId not specified in the request or is unexpectedly empty");
                     }
-                    pi0Var2 = new pi0(true, obf.a(jSONObject), optString);
+                    pi0Var2 = new pi0(true, pbf.a(jSONObject), optString);
                 }
                 z = true;
             }
         }
         boolean z2 = j > 241217000 ? xz4Var.b : false;
-        umd a = e4f.a(context);
+        umd a = f4f.a(context);
         new ni0(false, null, null, true, null, null, false);
         ri0 ri0Var = new ri0(qi0Var, ni0Var, a.l, false, 0, pi0Var2, oi0Var2, z2);
         kwb b2 = lwb.b();

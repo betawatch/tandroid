@@ -2,7 +2,7 @@
 
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ba3 extends InputStream {
     public final x93 a;
@@ -27,7 +27,7 @@ public final class ba3 extends InputStream {
 
     @Override // java.io.InputStream
     public final int read(byte[] bArr, int i, int i2) {
-        uaf.p(!this.e);
+        vaf.p(!this.e);
         boolean z = this.d;
         x93 x93Var = this.a;
         if (!z) {

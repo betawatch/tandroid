@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ni0 extends c4 {
     public static final Parcelable.Creator<ni0> CREATOR = new fkd((byte) 19);
@@ -23,10 +23,10 @@ public final class ni0 extends c4 {
         if (z2 && z3) {
             z4 = false;
         }
-        raf.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
+        saf.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
         this.a = z;
         if (z) {
-            raf.i(str, "serverClientId must be provided if Google ID tokens are requested");
+            saf.i(str, "serverClientId must be provided if Google ID tokens are requested");
         }
         this.b = str;
         this.c = str2;
@@ -46,7 +46,7 @@ public final class ni0 extends c4 {
             return false;
         }
         ni0 ni0Var = (ni0) obj;
-        return this.a == ni0Var.a && o9f.a(this.b, ni0Var.b) && o9f.a(this.c, ni0Var.c) && this.d == ni0Var.d && o9f.a(this.e, ni0Var.e) && o9f.a(this.f, ni0Var.f) && this.h == ni0Var.h;
+        return this.a == ni0Var.a && p9f.a(this.b, ni0Var.b) && p9f.a(this.c, ni0Var.c) && this.d == ni0Var.d && p9f.a(this.e, ni0Var.e) && p9f.a(this.f, ni0Var.f) && this.h == ni0Var.h;
     }
 
     public final int hashCode() {
@@ -55,17 +55,17 @@ public final class ni0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        ucf.l(parcel, 2, this.b);
-        ucf.l(parcel, 3, this.c);
-        ucf.q(parcel, 4, 4);
+        vcf.l(parcel, 2, this.b);
+        vcf.l(parcel, 3, this.c);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        ucf.l(parcel, 5, this.e);
-        ucf.n(parcel, 6, this.f);
-        ucf.q(parcel, 7, 4);
+        vcf.l(parcel, 5, this.e);
+        vcf.n(parcel, 6, this.f);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

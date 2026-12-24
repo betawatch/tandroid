@@ -17,14 +17,14 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class okc {
-    public static final ogf a;
+    public static final pgf a;
     public static final up6 b;
 
     static {
-        cgf.a("TypefaceCompat static init");
+        dgf.a("TypefaceCompat static init");
         int i = Build.VERSION.SDK_INT;
         if (i >= 29) {
             a = new tkc();

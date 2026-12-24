@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class t51 extends lmc implements tw7 {
     public static de e;
@@ -81,8 +81,8 @@ public final class t51 extends lmc implements tw7 {
         r1c.X(textView, i2, k0cVar);
         textView.setTextSize(1, 16.0f);
         textView.setText(wi6.M0(2131752675, null));
-        k.addView(textView, n6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        k.addView(q51Var, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        k.addView(textView, o6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        k.addView(q51Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         ieVar.n(k);
         deVar.a = bm.M(292.0f);
         q51Var.setOnEditorActionListener(new vf(q51Var, i, tL_businessChatLink, deVarArr, currentFocus, (byte) 1));

@@ -8,7 +8,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class u50 implements zrb {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class u50 implements zrb {
                 if (J == null) {
                     J = "";
                 }
-                return o4f.f(J);
+                return p4f.f(J);
             case 5:
                 Resources system = Resources.getSystem();
                 int i = system.getDisplayMetrics().widthPixels;

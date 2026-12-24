@@ -13,7 +13,7 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class vr0 extends LinearLayout implements bw5, tl9 {
     public final k0c a;
@@ -194,7 +194,7 @@ public abstract class vr0 extends LinearLayout implements bw5, tl9 {
                 TL_keyboard.KeyboardButtonRow keyboardButtonRow = tL_replyKeyboardMarkup.rows.get(i2);
                 LinearLayout linearLayout = new LinearLayout(getContext());
                 linearLayout.setOrientation(i);
-                ur0Var2.addView(linearLayout, n6f.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
+                ur0Var2.addView(linearLayout, o6f.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
                 float size = 1.0f / keyboardButtonRow.buttons.size();
                 int i3 = i;
                 while (i3 < keyboardButtonRow.buttons.size()) {
@@ -209,10 +209,10 @@ public abstract class vr0 extends LinearLayout implements bw5, tl9 {
                     tr0Var.h = z5;
                     tr0Var.a();
                     FrameLayout frameLayout = new FrameLayout(getContext());
-                    frameLayout.addView(tr0Var, n6f.c(-1.0f, -1));
-                    linearLayout.addView(frameLayout, n6f.m(size, 0, -1, 0, i3 != keyboardButtonRow.buttons.size() - 1 ? 4 : 0, 0));
+                    frameLayout.addView(tr0Var, o6f.c(-1.0f, -1));
+                    linearLayout.addView(frameLayout, o6f.m(size, 0, -1, 0, i3 != keyboardButtonRow.buttons.size() - 1 ? 4 : 0, 0));
                     tr0Var.setOnClickListener(new k1(this, (byte) 19));
-                    bdf.b(tr0Var, 0.02f, 1.5f);
+                    cdf.b(tr0Var, 0.02f, 1.5f);
                     arrayList.add(tr0Var);
                     tr0Var.a();
                     i3++;

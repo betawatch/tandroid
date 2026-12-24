@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.tlgen.TLMethod_feed_translatePosts;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yv7 {
     public final int a;
@@ -65,7 +65,7 @@ public final class yv7 {
         if (!TextUtils.isEmpty(str)) {
             return i(str);
         }
-        String j = aic.j();
+        String j = bic.j();
         return j == null ? "en" : i(j);
     }
 
@@ -93,7 +93,7 @@ public final class yv7 {
         arrayList2.add(runnable);
         hashMap2.put(g, arrayList2);
         try {
-            e6f.b(message.message, new sv7(pv0Var), new sv7(pv0Var), false);
+            f6f.b(message.message, new sv7(pv0Var), new sv7(pv0Var), false);
         } catch (Exception unused) {
             pv0Var.a("");
         }

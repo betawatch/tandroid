@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class sz0 extends ry0 {
     public static final /* synthetic */ int N1 = 0;
@@ -104,7 +104,7 @@ public abstract class sz0 extends ry0 {
             D0.setHasFixedSize(true);
             D0.setAdapter(C0(D0));
             this.N = oyaVar;
-            oyaVar.addView(D0, n6f.c(-2.0f, -1));
+            oyaVar.addView(D0, o6f.c(-2.0f, -1));
         } else {
             D0.setAdapter(new qz0(this, C0(D0), context));
             this.b = oyaVar;
@@ -119,7 +119,7 @@ public abstract class sz0 extends ry0 {
             oz0Var.setTitle(F0());
             oz0Var.setActionBarMenuOnItemClick(new u8(this, (byte) 12));
             oyaVar.addView(D0);
-            oyaVar.addView(oz0Var, n6f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
+            oyaVar.addView(oz0Var, o6f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
             D0.l(new y(oyaVar, (byte) 9));
         }
         if (i == 2) {

@@ -4,7 +4,7 @@ import android.text.SpannableStringBuilder;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class n5 extends xkc {
     public static final /* synthetic */ int b = 0;
@@ -34,7 +34,7 @@ public final class n5 extends xkc {
         vvbVar.o(wi6.M0(2131750225, null), o5Var.b, qi3.n(tL_StarGiftAuctionAcquiredGift.peer), new ch2(o5Var, onClickListener, (byte) 17));
         vvbVar.h(tL_StarGiftAuctionAcquiredGift.date, wi6.M0(2131750229, null));
         vvbVar.f(wi6.M0(2131750230, null), spannableStringBuilder2, a0, null, null);
-        o5Var.addView(vvbVar, n6f.c(-2.0f, -1));
+        o5Var.addView(vvbVar, o6f.c(-2.0f, -1));
     }
 
     @Override // xkc

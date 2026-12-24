@@ -4,7 +4,7 @@ import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class j08 {
     public transient Object[] a;
@@ -37,7 +37,7 @@ public final class j08 {
         int i = this.d[(r1.length - 1) & b];
         while (i != -1) {
             long j = this.e[i];
-            if (((int) (j >>> 32)) == b && n9f.a(obj, this.a[i])) {
+            if (((int) (j >>> 32)) == b && o9f.a(obj, this.a[i])) {
                 return i;
             }
             i = (int) j;
@@ -46,7 +46,7 @@ public final class j08 {
     }
 
     public final void d(int i) {
-        uaf.e("Initial capacity must be non-negative", i >= 0);
+        vaf.e("Initial capacity must be non-negative", i >= 0);
         int max = Math.max(i, 2);
         int highestOneBit = Integer.highestOneBit(max);
         if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
@@ -85,7 +85,7 @@ public final class j08 {
             while (true) {
                 long j2 = jArr[i3];
                 j = 4294967295L;
-                if (((int) (j2 >>> 32)) == b && n9f.a(obj, objArr[i3])) {
+                if (((int) (j2 >>> 32)) == b && o9f.a(obj, objArr[i3])) {
                     int i4 = iArr[i3];
                     iArr[i3] = i;
                     return;

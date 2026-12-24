@@ -7,7 +7,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class dda extends sz0 implements tw7 {
     public final int O1;
@@ -66,20 +66,20 @@ public final class dda extends sz0 implements tw7 {
         frameLayout.setPadding(i3, 0, i3, 0);
         FrameLayout frameLayout2 = new FrameLayout(context);
         frameLayout2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        frameLayout2.addView(l61Var, n6f.c(-1.0f, -1));
+        frameLayout2.addView(l61Var, o6f.c(-1.0f, -1));
         frameLayout2.setOnClickListener(new b09(this, r71Var, (byte) 10));
         qm0 c = sm0Var.c(frameLayout2, null, false);
         c.q(v7e.j(this.H0));
         c.s(bm.M(28.0f));
         c.r(bm.M(5.0f));
         frameLayout2.setBackground(c);
-        bdf.b(frameLayout2, 0.02f, 1.5f);
-        frameLayout.addView(frameLayout2, n6f.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
+        cdf.b(frameLayout2, 0.02f, 1.5f);
+        frameLayout.addView(frameLayout2, o6f.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
         ym0 ym0Var = new ym0(sm0Var2.c(frameLayout, null, false));
         ym0Var.b(bm.M(40.0f), true);
         ym0Var.H = xw7.w3;
         frameLayout.setBackground(ym0Var);
-        this.b.addView(frameLayout, n6f.e(-1, -2, 80));
+        this.b.addView(frameLayout, o6f.e(-1, -2, 80));
         getContext();
         ma4 ma4Var = new ma4(3, false);
         this.R1 = ma4Var;

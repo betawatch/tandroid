@@ -14,7 +14,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kb0 {
     public Object a;
@@ -52,7 +52,7 @@ public final class kb0 {
         final cc0 cc0Var2 = cc0Var;
         byte[] bArr2 = cc0Var2.b;
         w2a w2aVar = (w2a) kb0Var2.f;
-        dic a = ((qn7) kb0Var2.b).a(cc0Var2.a);
+        eic a = ((qn7) kb0Var2.b).a(cc0Var2.a);
         long j2 = 0;
         while (true) {
             final byte b = 0;
@@ -154,7 +154,7 @@ public final class kb0 {
                 return;
             }
             if (a == null) {
-                f7f.a(cc0Var2, "Uploader", "Unknown backend for %s, deleting event batch for it...");
+                g7f.a(cc0Var2, "Uploader", "Unknown backend for %s, deleting event batch for it...");
                 g90Var2 = new g90(3, -1L);
                 bArr = bArr2;
                 j = j2;
@@ -233,7 +233,7 @@ public final class kb0 {
                             kb0Var3.g = str5;
                             kb0Var = kb0Var3;
                         } else {
-                            String c = f7f.c("CctTransportBackend");
+                            String c = g7f.c("CctTransportBackend");
                             if (Log.isLoggable(c, 5)) {
                                 Log.w(c, "Received event of unsupported encoding " + m64Var2 + ". Skipping...");
                             }
@@ -319,7 +319,7 @@ public final class kb0 {
                         f = bf1Var.f(b57Var2);
                         URL url2 = (URL) f.c;
                         if (url2 != null) {
-                            f7f.a(url2, "CctTransportBackend", "Following redirect to: %s");
+                            g7f.a(url2, "CctTransportBackend", "Following redirect to: %s");
                             b57Var2 = new b57(url2, (h90) b57Var2.c, (String) b57Var2.d, false, (byte) 16);
                         } else {
                             b57Var2 = null;
@@ -338,7 +338,7 @@ public final class kb0 {
                         g90Var2 = g90Var;
                     }
                 } catch (IOException e) {
-                    f7f.b("CctTransportBackend", "Could not make request to the backend", e);
+                    g7f.b("CctTransportBackend", "Could not make request to the backend", e);
                     i2 = 2;
                     g90Var2 = new g90(2, -1L);
                 }

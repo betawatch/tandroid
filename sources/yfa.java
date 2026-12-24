@@ -15,7 +15,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yfa extends FrameLayout implements h0c {
     public final ke7 E;
@@ -74,21 +74,21 @@ public final class yfa extends FrameLayout implements h0c {
         ImageView imageView = new ImageView(context);
         this.h = imageView;
         boolean z3 = wi6.a0;
-        addView(imageView, n6f.d(46, 46.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 13.0f, 0.0f, z3 ? 13.0f : 0.0f, 0.0f));
+        addView(imageView, o6f.d(46, 46.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 13.0f, 0.0f, z3 ? 13.0f : 0.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.f = xxaVar;
         xxaVar.setTextSize(16);
         xxaVar.setGravity(wi6.a0 ? 5 : 3);
         xxaVar.setTypeface(bm.o());
         boolean z4 = wi6.a0;
-        addView(xxaVar, n6f.d(-1, 20.0f, (z4 ? 5 : 3) | 48, z4 ? 16.0f : 73.0f, 9.33f, z4 ? 73.0f : 16.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, (z4 ? 5 : 3) | 48, z4 ? 16.0f : 73.0f, 9.33f, z4 ? 73.0f : 16.0f, 0.0f));
         xxa xxaVar2 = new xxa(context);
         this.e = xxaVar2;
         xxaVar2.setTextSize(14);
         r1c.W(xxaVar2, p0c.u6, k0cVar);
         xxaVar2.setGravity(wi6.a0 ? 5 : 3);
         boolean z5 = wi6.a0;
-        addView(xxaVar2, n6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? 16.0f : 73.0f, 33.0f, z5 ? 73.0f : 16.0f, 0.0f));
+        addView(xxaVar2, o6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? 16.0f : 73.0f, 33.0f, z5 ? 73.0f : 16.0f, 0.0f));
         xxaVar.setTag(Integer.valueOf(z ? z2 ? p0c.k7 : p0c.aj : p0c.Xi));
         r1c.W(xxaVar, z ? z2 ? p0c.k7 : p0c.aj : p0c.Xi, k0cVar);
         if (!z) {

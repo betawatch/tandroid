@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class nz8 extends View {
     public final HashSet E;
@@ -649,7 +649,7 @@ public final class nz8 extends View {
                     Rect rect = kz8Var10.h;
                     RectF rectF7 = kz8Var10.d;
                     if (!kz8Var10.p) {
-                        float a = bm.B(this.O) > 0.72f ? t7f.a((this.d - 0.75f) / 0.25f, 0.0f, 1.0f) : 1.0f;
+                        float a = bm.B(this.O) > 0.72f ? u7f.a((this.d - 0.75f) / 0.25f, 0.0f, 1.0f) : 1.0f;
                         int f21 = fp2.f(a, -16777216, -1);
                         if (this.T == null || this.S != f21) {
                             this.S = f21;

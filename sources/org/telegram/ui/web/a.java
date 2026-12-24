@@ -11,7 +11,7 @@ import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class a implements cqc {
     public final /* synthetic */ r5c a;
@@ -76,7 +76,7 @@ public final /* synthetic */ class a implements cqc {
         settings.setAllowUniversalAccessFromFileURLs(false);
         webView.setWebViewClient(new ybd(dcdVar, inputStream));
         webView.setWebChromeClient(new zbd());
-        y19Var.addView(webView, n6f.c(-1.0f, -1));
+        y19Var.addView(webView, o6f.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() { // from class: org.telegram.ui.web.WebInstantView$4
             @JavascriptInterface

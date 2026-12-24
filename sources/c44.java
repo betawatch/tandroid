@@ -7,7 +7,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class c44 extends FrameLayout implements h0c {
     public int a;
@@ -31,11 +31,11 @@ public final class c44 extends FrameLayout implements h0c {
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.c = frameLayout;
         frameLayout.setBackground(g0c.e(n54Var.x(p0c.xi), 8.0f));
-        frameLayout.addView(joVar, n6f.e(-1, -2, 17));
-        addView(frameLayout, n6f.c(-1.0f, -1));
+        frameLayout.addView(joVar, o6f.e(-1, -2, 17));
+        addView(frameLayout, o6f.c(-1.0f, -1));
         cv8 cv8Var = new cv8(k0cVar, getContext(), false);
         cv8Var.setIcon(R.raw.unlock_icon);
-        addView(cv8Var, n6f.c(-1.0f, -1));
+        addView(cv8Var, o6f.c(-1.0f, -1));
     }
 
     @Override // android.widget.FrameLayout, android.view.View

@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class blb extends FrameLayout implements mo4 {
     public final alb a;
@@ -39,8 +39,8 @@ public abstract class blb extends FrameLayout implements mo4 {
         textView.setTypeface(bm.o());
         textView.setTextColor(-1);
         textView.setText(wi6.M0(2131744109, null));
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        albVar.addView(frameLayout, n6f.s(-2, -1, xw7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        albVar.addView(frameLayout, o6f.s(-2, -1, xw7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
         frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: zkb
             public final /* synthetic */ blb b;
 
@@ -65,7 +65,7 @@ public abstract class blb extends FrameLayout implements mo4 {
                 }
             }
         });
-        bdf.a(frameLayout);
+        cdf.a(frameLayout);
         FrameLayout frameLayout2 = new FrameLayout(activity);
         this.d = frameLayout2;
         TextView textView2 = new TextView(activity);
@@ -74,8 +74,8 @@ public abstract class blb extends FrameLayout implements mo4 {
         textView2.setTypeface(bm.o());
         textView2.setTextColor(-1);
         textView2.setText(wi6.M0(2131744063, null));
-        frameLayout2.addView(textView2, n6f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        albVar.addView(frameLayout2, n6f.s(-2, -1, xw7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout2.addView(textView2, o6f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        albVar.addView(frameLayout2, o6f.s(-2, -1, xw7.w1, 0.0f, 0.0f, 6.66f, 0.0f));
         frameLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: zkb
             public final /* synthetic */ blb b;
 
@@ -100,7 +100,7 @@ public abstract class blb extends FrameLayout implements mo4 {
                 }
             }
         });
-        bdf.a(frameLayout2);
+        cdf.a(frameLayout2);
         FrameLayout frameLayout3 = new FrameLayout(activity);
         this.f = frameLayout3;
         TextView textView3 = new TextView(activity);
@@ -109,8 +109,8 @@ public abstract class blb extends FrameLayout implements mo4 {
         textView3.setTypeface(bm.o());
         textView3.setTextColor(-1);
         textView3.setText(wi6.M0(2131743928, null));
-        frameLayout3.addView(textView3, n6f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        albVar.addView(frameLayout3, n6f.t(-2, -1, xw7.w1, 0, 0, 0, 0));
+        frameLayout3.addView(textView3, o6f.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        albVar.addView(frameLayout3, o6f.t(-2, -1, xw7.w1, 0, 0, 0, 0));
         final byte b3 = 2;
         frameLayout3.setOnClickListener(new View.OnClickListener(this) { // from class: zkb
             public final /* synthetic */ blb b;
@@ -136,8 +136,8 @@ public abstract class blb extends FrameLayout implements mo4 {
                 }
             }
         });
-        bdf.a(frameLayout3);
-        addView(albVar, n6f.e(-2, -1, xw7.x1));
+        cdf.a(frameLayout3);
+        addView(albVar, o6f.e(-2, -1, xw7.x1));
     }
 
     public final void a(int i) {

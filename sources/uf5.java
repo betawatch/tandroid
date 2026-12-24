@@ -23,7 +23,7 @@ import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uf5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -251,7 +251,7 @@ public final /* synthetic */ class uf5 implements View.OnClickListener {
                 HashSet hashSet = new HashSet();
                 HashMap hashMap = new HashMap();
                 String str2 = l21.h;
-                raf.f(str2);
+                saf.f(str2);
                 hashSet.add(GoogleSignInOptions.x);
                 if (hashSet.contains(GoogleSignInOptions.F)) {
                     Scope scope = GoogleSignInOptions.E;

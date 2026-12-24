@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzhj {
     public static final Object zza(zzhh zzhhVar, ow4 ow4Var, nz2 nz2Var) {
@@ -27,7 +27,7 @@ public final class zzhj {
                 i = zzhiVar.zzb;
                 emc emcVar = emc.a;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     zzhiVar.zzb = 1;
                     Object zza = zzhfVar.zza(zzhkVar, zzhiVar);
                     Object obj2 = j03.a;
@@ -39,7 +39,7 @@ public final class zzhj {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 return emcVar;
             }

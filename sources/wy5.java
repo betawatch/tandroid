@@ -21,7 +21,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tlgen.TLMethod_langpack_getStrings;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wy5 extends e implements tw7 {
     public boolean E;
@@ -224,10 +224,10 @@ public final class wy5 extends e implements tw7 {
         scrollView.setFillViewport(true);
         fd9 fd9Var = new fd9(context);
         FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(fd9Var, n6f.e(28, 28, 17));
+        frameLayout.addView(fd9Var, o6f.e(28, 28, 17));
         k9a k9aVar = new k9a(this, context, frameLayout, (byte) 20);
         this.s = k9aVar;
-        scrollView.addView(k9aVar, n6f.x(-1, -2, 51));
+        scrollView.addView(k9aVar, o6f.x(-1, -2, 51));
         cd9 cd9Var = new cd9(R.raw.sun, bm.M(28.0f), bm.M(28.0f), true, null);
         this.w = cd9Var;
         cd9Var.h = true;
@@ -240,27 +240,27 @@ public final class wy5 extends e implements tw7 {
         frameLayout.setOnClickListener(new sy5(this, fd9Var, b));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.r = frameLayout2;
-        this.s.addView(frameLayout2, n6f.d(-1, -2.0f, 51, 0.0f, 78.0f, 0.0f, 0.0f));
+        this.s.addView(frameLayout2, o6f.d(-1, -2.0f, 51, 0.0f, 78.0f, 0.0f, 0.0f));
         TextureView textureView = new TextureView(context);
-        this.r.addView(textureView, n6f.e(xw7.d3, xw7.f2, 17));
+        this.r.addView(textureView, o6f.e(xw7.d3, xw7.f2, 17));
         textureView.setSurfaceTextureListener(new uy5(this, b));
         yvc yvcVar = new yvc(context);
         this.d = yvcVar;
         yvcVar.setAdapter(new ei5(this, b2));
         this.d.setPageMargin(0);
         this.d.setOffscreenPageLimit(1);
-        this.s.addView(this.d, n6f.c(-1.0f, -1));
+        this.s.addView(this.d, o6f.c(-1.0f, -1));
         this.d.b(new iw(this, b2));
         this.h = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, null);
         w8 w8Var = new w8(this, context);
         this.n = w8Var;
-        bdf.b(w8Var, 0.02f, 1.2f);
+        cdf.b(w8Var, 0.02f, 1.2f);
         this.n.setText(wi6.M0(2131744392, null));
         this.n.setGravity(17);
         this.n.setTypeface(bm.o());
         this.n.setTextSize(1, 15.0f);
         this.n.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
-        this.s.addView(this.n, n6f.d(-1, 48.0f, 81, 16.0f, 0.0f, 16.0f, 76.0f));
+        this.s.addView(this.n, o6f.d(-1, 48.0f, 81, 16.0f, 0.0f, 16.0f, 76.0f));
         this.n.setOnClickListener(new View.OnClickListener(this) { // from class: ty5
             public final /* synthetic */ wy5 b;
 
@@ -298,12 +298,12 @@ public final class wy5 extends e implements tw7 {
         });
         dy0 dy0Var = new dy0(context, this.d, 6);
         this.e = dy0Var;
-        this.s.addView(dy0Var, n6f.d(66, 5.0f, 49, 0.0f, 350.0f, 0.0f, 0.0f));
+        this.s.addView(dy0Var, o6f.d(66, 5.0f, 49, 0.0f, 350.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.f = textView;
         textView.setGravity(17);
         this.f.setTextSize(1, 16.0f);
-        this.s.addView(this.f, n6f.d(-2, 30.0f, 81, 0.0f, 0.0f, 0.0f, 20.0f));
+        this.s.addView(this.f, o6f.d(-2, 30.0f, 81, 0.0f, 0.0f, 0.0f, 20.0f));
         this.f.setOnClickListener(new View.OnClickListener(this) { // from class: ty5
             public final /* synthetic */ wy5 b;
 
@@ -339,7 +339,7 @@ public final class wy5 extends e implements tw7 {
                 }
             }
         });
-        this.s.addView(frameLayout, n6f.d(64, 64.0f, 53, 0.0f, 4.0f, 4.0f, 0.0f));
+        this.s.addView(frameLayout, o6f.d(64, 64.0f, 53, 0.0f, 4.0f, 4.0f, 0.0f));
         this.fragmentView = scrollView;
         xw7.e().b(this, xw7.G4);
         int i = this.c;
@@ -361,7 +361,7 @@ public final class wy5 extends e implements tw7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
-        return rdf.a(new b20(this, (byte) 8), p0c.X5, p0c.k6, p0c.J9, p0c.K9, p0c.Bi, p0c.A6);
+        return sdf.a(new b20(this, (byte) 8), p0c.X5, p0c.k6, p0c.J9, p0c.K9, p0c.Bi, p0c.A6);
     }
 
     @Override // org.telegram.ui.ActionBar.e

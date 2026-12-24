@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.TimeZone;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pf0 {
     public int a;
@@ -92,7 +92,7 @@ public final class pf0 {
         Context context = ll2Var.i.a;
         byte b = 0;
         int i2 = vveVar != null ? vveVar.c : 0;
-        boolean booleanValue = ((Boolean) qqf.i.a()).booleanValue();
+        boolean booleanValue = ((Boolean) rqf.i.a()).booleanValue();
         bld bldVar = null;
         String str3 = hufVar.h;
         int i3 = hufVar.c;
@@ -104,10 +104,10 @@ public final class pf0 {
                 if (context == null) {
                     e = Collections.EMPTY_LIST;
                 } else {
-                    ConcurrentHashMap concurrentHashMap = qqf.e;
+                    ConcurrentHashMap concurrentHashMap = rqf.e;
                     lpd lpdVar = (lpd) concurrentHashMap.get(str3);
                     if (lpdVar == null) {
-                        on9 on9Var = qqf.c;
+                        on9 on9Var = rqf.c;
                         iue f = iue.f();
                         on9Var.getClass();
                         frd frdVar = new frd(on9Var, str3, f);
@@ -125,7 +125,7 @@ public final class pf0 {
                     }
                     hue hueVar2 = (hue) it.next();
                     if (!hueVar2.f() || hueVar2.e() == 0 || hueVar2.e() == i2) {
-                        if (!qqf.b(qqf.a(qqf.d(context), hueVar2.g()), hueVar2.h(), hueVar2.i())) {
+                        if (!rqf.b(rqf.a(rqf.d(context), hueVar2.g()), hueVar2.h(), hueVar2.i())) {
                             z = false;
                             break;
                         }
@@ -137,13 +137,13 @@ public final class pf0 {
                 str3 = i3 >= 0 ? String.valueOf(i3) : null;
             }
             if (str3 != null) {
-                if (context == null || !qqf.c(context)) {
+                if (context == null || !rqf.c(context)) {
                     str = null;
                 } else {
-                    HashMap hashMap = qqf.f;
+                    HashMap hashMap = rqf.f;
                     lpd lpdVar2 = (lpd) hashMap.get(str3);
                     if (lpdVar2 == null) {
-                        on9 on9Var2 = qqf.d;
+                        on9 on9Var2 = rqf.d;
                         on9Var2.getClass();
                         uqd uqdVar = new uqd(on9Var2, str3, bldVar, z ? (byte) 1 : (byte) 0);
                         hashMap.put(str3, uqdVar);
@@ -202,7 +202,7 @@ public final class pf0 {
                             }
                             hueVar = (hue) c;
                             if (hueVar != null) {
-                                z = qqf.b(qqf.a(qqf.d(context), hueVar.g()), hueVar.h(), hueVar.i());
+                                z = rqf.b(rqf.a(rqf.d(context), hueVar.g()), hueVar.h(), hueVar.i());
                             }
                         }
                     }

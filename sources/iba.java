@@ -20,7 +20,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class iba extends ai9 {
     public final /* synthetic */ jca c;
@@ -571,7 +571,7 @@ public final class iba extends ai9 {
             }
             textView.setTypeface(bm.o());
             textView.setPadding(bm.M(4.0f), bm.M(1.66f), bm.M(4.0f), bm.M(2.0f));
-            nbaVar.addView(textView, n6f.e(-2, -2, 17));
+            nbaVar.addView(textView, o6f.e(-2, -2, 17));
             view = nbaVar;
         } else if (i == 5) {
             mba mbaVar = new mba(jcaVar.getContext());
@@ -590,12 +590,12 @@ public final class iba extends ai9 {
             n1c e2 = r1c.e(i3);
             frameLayout.setBackground(e);
             r1c.j(frameLayout, e, M, e2, k0cVar);
-            frameLayout.addView(mjVar, n6f.e(-1, -2, 17));
-            mbaVar.addView(frameLayout, n6f.c(-1.0f, -1));
+            frameLayout.addView(mjVar, o6f.e(-1, -2, 17));
+            mbaVar.addView(frameLayout, o6f.c(-1.0f, -1));
             cv8 cv8Var = new cv8(k0cVar, mbaVar.getContext(), false);
             mbaVar.c = cv8Var;
             cv8Var.setIcon(R.raw.unlock_icon);
-            mbaVar.addView(cv8Var, n6f.c(-1.0f, -1));
+            mbaVar.addView(cv8Var, o6f.c(-1.0f, -1));
             view = mbaVar;
         } else if (i == 6) {
             cc9 cc9Var = new cc9(jcaVar.getContext(), (byte) 1);

@@ -5,7 +5,7 @@ import com.google.android.gms.common.api.internal.BasePendingResult;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kmd implements yg8 {
     public final /* synthetic */ BasePendingResult a;
@@ -26,7 +26,7 @@ public final class kmd implements yg8 {
         }
         BasePendingResult basePendingResult = this.a;
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        raf.j("Result has already been consumed.", !basePendingResult.j);
+        saf.j("Result has already been consumed.", !basePendingResult.j);
         try {
             if (!basePendingResult.d.await(0L, timeUnit)) {
                 basePendingResult.e(Status.n);
@@ -34,7 +34,7 @@ public final class kmd implements yg8 {
         } catch (InterruptedException unused) {
             basePendingResult.e(Status.f);
         }
-        raf.j("Result is not ready.", basePendingResult.g());
+        saf.j("Result is not ready.", basePendingResult.g());
         this.b.setResult(this.c.x(basePendingResult.j()));
     }
 }

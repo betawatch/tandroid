@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yl3 implements uu5 {
     public final /* synthetic */ om3 a;
@@ -42,17 +42,17 @@ public final class yl3 implements uu5 {
         r31 r31Var = new r31(s31Var, parentActivity);
         s31Var.b = r31Var;
         r31Var.setWillNotDraw(false);
-        s31Var.addView(r31Var, n6f.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        s31Var.addView(r31Var, o6f.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
         mf0 mf0Var = new mf0(parentActivity);
         s31Var.c = mf0Var;
         mf0Var.setRoundRadius(bm.M(14.0f));
-        r31Var.addView(mf0Var, n6f.e(28, 28, 17));
+        r31Var.addView(mf0Var, o6f.e(28, 28, 17));
         jo joVar = new jo(parentActivity, false, false, false);
         s31Var.d = joVar;
         joVar.setTypeface(Typeface.SANS_SERIF);
         joVar.setTextSize(bm.M(15.0f));
         joVar.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        s31Var.addView(joVar, n6f.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        s31Var.addView(joVar, o6f.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
         s31Var.setTextColor(s31Var.getThemedColor(p0c.qj));
         s31Var.setBackground(s31Var.getThemedColor(p0c.oj));
         if (z) {

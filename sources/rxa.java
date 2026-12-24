@@ -5,7 +5,7 @@ import java.util.ArrayDeque;
 import java.util.concurrent.Executor;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class rxa implements dc3 {
     public final oh4 a;
@@ -45,7 +45,7 @@ public abstract class rxa implements dc3 {
     @Override // dc3
     public final void a(long j) {
         synchronized (this.b) {
-            uaf.p(this.g == this.e.length || this.k);
+            vaf.p(this.g == this.e.length || this.k);
             this.n = j;
         }
     }
@@ -58,7 +58,7 @@ public abstract class rxa implements dc3 {
             if (gc3Var != null) {
                 throw gc3Var;
             }
-            uaf.p(this.i == null);
+            vaf.p(this.i == null);
             int i = this.g;
             if (i == 0) {
                 ic3Var = null;
@@ -207,7 +207,7 @@ public abstract class rxa implements dc3 {
             if (gc3Var != null) {
                 throw gc3Var;
             }
-            uaf.f(ic3Var == this.i);
+            vaf.f(ic3Var == this.i);
             this.c.addLast(ic3Var);
             if (!this.c.isEmpty() && this.h > 0) {
                 this.b.notify();
@@ -285,7 +285,7 @@ public abstract class rxa implements dc3 {
     public final void q(int i) {
         int i2 = this.g;
         ic3[] ic3VarArr = this.e;
-        uaf.p(i2 == ic3VarArr.length);
+        vaf.p(i2 == ic3VarArr.length);
         for (ic3 ic3Var : ic3VarArr) {
             ic3Var.c(i);
         }

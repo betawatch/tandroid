@@ -13,7 +13,7 @@ import java.lang.reflect.Array;
 import org.telegram.messenger.beta.R;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class ep2 {
     public static final ThreadLocal a = new ThreadLocal();
@@ -132,7 +132,7 @@ public abstract class ep2 {
                         float f5 = 100.0f;
                         c = (f3 >= 0.0f || f3 > 100.0f) ? (char) 0 : c2;
                         if (f == 1.0f || c != 0) {
-                            int b = t7f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, xw7.d4);
+                            int b = u7f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, xw7.d4);
                             if (c == 0) {
                                 ib1 a3 = ib1.a(color);
                                 float f6 = a3.a;
@@ -283,7 +283,7 @@ public abstract class ep2 {
                 }
                 if (f == 1.0f) {
                 }
-                int b6 = t7f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, xw7.d4);
+                int b6 = u7f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, xw7.d4);
                 if (c == 0) {
                 }
                 color = (color & 16777215) | (b6 << 24);

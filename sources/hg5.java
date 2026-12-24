@@ -19,7 +19,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hg5 extends FrameLayout {
     public final RectF E;
@@ -67,7 +67,7 @@ public final class hg5 extends FrameLayout {
         fd9Var.setScaleType(ImageView.ScaleType.CENTER);
         fd9Var.setAnimation(cd9Var);
         fd9Var.setTag(this.r == 0.0d ? 1 : null);
-        addView(fd9Var, n6f.d(-2, 40.0f, (wi6.a0 ? 5 : 3) | 16, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(fd9Var, o6f.d(-2, 40.0f, (wi6.a0 ? 5 : 3) | 16, 0.0f, 0.0f, 0.0f, 0.0f));
         cd9Var.L(this.r == 0.0d ? 17 : 34);
         cd9Var.J(cd9Var.f - 1, false, true);
         TextView textView = new TextView(context);
@@ -82,7 +82,7 @@ public final class hg5 extends FrameLayout {
         Locale locale = Locale.US;
         textView.setText(((int) (H > 0.0d ? Math.max(H, 1.0d) : 0.0d)) + "%");
         textView.setPadding(wi6.a0 ? 0 : bm.M(43.0f), 0, wi6.a0 ? bm.M(43.0f) : 0, 0);
-        addView(textView, n6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
+        addView(textView, o6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.M(1.5f));
         paint.setStrokeCap(Paint.Cap.ROUND);

@@ -34,7 +34,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.Switch;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l6a, s55, yva, jpa, yqb, p9a, e8a, di8 {
     public final /* synthetic */ byte a;
@@ -778,7 +778,7 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
             textView.setGravity((wi6.a0 ? 5 : 3) | 48);
             textView.setEllipsize(TextUtils.TruncateAt.END);
             boolean z4 = wi6.a0;
-            xh8Var2.addView(textView, n6f.d(-1, -1.0f, (z4 ? 5 : 3) | 48, z4 ? z3 ? 17 : 64 : 72.0f, 10.0f, z4 ? 72.0f : z3 ? 17 : 64, 0.0f));
+            xh8Var2.addView(textView, o6f.d(-1, -1.0f, (z4 ? 5 : 3) | 48, z4 ? z3 ? 17 : 64 : 72.0f, 10.0f, z4 ? 72.0f : z3 ? 17 : 64, 0.0f));
             TextView textView2 = new TextView(activity);
             xh8Var2.b = textView2;
             r1c.X(textView2, p0c.t6, zh8Var.H0);
@@ -786,13 +786,13 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
             textView2.setSingleLine(true);
             textView2.setGravity(wi6.a0 ? 5 : 3);
             boolean z5 = wi6.a0;
-            xh8Var2.addView(textView2, n6f.d(-2, -2.0f, z5 ? 5 : 3, z5 ? z3 ? 17 : 64 : 72.0f, 35.0f, z5 ? 72.0f : z3 ? 17 : 64, 0.0f));
+            xh8Var2.addView(textView2, o6f.d(-2, -2.0f, z5 ? 5 : 3, z5 ? z3 ? 17 : 64 : 72.0f, 35.0f, z5 ? 72.0f : z3 ? 17 : 64, 0.0f));
             ImageView imageView = new ImageView(activity);
             xh8Var2.c = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             r1c.s(imageView, p0c.g6, zh8Var.H0, PorterDuff.Mode.MULTIPLY);
             boolean z6 = wi6.a0;
-            xh8Var2.addView(imageView, n6f.d(-2, -2.0f, (z6 ? 5 : 3) | 48, z6 ? 0.0f : 20.0f, 20.0f, z6 ? 20.0f : 0.0f, 0.0f));
+            xh8Var2.addView(imageView, o6f.d(-2, -2.0f, (z6 ? 5 : 3) | 48, z6 ? 0.0f : 20.0f, 20.0f, z6 ? 20.0f : 0.0f, 0.0f));
             xh8Var = xh8Var2;
             if (!z3) {
                 Switch r8 = new Switch(activity, null);
@@ -801,7 +801,7 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
                 int i6 = p0c.H6;
                 int i7 = p0c.X5;
                 r8.d(i5, i6, i7, i7);
-                xh8Var2.addView(r8, n6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+                xh8Var2.addView(r8, o6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
                 xh8Var = xh8Var2;
             }
         } else {
@@ -827,7 +827,7 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
             mf0 mf0Var = new mf0(activity);
             mf0Var.setRoundRadius(bm.M(40.0f));
             mf0Var.g(tL_userContact_old2, ad0Var);
-            yh8Var.addView(mf0Var, n6f.t(80, 80, 49, 0, 32, 0, 0));
+            yh8Var.addView(mf0Var, o6f.t(80, 80, 49, 0, 32, 0, 0));
             TextView textView3 = new TextView(activity);
             vu8.w(textView3, 1, 17.0f);
             r1c.X(textView3, p0c.d5, zh8Var.H0);
@@ -835,7 +835,7 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
             TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
             textView3.setEllipsize(truncateAt);
             textView3.setText(yx2.m(0, tL_userContact_old2.first_name, tL_userContact_old2.last_name));
-            yh8Var.addView(textView3, n6f.t(-2, -2, 49, 10, 10, 10, str != null ? 0 : 27));
+            yh8Var.addView(textView3, o6f.t(-2, -2, 49, 10, 10, 10, str != null ? 0 : 27));
             xh8Var = yh8Var;
             if (str != null) {
                 TextView textView4 = new TextView(activity);
@@ -844,7 +844,7 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
                 textView4.setSingleLine(true);
                 textView4.setEllipsize(truncateAt);
                 textView4.setText(str);
-                yh8Var.addView(textView4, n6f.t(-2, -2, 49, 10, 3, 10, z ? 27 : 11));
+                yh8Var.addView(textView4, o6f.t(-2, -2, 49, 10, 3, 10, z ? 27 : 11));
                 xh8Var = yh8Var;
             }
         }
@@ -1050,7 +1050,7 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
         int i;
         lc3 lc3Var;
         int i2;
-        kif kifVar;
+        lif lifVar;
         on9 on9Var;
         ArrayList arrayList;
         String str;
@@ -1554,11 +1554,11 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
                         i = i55;
                     }
                     lc3 m = mndVar.m(sl4Var2);
-                    m.e = new kif((byte) 24);
+                    m.e = new lif((byte) 24);
                     lc3Var = m;
                     i2 = lc3Var.f;
-                    kifVar = lc3Var.e;
-                    if (kifVar != null) {
+                    lifVar = lc3Var.e;
+                    if (lifVar != null) {
                     }
                     on9Var = new on9(lc3Var.a, ep9VarArr2);
                     arrayList = lc3Var.b;
@@ -1594,11 +1594,11 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
                 while (i < al0Var.a) {
                 }
                 lc3 m2 = mndVar.m(sl4Var2);
-                m2.e = new kif((byte) 24);
+                m2.e = new lif((byte) 24);
                 lc3Var = m2;
                 i2 = lc3Var.f;
-                kifVar = lc3Var.e;
-                if (kifVar != null) {
+                lifVar = lc3Var.e;
+                if (lifVar != null) {
                 }
                 on9Var = new on9(lc3Var.a, ep9VarArr2);
                 arrayList = lc3Var.b;
@@ -1614,9 +1614,9 @@ public final class wh8 implements fj9, bad, f5c, ouc, aq9, ft9, vq9, bb4, wsc, l
                 return on9Var;
             }
             i2 = lc3Var.f;
-            kifVar = lc3Var.e;
-            if (kifVar != null) {
-                kifVar.getClass();
+            lifVar = lc3Var.e;
+            if (lifVar != null) {
+                lifVar.getClass();
                 if (ep9VarArr2.length >= 3) {
                     ep9 ep9Var = ep9VarArr2[0];
                     ep9VarArr2[0] = ep9VarArr2[2];

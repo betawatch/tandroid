@@ -12,7 +12,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ly0 extends FrameLayout {
     public final an a;
@@ -35,12 +35,12 @@ public final class ly0 extends FrameLayout {
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         r1c.s(imageView, p0c.D5, k0cVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, n6f.e(56, 48, (wi6.a0 ? 5 : 3) | 16));
+        addView(imageView, o6f.e(56, 48, (wi6.a0 ? 5 : 3) | 16));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setScaleType(scaleType);
         r1c.s(imageView2, p0c.b7, k0cVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView2, n6f.e(56, 48, (wi6.a0 ? 3 : 5) | 16));
+        addView(imageView2, o6f.e(56, 48, (wi6.a0 ? 3 : 5) | 16));
         an anVar = new an(context);
         this.a = anVar;
         anVar.setLines(1);
@@ -50,7 +50,7 @@ public final class ly0 extends FrameLayout {
         if (i == 0 || i == 4) {
             r1c.X(anVar, p0c.d5, k0cVar);
             anVar.setTextSize(1, 16.0f);
-            addView(anVar, n6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
+            addView(anVar, o6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
             return;
         }
         if (i == 1) {
@@ -58,7 +58,7 @@ public final class ly0 extends FrameLayout {
             r1c.X(anVar, p0c.d5, k0cVar);
             anVar.setTextSize(1, 14.0f);
             anVar.setTypeface(bm.o());
-            addView(anVar, n6f.c(-1.0f, -1));
+            addView(anVar, o6f.c(-1.0f, -1));
             return;
         }
         if (i == 2) {
@@ -67,7 +67,7 @@ public final class ly0 extends FrameLayout {
             anVar.setTextSize(1, 14.0f);
             anVar.setTypeface(bm.o());
             anVar.setBackground(g0c.e(p0c.u0(p0c.xi, k0cVar), 6.0f));
-            addView(anVar, n6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+            addView(anVar, o6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         }
     }
 

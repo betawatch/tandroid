@@ -15,7 +15,7 @@ import android.util.Log;
 import androidx.versionedparcelable.ParcelImpl;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class m47 extends MediaSession.Callback {
     public final /* synthetic */ byte a;
@@ -56,15 +56,15 @@ public final class m47 extends MediaSession.Callback {
                 }
             } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM")) {
                 if (o != null) {
-                    ((n47) this.b).c((xz6) t6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR));
+                    ((n47) this.b).c((xz6) u6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR));
                 }
             } else if (str.equals("android.support.v4.media.session.command.ADD_QUEUE_ITEM_AT")) {
                 if (o != null) {
-                    ((n47) this.b).d((xz6) t6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR), o.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX"));
+                    ((n47) this.b).d((xz6) u6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR), o.getInt("android.support.v4.media.session.command.ARGUMENT_INDEX"));
                 }
             } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM")) {
                 if (o != null) {
-                    ((n47) this.b).E((xz6) t6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR));
+                    ((n47) this.b).E((xz6) u6f.a(o.getParcelable("android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION"), xz6.CREATOR));
                 }
             } else if (str.equals("android.support.v4.media.session.command.REMOVE_QUEUE_ITEM_AT")) {
                 ArrayList arrayList = b.h;
@@ -237,7 +237,7 @@ public final class m47 extends MediaSession.Callback {
                             }
                         } else if (str.equals("android.support.v4.media.session.action.SET_RATING")) {
                             if (o != null) {
-                                vd9 vd9Var = (vd9) t6f.a(o.getParcelable("android.support.v4.media.session.action.ARGUMENT_RATING"), vd9.CREATOR);
+                                vd9 vd9Var = (vd9) u6f.a(o.getParcelable("android.support.v4.media.session.action.ARGUMENT_RATING"), vd9.CREATOR);
                                 spc.o(o.getBundle("android.support.v4.media.session.action.ARGUMENT_EXTRAS"));
                                 n47Var.L(vd9Var);
                             }

@@ -9,7 +9,7 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class pv5 implements Map, Serializable, j$.util.Map {
     public transient xv5 a;
@@ -77,7 +77,7 @@ public abstract class pv5 implements Map, Serializable, j$.util.Map {
 
     @Override // java.util.Map
     public final boolean equals(Object obj) {
-        return o7f.b(this, obj);
+        return p7f.b(this, obj);
     }
 
     @Override // java.util.Map
@@ -113,7 +113,7 @@ public abstract class pv5 implements Map, Serializable, j$.util.Map {
             xv5Var = c();
             this.a = xv5Var;
         }
-        return jdf.c(xv5Var);
+        return kdf.c(xv5Var);
     }
 
     @Override // java.util.Map

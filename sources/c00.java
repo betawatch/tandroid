@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class c00 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -108,7 +108,7 @@ public final class c00 implements TextWatcher {
                 ap2 ap2Var = (ap2) obj;
                 dp2 dp2Var = ap2Var.f;
                 if (!ap2Var.e && ((String) this.b) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.b).toString(), editable.toString())) {
-                    int b3 = t7f.b(Integer.parseInt(editable.toString()), 0, xw7.d4);
+                    int b3 = u7f.b(Integer.parseInt(editable.toString()), 0, xw7.d4);
                     byte b4 = ap2Var.d;
                     int argb = b4 != 1 ? b4 != 2 ? Color.argb(Color.alpha(dp2Var.l1), b3, Color.green(dp2Var.l1), Color.blue(dp2Var.l1)) : Color.argb(Color.alpha(dp2Var.l1), Color.red(dp2Var.l1), Color.green(dp2Var.l1), b3) : Color.argb(Color.alpha(dp2Var.l1), Color.red(dp2Var.l1), b3, Color.blue(dp2Var.l1));
                     int i2 = dp2.p1;

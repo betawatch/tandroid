@@ -23,7 +23,7 @@ import javax.microedition.khronos.egl.EGLSurface;
 import javax.microedition.khronos.opengles.GL10;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ox4 extends TextureView implements TextureView.SurfaceTextureListener, h0c {
     public volatile int E;
@@ -208,7 +208,7 @@ public class ox4 extends TextureView implements TextureView.SurfaceTextureListen
         if (egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.n)) {
             c();
         } else {
-            gic.l(GLUtils.getEGLErrorString(this.r.eglGetError()), "eglMakeCurrent failed ");
+            xhc.l(GLUtils.getEGLErrorString(this.r.eglGetError()), "eglMakeCurrent failed ");
         }
     }
 

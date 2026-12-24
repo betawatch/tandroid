@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class o17 extends c4 {
     public static final Parcelable.Creator<o17> CREATOR = new nzd(15);
@@ -173,26 +173,26 @@ public final class o17 extends c4 {
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.r;
         this.n = jSONObject == null ? null : jSONObject.toString();
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
         int i2 = this.b;
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(i2);
         boolean z = this.c;
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(z ? 1 : 0);
         double d = this.d;
-        ucf.q(parcel, 5, 8);
+        vcf.q(parcel, 5, 8);
         parcel.writeDouble(d);
         double d2 = this.e;
-        ucf.q(parcel, 6, 8);
+        vcf.q(parcel, 6, 8);
         parcel.writeDouble(d2);
         double d3 = this.f;
-        ucf.q(parcel, 7, 8);
+        vcf.q(parcel, 7, 8);
         parcel.writeDouble(d3);
-        ucf.j(parcel, 8, this.h);
-        ucf.l(parcel, 9, this.n);
-        ucf.s(parcel, r);
+        vcf.j(parcel, 8, this.h);
+        vcf.l(parcel, 9, this.n);
+        vcf.s(parcel, r);
     }
 
     public o17(JSONObject jSONObject) {

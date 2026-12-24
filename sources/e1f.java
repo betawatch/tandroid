@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.concurrent.CancellationException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class e1f {
     /* JADX WARN: Removed duplicated region for block: B:30:0x007c A[RETURN] */
@@ -29,7 +29,7 @@ public abstract class e1f {
                 Object obj = rq4Var.b;
                 i = rq4Var.c;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     mj9 mj9Var2 = new mj9();
                     try {
                         kq4 tq4Var = new tq4(kq4Var, mj9Var2);
@@ -56,7 +56,7 @@ public abstract class e1f {
                     }
                     mj9Var = rq4Var.a;
                     try {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } catch (Throwable th3) {
                         th = th3;
                         th = (Throwable) mj9Var.a;

@@ -17,7 +17,7 @@ import org.telegram.tlgen.TLMethod_channels_setDiscussionGroup;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class oc2 extends e implements tw7 {
     public kc2 E;
@@ -153,8 +153,8 @@ public final class oc2 extends e implements tw7 {
         this.a = lc2Var;
         bi9Var2.setAdapter(lc2Var);
         this.b.setVerticalScrollbarPosition(wi6.a0 ? 1 : 2);
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         this.b.setOnItemClickListener(new u(this, (byte) 10));
         g0();
         return this.fragmentView;
@@ -305,7 +305,7 @@ public final class oc2 extends e implements tw7 {
         ad0Var.s(bm.M(12.0f));
         mf0 mf0Var = new mf0(getParentActivity());
         mf0Var.setRoundRadius(bm.M(20.0f));
-        frameLayout.addView(mf0Var, n6f.d(40, 40.0f, (wi6.a0 ? 5 : 3) | 48, 22.0f, 5.0f, 22.0f, 0.0f));
+        frameLayout.addView(mf0Var, o6f.d(40, 40.0f, (wi6.a0 ? 5 : 3) | 48, 22.0f, 5.0f, 22.0f, 0.0f));
         TextView textView2 = new TextView(getParentActivity());
         xu2.s(textView2, p0c.y8, null, 1, 20.0f);
         textView2.setLines(1);
@@ -315,8 +315,8 @@ public final class oc2 extends e implements tw7 {
         textView2.setEllipsize(TextUtils.TruncateAt.END);
         textView2.setText(chat.title);
         boolean z2 = wi6.a0;
-        frameLayout.addView(textView2, n6f.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 76, 11.0f, z2 ? 76 : 21, 0.0f));
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 24.0f, 57.0f, 24.0f, 9.0f));
+        frameLayout.addView(textView2, o6f.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 76, 11.0f, z2 ? 76 : 21, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 24.0f, 57.0f, 24.0f, 9.0f));
         ad0Var.p(chat);
         mf0Var.g(chat, ad0Var);
         alertDialog$Builder.j(wi6.M0(2131751336, null), new cf((Object) this, (Object) N0, (Object) chat, (byte) 28));

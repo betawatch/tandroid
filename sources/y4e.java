@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.xmlpull.v1.XmlSerializer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class y4e implements Runnable {
     public final /* synthetic */ byte a;
@@ -70,7 +70,7 @@ public final class y4e implements Runnable {
                 }
                 try {
                     if (!d6eVar.isDone()) {
-                        throw new IllegalStateException(pjf.a("Future was expected to be done: %s", d6eVar));
+                        throw new IllegalStateException(qjf.a("Future was expected to be done: %s", d6eVar));
                     }
                     boolean z8 = false;
                     while (true) {
@@ -227,7 +227,7 @@ public final class y4e implements Runnable {
                     while (i3 < size2) {
                         Object obj6 = arrayList2.get(i3);
                         i3++;
-                        pdf.e(newSerializer, (rva) obj6);
+                        qdf.e(newSerializer, (rva) obj6);
                         i2 = i2;
                     }
                     int i4 = i2;
@@ -279,7 +279,7 @@ public final class y4e implements Runnable {
                 try {
                     ShortcutInfoCompatSaverImpl.f((File) this.b);
                     ShortcutInfoCompatSaverImpl.f(shortcutInfoCompatSaverImpl2.g);
-                    ptVar.putAll(pdf.b(shortcutInfoCompatSaverImpl2.f, shortcutInfoCompatSaverImpl2.a));
+                    ptVar.putAll(qdf.b(shortcutInfoCompatSaverImpl2.f, shortcutInfoCompatSaverImpl2.a));
                     shortcutInfoCompatSaverImpl2.e(new ArrayList(ptVar.values()));
                     return;
                 } catch (Exception e7) {
@@ -306,7 +306,7 @@ public final class y4e implements Runnable {
                     }
                 } catch (IOException | OutOfMemoryError | RuntimeException e8) {
                     Log.wtf("ShortcutInfoCompatSaver", "Unable to write bitmap to file", e8);
-                    gic.h(o40.j("Unable to write bitmap to file ", str), e8);
+                    xhc.h(o40.j("Unable to write bitmap to file ", str), e8);
                     return;
                 }
             case 12:
@@ -345,7 +345,7 @@ public final class y4e implements Runnable {
                 kv2 kv2Var2 = gmdVar.b;
                 if (kv2Var2.d()) {
                     pmd pmdVar = gmdVar.c;
-                    raf.h(pmdVar);
+                    saf.h(pmdVar);
                     kv2 kv2Var3 = pmdVar.c;
                     if (!kv2Var3.d()) {
                         Log.wtf("SignInCoordinator", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(kv2Var3)), new Exception());
@@ -487,7 +487,7 @@ public final class y4e implements Runnable {
                 it2 it2Var = (it2) this.b;
                 TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) this.c;
                 int decrementAndGet = ((AtomicInteger) it2Var.b).decrementAndGet();
-                raf.k(decrementAndGet >= 0);
+                saf.k(decrementAndGet >= 0);
                 if (decrementAndGet == 0) {
                     it2Var.e();
                     ((AtomicBoolean) it2Var.c).set(false);

@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yz implements Runnable {
     public final /* synthetic */ byte a;
@@ -138,7 +138,7 @@ public final /* synthetic */ class yz implements Runnable {
                             zv1Var.L2 = t0dVar2;
                             t0dVar2.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
                             zv1Var.L2.l(zv1Var.M);
-                            nu1Var.addView(zv1Var.L2, indexOfChild + 1, n6f.e(-1, xw7.f2, 55));
+                            nu1Var.addView(zv1Var.L2, indexOfChild + 1, o6f.e(-1, xw7.f2, 55));
                         }
                     } else if (t0dVar.W) {
                     }

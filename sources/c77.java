@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class c77 extends Binder implements IInterface {
     public final WeakReference a;
@@ -123,7 +123,7 @@ public final class c77 extends Binder implements IInterface {
         WeakReference weakReference = this.a;
         i57 i57Var = (i57) weakReference.get();
         if (i57Var != null) {
-            uaf.p(Looper.myLooper() == i57Var.l.getLooper());
+            vaf.p(Looper.myLooper() == i57Var.l.getLooper());
         }
         final i57 i57Var2 = (i57) weakReference.get();
         if (i57Var2 == null || i57Var2.i()) {
@@ -347,12 +347,12 @@ public final class c77 extends Binder implements IInterface {
             bfcVar = bfcVar2;
             if (hlaVar2.a.b >= b77Var.e.o()) {
                 z = false;
-                uaf.p(z);
+                vaf.p(z);
                 return new xq8(a94Var, i6, hlaVar2, a, a2, i7, bq8Var, i8, z2, bucVar, b77Var, i9, x07Var, f, f2, z00Var, i10, d73Var, ph3Var, i11, z3, z4, i12, i13, i14, z5, z6, x07Var2, j, j2, j3, dfcVar, bfcVar);
             }
         }
         z = true;
-        uaf.p(z);
+        vaf.p(z);
         return new xq8(a94Var, i6, hlaVar2, a, a2, i7, bq8Var, i8, z2, bucVar, b77Var, i9, x07Var, f, f2, z00Var, i10, d73Var, ph3Var, i11, z3, z4, i12, i13, i14, z5, z6, x07Var2, j, j2, j3, dfcVar, bfcVar);
     }
 
@@ -617,7 +617,7 @@ public final class c77 extends Binder implements IInterface {
                 WeakReference weakReference = this.a;
                 i57 i57Var2 = (i57) weakReference.get();
                 if (a11 == null || bundle3 == null || i57Var2 == null) {
-                    hdf.a(a11);
+                    idf.a(a11);
                 } else {
                     try {
                         Context context = i57Var2.f;
@@ -632,7 +632,7 @@ public final class c77 extends Binder implements IInterface {
                                 }
                             }
                             rtd.f("MediaSessionStub", "Ignoring connection from invalid package name " + str + " (uid=" + callingUid + ")");
-                            hdf.a(a11);
+                            idf.a(a11);
                         }
                         long clearCallingIdentity2 = Binder.clearCallingIdentity();
                         if (callingPid == 0) {
@@ -646,7 +646,7 @@ public final class c77 extends Binder implements IInterface {
                             g47 g47Var = new g47(a67Var, i3, i4, c0, new v67(a11, i4), a12.e);
                             i57 i57Var3 = (i57) weakReference.get();
                             if (i57Var3 == null || i57Var3.i()) {
-                                hdf.a(a11);
+                                idf.a(a11);
                             } else {
                                 this.c.add(g47Var);
                                 spc.X(i57Var3.l, new h67(this, i57Var3, g47Var, a11));

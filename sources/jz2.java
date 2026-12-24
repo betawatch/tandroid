@@ -26,7 +26,7 @@ import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jz2 extends FrameLayout implements mt3 {
     public int E;
@@ -105,7 +105,7 @@ public final class jz2 extends FrameLayout implements mt3 {
             yi2Var.b(-1, i2, p0c.e7);
             yi2Var.setDrawUnchecked(false);
             yi2Var.setDrawBackgroundAsArc(1);
-            addView(yi2Var, n6f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
         }
         setWillNotDraw(false);
     }

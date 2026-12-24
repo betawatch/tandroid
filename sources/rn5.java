@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rn5 {
     public final deb a;
@@ -41,7 +41,7 @@ public final class rn5 {
         lv5 c4 = de3Var.c(3);
         c4.getClass();
         this.g = c4;
-        uaf.p(!c.isEmpty());
+        vaf.p(!c.isEmpty());
         no5 no5Var = (no5) c.get(0);
         no5Var.getClass();
         this.h = new HashSet(no5Var.a());

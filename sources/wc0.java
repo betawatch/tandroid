@@ -12,7 +12,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class wc0 extends FrameLayout {
     public float E;
@@ -57,7 +57,7 @@ public abstract class wc0 extends FrameLayout {
         vc0Var.getImageReceiver().M(1);
         vc0Var.getImageReceiver().S0 = true;
         setClipChildren(false);
-        addView(vc0Var, n6f.e(70, 70, 17));
+        addView(vc0Var, o6f.e(70, 70, 17));
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, Paint paint) {

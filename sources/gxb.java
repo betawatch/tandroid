@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class gxb extends FrameLayout implements h0c {
     public static final /* synthetic */ int a0 = 0;
@@ -71,14 +71,14 @@ public class gxb extends FrameLayout implements h0c {
         xxaVar.setTextSize(16);
         xxaVar.setGravity(wi6.a0 ? 5 : 3);
         xxaVar.setImportantForAccessibility(2);
-        addView(xxaVar, n6f.c(-1.0f, -2));
+        addView(xxaVar, o6f.c(-1.0f, -2));
         xxa xxaVar2 = new xxa(context);
         this.b = xxaVar2;
         r1c.W(xxaVar2, z ? p0c.j5 : p0c.s6, k0cVar);
         xxaVar2.setTextSize(13);
         xxaVar2.setGravity(wi6.a0 ? 5 : 3);
         xxaVar2.setImportantForAccessibility(2);
-        addView(xxaVar2, n6f.c(-1.0f, -2));
+        addView(xxaVar2, o6f.c(-1.0f, -2));
         jo joVar = new jo(context, false, true, true);
         this.c = joVar;
         r1c.U(joVar, z ? p0c.h5 : p0c.C6, k0cVar);
@@ -122,7 +122,7 @@ public class gxb extends FrameLayout implements h0c {
             int i3 = p0c.H6;
             int i4 = p0c.X5;
             r3.d(i2, i3, i4, i4);
-            addView(this.f, n6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+            addView(this.f, o6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
         }
         setFocusable(true);
     }
@@ -402,7 +402,7 @@ public class gxb extends FrameLayout implements h0c {
             int i4 = p0c.H6;
             int i5 = p0c.X5;
             r11.d(i3, i4, i5, i5);
-            addView(this.f, n6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+            addView(this.f, o6f.d(37, 20.0f, (wi6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
         }
         Switch r112 = this.f;
         if (r112 != null) {

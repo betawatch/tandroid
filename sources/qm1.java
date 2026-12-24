@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qm1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -337,17 +337,17 @@ public final /* synthetic */ class qm1 implements View.OnClickListener {
                     textView.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
                     k.addView(textView);
                     ud6Var.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-                    k.addView(ud6Var, n6f.t(-1, -2, 0, 0, 18, 0, 0));
+                    k.addView(ud6Var, o6f.t(-1, -2, 0, 0, 18, 0, 0));
                     ud6Var2.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-                    k.addView(ud6Var2, n6f.t(-1, -2, 0, 0, 24, 0, 0));
+                    k.addView(ud6Var2, o6f.t(-1, -2, 0, 0, 24, 0, 0));
                     ud6Var3.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-                    k.addView(ud6Var3, n6f.t(-1, -2, 0, 0, 24, 0, 0));
-                    k.addView(jy0Var, n6f.t(-2, 34, 1, 22, 14, 22, 0));
+                    k.addView(ud6Var3, o6f.t(-1, -2, 0, 0, 24, 0, 0));
+                    k.addView(jy0Var, o6f.t(-2, 34, 1, 22, 14, 22, 0));
                     ud6Var4.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-                    k.addView(ud6Var4, n6f.t(-1, -2, 0, 0, 14, 0, 0));
+                    k.addView(ud6Var4, o6f.t(-1, -2, 0, 0, 14, 0, 0));
                     ScrollView scrollView = new ScrollView(y19Var.getContext());
                     scrollView.addView(k);
-                    y19Var.addView(scrollView, n6f.d(-1, -2.0f, 0, 0.0f, 12.0f, 0.0f, 22.0f));
+                    y19Var.addView(scrollView, o6f.d(-1, -2.0f, 0, 0.0f, 12.0f, 0.0f, 22.0f));
                     g.N = y19Var;
                     g.show();
                     break;

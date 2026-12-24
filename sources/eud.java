@@ -5,7 +5,7 @@ import java.lang.reflect.Array;
 import java.math.RoundingMode;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class eud {
     public static final byte[] a = {0, 0, 0, 1};
@@ -21,7 +21,7 @@ public abstract class eud {
 
     public static int b(byte[] bArr, int i, int i2, boolean[] zArr) {
         int i3 = i2 - i;
-        uaf.p(i3 >= 0);
+        vaf.p(i3 >= 0);
         if (i3 == 0) {
             return i2;
         }

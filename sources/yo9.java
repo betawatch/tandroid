@@ -22,7 +22,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yo9 extends e implements tw7 {
     public static boolean s;
@@ -230,7 +230,7 @@ public final class yo9 extends e implements tw7 {
             return hashSet;
         }
         String[] strArr = {wi6.D0().B.f};
-        HashSet hashSet2 = new HashSet(o7f.a(1));
+        HashSet hashSet2 = new HashSet(p7f.a(1));
         Collections.addAll(hashSet2, strArr);
         w = hashSet2;
         return hashSet2;
@@ -268,7 +268,7 @@ public final class yo9 extends e implements tw7 {
     }
 
     public final void b0() {
-        this.h = aic.n();
+        this.h = bic.n();
         String str = wi6.D0().B.f;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList(this.n);
@@ -340,8 +340,8 @@ public final class yo9 extends e implements tw7 {
         this.b.setLayoutManager(new cc6(1, false));
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setAdapter(this.a);
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         this.b.setOnItemClickListener(new fe9(this, (byte) 3));
         this.b.setOnScrollListener(new eq7(this, (byte) 16));
         return this.fragmentView;

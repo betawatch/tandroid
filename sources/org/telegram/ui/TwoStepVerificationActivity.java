@@ -29,7 +29,7 @@ import org.telegram.tlgen.TLMethod_auth_requestPasswordRecovery;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public TL_account.Password E;
@@ -318,7 +318,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             if (point.x <= point.y || bm.S1()) {
                 i = 0;
                 fd9Var2.setVisibility(i);
-                this.d.addView(this.e, n6f.t(100, 100, 1, 0, 8, 0, 0));
+                this.d.addView(this.e, o6f.t(100, 100, 1, 0, 8, 0, 0));
                 TextView textView = new TextView(context);
                 this.f = textView;
                 int i2 = p0c.A6;
@@ -326,13 +326,13 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 this.f.setTextSize(1, 20.0f);
                 this.f.setGravity(1);
                 this.f.setTypeface(bm.o());
-                TextView j = nu9.j(this.d, this.f, n6f.t(-2, -2, 1, 24, 12, 24, 0), context);
+                TextView j = nu9.j(this.d, this.f, o6f.t(-2, -2, 1, 24, 12, 24, 0), context);
                 this.h = j;
                 r1c.X(j, p0c.x6, null);
                 this.h.setTextSize(1, 15.0f);
                 this.h.setGravity(1);
                 this.h.setLineSpacing(bm.M(2.0f), 1.0f);
-                this.d.addView(this.h, n6f.t(-2, -2, 1, 24, 8, 24, 20));
+                this.d.addView(this.h, o6f.t(-2, -2, 1, 24, 8, 24, 20));
                 FrameLayout frameLayout3 = new FrameLayout(context);
                 this.n = frameLayout3;
                 frameLayout3.setLayoutParams(new oi9(-1, -2));
@@ -352,13 +352,13 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 this.r.setCursorSize(bm.M(20.0f));
                 this.r.setCursorWidth(1.5f);
                 this.r.setContentDescription(wi6.M0(2131751072, null));
-                this.n.addView(this.r, n6f.d(-1, -2.0f, 16, 21.0f, 15.0f, 21.0f, 15.0f));
+                this.n.addView(this.r, o6f.d(-1, -2.0f, 16, 21.0f, 15.0f, 21.0f, 15.0f));
                 this.r.setOnEditorActionListener(new t6(this, (byte) 28));
                 this.r.addTextChangedListener(new fn6(this, (byte) 23));
                 a64 a64Var = new a64(context, null);
                 this.w = a64Var;
                 a64Var.b();
-                frameLayout2.addView(this.w, n6f.c(-1.0f, -1));
+                frameLayout2.addView(this.w, o6f.c(-1.0f, -1));
                 bi9 bi9Var = new bi9(context, null);
                 this.b = bi9Var;
                 bi9Var.z1();
@@ -366,7 +366,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 this.b.setLayoutManager(new cc6(1, false));
                 this.b.setEmptyView(this.w);
                 this.b.setVerticalScrollBarEnabled(false);
-                frameLayout2.addView(this.b, 0, n6f.c(-1.0f, -1));
+                frameLayout2.addView(this.b, 0, o6f.c(-1.0f, -1));
                 bi9 bi9Var2 = this.b;
                 akc akcVar = new akc(this, context);
                 this.a = akcVar;
@@ -396,7 +396,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
         }
         i = 8;
         fd9Var2.setVisibility(i);
-        this.d.addView(this.e, n6f.t(100, 100, 1, 0, 8, 0, 0));
+        this.d.addView(this.e, o6f.t(100, 100, 1, 0, 8, 0, 0));
         TextView textView3 = new TextView(context);
         this.f = textView3;
         int i22 = p0c.A6;
@@ -404,13 +404,13 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
         this.f.setTextSize(1, 20.0f);
         this.f.setGravity(1);
         this.f.setTypeface(bm.o());
-        TextView j2 = nu9.j(this.d, this.f, n6f.t(-2, -2, 1, 24, 12, 24, 0), context);
+        TextView j2 = nu9.j(this.d, this.f, o6f.t(-2, -2, 1, 24, 12, 24, 0), context);
         this.h = j2;
         r1c.X(j2, p0c.x6, null);
         this.h.setTextSize(1, 15.0f);
         this.h.setGravity(1);
         this.h.setLineSpacing(bm.M(2.0f), 1.0f);
-        this.d.addView(this.h, n6f.t(-2, -2, 1, 24, 8, 24, 20));
+        this.d.addView(this.h, o6f.t(-2, -2, 1, 24, 8, 24, 20));
         FrameLayout frameLayout32 = new FrameLayout(context);
         this.n = frameLayout32;
         frameLayout32.setLayoutParams(new oi9(-1, -2));
@@ -430,13 +430,13 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
         this.r.setCursorSize(bm.M(20.0f));
         this.r.setCursorWidth(1.5f);
         this.r.setContentDescription(wi6.M0(2131751072, null));
-        this.n.addView(this.r, n6f.d(-1, -2.0f, 16, 21.0f, 15.0f, 21.0f, 15.0f));
+        this.n.addView(this.r, o6f.d(-1, -2.0f, 16, 21.0f, 15.0f, 21.0f, 15.0f));
         this.r.setOnEditorActionListener(new t6(this, (byte) 28));
         this.r.addTextChangedListener(new fn6(this, (byte) 23));
         a64 a64Var2 = new a64(context, null);
         this.w = a64Var2;
         a64Var2.b();
-        frameLayout2.addView(this.w, n6f.c(-1.0f, -1));
+        frameLayout2.addView(this.w, o6f.c(-1.0f, -1));
         bi9 bi9Var3 = new bi9(context, null);
         this.b = bi9Var3;
         bi9Var3.z1();
@@ -444,7 +444,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
         this.b.setLayoutManager(new cc6(1, false));
         this.b.setEmptyView(this.w);
         this.b.setVerticalScrollBarEnabled(false);
-        frameLayout2.addView(this.b, 0, n6f.c(-1.0f, -1));
+        frameLayout2.addView(this.b, 0, o6f.c(-1.0f, -1));
         bi9 bi9Var22 = this.b;
         akc akcVar2 = new akc(this, context);
         this.a = akcVar2;

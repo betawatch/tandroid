@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qvd extends tvd {
     public final transient int h;
@@ -17,7 +17,7 @@ public final class qvd extends tvd {
 
     @Override // java.util.List
     public final Object get(int i) {
-        nof.b(i, this.n);
+        oof.b(i, this.n);
         return this.r.get(i + this.h);
     }
 
@@ -39,7 +39,7 @@ public final class qvd extends tvd {
     @Override // tvd, java.util.List
     /* renamed from: l */
     public final tvd subList(int i, int i2) {
-        nof.d(i, i2, this.n);
+        oof.d(i, i2, this.n);
         int i3 = this.h;
         return this.r.subList(i + i3, i2 + i3);
     }

@@ -26,7 +26,7 @@ import java.util.Map;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class r5a extends HorizontalScrollView {
     public static final /* synthetic */ int u0 = 0;
@@ -145,7 +145,7 @@ public abstract class r5a extends HorizontalScrollView {
             ImageView imageView = new ImageView(getContext());
             imageView.setImageDrawable(drawable);
             imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            frameLayout.addView(imageView, n6f.e(24, 24, 17));
+            frameLayout.addView(imageView, o6f.e(24, 24, 17));
             frameLayout.setFocusable(true);
             frameLayout.setOnClickListener(new m5a(this, (byte) 0));
             this.e.addView(frameLayout, i2);

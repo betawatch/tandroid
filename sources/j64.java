@@ -7,7 +7,7 @@ import java.util.AbstractMap;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class j64 {
     public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
@@ -503,7 +503,7 @@ public abstract class j64 {
                 while (i75 < i6) {
                     wtd.a(zk0Var6, o74Var, nrcVar2, i75, b01Var);
                     int i76 = 0;
-                    int a6 = p7f.a(b01Var, false) + p7f.a(b01Var, true);
+                    int a6 = q7f.a(b01Var, false) + q7f.a(b01Var, true);
                     byte[][] bArr6 = (byte[][]) b01Var.d;
                     int i77 = 0;
                     int i78 = 0;

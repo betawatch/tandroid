@@ -29,7 +29,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_getPollVotes;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class it8 extends ry0 {
     public static final pn H1 = new pn("placeholderAlpha", (byte) 10);
@@ -63,7 +63,7 @@ public final class it8 extends ry0 {
     public it8(Context context, int i, fc7 fc7Var, k0c k0cVar) {
         super(1, k0cVar, context, true);
         TLRPC.Message message;
-        xhc xhcVar;
+        yhc yhcVar;
         TLRPC.TL_textWithEntities tL_textWithEntities;
         this.q1 = new HashSet();
         this.r1 = new HashMap();
@@ -143,7 +143,7 @@ public final class it8 extends ry0 {
         ct8Var.setHorizontalScrollBarEnabled(false);
         ct8Var.setVerticalScrollBarEnabled(false);
         ct8Var.setSectionsType(2);
-        this.b.addView(ct8Var, n6f.e(-1, -1, 51));
+        this.b.addView(ct8Var, o6f.e(-1, -1, 51));
         et8 et8Var = new et8(this, context);
         this.i1 = et8Var;
         ct8Var.setAdapter(et8Var);
@@ -162,7 +162,7 @@ public final class it8 extends ry0 {
         TLRPC.TL_textWithEntities tL_textWithEntities2 = this.o1.question;
         if (tL_textWithEntities2 != null) {
             fc7 fc7Var2 = this.n1;
-            if (fc7Var2 != null && fc7Var2.M2 && (message = fc7Var2.k) != null && (xhcVar = message.translatedPoll) != null && (tL_textWithEntities = xhcVar.a) != null) {
+            if (fc7Var2 != null && fc7Var2.M2 && (message = fc7Var2.k) != null && (yhcVar = message.translatedPoll) != null && (tL_textWithEntities = yhcVar.a) != null) {
                 tL_textWithEntities2 = tL_textWithEntities;
             }
             xw7.i(anVar);
@@ -190,13 +190,13 @@ public final class it8 extends ry0 {
         } else {
             e30Var.setSubtitle(wi6.G(pollResults.total_voters, "Vote", new Object[0]));
         }
-        this.b.addView(e30Var, n6f.c(-2.0f, -1));
+        this.b.addView(e30Var, o6f.c(-2.0f, -1));
         e30Var.setActionBarMenuOnItemClick(new bz5(this, (byte) 24));
         View view = new View(context);
         this.k1 = view;
         view.setAlpha(0.0f);
         r1c.h(p0c.P5, null, view);
-        this.b.addView(view, n6f.c(1.0f, -1));
+        this.b.addView(view, o6f.c(1.0f, -1));
     }
 
     @Override // ry0

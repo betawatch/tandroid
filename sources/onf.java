@@ -1,38 +1,199 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class onf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = ipf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    tsf.c(String.valueOf(i2).length() + 15, i2, "negative size: ");
-                    return;
+public final class onf extends xxf {
+    private static final onf zzb;
+    private int zzd;
+    private kpf zze;
+    private long zzf;
+    private int zzg;
+    private fyf zzh;
+    private fyf zzi;
+    private fyf zzj;
+    private fyf zzk;
+
+    static {
+        onf onfVar = new onf();
+        zzb = onfVar;
+        xxf.e(onf.class, onfVar);
+    }
+
+    public onf() {
+        tzf tzfVar = tzf.d;
+        this.zzh = tzfVar;
+        this.zzi = tzfVar;
+        this.zzj = tzfVar;
+        this.zzk = tzfVar;
+    }
+
+    public static mnf l() {
+        return (mnf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(onf onfVar, kpf kpfVar) {
+        onfVar.zze = kpfVar;
+        onfVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void n(onf onfVar, long j) {
+        onfVar.zzd |= 2;
+        onfVar.zzf = j;
+    }
+
+    public static void o(onf onfVar, ArrayList arrayList) {
+        fyf fyfVar = onfVar.zzh;
+        if (!((nwf) fyfVar).a) {
+            fyfVar = xxf.b(fyfVar);
+            onfVar.zzh = fyfVar;
+        }
+        Charset charset = gyf.a;
+        if (fyfVar instanceof ArrayList) {
+            ((ArrayList) fyfVar).ensureCapacity(arrayList.size() + fyfVar.size());
+        }
+        int size = fyfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ho4.n(fyfVar.size() - size, "Element at index ", " is null.");
+                int size3 = fyfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        hed.e(n);
+                        return;
+                    }
+                    fyfVar.remove(size3);
                 }
-                a = ipf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            } else {
+                fyfVar.add(obj);
             }
-            throw new IndexOutOfBoundsException(a);
         }
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : ipf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    public static void p(onf onfVar, ArrayList arrayList) {
+        fyf fyfVar = onfVar.zzi;
+        if (!((nwf) fyfVar).a) {
+            fyfVar = xxf.b(fyfVar);
+            onfVar.zzi = fyfVar;
+        }
+        Charset charset = gyf.a;
+        if (fyfVar instanceof ArrayList) {
+            ((ArrayList) fyfVar).ensureCapacity(arrayList.size() + fyfVar.size());
+        }
+        int size = fyfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ho4.n(fyfVar.size() - size, "Element at index ", " is null.");
+                int size3 = fyfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        hed.e(n);
+                        return;
+                    }
+                    fyfVar.remove(size3);
+                }
+            } else {
+                fyfVar.add(obj);
+            }
         }
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return ipf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static void q(onf onfVar, ArrayList arrayList) {
+        fyf fyfVar = onfVar.zzj;
+        if (!((nwf) fyfVar).a) {
+            fyfVar = xxf.b(fyfVar);
+            onfVar.zzj = fyfVar;
         }
-        if (i2 >= 0) {
-            return ipf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        Charset charset = gyf.a;
+        if (fyfVar instanceof ArrayList) {
+            ((ArrayList) fyfVar).ensureCapacity(arrayList.size() + fyfVar.size());
         }
-        tsf.c(String.valueOf(i2).length() + 15, i2, "negative size: ");
-        return null;
+        int size = fyfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ho4.n(fyfVar.size() - size, "Element at index ", " is null.");
+                int size3 = fyfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        hed.e(n);
+                        return;
+                    }
+                    fyfVar.remove(size3);
+                }
+            } else {
+                fyfVar.add(obj);
+            }
+        }
+    }
+
+    public static void r(onf onfVar, ArrayList arrayList) {
+        fyf fyfVar = onfVar.zzk;
+        if (!((nwf) fyfVar).a) {
+            fyfVar = xxf.b(fyfVar);
+            onfVar.zzk = fyfVar;
+        }
+        Charset charset = gyf.a;
+        if (fyfVar instanceof ArrayList) {
+            ((ArrayList) fyfVar).ensureCapacity(arrayList.size() + fyfVar.size());
+        }
+        int size = fyfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ho4.n(fyfVar.size() - size, "Element at index ", " is null.");
+                int size3 = fyfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        hed.e(n);
+                        return;
+                    }
+                    fyfVar.remove(size3);
+                }
+            } else {
+                fyfVar.add(obj);
+            }
+        }
+    }
+
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", llf.y, "zzh", knf.class, "zzi", gnf.class, "zzj", xnf.class, "zzk", snf.class});
+        }
+        if (i2 == 3) {
+            return new onf();
+        }
+        if (i2 == 4) {
+            return new mnf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -11,7 +11,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class de3 implements sh6 {
     public static final tc3 N = new tc3((byte) 14);
@@ -25,7 +25,7 @@ public final class de3 implements sh6 {
     public boolean L;
     public final mnd a;
     public final ko5 b;
-    public final klf c;
+    public final llf c;
     public kq f;
     public b57 h;
     public Handler n;
@@ -38,10 +38,10 @@ public final class de3 implements sh6 {
     public final HashMap d = new HashMap();
     public long M = -9223372036854775807L;
 
-    public de3(mnd mndVar, klf klfVar, ko5 ko5Var) {
+    public de3(mnd mndVar, llf llfVar, ko5 ko5Var) {
         this.a = mndVar;
         this.b = ko5Var;
-        this.c = klfVar;
+        this.c = llfVar;
     }
 
     @Override // sh6
@@ -97,11 +97,11 @@ public final class de3 implements sh6 {
             ce3 ce3Var2 = (ce3) hashMap.get(uri);
             ce3Var2.getClass();
             HashMap hashMap2 = ce3Var2.b;
-            uaf.p(hashMap2.containsKey(uri));
+            vaf.p(hashMap2.containsKey(uri));
             be3 be3Var = (be3) hashMap2.get(uri);
             be3Var.getClass();
             if (!be3Var.x) {
-                uaf.p(hashMap2.containsKey(uri));
+                vaf.p(hashMap2.containsKey(uri));
                 be3 be3Var2 = (be3) hashMap2.get(uri);
                 be3Var2.getClass();
                 be3Var2.x = true;
@@ -187,7 +187,7 @@ public final class de3 implements sh6 {
             return false;
         }
         HashMap hashMap = ce3Var.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         if (be3Var.e == null) {
@@ -235,7 +235,7 @@ public final class de3 implements sh6 {
         ce3 ce3Var = (ce3) this.d.get(uri);
         if (ce3Var != null) {
             HashMap hashMap = ce3Var.b;
-            uaf.p(hashMap.containsKey(uri));
+            vaf.p(hashMap.containsKey(uri));
             be3 be3Var = (be3) hashMap.get(uri);
             be3Var.getClass();
             be3Var.c.f();
@@ -285,7 +285,7 @@ public final class de3 implements sh6 {
                 String str2 = (String) fn4Var.c;
                 kq kqVar = this.f;
                 if (str2 != null) {
-                    uaf.p(rn5Var.h.contains(str2));
+                    vaf.p(rn5Var.h.contains(str2));
                     rn5Var.l = str2;
                 }
                 rn5Var.k = true;
@@ -318,7 +318,7 @@ public final class de3 implements sh6 {
             if (z) {
                 Uri uri2 = r88Var.d.c;
                 HashMap hashMap = ce3Var.b;
-                uaf.p(hashMap.containsKey(uri2));
+                vaf.p(hashMap.containsKey(uri2));
                 be3 be3Var = (be3) hashMap.get(uri2);
                 be3Var.getClass();
                 be3Var.e((co5) ho5Var, qh6Var);

@@ -9,7 +9,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class kr7 extends FrameLayout {
     public final FrameLayout a;
@@ -24,7 +24,7 @@ public final class kr7 extends FrameLayout {
 
     public kr7(Context context, jm0 jm0Var) {
         super(context);
-        bdf.a(this);
+        cdf.a(this);
         FrameLayout frameLayout = new FrameLayout(context);
         this.a = frameLayout;
         ypb ypbVar = new ypb();
@@ -34,24 +34,24 @@ public final class kr7 extends FrameLayout {
         ypbVar.invalidateSelf();
         ypbVar.f = bm.M(1.0f);
         frameLayout.setBackground(ypbVar);
-        addView(frameLayout, n6f.e(40, 40, 17));
+        addView(frameLayout, o6f.e(40, 40, 17));
         View view = new View(context);
         this.b = view;
         view.setBackground(p0c.I(bm.M(40.0f), -13522392));
-        frameLayout.addView(view, n6f.e(38, 38, 17));
+        frameLayout.addView(view, o6f.e(38, 38, 17));
         view.setAlpha(0.0f);
         view.setScaleX(0.0f);
         view.setScaleY(0.0f);
         mp0 mp0Var = new mp0(context);
         this.d = mp0Var;
-        addView(mp0Var, n6f.e(42, 42, 17));
+        addView(mp0Var, o6f.e(42, 42, 17));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setScaleX(0.75f);
         imageView.setScaleY(0.75f);
         imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, n6f.e(40, 40, 17));
+        frameLayout.addView(imageView, o6f.e(40, 40, 17));
         b(false, false);
     }
 

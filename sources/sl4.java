@@ -36,7 +36,7 @@ import java.util.concurrent.atomic.AtomicMarkableReference;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class sl4 implements v93, pj8, bb4 {
     public static final rl4 e = new rl4();
@@ -591,7 +591,7 @@ public final class sl4 implements v93, pj8, bb4 {
         if (TextUtils.isEmpty(str)) {
             Map map = Collections.EMPTY_MAP;
             Uri uri = Uri.EMPTY;
-            uaf.l(uri, "The uri must be set.");
+            vaf.l(uri, "The uri must be set.");
             throw new zz6(new da3(uri, 1, null, map, 0L, -1L, null, 0), uri, lk9.h, 0L, new IllegalStateException("No license URL"));
         }
         HashMap hashMap = new HashMap();
@@ -648,7 +648,7 @@ public final class sl4 implements v93, pj8, bb4 {
             j += bArr[i].length;
         }
         int i2 = (int) j;
-        uaf.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i2));
+        vaf.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i2));
         byte[] bArr2 = new byte[i2];
         int i3 = 0;
         for (int i4 = 0; i4 < 3; i4++) {

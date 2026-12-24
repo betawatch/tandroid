@@ -1,14 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class ckf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                hed.f(nu9.k(i2, "at index "));
-                return;
-            }
-        }
+public final class ckf extends IllegalArgumentException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ckf(int i, int i2) {
+        super(r0.toString());
+        StringBuilder sb = new StringBuilder(54);
+        sb.append("Unpaired surrogate at index ");
+        sb.append(i);
+        sb.append(" of ");
+        sb.append(i2);
     }
 }

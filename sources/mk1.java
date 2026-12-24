@@ -3,7 +3,7 @@
 import android.app.Activity;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mk1 extends FrameLayout {
     public final pmc a;
@@ -30,7 +30,7 @@ public final class mk1 extends FrameLayout {
         pmcVar.g3.r = false;
         pmcVar.setCaptureSectionsDecoratorAllowed(true);
         pmcVar.setOverScrollMode(0);
-        addView(pmcVar, n6f.c(-1.0f, -1));
+        addView(pmcVar, o6f.c(-1.0f, -1));
         pmcVar.setOnScrollListener(new lk1(this, beVar, (byte) 0));
         x45 x45Var = ok1Var.y.d1;
         if (x45Var != null) {

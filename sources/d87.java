@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class d87 extends FrameLayout {
     public final ad0 a;
@@ -31,7 +31,7 @@ public final class d87 extends FrameLayout {
         xxa xxaVar2 = new xxa(getContext());
         this.d = xxaVar2;
         mf0Var.setRoundRadius(bm.M(23.0f));
-        addView(mf0Var, n6f.d(46, 46.0f, wi6.a0 ? 5 : 3, 12.0f, 8.0f, 12.0f, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, wi6.a0 ? 5 : 3, 12.0f, 8.0f, 12.0f, 0.0f));
         xxaVar.setGravity(wi6.a0 ? 5 : 3);
         final byte b = 1;
         xxaVar.setMaxLines(1);
@@ -39,13 +39,13 @@ public final class d87 extends FrameLayout {
         xxaVar.setTextSize(17);
         xxaVar.setTypeface(bm.o());
         boolean z2 = wi6.a0;
-        addView(xxaVar, n6f.d(-1, -2.0f, 48, z2 ? 12.0f : 74.0f, 12.0f, z2 ? 74.0f : 12.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, -2.0f, 48, z2 ? 12.0f : 74.0f, 12.0f, z2 ? 74.0f : 12.0f, 0.0f));
         xxaVar2.setGravity(wi6.a0 ? 5 : 3);
         xxaVar2.setMaxLines(1);
         r1c.W(xxaVar2, p0c.s6, null);
         xxaVar2.setTextSize(14);
         boolean z3 = wi6.a0;
-        addView(xxaVar2, n6f.d(-1, -2.0f, 48, z3 ? 12.0f : 74.0f, 36.0f, z3 ? 74.0f : 12.0f, 0.0f));
+        addView(xxaVar2, o6f.d(-1, -2.0f, 48, z3 ? 12.0f : 74.0f, 36.0f, z3 ? 74.0f : 12.0f, 0.0f));
         int M = bm.M(17.0f);
         TextView textView = new TextView(getContext());
         Object[] objArr = 0;
@@ -96,7 +96,7 @@ public final class d87 extends FrameLayout {
             i = 3;
             f = 73.0f;
         }
-        addView(textView, n6f.d(-2, 32.0f, i, f, 62.0f, z4 ? 73.0f : 0.0f, 0.0f));
+        addView(textView, o6f.d(-2, 32.0f, i, f, 62.0f, z4 ? 73.0f : 0.0f, 0.0f));
         float e = vu8.e(textView, textView.getPaint()) + (M << 1);
         TextView textView2 = new TextView(getContext());
         int M2 = bm.M(16.0f);

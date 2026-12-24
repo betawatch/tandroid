@@ -33,7 +33,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class hf9 extends FrameLayout implements tw7, h0c {
     public static final qy1 m1 = new qy1(Float.class, "transitionProgress", (byte) 3);
@@ -213,7 +213,7 @@ public class hf9 extends FrameLayout implements tw7, h0c {
         cvVar.i(new ve9(this, b2));
         cvVar.setOnItemClickListener(new fe9(this, b2));
         cvVar.setOnItemLongClickListener(new rc3(this, i));
-        addView(cvVar, n6f.c(-1.0f, -1));
+        addView(cvVar, o6f.c(-1.0f, -1));
         setClipChildren(false);
         setClipToPadding(false);
         h();
@@ -1617,7 +1617,7 @@ public class hf9 extends FrameLayout implements tw7, h0c {
                 r1c.X(this.S0, p0c.t6, k0cVar);
             }
             this.S0.setGravity(1);
-            addView(this.S0, n6f.d(-1, -2.0f, 0, 0.0f, 6.0f, 0.0f, 0.0f));
+            addView(this.S0, o6f.d(-1, -2.0f, 0, 0.0f, 6.0f, 0.0f, 0.0f));
         }
         this.S0.setText(charSequence);
         this.g1 = false;

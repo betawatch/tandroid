@@ -21,7 +21,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vx6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -262,7 +262,7 @@ public final /* synthetic */ class vx6 implements Runnable {
                 linearLayout.removeAllViews();
                 String lowerCase = editTextBoldCursor.getText().toString().trim().toLowerCase();
                 HashSet hashSet2 = new HashSet();
-                ArrayList n = aic.n();
+                ArrayList n = bic.n();
                 if (lowerCase.isEmpty()) {
                     ArrayList arrayList8 = new ArrayList();
                     arrayList8.add(str7);
@@ -281,7 +281,7 @@ public final /* synthetic */ class vx6 implements Runnable {
                     } else {
                         str2 = null;
                     }
-                    ArrayList o = aic.o(str2);
+                    ArrayList o = bic.o(str2);
                     int size4 = o.size();
                     int i8 = 0;
                     while (i8 < size4) {
@@ -311,12 +311,12 @@ public final /* synthetic */ class vx6 implements Runnable {
                             str3 = str9;
                             arrayList = arrayList10;
                         }
-                        d9f.a(g16Var, linearLayout, k0cVar, str3, H0, z7, hashSet, str7, nv7Var);
+                        e9f.a(g16Var, linearLayout, k0cVar, str3, H0, z7, hashSet, str7, nv7Var);
                         hashSet2.add(str3);
                         arrayList8 = arrayList;
                     }
                     if (!arrayList8.isEmpty()) {
-                        linearLayout.addView(new l8(linearLayout.getContext(), k0cVar), n6f.o(-1, 8));
+                        linearLayout.addView(new l8(linearLayout.getContext(), k0cVar), o6f.o(-1, 8));
                     }
                 }
                 int size6 = n.size();
@@ -339,7 +339,7 @@ public final /* synthetic */ class vx6 implements Runnable {
                                 }
                             }
                         }
-                        d9f.a(g16Var, linearLayout, k0cVar, shcVar3.a, shcVar3.b, z7, hashSet, str7, nv7Var);
+                        e9f.a(g16Var, linearLayout, k0cVar, shcVar3.a, shcVar3.b, z7, hashSet, str7, nv7Var);
                     }
                 }
                 break;

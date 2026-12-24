@@ -17,7 +17,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.locks.ReentrantLock;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class nkd implements tkd {
     public boolean E;
@@ -108,12 +108,12 @@ public final class nkd implements tkd {
             if (cwaVar != null) {
                 if (this.G) {
                     tp5 tp5Var = this.F;
-                    raf.h(tp5Var);
+                    saf.h(tp5Var);
                     boolean z = this.H;
                     try {
                         vld vldVar = (vld) cwaVar.k();
                         Integer num = cwaVar.I;
-                        raf.h(num);
+                        saf.h(num);
                         int intValue = num.intValue();
                         Parcel c = vldVar.c();
                         ild.c(c, tp5Var);
@@ -129,7 +129,7 @@ public final class nkd implements tkd {
             Iterator it = vkdVar.i.keySet().iterator();
             while (it.hasNext()) {
                 k65 k65Var = (k65) vkdVar.f.get((yo) it.next());
-                raf.h(k65Var);
+                saf.h(k65Var);
                 k65Var.c();
             }
             Bundle bundle = this.r;
@@ -200,7 +200,7 @@ public final class nkd implements tkd {
                 try {
                     vld vldVar = (vld) cwaVar.k();
                     Integer num = cwaVar.I;
-                    raf.h(num);
+                    saf.h(num);
                     int intValue = num.intValue();
                     Parcel c = vldVar.c();
                     c.writeInt(intValue);
@@ -210,7 +210,7 @@ public final class nkd implements tkd {
                 }
             }
             cwaVar.c();
-            raf.h(this.I);
+            saf.h(this.I);
             this.F = null;
         }
     }
@@ -325,7 +325,7 @@ public final class nkd implements tkd {
         while (it.hasNext()) {
             ap apVar = (ap) it.next();
             k65 k65Var = (k65) ptVar.get(apVar.b);
-            raf.h(k65Var);
+            saf.h(k65Var);
             boolean booleanValue = ((Boolean) ptVar2.get(apVar)).booleanValue();
             if (k65Var.w()) {
                 this.y = true;
@@ -339,9 +339,9 @@ public final class nkd implements tkd {
         }
         if (this.y) {
             eh4 eh4Var = this.I;
-            raf.h(eh4Var);
+            saf.h(eh4Var);
             oy5 oy5Var = this.K;
-            raf.h(oy5Var);
+            saf.h(oy5Var);
             qkd qkdVar = vkdVar.o;
             eh4Var.h = Integer.valueOf(System.identityHashCode(qkdVar));
             mkd mkdVar = new mkd(this);

@@ -30,7 +30,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class kq implements xj0, cx4, jpa {
     public final /* synthetic */ byte a;
@@ -191,7 +191,7 @@ public class kq implements xj0, cx4, jpa {
                 if (!name2.equals("gradient")) {
                     throw new XmlPullParserException(xml.getPositionDescription() + ": invalid gradient color tag " + name2);
                 }
-                TypedArray d = lgf.d(resources, theme, asAttributeSet, tc9.d);
+                TypedArray d = mgf.d(resources, theme, asAttributeSet, tc9.d);
                 float f3 = xml.getAttributeValue("http://schemas.android.com/apk/res/android", "startX") != null ? d.getFloat(8, 0.0f) : 0.0f;
                 float f4 = xml.getAttributeValue("http://schemas.android.com/apk/res/android", "startY") != null ? d.getFloat(9, 0.0f) : 0.0f;
                 float f5 = xml.getAttributeValue("http://schemas.android.com/apk/res/android", "endX") != null ? d.getFloat(10, 0.0f) : 0.0f;
@@ -229,7 +229,7 @@ public class kq implements xj0, cx4, jpa {
                         break;
                     }
                     if (next2 == 2 && depth2 <= depth && xml.getName().equals("item")) {
-                        TypedArray d2 = lgf.d(resources, theme, asAttributeSet, tc9.e);
+                        TypedArray d2 = mgf.d(resources, theme, asAttributeSet, tc9.e);
                         boolean hasValue = d2.hasValue(0);
                         boolean hasValue2 = d2.hasValue(1);
                         if (!hasValue || !hasValue2) {
@@ -372,7 +372,7 @@ public class kq implements xj0, cx4, jpa {
                         }
                         int i3 = i2 + xw7.R2;
                         if (i3 <= i) {
-                            long a = fgf.a(m88Var, i2, this.b);
+                            long a = ggf.a(m88Var, i2, this.b);
                             if (a != j2) {
                                 long b = ((w5c) this.c).b(a);
                                 if (b > j) {

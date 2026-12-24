@@ -2,7 +2,7 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class vsc extends o3 {
     public static final /* synthetic */ gm3 h;
@@ -23,19 +23,19 @@ public final class vsc extends o3 {
     @Override // h2, z1
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        this.e = p4f.f(byteBuffer);
+        this.e = q4f.f(byteBuffer);
         this.f = new int[3];
         for (int i = 0; i < 3; i++) {
-            this.f[i] = p4f.f(byteBuffer);
+            this.f[i] = q4f.f(byteBuffer);
         }
     }
 
     @Override // h2, z1
     public final void getContent(ByteBuffer byteBuffer) {
         i(byteBuffer);
-        r4f.d(this.e, byteBuffer);
+        s4f.d(this.e, byteBuffer);
         for (int i : this.f) {
-            r4f.d(i, byteBuffer);
+            s4f.d(i, byteBuffer);
         }
     }
 

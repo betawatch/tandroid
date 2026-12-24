@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class lf5 extends LinearLayout {
     public final /* synthetic */ byte a = 1;
@@ -22,10 +22,10 @@ public final class lf5 extends LinearLayout {
         setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
         LinearLayout a = a(R.drawable.msg_replace, wi6.M0(2131745861, null));
         this.c = a;
-        addView(a, n6f.o(-2, -1));
+        addView(a, o6f.o(-2, -1));
         LinearLayout a2 = a(R.drawable.media_button_restore, wi6.M0(2131751291, null));
         this.b = a2;
-        addView(a2, n6f.o(-2, -1));
+        addView(a2, o6f.o(-2, -1));
     }
 
     public final LinearLayout a(int i, String str) {
@@ -34,15 +34,15 @@ public final class lf5 extends LinearLayout {
         linearLayout.setOrientation(0);
         linearLayout.setGravity(17);
         linearLayout.setPadding(bm.M(25.0f), bm.M(7.0f), bm.M(25.0f), bm.M(7.0f));
-        linearLayout.addView(ho4.k(context, i), n6f.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
+        linearLayout.addView(ho4.k(context, i), o6f.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
         TextView textView = new TextView(context);
         textView.setGravity(16);
         textView.setText(str);
         textView.setTextSize(2, 14.0f);
         textView.setSingleLine(true);
         textView.setTextColor(-1);
-        linearLayout.addView(textView, n6f.o(-2, -2));
-        bdf.a(linearLayout);
+        linearLayout.addView(textView, o6f.o(-2, -2));
+        cdf.a(linearLayout);
         return linearLayout;
     }
 

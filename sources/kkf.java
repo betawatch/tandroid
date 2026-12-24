@@ -1,13 +1,13 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class kkf {
-    public static /* synthetic */ boolean a(Unsafe unsafe, g3e g3eVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(g3eVar, j, obj, obj2)) {
-            if (unsafe.getObject(g3eVar, j) != obj && unsafe.getObject(g3eVar, j) != obj) {
+    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, g3e g3eVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(g3eVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(g3eVar) != obj && atomicReferenceFieldUpdater.get(g3eVar) != obj) {
                 return false;
             }
         }

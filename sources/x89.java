@@ -14,7 +14,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class x89 extends c4 {
     public static final Parcelable.Creator<x89> CREATOR = new ynd((byte) 23);
@@ -54,13 +54,13 @@ public final class x89 extends c4 {
                 throw new IllegalArgumentException(e);
             }
         }
-        raf.h(a99Var);
+        saf.h(a99Var);
         this.a = a99Var;
-        raf.h(d99Var);
+        saf.h(d99Var);
         this.b = d99Var;
-        raf.h(bArr);
+        saf.h(bArr);
         this.c = bArr;
-        raf.h(arrayList);
+        saf.h(arrayList);
         this.d = arrayList;
         this.e = d;
         this.f = arrayList2;
@@ -123,7 +123,7 @@ public final class x89 extends c4 {
         JSONObject jSONObject3 = jSONObject.getJSONObject("user");
         d99 d99Var = new d99(jSONObject3.getString("name"), e7e.a(jSONObject3.getString("id")), jSONObject3.has("icon") ? jSONObject3.optString("icon") : null, jSONObject3.optString("displayName"));
         byte[] a = e7e.a(jSONObject.getString("challenge"));
-        raf.h(a);
+        saf.h(a);
         JSONArray jSONArray3 = jSONObject.getJSONArray("pubKeyCredParams");
         ArrayList arrayList3 = new ArrayList();
         for (int i2 = 0; i2 < jSONArray3.length(); i2++) {
@@ -164,7 +164,7 @@ public final class x89 extends c4 {
                             str2 = str3;
                             try {
                                 hashSet.add(Transport.a(string2));
-                            } catch (bic unused2) {
+                            } catch (cic unused2) {
                                 Log.w("Transport", "Ignoring unrecognized transport ".concat(string2));
                             }
                         }
@@ -210,7 +210,7 @@ public final class x89 extends c4 {
                         ArrayList arrayList5 = new ArrayList();
                         while (i < jSONArray5.length()) {
                             JSONObject jSONObject8 = jSONArray5.getJSONObject(i);
-                            arrayList5.add(new nsf(jSONObject8.getLong("version"), Base64.decode(jSONObject8.getString("clientEid"), 11), Base64.decode(jSONObject8.getString("authenticatorEid"), 11), Base64.decode(jSONObject8.getString("sessionPreKey"), 11)));
+                            arrayList5.add(new osf(jSONObject8.getLong("version"), Base64.decode(jSONObject8.getString("clientEid"), 11), Base64.decode(jSONObject8.getString("authenticatorEid"), 11), Base64.decode(jSONObject8.getString("sessionPreKey"), 11)));
                             i++;
                         }
                         awfVar = new awf(arrayList5);
@@ -271,7 +271,7 @@ public final class x89 extends c4 {
         x89 x89Var = (x89) obj;
         ArrayList arrayList = x89Var.f;
         ArrayList arrayList2 = x89Var.d;
-        if (!o9f.a(this.a, x89Var.a) || !o9f.a(this.b, x89Var.b) || !Arrays.equals(this.c, x89Var.c) || !o9f.a(this.e, x89Var.e)) {
+        if (!p9f.a(this.a, x89Var.a) || !p9f.a(this.b, x89Var.b) || !Arrays.equals(this.c, x89Var.c) || !p9f.a(this.e, x89Var.e)) {
             return false;
         }
         ArrayList arrayList3 = this.d;
@@ -286,7 +286,7 @@ public final class x89 extends c4 {
         } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
             return false;
         }
-        return o9f.a(this.h, x89Var.h) && o9f.a(this.n, x89Var.n) && o9f.a(this.r, x89Var.r) && o9f.a(this.s, x89Var.s) && o9f.a(this.w, x89Var.w) && o9f.a(this.x, x89Var.x);
+        return p9f.a(this.h, x89Var.h) && p9f.a(this.n, x89Var.n) && p9f.a(this.r, x89Var.r) && p9f.a(this.s, x89Var.s) && p9f.a(this.w, x89Var.w) && p9f.a(this.x, x89Var.x);
     }
 
     public final int hashCode() {
@@ -324,26 +324,26 @@ public final class x89 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
-        ucf.k(parcel, 3, this.b, i);
-        ucf.c(parcel, 4, this.c);
-        ucf.p(parcel, 5, this.d);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
+        vcf.k(parcel, 3, this.b, i);
+        vcf.c(parcel, 4, this.c);
+        vcf.p(parcel, 5, this.d);
         Double d = this.e;
         if (d != null) {
-            ucf.q(parcel, 6, 8);
+            vcf.q(parcel, 6, 8);
             parcel.writeDouble(d.doubleValue());
         }
-        ucf.p(parcel, 7, this.f);
-        ucf.k(parcel, 8, this.h, i);
-        ucf.i(parcel, 9, this.n);
-        ucf.k(parcel, 10, this.r, i);
+        vcf.p(parcel, 7, this.f);
+        vcf.k(parcel, 8, this.h, i);
+        vcf.i(parcel, 9, this.n);
+        vcf.k(parcel, 10, this.r, i);
         nz nzVar = this.s;
-        ucf.l(parcel, 11, nzVar == null ? null : nzVar.a);
-        ucf.k(parcel, 12, this.w, i);
-        ucf.l(parcel, 13, this.x);
-        ucf.k(parcel, 14, this.y, i);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 11, nzVar == null ? null : nzVar.a);
+        vcf.k(parcel, 12, this.w, i);
+        vcf.l(parcel, 13, this.x);
+        vcf.k(parcel, 14, this.y, i);
+        vcf.s(parcel, r);
     }
 
     public x89(String str) {

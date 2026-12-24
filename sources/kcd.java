@@ -11,7 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class kcd extends FrameLayout {
     public static final /* synthetic */ int f = 0;
@@ -87,7 +87,7 @@ public final class kcd extends FrameLayout {
             r1c.X(textView, p0c.Rl, k0cVar);
             textView.setSingleLine(true);
             textView.setEllipsize(TextUtils.TruncateAt.END);
-            linearLayout.addView(textView, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(textView, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         }
         if (webPage.title != null) {
             TextView textView2 = new TextView(getContext());
@@ -97,7 +97,7 @@ public final class kcd extends FrameLayout {
             r1c.X(textView2, p0c.d5, k0cVar);
             textView2.setSingleLine(true);
             textView2.setEllipsize(TextUtils.TruncateAt.END);
-            linearLayout.addView(textView2, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(textView2, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         }
         if (webPage.description != null) {
             TextView textView3 = new TextView(getContext());
@@ -106,9 +106,9 @@ public final class kcd extends FrameLayout {
             r1c.X(textView3, p0c.d5, k0cVar);
             textView3.setMaxLines(4);
             textView3.setEllipsize(TextUtils.TruncateAt.END);
-            linearLayout.addView(textView3, n6f.o(-1, -2));
+            linearLayout.addView(textView3, o6f.o(-1, -2));
         }
-        addView(linearLayout, n6f.d(-1, -2.0f, 51, 0.0f, 0.0f, z ? 56.0f : 0.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 51, 0.0f, 0.0f, z ? 56.0f : 0.0f, 0.0f));
         if (z) {
             mf0 mf0Var = new mf0(getContext());
             mf0Var.setRoundRadius(bm.M(6.0f));
@@ -118,7 +118,7 @@ public final class kcd extends FrameLayout {
             n1c K = r1c.K(0.08f, i);
             mf0Var.setBackground(Z);
             r1c.j(mf0Var, Z, K, null, k0cVar);
-            addView(mf0Var, n6f.d(48, 48.0f, 53, 0.0f, 5.0f, 0.0f, 1.0f));
+            addView(mf0Var, o6f.d(48, 48.0f, 53, 0.0f, 5.0f, 0.0f, 1.0f));
             TLRPC.PhotoSize y = uf4.y(webPage.photo.sizes, 40, false, null, false);
             mf0Var.i(1, 0L, gu5.f(uf4.y(webPage.photo.sizes, bm.M(36.0f), false, y, true), webPage.photo), gu5.f(y, webPage.photo), webPage, "48_48", "48_48_b", null);
         }

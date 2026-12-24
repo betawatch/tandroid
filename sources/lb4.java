@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class lb4 {
     public static volatile lb4[] g = new lb4[4];
@@ -129,7 +129,7 @@ public final class lb4 {
         hb4Var.addTextChangedListener(new jb4(f, hb4Var, textViewArr, V0));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        linearLayout.addView(hb4Var, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        linearLayout.addView(hb4Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         ieVar.b();
         ieVar.n(linearLayout);
         deVar.a = bm.M(292.0f);

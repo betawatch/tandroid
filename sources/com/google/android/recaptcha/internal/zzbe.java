@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.play.core.integrity.StandardIntegrityException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzbe extends lsb implements ow4 {
     Object zza;
@@ -34,14 +34,14 @@ final class zzbe extends lsb implements ow4 {
         try {
             if (this.zzb != 0) {
                 mj9Var = (mj9) this.zza;
-                icf.b(obj);
+                jcf.b(obj);
             } else {
-                icf.b(obj);
+                jcf.b(obj);
                 mj9Var = new mj9();
                 zzbd zzbdVar = new zzbd(this.zzc, mj9Var, null);
                 this.zza = mj9Var;
                 this.zzb = 1;
-                Object a = yef.a(60000L, zzbdVar, this);
+                Object a = zef.a(60000L, zzbdVar, this);
                 j03 j03Var = j03.a;
                 if (a == j03Var) {
                     return j03Var;

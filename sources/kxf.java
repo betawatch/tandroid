@@ -4,14 +4,14 @@ import java.lang.ref.WeakReference;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kxf implements d6e {
     public final WeakReference a;
     public final wvf b = new wvf(this);
 
-    public kxf(jqf jqfVar) {
-        this.a = new WeakReference(jqfVar);
+    public kxf(kqf kqfVar) {
+        this.a = new WeakReference(kqfVar);
     }
 
     @Override // d6e
@@ -21,14 +21,14 @@ public final class kxf implements d6e {
 
     @Override // java.util.concurrent.Future
     public final boolean cancel(boolean z) {
-        jqf jqfVar = (jqf) this.a.get();
+        kqf kqfVar = (kqf) this.a.get();
         boolean cancel = this.b.cancel(z);
-        if (!cancel || jqfVar == null) {
+        if (!cancel || kqfVar == null) {
             return cancel;
         }
-        jqfVar.a = null;
-        jqfVar.b = null;
-        jqfVar.c.i(null);
+        kqfVar.a = null;
+        kqfVar.b = null;
+        kqfVar.c.i(null);
         return true;
     }
 

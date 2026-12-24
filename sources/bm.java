@@ -142,7 +142,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class bm {
     public static final byte C;
@@ -803,14 +803,14 @@ public abstract class bm {
 
     /* JADX WARN: Code restructure failed: missing block: B:9:0x001a, code lost:
     
-        if ((!t9f.a() ? 0 : t9f.b) != 40000) goto L12;
+        if ((!u9f.a() ? 0 : u9f.b) != 40000) goto L12;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static boolean G3() {
         int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 && t9f.a()) {
+        if (i2 >= 31 && u9f.a()) {
         }
         return i2 < 32;
     }
@@ -1038,11 +1038,11 @@ public abstract class bm {
             LinearLayout linearLayout = new LinearLayout(launchActivity);
             linearLayout.setOrientation(1);
             ry0Var.N = linearLayout;
-            TextView b2 = sef.b(launchActivity, 20.0f, p0c.d5, true, null);
+            TextView b2 = tef.b(launchActivity, 20.0f, p0c.d5, true, null);
             b2.setText(wi6.M0(2131743252, null));
-            linearLayout.addView(b2, n6f.t(-1, -2, 55, 22, 18, 22, 0));
+            linearLayout.addView(b2, o6f.t(-1, -2, 55, 22, 18, 22, 0));
             vvb vvbVar = new vvb(launchActivity, null);
-            linearLayout.addView(vvbVar, n6f.t(-1, -2, 55, 14, 18, 14, 0));
+            linearLayout.addView(vvbVar, o6f.t(-1, -2, 55, 14, 18, 14, 0));
             if (!TextUtils.isEmpty(str)) {
                 vvbVar.g(wi6.M0(2131743268, null), str, null, null);
             }
@@ -1075,7 +1075,7 @@ public abstract class bm {
             l61Var.setRoundRadius(24);
             l61Var.setText(wi6.M0(2131751764, null));
             l61Var.setOnClickListener(new c0(l89Var, launchActivity, ry0Var.w0, (byte) 5));
-            linearLayout.addView(l61Var, n6f.t(-1, 48, 55, 14, 18, 14, 14));
+            linearLayout.addView(l61Var, o6f.t(-1, 48, 55, 14, 18, 14, 14));
             ry0Var.show();
         }
     }
@@ -1600,7 +1600,7 @@ public abstract class bm {
         canvas.save();
         float f4 = rectF.left - f3;
         float f5 = rectF.top;
-        if (canvas.clipRect(f4, f5, rectF.right + f3, t7f.a(f5 + max, f5, rectF.bottom))) {
+        if (canvas.clipRect(f4, f5, rectF.right + f3, u7f.a(f5 + max, f5, rectF.bottom))) {
             canvas.drawRoundRect(rectF.left, rectF.top + f3, rectF.right, f3 + rectF.bottom, max, max, paint);
         }
         canvas.restore();
@@ -1614,7 +1614,7 @@ public abstract class bm {
         canvas.save();
         float f7 = rectF.left - f6;
         float f8 = rectF.bottom;
-        if (canvas.clipRect(f7, t7f.a(f8 - max2, rectF.top, f8), rectF.right + f6, rectF.bottom)) {
+        if (canvas.clipRect(f7, u7f.a(f8 - max2, rectF.top, f8), rectF.right + f6, rectF.bottom)) {
             canvas.drawRoundRect(rectF.left, rectF.top - f6, rectF.right, rectF.bottom - f6, max2, max2, paint2);
         }
         canvas.restore();
@@ -1887,7 +1887,7 @@ public abstract class bm {
     public static void T(Window window) {
         Objects.requireNonNull(window);
         window.getDecorView();
-        shf.a(window);
+        thf.a(window);
         window.setStatusBarColor(0);
         window.setNavigationBarColor(0);
         int i2 = Build.VERSION.SDK_INT;
@@ -2843,7 +2843,7 @@ public abstract class bm {
 
     public static void e3(float[] fArr, int[] iArr) {
         if (fArr == null) {
-            hed.f("percents or output is null");
+            hed.e("percents or output is null");
             return;
         }
         if (iArr == null) {
@@ -3606,7 +3606,7 @@ public abstract class bm {
         float f5 = (array[3] * f4) + (array[2] * blue) + (array[1] * f3) + (array[0] * f2) + array[4];
         float f6 = (array[8] * f4) + (array[7] * blue) + (array[6] * f3) + (array[5] * f2) + array[9];
         float f7 = (array[13] * f4) + (array[12] * blue) + (array[11] * f3) + (array[10] * f2) + array[14];
-        return Color.argb(t7f.b(Math.round((array[18] * f4) + (array[17] * blue) + (array[16] * f3) + (array[15] * f2) + array[19]), 0, xw7.d4), t7f.b(Math.round(f5), 0, xw7.d4), t7f.b(Math.round(f6), 0, xw7.d4), t7f.b(Math.round(f7), 0, xw7.d4));
+        return Color.argb(u7f.b(Math.round((array[18] * f4) + (array[17] * blue) + (array[16] * f3) + (array[15] * f2) + array[19]), 0, xw7.d4), u7f.b(Math.round(f5), 0, xw7.d4), u7f.b(Math.round(f6), 0, xw7.d4), u7f.b(Math.round(f7), 0, xw7.d4));
     }
 
     public static String k0(int i2) {
@@ -4173,7 +4173,7 @@ public abstract class bm {
             return f2;
         }
         float min = Math.min(f5, f4) * (1.0f / f4);
-        return t7f.a((f2 - ((1.0f - min) * (f3 / f4))) / min, 0.0f, 1.0f);
+        return u7f.a((f2 - ((1.0f - min) * (f3 / f4))) / min, 0.0f, 1.0f);
     }
 
     public static CharSequence s0(String str, String str2, String str3) {

@@ -4,7 +4,7 @@ import android.content.SharedPreferences;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ge5 implements my0 {
     public final /* synthetic */ jg5 a;
@@ -33,7 +33,7 @@ public final class ge5 implements my0 {
                 jn5Var.setAlpha(0.0f);
                 jg5Var.c2.setVisibility(4);
                 jg5Var.c2.setShowingDuration(4000L);
-                jg5Var.b.addView(jg5Var.c2, n6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+                jg5Var.b.addView(jg5Var.c2, o6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
                 jg5Var.c2.setText(wi6.M0(2131742911, null));
                 jg5Var.c2.b();
             }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gr7 {
     public int[] a;
@@ -14,7 +14,7 @@ public final class gr7 {
             if (i == i2) {
                 int[] iArr = this.a;
                 int[] iArr2 = gr7Var.a;
-                fy5 a = tbf.a(0, i2);
+                fy5 a = ubf.a(0, i2);
                 int i3 = a.a;
                 int i4 = a.b;
                 if (i3 > i4) {

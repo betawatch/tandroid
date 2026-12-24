@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class t41 implements af6, p08, qu6, atc, ob9 {
     public final /* synthetic */ byte a;
@@ -75,7 +75,7 @@ public final class t41 implements af6, p08, qu6, atc, ob9 {
     }
 
     public final void b(int i) {
-        uaf.p(!this.b);
+        vaf.p(!this.b);
         ((SparseBooleanArray) this.c).append(i, true);
     }
 
@@ -102,7 +102,7 @@ public final class t41 implements af6, p08, qu6, atc, ob9 {
     }
 
     public final go4 f() {
-        uaf.p(!this.b);
+        vaf.p(!this.b);
         this.b = true;
         return new go4((SparseBooleanArray) this.c);
     }
@@ -247,13 +247,13 @@ public final class t41 implements af6, p08, qu6, atc, ob9 {
         fl1Var.c = i4 + 1;
     }
 
-    public final void o(v7f v7fVar) {
+    public final void o(w7f w7fVar) {
         if (this.b) {
             d0e.h("BillingLogger", "Skipping logging since initialization failed.");
             return;
         }
         try {
-            ((hic) this.c).a(ya0.a(v7fVar), new gic((byte) 0));
+            ((hic) this.c).a(ya0.a(w7fVar), new xhc((byte) 1));
         } catch (Throwable unused) {
             d0e.h("BillingLogger", "logging failed.");
         }

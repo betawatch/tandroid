@@ -3,7 +3,7 @@
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class j88 extends y1 {
     public final i88 a = new i88();
@@ -30,7 +30,7 @@ public final class j88 extends y1 {
         while (i2 < charSequence.length()) {
             int F = vu8.F(od6Var.a);
             if (F == 0) {
-                int c = z9f.c(i2, charSequence.length(), charSequence);
+                int c = aaf.c(i2, charSequence.length(), charSequence);
                 if (c < charSequence.length() && charSequence.charAt(c) == '[') {
                     od6Var.a = 2;
                     od6Var.d = new StringBuilder();
@@ -41,7 +41,7 @@ public final class j88 extends y1 {
                 }
                 i2 = -1;
             } else if (F == 1) {
-                b = b7f.b(i2, charSequence);
+                b = c7f.b(i2, charSequence);
                 if (b != -1) {
                     od6Var.d.append(charSequence, i2, b);
                     if (b >= charSequence.length()) {
@@ -54,17 +54,17 @@ public final class j88 extends y1 {
                         if (!replaceAll.isEmpty()) {
                             od6Var.e = replaceAll;
                             od6Var.a = 3;
-                            i2 = z9f.c(b + 2, charSequence.length(), charSequence);
+                            i2 = aaf.c(b + 2, charSequence.length(), charSequence);
                         }
                     }
                 }
                 i2 = -1;
             } else if (F == 2) {
-                int c2 = z9f.c(i2, charSequence.length(), charSequence);
-                int a = b7f.a(c2, charSequence);
+                int c2 = aaf.c(i2, charSequence.length(), charSequence);
+                int a = c7f.a(c2, charSequence);
                 if (a != -1) {
                     od6Var.f = charSequence.charAt(c2) == '<' ? charSequence.subSequence(c2 + 1, a - 1).toString() : charSequence.subSequence(c2, a).toString();
-                    i2 = z9f.c(a, charSequence.length(), charSequence);
+                    i2 = aaf.c(a, charSequence.length(), charSequence);
                     if (i2 >= charSequence.length()) {
                         od6Var.i = true;
                         sb.setLength(0);
@@ -73,7 +73,7 @@ public final class j88 extends y1 {
                 }
                 i2 = -1;
             } else if (F == 3) {
-                i2 = z9f.c(i2, charSequence.length(), charSequence);
+                i2 = aaf.c(i2, charSequence.length(), charSequence);
                 if (i2 >= charSequence.length()) {
                     od6Var.a = 1;
                 } else {
@@ -97,14 +97,14 @@ public final class j88 extends y1 {
                     }
                 }
             } else if (F == 4) {
-                b = b7f.d(charSequence, i2, od6Var.g);
+                b = c7f.d(charSequence, i2, od6Var.g);
                 if (b != -1) {
                     od6Var.h.append(charSequence.subSequence(i2, b));
                     if (b >= charSequence.length()) {
                         od6Var.h.append('\n');
                         i2 = b;
                     } else {
-                        i2 = z9f.c(b + 1, charSequence.length(), charSequence);
+                        i2 = aaf.c(b + 1, charSequence.length(), charSequence);
                         if (i2 == charSequence.length()) {
                             od6Var.i = true;
                             od6Var.a();

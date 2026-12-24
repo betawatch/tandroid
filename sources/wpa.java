@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class wpa extends FrameLayout implements tw7 {
     public final k0c E;
@@ -64,9 +64,9 @@ public class wpa extends FrameLayout implements tw7 {
         mf0Var.setRoundRadius(bm.M(28.0f));
         byte b = 2;
         if (i == 2) {
-            addView(mf0Var, n6f.d(48, 48.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+            addView(mf0Var, o6f.d(48, 48.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
         } else {
-            addView(mf0Var, n6f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+            addView(mf0Var, o6f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
         }
         cc9 cc9Var = new cc9(context, b);
         this.b = cc9Var;
@@ -78,7 +78,7 @@ public class wpa extends FrameLayout implements tw7 {
         cc9Var.setGravity(49);
         cc9Var.setLines(2);
         cc9Var.setEllipsize(TextUtils.TruncateAt.END);
-        addView(cc9Var, n6f.d(-1, -2.0f, 51, 6.0f, i == 2 ? 58.0f : 66.0f, 6.0f, 0.0f));
+        addView(cc9Var, o6f.d(-1, -2.0f, 51, 6.0f, i == 2 ? 58.0f : 66.0f, 6.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
         r1c.W(xxaVar, p0c.d5, k0cVar);
@@ -86,14 +86,14 @@ public class wpa extends FrameLayout implements tw7 {
         xxaVar.setMaxLines(2);
         xxaVar.setGravity(49);
         xxaVar.setAlignment(Layout.Alignment.ALIGN_CENTER);
-        addView(xxaVar, n6f.d(-1, -2.0f, 51, 6.0f, i == 2 ? 58.0f : 66.0f, 6.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, -2.0f, 51, 6.0f, i == 2 ? 58.0f : 66.0f, 6.0f, 0.0f));
         yi2 yi2Var = new yi2(21, k0cVar, context);
         this.d = yi2Var;
         yi2Var.b(p0c.v5, p0c.b5, p0c.w5);
         yi2Var.setDrawUnchecked(false);
         yi2Var.setDrawBackgroundAsArc(4);
         yi2Var.setProgressDelegate(new eea(this, b2));
-        addView(yi2Var, n6f.d(24, 24.0f, 49, 19.0f, i == 2 ? -40.0f : 42.0f, 0.0f, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, 49, 19.0f, i == 2 ? -40.0f : 42.0f, 0.0f, 0.0f));
         int i2 = p0c.c6;
         Drawable W = p0c.W(p0c.u0(i2, k0cVar), bm.M(2.0f), bm.M(2.0f));
         n1c M = r1c.M(i2);

@@ -3,7 +3,7 @@
 import android.view.ViewTreeObserver;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class aib implements ViewTreeObserver.OnGlobalLayoutListener {
     public final /* synthetic */ TextView a;
@@ -27,8 +27,8 @@ public final class aib implements ViewTreeObserver.OnGlobalLayoutListener {
         int measuredHeight = this.b.getMeasuredHeight();
         lp9 lp9Var = this.d;
         if (M > measuredHeight) {
-            textView.setLayoutParams(n6f.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(n6f.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
+            textView.setLayoutParams(o6f.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
+            this.c.setLayoutParams(o6f.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
             lp9Var.requestLayout();
         }
         lp9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);

@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class f18 implements za4 {
     public bb4 a;
@@ -127,7 +127,7 @@ public final class f18 implements za4 {
                         m88Var.L(m88Var.c, Arrays.copyOf(bArr, Math.max(65025, m88Var.c)));
                         return 0;
                     }
-                    apbVar2.d = new qof((byte) 26);
+                    apbVar2.d = new rof((byte) 26);
                 }
                 b = 2;
                 apbVar2.h = b;
@@ -201,7 +201,7 @@ public final class f18 implements za4 {
             }
             m88Var.N(0);
             try {
-                z = mhf.c(1, m88Var, true);
+                z = nhf.c(1, m88Var, true);
             } catch (p88 unused) {
                 z = false;
             }

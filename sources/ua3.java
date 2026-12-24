@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ua3 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -74,7 +74,7 @@ public final class ua3 extends lsb implements ow4 {
                 byte b2 = this.b;
                 emc emcVar = emc.a;
                 if (b2 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     yja yjaVar = eb3Var.i;
                     this.b = (byte) 1;
                     Object h = ((es2) yjaVar.c).h(this);
@@ -85,13 +85,13 @@ public final class ua3 extends lsb implements ow4 {
                 } else {
                     if (b2 != 1) {
                         if (b2 == 2) {
-                            icf.b(obj);
+                            jcf.b(obj);
                             return emcVar;
                         }
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 jq4 d = eb3Var.c().d();
                 boolean z = d instanceof bx4;
@@ -105,7 +105,7 @@ public final class ua3 extends lsb implements ow4 {
                 byte b3 = this.b;
                 try {
                     if (b3 == 0) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         if (!(cq6Var.P() instanceof pl4)) {
                             this.b = (byte) 1;
                             break;
@@ -115,13 +115,13 @@ public final class ua3 extends lsb implements ow4 {
                     } else {
                         if (b3 != 1) {
                             if (b3 == 2) {
-                                icf.b(obj);
+                                jcf.b(obj);
                                 return (acb) obj;
                             }
                             cub.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        icf.b(obj);
+                        jcf.b(obj);
                     }
                     this.b = (byte) 2;
                     obj = eb3Var.g(false, this);

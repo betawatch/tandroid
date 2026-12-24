@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements tw7, View.OnClickListener {
     public int E;
@@ -355,7 +355,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
             this.F = dmVar;
             org.telegram.ui.ActionBar.a aVar = this.actionBar;
             boolean z = wi6.a0;
-            aVar.addView(dmVar, n6f.d(-1, -1.0f, 0, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
+            aVar.addView(dmVar, o6f.d(-1, -1.0f, 0, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
             this.actionBar.setAllowOverlayTitle(false);
         }
         this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
@@ -383,7 +383,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
         v8Var.addView(this.a);
         opc opcVar = new opc(this, context);
         this.b = opcVar;
-        this.a.addView(opcVar, n6f.c(-2.0f, -1));
+        this.a.addView(opcVar, o6f.c(-2.0f, -1));
         this.b.setOnClickListener(new View.OnClickListener(this) { // from class: kpc
             public final /* synthetic */ UsersSelectActivity b;
 

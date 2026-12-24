@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class sne implements m08 {
     public static final sne a = new sne();
@@ -13,13 +13,13 @@ public final class sne implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        v8f v8fVar = (v8f) obj;
+        w8f w8fVar = (w8f) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, v8fVar.a);
-        n08Var.a(c, v8fVar.b);
-        n08Var.a(d, v8fVar.c);
-        n08Var.a(e, v8fVar.d);
-        n08Var.a(f, v8fVar.e);
-        n08Var.a(g, v8fVar.f);
+        n08Var.a(b, w8fVar.a);
+        n08Var.a(c, w8fVar.b);
+        n08Var.a(d, w8fVar.c);
+        n08Var.a(e, w8fVar.d);
+        n08Var.a(f, w8fVar.e);
+        n08Var.a(g, w8fVar.f);
     }
 }

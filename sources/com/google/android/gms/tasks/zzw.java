@@ -4,7 +4,7 @@ import android.app.Activity;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzw<TResult> extends Task<TResult> {
     private final Object zza = new Object();
@@ -15,7 +15,7 @@ final class zzw<TResult> extends Task<TResult> {
     private Exception zzf;
 
     private final void zzf() {
-        raf.j("Task is not yet complete", this.zzc);
+        saf.j("Task is not yet complete", this.zzc);
     }
 
     private final void zzg() {
@@ -175,7 +175,7 @@ final class zzw<TResult> extends Task<TResult> {
     }
 
     public final void zzc(Exception exc) {
-        raf.i(exc, "Exception must not be null");
+        saf.i(exc, "Exception must not be null");
         synchronized (this.zza) {
             zzg();
             this.zzc = true;
@@ -185,7 +185,7 @@ final class zzw<TResult> extends Task<TResult> {
     }
 
     public final boolean zzd(Exception exc) {
-        raf.i(exc, "Exception must not be null");
+        saf.i(exc, "Exception must not be null");
         synchronized (this.zza) {
             if (this.zzc) {
                 return false;

@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzbo {
     public ds2 zza;
@@ -16,9 +16,9 @@ public final class zzbo {
 
     public zzbo(long j) {
         int i = zzby.zza;
-        this.zzb = q6f.b(zzbk.zza);
+        this.zzb = r6f.b(zzbk.zza);
         this.zzc = zzbp.zza;
-        this.zzd = q6f.b(zzbl.zza);
+        this.zzd = r6f.b(zzbl.zza);
         this.zzf = new or7();
     }
 
@@ -44,13 +44,13 @@ public final class zzbo {
                 i = zzbcVar.zzc;
                 if (i == 0) {
                     if (i == 1) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 kg3 zza = zzdf.zza(((StandardIntegrityManager) this.zzd.getValue()).prepareIntegrityToken(StandardIntegrityManager.PrepareIntegrityTokenRequest.builder().setCloudProjectNumber(this.zze).build()));
                 zzbcVar.zzc = 1;
                 Object await = zza.await(zzbcVar);
@@ -95,7 +95,7 @@ public final class zzbo {
                 i = zzbgVar.zzc;
                 j03 j03Var = j03.a;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     ds2 zzf = zzf();
                     zzbgVar.zzd = str;
                     zzbgVar.zzc = 1;
@@ -103,14 +103,14 @@ public final class zzbo {
                 } else {
                     if (i != 1) {
                         if (i == 2) {
-                            icf.b(obj);
+                            jcf.b(obj);
                             return ((StandardIntegrityManager.StandardIntegrityToken) obj).token();
                         }
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     str = zzbgVar.zzd;
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 kg3 zza = zzdf.zza(((StandardIntegrityManager.StandardIntegrityTokenProvider) obj).request(StandardIntegrityManager.StandardIntegrityTokenRequest.builder().setRequestHash(str).build()));
                 zzbgVar.zzd = null;

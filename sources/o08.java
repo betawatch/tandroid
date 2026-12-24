@@ -4,7 +4,7 @@ import android.os.IBinder;
 import android.os.IInterface;
 import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class o08 extends hid implements xr5 {
     public final Object b;
@@ -38,10 +38,10 @@ public final class o08 extends hid implements xr5 {
         }
         if (i != 1) {
             int length = declaredFields.length;
-            tsf.c(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
+            v3f.c(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
             return null;
         }
-        raf.h(field);
+        saf.h(field);
         if (field.isAccessible()) {
             vi6.i("IObjectWrapper declared field not private!");
             return null;

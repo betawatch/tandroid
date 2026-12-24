@@ -2,7 +2,7 @@
 
 import android.net.Uri;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zxa extends y4c {
     public static final Object r = new Object();
@@ -16,7 +16,7 @@ public final class zxa extends y4c {
     public final boolean l;
     public final boolean m;
     public final boolean n;
-    public final klf o;
+    public final llf o;
     public final p07 p;
     public final j07 q;
 
@@ -27,7 +27,7 @@ public final class zxa extends y4c {
         c07Var.a();
     }
 
-    public zxa(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, klf klfVar, p07 p07Var, j07 j07Var) {
+    public zxa(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, llf llfVar, p07 p07Var, j07 j07Var) {
         this.e = j;
         this.f = j2;
         this.h = j3;
@@ -37,7 +37,7 @@ public final class zxa extends y4c {
         this.l = z;
         this.m = z2;
         this.n = z3;
-        this.o = klfVar;
+        this.o = llfVar;
         p07Var.getClass();
         this.p = p07Var;
         this.q = j07Var;
@@ -50,7 +50,7 @@ public final class zxa extends y4c {
 
     @Override // y4c
     public final v4c f(int i, v4c v4cVar, boolean z) {
-        uaf.j(i, 1);
+        vaf.j(i, 1);
         Object obj = z ? r : null;
         long j = -this.j;
         ha haVar = ha.c;
@@ -65,7 +65,7 @@ public final class zxa extends y4c {
 
     @Override // y4c
     public final Object l(int i) {
-        uaf.j(i, 1);
+        vaf.j(i, 1);
         return r;
     }
 
@@ -79,7 +79,7 @@ public final class zxa extends y4c {
     */
     public final x4c m(int i, x4c x4cVar, long j) {
         long j2;
-        uaf.j(i, 1);
+        vaf.j(i, 1);
         long j3 = this.k;
         boolean z = this.m;
         if (z && !this.n && j != 0) {

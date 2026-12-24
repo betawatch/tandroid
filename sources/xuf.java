@@ -12,12 +12,12 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class xuf implements cf6 {
     public static final boolean d;
     public static final Logger e;
-    public static final qnf f;
+    public static final rnf f;
     public static final Object h;
     public volatile Object a;
     public volatile ruf b;
@@ -25,7 +25,7 @@ public abstract class xuf implements cf6 {
 
     static {
         boolean z;
-        qnf tufVar;
+        rnf tufVar;
         Throwable th;
         Throwable th2;
         try {
@@ -233,9 +233,9 @@ public abstract class xuf implements cf6 {
             if (vufVar2 != vufVar) {
                 vuf vufVar3 = new vuf();
                 while (true) {
-                    qnf qnfVar = f;
-                    qnfVar.c(vufVar3, vufVar2);
-                    boolean g = qnfVar.g(this, vufVar2, vufVar3);
+                    rnf rnfVar = f;
+                    rnfVar.c(vufVar3, vufVar2);
+                    boolean g = rnfVar.g(this, vufVar2, vufVar3);
                     j2 = j3;
                     if (!g) {
                         vufVar2 = this.c;
@@ -411,9 +411,9 @@ public abstract class xuf implements cf6 {
             if (vufVar2 != vufVar) {
                 vuf vufVar3 = new vuf();
                 do {
-                    qnf qnfVar = f;
-                    qnfVar.c(vufVar3, vufVar2);
-                    if (qnfVar.g(this, vufVar2, vufVar3)) {
+                    rnf rnfVar = f;
+                    rnfVar.c(vufVar3, vufVar2);
+                    if (rnfVar.g(this, vufVar2, vufVar3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

@@ -3,7 +3,7 @@
 import java.nio.ByteBuffer;
 import java.util.Date;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class a07 extends h2 {
     public static final /* synthetic */ gm3 E;
@@ -41,23 +41,23 @@ public final class a07 extends h2 {
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
         if (e() == 1) {
-            this.e = cwe.b(p4f.h(byteBuffer));
-            this.f = cwe.b(p4f.h(byteBuffer));
-            this.h = p4f.g(byteBuffer);
-            this.n = p4f.h(byteBuffer);
+            this.e = cwe.b(q4f.h(byteBuffer));
+            this.f = cwe.b(q4f.h(byteBuffer));
+            this.h = q4f.g(byteBuffer);
+            this.n = q4f.h(byteBuffer);
         } else {
-            this.e = cwe.b(p4f.g(byteBuffer));
-            this.f = cwe.b(p4f.g(byteBuffer));
-            this.h = p4f.g(byteBuffer);
-            this.n = p4f.g(byteBuffer);
+            this.e = cwe.b(q4f.g(byteBuffer));
+            this.f = cwe.b(q4f.g(byteBuffer));
+            this.h = q4f.g(byteBuffer);
+            this.n = q4f.g(byteBuffer);
         }
-        int f = p4f.f(byteBuffer);
+        int f = q4f.f(byteBuffer);
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < 3; i++) {
             sb.append((char) (((f >> ((2 - i) * 5)) & 31) + 96));
         }
         this.r = sb.toString();
-        p4f.f(byteBuffer);
+        q4f.f(byteBuffer);
     }
 
     @Override // h2, z1
@@ -85,8 +85,8 @@ public final class a07 extends h2 {
         for (int i2 = 0; i2 < 3; i2++) {
             i += (str.getBytes()[i2] - 96) << ((2 - i2) * 5);
         }
-        r4f.d(i, byteBuffer);
-        r4f.d(0, byteBuffer);
+        s4f.d(i, byteBuffer);
+        s4f.d(0, byteBuffer);
     }
 
     @Override // z1

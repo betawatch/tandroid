@@ -31,7 +31,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class qob implements tw7, jh0 {
     public static boolean A1;
@@ -349,7 +349,7 @@ public final class qob implements tw7, jh0 {
             gob gobVar2 = new gob(this, this.h, context, this, this.E);
             this.o0 = gobVar2;
             gobVar2.setDelegate(new hob(this, rhbVar, arrayList, context));
-            this.w.addView(this.o0, n6f.e(-1, -1, 1));
+            this.w.addView(this.o0, o6f.e(-1, -1, 1));
             this.z0 = new gy(context);
             if (this.a) {
                 SurfaceView surfaceView = new SurfaceView(context);
@@ -374,7 +374,7 @@ public final class qob implements tw7, jh0 {
             tibVar.e = new gn(tibVar);
             paint.setColor(-1);
             this.d1 = tibVar;
-            this.w.addView(tibVar, n6f.d(-1, -1.0f, 0, 4.0f, 0.0f, 4.0f, 0.0f));
+            this.w.addView(tibVar, o6f.d(-1, -1.0f, 0, 4.0f, 0.0f, 4.0f, 0.0f));
         }
         fh6 fh6Var2 = this.E0;
         if (fh6Var2 != null) {

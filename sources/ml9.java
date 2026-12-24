@@ -16,7 +16,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ml9 extends TextureView {
     public boolean E;
@@ -267,7 +267,7 @@ public class ml9 extends TextureView {
                     if (koaVar4.b) {
                         loaVar.c(f4, f5, false);
                     }
-                    double a = s7f.a(koaVar4.d, koaVar4.e, fArr[0], fArr[i3]);
+                    double a = t7f.a(koaVar4.d, koaVar4.e, fArr[0], fArr[i3]);
                     i2 = i3;
                     if (a < bm.M(40.0f) && (koaVar == null || a < d)) {
                         koaVar = koaVar4;
@@ -394,7 +394,7 @@ public class ml9 extends TextureView {
         fArr2[1] = height2;
         xw5Var.t.mapPoints(fArr2);
         float currentTimeMillis = System.currentTimeMillis() - xw5Var.v;
-        xw5Var.w = t7f.a(xw5Var.w - (currentTimeMillis / 125.0f), 0.6f, 1.0f);
+        xw5Var.w = u7f.a(xw5Var.w - (currentTimeMillis / 125.0f), 0.6f, 1.0f);
         if (xw5Var.a.getCurrentBrush() != null && (xw5Var.a.getCurrentBrush() instanceof u11)) {
             xw5Var.w = 1.0f - xw5Var.w;
         }
@@ -405,7 +405,7 @@ public class ml9 extends TextureView {
             if ((motionEvent.getButtonState() & 32) == 32) {
                 z = true;
                 if (xw5Var.a.getCurrentBrush() != null) {
-                    f18 = (bm.V1(xw5Var.a.getCurrentBrush().i(), 1.0f, t7f.a(xw5Var.o / 16.0f, 0.0f, 1.0f)) * (f18 - 1.0f)) + 1.0f;
+                    f18 = (bm.V1(xw5Var.a.getCurrentBrush().i(), 1.0f, u7f.a(xw5Var.o / 16.0f, 0.0f, 1.0f)) * (f18 - 1.0f)) + 1.0f;
                 }
                 float[] fArr3 = xw5Var.u;
                 double d6 = fArr3[0];
@@ -629,7 +629,7 @@ public class ml9 extends TextureView {
                                                 ir8 ir8Var5 = ir8VarArr[r5];
                                                 float atan2 = (float) Math.atan2(d11 - ir8Var5.b, ir8Var4.a - ir8Var5.a);
                                                 if (xw5Var.j) {
-                                                    float a4 = t7f.a(a3 / (bm.M(16.0f) / scaleX), 0.0f, 1.0f);
+                                                    float a4 = u7f.a(a3 / (bm.M(16.0f) / scaleX), 0.0f, 1.0f);
                                                     if (a4 > 0.4f) {
                                                         double d12 = 1.0f - a4;
                                                         double d13 = xw5Var.k;
@@ -647,7 +647,7 @@ public class ml9 extends TextureView {
                                             if (a3 > bm.M(8.0f) / scaleX) {
                                                 xw5Var.h = ir8Var;
                                             }
-                                            xw5Var.w = t7f.a((currentTimeMillis / 75.0f) + xw5Var.w, 0.6f, 1.0f);
+                                            xw5Var.w = u7f.a((currentTimeMillis / 75.0f) + xw5Var.w, 0.6f, 1.0f);
                                             return;
                                         }
                                     }
@@ -663,7 +663,7 @@ public class ml9 extends TextureView {
                         xw5Var.g = ir8Var;
                         if (a3 > bm.M(8.0f) / scaleX) {
                         }
-                        xw5Var.w = t7f.a((currentTimeMillis / 75.0f) + xw5Var.w, 0.6f, 1.0f);
+                        xw5Var.w = u7f.a((currentTimeMillis / 75.0f) + xw5Var.w, 0.6f, 1.0f);
                         return;
                     }
                     return;

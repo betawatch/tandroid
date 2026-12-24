@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class uj5 extends e implements tw7, uu5 {
     public TLRPC.InputFile E;
@@ -160,7 +160,7 @@ public final class uj5 extends e implements tw7, uu5 {
         FrameLayout frameLayout2 = this.s;
         vc0 vc0Var2 = this.d;
         boolean z = wi6.a0;
-        frameLayout2.addView(vc0Var2, n6f.d(64, 64.0f, (z ? 5 : 3) | 48, z ? 0.0f : 16.0f, 12.0f, z ? 16.0f : 0.0f, 12.0f));
+        frameLayout2.addView(vc0Var2, o6f.d(64, 64.0f, (z ? 5 : 3) | 48, z ? 0.0f : 16.0f, 12.0f, z ? 16.0f : 0.0f, 12.0f));
         Paint paint = new Paint(1);
         paint.setColor(1426063360);
         byte b2 = 9;
@@ -168,7 +168,7 @@ public final class uj5 extends e implements tw7, uu5 {
         this.e = k91Var;
         FrameLayout frameLayout3 = this.s;
         boolean z2 = wi6.a0;
-        frameLayout3.addView(k91Var, n6f.d(64, 64.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 16.0f, 12.0f, z2 ? 16.0f : 0.0f, 12.0f));
+        frameLayout3.addView(k91Var, o6f.d(64, 64.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 16.0f, 12.0f, z2 ? 16.0f : 0.0f, 12.0f));
         this.e.setOnClickListener(new uf5(this, b2));
         this.Q = new cd9(R.raw.camera, bm.M(60.0f), bm.M(60.0f), false, null);
         lj1 lj1Var = new lj1(b, context, this);
@@ -181,7 +181,7 @@ public final class uj5 extends e implements tw7, uu5 {
         FrameLayout frameLayout4 = this.s;
         lj1 lj1Var2 = this.f;
         boolean z3 = wi6.a0;
-        frameLayout4.addView(lj1Var2, n6f.d(64, 64.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 15.0f, 12.0f, z3 ? 15.0f : 0.0f, 12.0f));
+        frameLayout4.addView(lj1Var2, o6f.d(64, 64.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 15.0f, 12.0f, z3 ? 15.0f : 0.0f, 12.0f));
         mj1 mj1Var = new mj1(this, context, r8);
         this.n = mj1Var;
         mj1Var.setSize(bm.M(30.0f));
@@ -190,7 +190,7 @@ public final class uj5 extends e implements tw7, uu5 {
         FrameLayout frameLayout5 = this.s;
         mj1 mj1Var2 = this.n;
         boolean z4 = wi6.a0;
-        frameLayout5.addView(mj1Var2, n6f.d(64, 64.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 16.0f, 12.0f, z4 ? 16.0f : 0.0f, 12.0f));
+        frameLayout5.addView(mj1Var2, o6f.d(64, 64.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 16.0f, 12.0f, z4 ? 16.0f : 0.0f, 12.0f));
         e0(false, false);
         nj1 nj1Var2 = new nj1(context, nz0Var, this, 0, false, null, (byte) 1);
         this.c = nj1Var2;
@@ -236,7 +236,7 @@ public final class uj5 extends e implements tw7, uu5 {
         FrameLayout frameLayout6 = this.s;
         nj1 nj1Var5 = this.c;
         boolean z5 = wi6.a0;
-        frameLayout6.addView(nj1Var5, n6f.d(-1, -2.0f, 16, z5 ? 5.0f : 96.0f, 0.0f, z5 ? 96.0f : 5.0f, 0.0f));
+        frameLayout6.addView(nj1Var5, o6f.d(-1, -2.0f, 16, z5 ? 5.0f : 96.0f, 0.0f, z5 ? 96.0f : 5.0f, 0.0f));
         bi9 bi9Var = new bi9(context, null);
         this.b = bi9Var;
         bi9Var.z1();
@@ -249,7 +249,7 @@ public final class uj5 extends e implements tw7, uu5 {
         this.b.setLayoutManager(this.W);
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setVerticalScrollbarPosition(wi6.a0 ? (byte) 1 : (byte) 2);
-        nz0Var.addView(this.b, 0, n6f.c(-1.0f, -1));
+        nz0Var.addView(this.b, 0, o6f.c(-1.0f, -1));
         this.b.setOnScrollListener(new zq2(this, (byte) 20));
         this.b.setOnItemClickListener(new qj5(this));
         return this.fragmentView;
@@ -447,7 +447,7 @@ public final class uj5 extends e implements tw7, uu5 {
             this.J = new ArrayList(longArray.length);
             int i = 0;
             while (i < longArray.length) {
-                i = odf.c(i, 1, longArray[i], this.J);
+                i = pdf.c(i, 1, longArray[i], this.J);
             }
         }
         ArrayList arrayList = new ArrayList();

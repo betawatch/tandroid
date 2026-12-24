@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class t83 implements h17, gja {
     public static final Pattern T = Pattern.compile("CC([1-4])=(.+)");
@@ -33,7 +33,7 @@ public final class t83 implements h17, gja {
     public final a57 b;
     public final ufc c;
     public final qu3 d;
-    public final klf e;
+    public final llf e;
     public final yja f;
     public final long h;
     public final yh6 n;
@@ -48,7 +48,7 @@ public final class t83 implements h17, gja {
     public final IdentityHashMap E = new IdentityHashMap();
 
     /* JADX WARN: Multi-variable type inference failed */
-    public t83(int i, p83 p83Var, yja yjaVar, int i2, a57 a57Var, ufc ufcVar, qu3 qu3Var, nu3 nu3Var, klf klfVar, kq kqVar, long j, yh6 yh6Var, ue3 ue3Var, mo7 mo7Var, d65 d65Var, vq8 vq8Var) {
+    public t83(int i, p83 p83Var, yja yjaVar, int i2, a57 a57Var, ufc ufcVar, qu3 qu3Var, nu3 nu3Var, llf llfVar, kq kqVar, long j, yh6 yh6Var, ue3 ue3Var, mo7 mo7Var, d65 d65Var, vq8 vq8Var) {
         int i3;
         int[][] iArr;
         boolean[] zArr;
@@ -66,7 +66,7 @@ public final class t83 implements h17, gja {
         this.c = ufcVar;
         this.d = qu3Var2;
         this.G = nu3Var;
-        this.e = klfVar;
+        this.e = llfVar;
         this.F = kqVar;
         this.h = j;
         this.n = yh6Var;
@@ -84,7 +84,7 @@ public final class t83 implements h17, gja {
         this.N = list;
         List list2 = b.c;
         int size = list2.size();
-        HashMap hashMap = new HashMap(o7f.a(size));
+        HashMap hashMap = new HashMap(p7f.a(size));
         ArrayList arrayList = new ArrayList(size);
         SparseArray sparseArray = new SparseArray(size);
         for (int i5 = 0; i5 < size; i5++) {
@@ -130,7 +130,7 @@ public final class t83 implements h17, gja {
         int size2 = arrayList.size();
         int[][] iArr2 = new int[size2][];
         for (int i8 = 0; i8 < size2; i8++) {
-            int[] e = o4f.e((Collection) arrayList.get(i8));
+            int[] e = p4f.e((Collection) arrayList.get(i8));
             iArr2[i8] = e;
             Arrays.sort(e);
         }
@@ -455,7 +455,7 @@ public final class t83 implements h17, gja {
                     fk2 fk2Var = (fk2) r4;
                     boolean[] zArr3 = fk2Var.e.d;
                     int i9 = fk2Var.c;
-                    uaf.p(zArr3[i9]);
+                    vaf.p(zArr3[i9]);
                     zArr3[i9] = false;
                 }
                 t3aVarArr[i8] = null;
@@ -482,7 +482,7 @@ public final class t83 implements h17, gja {
                         fk2 fk2Var2 = (fk2) r43;
                         boolean[] zArr4 = fk2Var2.e.d;
                         int i11 = fk2Var2.c;
-                        uaf.p(zArr4[i11]);
+                        vaf.p(zArr4[i11]);
                         zArr4[i11] = false;
                     }
                     t3aVarArr[i10] = null;
@@ -694,7 +694,7 @@ public final class t83 implements h17, gja {
                         r3a[] r3aVarArr = gk2Var2.E;
                         for (int i30 = r1; i30 < r3aVarArr.length; i30++) {
                             if (gk2Var2.b[i30] == i29) {
-                                uaf.p(!zArr5[i30]);
+                                vaf.p(!zArr5[i30]);
                                 zArr5[i30] = true;
                                 r3aVarArr[i30].J(j, true);
                                 t3aVarArr[i28] = new fk2(gk2Var2, gk2Var2, r3aVarArr[i30], i30);
@@ -731,7 +731,7 @@ public final class t83 implements h17, gja {
         this.J = d84VarArr;
         arrayList2.toArray(d84VarArr);
         mo7 mo7Var = this.x;
-        AbstractList b2 = e7f.b(arrayList, new v41((byte) 4));
+        AbstractList b2 = f7f.b(arrayList, new v41((byte) 4));
         mo7Var.getClass();
         this.K = new st2(arrayList, b2);
         if (this.O) {
@@ -1065,7 +1065,7 @@ public final class t83 implements h17, gja {
             if (!gk2Var.r.a0()) {
                 long d = this.L.d(this.M);
                 r3a r3aVar = gk2Var.y;
-                uaf.p(!gk2Var.r.a0());
+                vaf.p(!gk2Var.r.a0());
                 if (!gk2Var.A() && d != -9223372036854775807L && !gk2Var.w.isEmpty()) {
                     zh0 y = gk2Var.y();
                     long j2 = y.x;

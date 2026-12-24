@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class opd extends wpd {
     public final transient int r;
@@ -17,7 +17,7 @@ public final class opd extends wpd {
 
     @Override // java.util.List
     public final Object get(int i) {
-        wof.a(i, this.s);
+        xof.a(i, this.s);
         return this.w.get(i + this.r);
     }
 
@@ -44,7 +44,7 @@ public final class opd extends wpd {
     @Override // wpd, java.util.List
     /* renamed from: y, reason: merged with bridge method [inline-methods] */
     public final wpd subList(int i, int i2) {
-        wof.c(i, i2, this.s);
+        xof.c(i, i2, this.s);
         int i3 = this.r;
         return this.w.subList(i + i3, i2 + i3);
     }

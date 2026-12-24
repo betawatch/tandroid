@@ -18,7 +18,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class q1d implements er3 {
     public static boolean s0;
@@ -147,8 +147,8 @@ public final class q1d implements er3 {
             p.append(" (the voice recording goes on)");
             zf4.b(p.toString());
             this.f = null;
-            if (jhf.a == this) {
-                jhf.a = null;
+            if (khf.a == this) {
+                khf.a = null;
             }
             this.d = null;
             this.e = null;
@@ -391,8 +391,8 @@ public final class q1d implements er3 {
         DictationAsr.t0(this.r0);
         bm.r(this.p0);
         bm.r(this.o0);
-        if (jhf.a == this) {
-            jhf.a = null;
+        if (khf.a == this) {
+            khf.a = null;
         }
         fr3 fr3Var2 = this.f;
         if (fr3Var2 != null) {
@@ -656,9 +656,9 @@ public final class q1d implements er3 {
             int indexOfChild = (a == null || a.getParent() != oyaVar) ? -1 : oyaVar.indexOfChild(a);
             h1d h1dVar = this.O;
             if (indexOfChild >= 0) {
-                oyaVar.addView(h1dVar, indexOfChild, n6f.c(-1.0f, -1));
+                oyaVar.addView(h1dVar, indexOfChild, o6f.c(-1.0f, -1));
             } else {
-                oyaVar.addView(h1dVar, n6f.c(-1.0f, -1));
+                oyaVar.addView(h1dVar, o6f.c(-1.0f, -1));
             }
         }
         this.O.L();
@@ -891,7 +891,7 @@ public final class q1d implements er3 {
                 }
                 this.d = new tp3();
                 this.e = new swb((byte) 1);
-                jhf.a = this;
+                khf.a = this;
                 this.c = (byte) 2;
                 u();
                 h1d h1dVar3 = this.O;
@@ -909,7 +909,7 @@ public final class q1d implements er3 {
                 return;
             }
             ChatActivityEnterView chatActivityEnterView = cVar.a;
-            if (!ihf.a()) {
+            if (!jhf.a()) {
                 if (this.c != 0) {
                     l("unavailable", true);
                     return;
@@ -925,8 +925,8 @@ public final class q1d implements er3 {
                         this.c = (byte) 4;
                         bm.r(this.o0);
                         this.S = this.R + (this.d != null ? r2.c() / 32 : 0L);
-                        if (jhf.a == this) {
-                            jhf.a = null;
+                        if (khf.a == this) {
+                            khf.a = null;
                         }
                         fr3 fr3Var2 = this.f;
                         if (fr3Var2 != null) {
@@ -1032,7 +1032,7 @@ public final class q1d implements er3 {
                 this.r = SystemClock.elapsedRealtime();
                 b5 = 1;
                 this.c = (byte) 1;
-                jhf.a = this;
+                khf.a = this;
                 bm.r(this.p0);
                 bm.h3(this.p0, 250L);
                 zf4.b("VoiceLive: buffering: recorder tap on");
@@ -1072,9 +1072,9 @@ public final class q1d implements er3 {
                             int indexOfChild2 = (a == null || a.getParent() != oyaVar) ? -1 : oyaVar.indexOfChild(a);
                             t1d t1dVar = this.h;
                             if (indexOfChild2 >= 0) {
-                                oyaVar.addView(t1dVar, indexOfChild2, n6f.e(-1, -1, 80));
+                                oyaVar.addView(t1dVar, indexOfChild2, o6f.e(-1, -1, 80));
                             } else {
-                                oyaVar.addView(t1dVar, n6f.e(-1, -1, 80));
+                                oyaVar.addView(t1dVar, o6f.e(-1, -1, 80));
                                 zf4.l("VoiceLive: composer isn't a direct child of the root: overlay on top");
                             }
                         }

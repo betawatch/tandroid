@@ -7,7 +7,7 @@ import android.text.TextPaint;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ow8 extends FrameLayout implements h0c {
     public static final /* synthetic */ int f = 0;
@@ -35,8 +35,8 @@ public final class ow8 extends FrameLayout implements h0c {
         nu9.p(textPaint, bm.M(11.5f));
         this.b = nw8Var;
         nw8Var.setAlpha(0.0f);
-        addView(mf0Var, n6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(nw8Var, n6f.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
+        addView(mf0Var, o6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(nw8Var, o6f.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
         paint.setColor(p0c.v0(null, i, false));
     }
 

@@ -17,7 +17,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class m extends FrameLayout {
     public int E;
@@ -69,7 +69,7 @@ public final class m extends FrameLayout {
         this.d = cc6Var;
         exVar.setLayoutManager(cc6Var);
         exVar.setOnScrollListener(new y(this, (byte) 4));
-        addView(exVar, n6f.c(-1.0f, -1));
+        addView(exVar, o6f.c(-1.0f, -1));
         fx fxVar = new fx(getContext());
         this.e = fxVar;
         fxVar.setShouldWaitWebViewScroll(true);
@@ -141,7 +141,7 @@ public final class m extends FrameLayout {
         lVar.setWebViewProgressListener(new dx(this, b));
         lVar.setDelegate(new gx(this));
         lVar.setWebViewScrollListener(new vx9((Object) this, (byte) 7));
-        fxVar.addView(lVar, n6f.c(-1.0f, -1));
+        fxVar.addView(lVar, o6f.c(-1.0f, -1));
         fxVar.setScrollEndListener(new Runnable(this) { // from class: cx
             public final /* synthetic */ m b;
 
@@ -267,7 +267,7 @@ public final class m extends FrameLayout {
             }
         });
         fxVar.setTopActionBarOffsetY(bm.M(56.0f) + bm.m);
-        addView(fxVar, n6f.c(-1.0f, -1));
+        addView(fxVar, o6f.c(-1.0f, -1));
         a();
         setType(0);
     }

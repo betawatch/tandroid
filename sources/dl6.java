@@ -2,7 +2,7 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class dl6 {
     public static final /* synthetic */ long a;
@@ -96,7 +96,7 @@ public abstract class dl6 {
                         } while (unsafe.getObjectVolatile(dl6Var3, j2) == dl6Var4);
                     } else {
                         if (dl6Var4 == null) {
-                            gic.e();
+                            xhc.e();
                             return null;
                         }
                         dl6Var4 = (dl6) unsafe3.getObjectVolatile(dl6Var4, j);
@@ -124,7 +124,7 @@ public abstract class dl6 {
                 }
                 this = dl6Var;
             }
-            gic.e();
+            xhc.e();
             return null;
         }
     }

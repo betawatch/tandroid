@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class j10 implements zrb {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class j10 implements zrb {
             case 3:
                 return new bf3(context, new td3());
             case 4:
-                return new eg3(context, new qof((byte) 13));
+                return new eg3(context, new rof((byte) 13));
             default:
                 return bd3.d(context);
         }

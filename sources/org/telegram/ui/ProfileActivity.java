@@ -91,7 +91,7 @@ import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7, im3, dua, uu5, ata, pq6 {
     public static final RectF g7 = new RectF();
@@ -1158,7 +1158,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             this.P6 = p0c.s(tL_emojiStatusCollectible.center_color | (-16777216), p0c.p1(0.5f, tL_emojiStatusCollectible.pattern_color | (-16777216)));
             this.O6.setPadding(bm.M(4.0f), 0, bm.M(4.0f), bm.M(2.0f));
             this.O6.k(p0c.p1(0.5f, tL_emojiStatusCollectible.text_color | (-16777216)));
-            this.Z.addView(this.O6, n6f.c(24.0f, -1));
+            this.Z.addView(this.O6, o6f.c(24.0f, -1));
             this.O6.w(9.33f);
             in5 in5Var2 = this.O6;
             Typeface o = bm.o();
@@ -1584,7 +1584,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             }
             int top = view == null ? 0 : view.getTop();
             int i2 = (top < 0 || (cj9Var != null ? cj9Var.b() : -1) != 0) ? 0 : top;
-            float a = view == null ? 1.0f : t7f.a((-top) / bm.M(12.0f), 0.0f, 1.0f);
+            float a = view == null ? 1.0f : u7f.a((-top) / bm.M(12.0f), 0.0f, 1.0f);
             if (this.V5 != a) {
                 this.V5 = a;
                 i4();
@@ -1715,7 +1715,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
                     dj2Var.setBackgroundDrawable(p0c.L0(false));
                     dj2VarArr[0].e(wi6.M0(2131753713, null), "", true, false, false);
                     dj2VarArr[0].setPadding(wi6.a0 ? bm.M(16.0f) : bm.M(8.0f), 0, wi6.a0 ? bm.M(8.0f) : bm.M(16.0f), 0);
-                    linearLayout.addView(dj2VarArr[0], n6f.o(-1, -2));
+                    linearLayout.addView(dj2VarArr[0], o6f.o(-1, -2));
                     dj2VarArr[0].setOnClickListener(new df(dj2VarArr, (byte) 4));
                     alertDialog$Builder.n(linearLayout);
                 }
@@ -2509,7 +2509,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.K5 = view4;
         view4.setBackground(baseSimpleGlass.b(view4));
         v19 v19Var = this.t5;
-        v19Var.addView(this.K5, v19Var.indexOfChild(this.Z), n6f.e(-1, 0, 48));
+        v19Var.addView(this.K5, v19Var.indexOfChild(this.Z), o6f.e(-1, 0, 48));
         this.glassEngine.b(this.a);
         this.O.setPagesGlassEngine(this.glassEngine);
         this.O.setOnTopPanelShiftChanged(new ed6(this, (byte) 23));
@@ -3257,10 +3257,10 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         limitPreviewView.setHideNegativeValues(a() != znc.h(this.currentAccount).e());
         limitPreviewView.setStarRating(userFull.stars_rating);
         limitPreviewView.setTranslationY(-bm.M(14.0f));
-        linearLayout.addView(limitPreviewView, n6f.t(-1, -2, 17, 0, 20, 0, 10));
+        linearLayout.addView(limitPreviewView, o6f.t(-1, -2, 17, 0, 20, 0, 10));
         if (userFull.stars_my_pending_rating != null) {
             FrameLayout frameLayout = new FrameLayout(parentActivity);
-            linearLayout.addView(frameLayout, n6f.t(-1, -2, 17, 40, -12, 40, 20));
+            linearLayout.addView(frameLayout, o6f.t(-1, -2, 17, 40, -12, 40, 20));
             int i2 = 2;
             ud6[] ud6VarArr = new ud6[2];
             int i3 = 0;
@@ -3273,7 +3273,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
                 ud6VarArr[i3].setTextSize(1, 12.0f);
                 r1c.X(ud6VarArr[i3], p0c.s6, null);
                 r1c.G(ud6VarArr[i3], p0c.Rc, null);
-                frameLayout.addView(ud6VarArr[i3], n6f.e(-1, -1, xw7.D1));
+                frameLayout.addView(ud6VarArr[i3], o6f.e(-1, -1, xw7.D1));
                 ud6VarArr[i3].setAlpha(i3 == 0 ? 1.0f : 0.0f);
                 ud6VarArr[i3].setScaleX(i3 == 0 ? 1.0f : 0.8f);
                 ud6VarArr[i3].setScaleY(i3 == 0 ? 1.0f : 0.8f);
@@ -3429,7 +3429,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         textView2.setTextSize(1, 20.0f);
         int i6 = p0c.A6;
         r1c.X(textView2, i6, this.A0);
-        linearLayout.addView(textView2, n6f.t(-1, -2, 17, 20, 0, 20, 6));
+        linearLayout.addView(textView2, o6f.t(-1, -2, 17, 20, 0, 20, 6));
         TextView textView3 = new TextView(parentActivity);
         textView3.setGravity(17);
         if (userFull.id == znc.h(this.currentAccount).e()) {
@@ -3441,7 +3441,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         }
         textView3.setTextSize(i, 14.0f);
         r1c.X(textView3, i6, this.A0);
-        linearLayout.addView(textView3, n6f.t(-1, -2, 17, 20, 0, 20, 12));
+        linearLayout.addView(textView3, o6f.t(-1, -2, 17, 20, 0, 20, 12));
         mv8 mv8Var = new mv8(parentActivity, this.A0);
         mv8Var.a.l(wi6.M0(2131744647, null), false);
         String M0 = wi6.M0(2131744682, null);
@@ -3453,7 +3453,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         k0c k0cVar2 = this.A0;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
         r1c.s(imageView, i6, k0cVar2, mode);
-        linearLayout.addView(mv8Var, n6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+        linearLayout.addView(mv8Var, o6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
         mv8 mv8Var2 = new mv8(parentActivity, this.A0);
         mv8Var2.a.l(wi6.M0(2131744646, null), false);
         mv8Var2.b.setText(wi6.V(null, null, 2131744677, U1(wi6.M0(2131744682, null), i7, this.A0)));
@@ -3461,7 +3461,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         ImageView imageView2 = mv8Var2.c;
         imageView2.setImageResource(R.drawable.menu_stars_gift);
         r1c.s(imageView2, i6, this.A0, mode);
-        linearLayout.addView(mv8Var2, n6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+        linearLayout.addView(mv8Var2, o6f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
         mv8 mv8Var3 = new mv8(parentActivity, this.A0);
         mv8Var3.a.l(wi6.M0(2131744645, null), false);
         String M02 = wi6.M0(2131744680, null);
@@ -3481,11 +3481,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         ImageView imageView3 = mv8Var3.c;
         imageView3.setImageResource(R.drawable.menu_refund);
         r1c.s(imageView3, i6, this.A0, mode);
-        linearLayout.addView(mv8Var3, n6f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
+        linearLayout.addView(mv8Var3, o6f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
         l61 l61Var = new l61(this.A0, parentActivity, true);
         l61Var.setOnClickListener(new i00(ey0Var, (byte) 1));
         l61Var.i(o6b.k2(wi6.M0(2131743365, null)), false, true);
-        linearLayout.addView(l61Var, n6f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
+        linearLayout.addView(l61Var, o6f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
         ry0 ry0Var2 = ry0Var;
         ry0Var2.N = linearLayout;
         ry0Var2.show();
@@ -3568,7 +3568,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         Point point = bm.q;
         int min = (int) Math.min(M2, point.x * 0.95f);
         int centerX = rect.centerX();
-        int b = t7f.b(centerX - (min / 2), 0, point.x - min);
+        int b = u7f.b(centerX - (min / 2), 0, point.x - min);
         h19 h19Var = new h19(this, this, getParentActivity(), Integer.valueOf(Math.max(0, centerX - b)), this.F2 == null ? 0 : 9, this.A0, i, zbaVarArr);
         TLRPC.User Z1 = getMessagesController().Z1(Long.valueOf(this.e1));
         if (Z1 != null) {
@@ -3614,7 +3614,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         } else {
             g39 g39Var2 = new g39(this, this.z2);
             this.N6 = g39Var2;
-            ((FrameLayout) this.fragmentView).addView(g39Var2, n6f.e(-1, -1, 55));
+            ((FrameLayout) this.fragmentView).addView(g39Var2, o6f.e(-1, -1, 55));
         }
     }
 
@@ -5618,11 +5618,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
                     this.D5[i4].h(wi6.L0(2131743964), r0);
                 }
                 y19Var.setOnClickListener(new w0(this, i4, (byte) 21));
-                bdf.b(y19Var, 0.02f, 1.2f);
+                cdf.b(y19Var, 0.02f, 1.2f);
                 this.D5[i4].setStateListAnimator(stateListAnimator);
-                y19Var.addView(this.D5[i4], n6f.e(-2, -1, 17));
-                this.A5[i4].addView(y19Var, n6f.e(-2, 60, 1));
-                this.z5.addView(this.A5[i4], n6f.e(-1, -1, 87));
+                y19Var.addView(this.D5[i4], o6f.e(-2, -1, 17));
+                this.A5[i4].addView(y19Var, o6f.e(-2, 60, 1));
+                this.z5.addView(this.A5[i4], o6f.e(-1, -1, 87));
                 if (i4 == 1 || !getMessagesController().n5()) {
                     C3(this.A5[i4], 1.0f);
                 }
@@ -5738,7 +5738,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         r1c.s(imageView, p0c.p8, this.A0, PorterDuff.Mode.MULTIPLY);
         bm.U3(0.8f, this.Y0, r12, r12);
         this.Y0.setImageResource(R.drawable.msg_mini_autodelete_timer);
-        this.T0.addView(this.Y0, n6f.d(12, 12.0f, 19, 8.0f, 2.0f, 0.0f, 0.0f));
+        this.T0.addView(this.Y0, o6f.d(12, 12.0f, 19, 8.0f, 2.0f, 0.0f, 0.0f));
         this.T0.setContentDescription(wi6.L0(2131754834));
         this.T0.L(sm0Var3, v7e.h(this.resourceProvider));
         if (this.a == null || this.r0 == null) {
@@ -5798,7 +5798,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.a.setLayoutManager(s09Var2);
         this.a.setGlowColor(r12);
         this.a.setAdapter(this.d);
-        frameLayout.addView(this.a, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.a, o6f.e(-1, -1, 51));
         this.a.setOnItemClickListener(new ut0((Object) this, (Object) context, j2, (byte) 6));
         this.a.setOnItemLongClickListener(new v09(this, context));
         if (this.r1 || this.t1 || this.x1) {
@@ -5820,7 +5820,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             this.b.setVisibility(8);
             this.b.setLayoutAnimation(null);
             r1c.h(p0c.X5, this.A0, this.b);
-            frameLayout.addView(this.b, n6f.e(-1, -1, 51));
+            frameLayout.addView(this.b, o6f.e(-1, -1, 51));
             this.b.setOnItemClickListener(new wk4(this, (byte) 27));
             this.b.setOnItemLongClickListener(new oz8(this, (byte) 5));
             this.b.setOnScrollListener(new w09(this, r12));
@@ -5846,7 +5846,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             b6 b6Var = new b6(context, (byte) 29);
             b6Var.setWillNotDraw(r12);
             b6Var.setPadding(r12, r12, r12, bm.n);
-            frameLayout.addView(b6Var, n6f.a(-1.0f, (bm.n / bm.p) + 51.0f, 83));
+            frameLayout.addView(b6Var, o6f.a(-1.0f, (bm.n / bm.p) + 51.0f, 83));
             b6Var.setOnClickListener(new b09(this, M0, b5));
             TextView textView = new TextView(context);
             r1c.X(textView, p0c.j7, this.A0);
@@ -5854,7 +5854,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             textView.setGravity(17);
             textView.setTypeface(bm.o());
             textView.setText(wi6.L0(2131753714));
-            b6Var.addView(textView, n6f.d(-2, -2.0f, 17, 0.0f, 1.0f, 0.0f, 0.0f));
+            b6Var.addView(textView, o6f.d(-2, -2.0f, 17, 0.0f, 1.0f, 0.0f, 0.0f));
             this.a.setPadding(r12, j2(), r12, bm.M(48.0f));
             this.a.setBottomGlowOffset(bm.M(48.0f));
         } else {
@@ -5876,15 +5876,15 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         imageReceiver.o0(bm.M(11.0f));
         bm.U3(1.0f, this.Z, true, r12);
         this.Z.setClipChildren(r12);
-        frameLayout.addView(this.Z, n6f.d(-1, -1.0f, 8388611, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(this.Z, o6f.d(-1, -1.0f, 8388611, 0.0f, 0.0f, 0.0f, 0.0f));
         this.Y.setPivotX(0.0f);
         this.Y.setPivotY(0.0f);
         i59 i59Var = new i59(context);
         this.u0 = i59Var;
         i59Var.setClipChildren(r12);
         this.Y.setClipChildren(r12);
-        this.u0.addView(this.Y, n6f.e(100, 100, 51));
-        this.Z.addView(this.u0, n6f.c(-1.0f, -1));
+        this.u0.addView(this.Y, o6f.e(100, 100, 51));
+        this.Z.addView(this.u0, o6f.c(-1.0f, -1));
         z09 z09Var = new z09(context);
         this.f0 = z09Var;
         z09Var.v(c2());
@@ -5892,7 +5892,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.f0.setRoundRadiusForExpand(u2());
         this.f0.setPivotX(0.0f);
         this.f0.setPivotY(0.0f);
-        this.Y.addView(this.f0, n6f.c(-1.0f, -1));
+        this.Y.addView(this.f0, o6f.c(-1.0f, -1));
         this.f0.setOnClickListener(new rz8(this, (byte) 10));
         this.f0.setHasStories(a3());
         this.f0.setOnLongClickListener(new yt(this, (byte) 11));
@@ -5901,7 +5901,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         ti5Var.setSize(bm.M(26.0f));
         this.h0.setProgressColor(-1);
         this.h0.setNoProgress(r12);
-        this.Y.addView(this.h0, n6f.c(-1.0f, -1));
+        this.Y.addView(this.h0, o6f.c(-1.0f, -1));
         ImageView imageView2 = new ImageView(context);
         this.i0 = imageView2;
         imageView2.setPadding(bm.M(10.0f), bm.M(10.0f), bm.M(5.0f), bm.M(5.0f));
@@ -5916,13 +5916,13 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.m0 = t5cVar;
         imageView4.setImageDrawable(t5cVar);
         this.i0.setTranslationY(-1.0f);
-        frameLayout.addView(this.i0, n6f.e(34, 34, 51));
+        frameLayout.addView(this.i0, o6f.e(34, 34, 51));
         ImageView imageView5 = new ImageView(context);
         this.j0 = imageView5;
         imageView5.setScaleType(scaleType);
         this.j0.setAlpha(0.0f);
         this.j0.setImageDrawable(new cm0());
-        frameLayout.addView(this.j0, n6f.e(16, 16, 51));
+        frameLayout.addView(this.j0, o6f.e(16, 16, 51));
         ImageView imageView6 = new ImageView(context);
         this.k0 = imageView6;
         imageView6.setImageResource(R.drawable.star_small_outline);
@@ -5930,14 +5930,14 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.k0.setAlpha(0.0f);
         this.k0.setScaleY(0.0f);
         this.k0.setScaleX(0.0f);
-        frameLayout.addView(this.k0, n6f.e(20, 20, 51));
+        frameLayout.addView(this.k0, o6f.e(20, 20, 51));
         ImageView imageView7 = new ImageView(context);
         this.l0 = imageView7;
         imageView7.setImageResource(R.drawable.star_small_inner);
         this.l0.setAlpha(0.0f);
         this.l0.setScaleY(0.0f);
         this.l0.setScaleX(0.0f);
-        frameLayout.addView(this.l0, n6f.e(20, 20, 51));
+        frameLayout.addView(this.l0, o6f.e(20, 20, 51));
         u4();
         P3(r12, r12);
         a19 a19Var = this.o0;
@@ -5968,21 +5968,21 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             this.o0.setChatInfo(this.v2);
         }
         this.Z.addView(this.o0);
-        this.Z.addView(this.n0, n6f.c(138.0f, -1));
+        this.Z.addView(this.n0, o6f.c(138.0f, -1));
         this.Z.addView(this.N);
         nz8 nz8Var = this.a0;
         if (nz8Var != null) {
-            this.Z.addView(nz8Var, n6f.c(-1.0f, -1));
+            this.Z.addView(nz8Var, o6f.c(-1.0f, -1));
         }
         v59 v59Var = this.c0;
         if (v59Var != null) {
-            this.Z.addView(v59Var, n6f.c(-1.0f, -1));
-            this.Z.addView(this.d0, n6f.c(-1.0f, -1));
+            this.Z.addView(v59Var, o6f.c(-1.0f, -1));
+            this.Z.addView(this.d0, o6f.c(-1.0f, -1));
         }
         this.f0.setAvatarsViewPager(this.o0);
         q29 q29Var = new q29(this, context);
         this.p0 = q29Var;
-        this.Z.addView(q29Var, n6f.c(-1.0f, -1));
+        this.Z.addView(q29Var, o6f.c(-1.0f, -1));
         frameLayout.addView(this.actionBar);
         nt1 nt1Var = new nt1((byte) 3, context, this);
         this.f = nt1Var;
@@ -5997,7 +5997,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.f.setScrollNonFitText(true);
         this.f.setFocusable(true);
         this.f.setEllipsizeByGradient(true);
-        this.Z.addView(this.f, n6f.d(-2, -2.0f, 51, 109.0f, -6.0f, 0.0f, 0.0f));
+        this.Z.addView(this.f, o6f.d(-2, -2.0f, 51, 109.0f, -6.0f, 0.0f, 0.0f));
         b19 b19Var = new b19(this, context);
         this.r = b19Var;
         b19Var.setEllipsizeByGradient(true);
@@ -6008,12 +6008,12 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.r.setPivotY(bm.M(8.0f));
         this.r.setPadding(bm.M(4.0f), bm.M(2.0f), bm.M(4.0f), bm.M(2.0f));
         this.r.setFocusable(true);
-        this.Z.addView(this.r, n6f.d(-2, -2.0f, 51, 105.0f, -2.0f, 4.0f, 0.0f));
+        this.Z.addView(this.r, o6f.d(-2, -2.0f, 51, 105.0f, -2.0f, 4.0f, 0.0f));
         N1();
         this.Z.addView(this.e0);
         a7b a7bVar = new a7b(context);
         this.T = a7bVar;
-        a7bVar.setLayoutParams(n6f.d(32, 32.0f, 3, 103.0f, -2.0f, 0.0f, 0.0f));
+        a7bVar.setLayoutParams(o6f.d(32, 32.0f, 3, 103.0f, -2.0f, 0.0f, 0.0f));
         this.T.setResourcesProvider(this.A0);
         O1();
         this.T.setDelegate(new oz8(this, (byte) 8));
@@ -6038,18 +6038,18 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         if (z09Var3 != null) {
             z09Var3.setHasStories(a3());
         }
-        this.Z.addView(this.v0, n6f.c(-1.0f, -1));
+        this.Z.addView(this.v0, o6f.c(-1.0f, -1));
         e59 e59Var = new e59(context, this.currentAccount, a(), this.Y, this.f0);
         this.w0 = e59Var;
         e59Var.setBubbles(this.H5);
         this.w0.setClubColor(new l09(this, r12));
         this.w0.setLensBackground(new oz8(this, (byte) 12));
-        this.Z.addView(this.w0, (int) r12, n6f.c(-1.0f, -1));
+        this.Z.addView(this.w0, (int) r12, o6f.c(-1.0f, -1));
         View frontLayer = this.w0.getFrontLayer();
         if (frontLayer != null) {
             k9a k9aVar = this.Z;
             r9 = 1;
-            k9aVar.addView(frontLayer, k9aVar.indexOfChild(this.u0) + 1, n6f.c(-1.0f, -1));
+            k9aVar.addView(frontLayer, k9aVar.indexOfChild(this.u0) + 1, o6f.c(-1.0f, -1));
         } else {
             r9 = 1;
         }
@@ -6091,7 +6091,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
             this.s.setContentDescription(wi6.L0(2131754814));
         }
         this.s.setScaleType(scaleType);
-        frameLayout.addView(this.s, n6f.d(60, 60.0f, 53, 0.0f, 0.0f, 16.0f, 0.0f));
+        frameLayout.addView(this.s, o6f.d(60, 60.0f, 53, 0.0f, 0.0f, 16.0f, 0.0f));
         this.s.setOnClickListener(new rz8(this, r12));
         b3(r12);
         if (i2 != -1 && obj != null) {
@@ -6103,7 +6103,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.a.setOnScrollListener(new w09(this, r9));
         UndoView undoView = new UndoView(context, null, r12, this.A0);
         this.M = undoView;
-        frameLayout.addView(undoView, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        frameLayout.addView(undoView, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         byte b6 = 2;
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         this.k2 = ofFloat;
@@ -6123,7 +6123,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.X = in5Var;
         in5Var.setPadding(bm.M(8.0f), r12, bm.M(8.0f), r12);
         this.X.l(getBaseSimpleGlass().c);
-        frameLayout.addView(this.X, n6f.e(-1, xw7.f2, 55));
+        frameLayout.addView(this.X, o6f.e(-1, xw7.f2, 55));
         this.O.setForwardRestrictedHint(this.X);
         f19 f19Var = new f19(this, (ViewGroup) getParentActivity().getWindow().getDecorView(), frameLayout);
         this.Z4 = f19Var;
@@ -6141,11 +6141,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         this.U.setOnClickListener(new rz8(this, r9));
         this.U.setVisibility(8);
         this.U.setFitsSystemWindows(r9);
-        this.t5.addView(this.U, n6f.c(-1.0f, -1));
+        this.t5.addView(this.U, o6f.c(-1.0f, -1));
         S1();
         if (this.s1) {
             i3 = 87;
-            this.t5.addView(this.z5, n6f.e(-1, 60, 87));
+            this.t5.addView(this.z5, o6f.e(-1, 60, 87));
         } else {
             i3 = 87;
         }
@@ -6166,14 +6166,14 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         r1c.h(i6, this.A0, frameLayout2);
         View view = new View(context);
         r1c.h(p0c.X6, this.A0, view);
-        this.F5.addView(view, n6f.d(-1, 1.0f / bm.p, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.F5.addView(view, o6f.d(-1, 1.0f / bm.p, 55, 0.0f, 0.0f, 0.0f, 0.0f));
         this.G5 = new l61(context, this.A0);
         this.G5.h(wi6.L0(2131745536), r12);
-        this.F5.addView(this.G5, n6f.d(-1, 48.0f, xw7.D1, 10.0f, (1.0f / bm.p) + 10.0f, 10.0f, 10.0f));
+        this.F5.addView(this.G5, o6f.d(-1, 48.0f, xw7.D1, 10.0f, (1.0f / bm.p) + 10.0f, 10.0f, 10.0f));
         this.G5.setOnClickListener(new rz8(this, b6));
         this.F5.setVisibility(8);
         this.F5.setTranslationY(bm.M(69.0f));
-        this.t5.addView(this.F5, n6f.e(-1, -2, i3));
+        this.t5.addView(this.F5, o6f.e(-1, -2, i3));
         this.Z6 = new nh0(this, fvcVar, (byte) 8);
         O3();
         View view2 = this.fragmentView;
@@ -7139,7 +7139,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
         float f = 0.0f;
         if (!this.q1 && !this.G1) {
             int c2 = c2();
-            f = c2 > 0 ? t7f.a(1.0f - (this.Q1 / c2), 0.0f, 1.0f) : t7f.a((this.d2 - 0.6f) / 0.4f, 0.0f, 1.0f);
+            f = c2 > 0 ? u7f.a(1.0f - (this.Q1 / c2), 0.0f, 1.0f) : u7f.a((this.d2 - 0.6f) / 0.4f, 0.0f, 1.0f);
         }
         float f2 = this.J5;
         if (f2 != f) {
@@ -11729,7 +11729,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements tw7,
                             String D0 = qgc.D0();
                             pu puVar = new pu(this, view3, str6, i, zArr, strArr, D0);
                             if (zArr[0]) {
-                                e6f.b(str6, new ox1(this, strArr, zArr, D0, s, puVar), new e78(puVar, (byte) 20), false);
+                                f6f.b(str6, new ox1(this, strArr, zArr, D0, s, puVar), new e78(puVar, (byte) 20), false);
                                 return true;
                             }
                             puVar.run();

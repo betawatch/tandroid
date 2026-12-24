@@ -26,7 +26,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class hqa {
     public static boolean A;
@@ -664,7 +664,7 @@ public abstract class hqa {
             if (g0 || a.b == null) {
                 return;
             }
-            ldf.a = a.b.getSharedPreferences("background_activity", 0);
+            mdf.a = a.b.getSharedPreferences("background_activity", 0);
             SharedPreferences sharedPreferences = a.b.getSharedPreferences("userconfing", 0);
             x = sharedPreferences.getBoolean("saveIncomingPhotos", false);
             q = sharedPreferences.getString("passcodeHash1", "");
@@ -735,7 +735,7 @@ public abstract class hqa {
                         g1 = null;
                         bm.g3(new ft6((byte) 24));
                         SharedPreferences sharedPreferences2 = a.b.getSharedPreferences("mainconfig", 0);
-                        ycf.b(sharedPreferences2);
+                        zcf.b(sharedPreferences2);
                         j0 = sharedPreferences2.getInt("mapPreviewType", 2);
                         k0 = sharedPreferences2.getInt("searchEngineType", 0);
                         n0 = sharedPreferences2.getBoolean("raise_to_listen", true);
@@ -848,7 +848,7 @@ public abstract class hqa {
                 zf4.g(e4, true);
             }
             SharedPreferences sharedPreferences22 = a.b.getSharedPreferences("mainconfig", 0);
-            ycf.b(sharedPreferences22);
+            zcf.b(sharedPreferences22);
             j0 = sharedPreferences22.getInt("mapPreviewType", 2);
             k0 = sharedPreferences22.getInt("searchEngineType", 0);
             n0 = sharedPreferences22.getBoolean("raise_to_listen", true);

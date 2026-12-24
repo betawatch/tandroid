@@ -10,7 +10,7 @@ import android.view.WindowManager;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class c47 {
     public static final AtomicReference l = new AtomicReference(null);
@@ -32,7 +32,7 @@ public final class c47 {
         applicationContext.getClass();
         this.a = applicationContext;
         this.b = qq8Var;
-        uaf.f(qq8Var.N());
+        vaf.f(qq8Var.N());
         this.c = "";
         this.d = eyfVar;
         this.e = new Bundle();
@@ -45,7 +45,7 @@ public final class c47 {
     }
 
     public final i47 a() {
-        uaf.p(!this.k);
+        vaf.p(!this.k);
         this.k = true;
         Object obj = i47.c;
         int intValue = ((Integer) i57.C.get()).intValue();

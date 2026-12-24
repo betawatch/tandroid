@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class tr0 extends FrameLayout {
     public final j1b a;
@@ -31,7 +31,7 @@ public final class tr0 extends FrameLayout {
         j1bVar.setTextSize(1, 14.0f);
         j1bVar.setTypeface(bm.o());
         xw7.i(j1bVar);
-        addView(j1bVar, n6f.e(-2, -2, 17));
+        addView(j1bVar, o6f.e(-2, -2, 17));
         xw7.i(j1bVar);
         setTag(keyboardButton);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -50,7 +50,7 @@ public final class tr0 extends FrameLayout {
         } else {
             imageView.setVisibility(8);
         }
-        addView(imageView, n6f.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
         j1bVar.setText(spannableStringBuilder);
     }
 

@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class d00 extends LinearLayout implements tw7 {
     public final mf0 a;
@@ -41,10 +41,10 @@ public final class d00 extends LinearLayout implements tw7 {
         r1c.U(joVar3, i, k0cVar);
         joVar3.setTypeface(bm.o());
         joVar3.setGravity(17);
-        addView(joVar3, n6f.p(66, -2, 0.0f, 16));
-        addView(mf0Var, n6f.p(32, 32, 0.0f, 16));
-        addView(joVar, n6f.p(0, -2, 1.0f, 16));
-        addView(joVar2, n6f.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
+        addView(joVar3, o6f.p(66, -2, 0.0f, 16));
+        addView(mf0Var, o6f.p(32, 32, 0.0f, 16));
+        addView(joVar, o6f.p(0, -2, 1.0f, 16));
+        addView(joVar2, o6f.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
     }
 
     public final void a(int i, boolean z, boolean z2) {

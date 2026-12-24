@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.os.Parcel;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class v67 implements f47 {
     public final dr5 a;
@@ -81,7 +81,7 @@ public final class v67 implements f47 {
 
     @Override // f47
     public final void e() {
-        hdf.a(this.a);
+        idf.a(this.a);
     }
 
     public final boolean equals(Object obj) {
@@ -139,7 +139,7 @@ public final class v67 implements f47 {
     public final void h(int i, xq8 xq8Var, mq8 mq8Var, boolean z, boolean z2) {
         Parcel obtain;
         int i2 = this.b;
-        uaf.p(i2 != 0);
+        vaf.p(i2 != 0);
         ?? r3 = (z || !mq8Var.a(17)) ? 1 : 0;
         boolean z3 = z2 || !mq8Var.a(30);
         dr5 dr5Var = this.a;

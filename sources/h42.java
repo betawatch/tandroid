@@ -9,7 +9,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class h42 extends FrameLayout {
     public final mf0 a;
@@ -32,7 +32,7 @@ public final class h42 extends FrameLayout {
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(23.0f));
         boolean z = wi6.a0;
-        addView(mf0Var, n6f.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 14.0f, 9.0f, z ? 14.0f : 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 14.0f, 9.0f, z ? 14.0f : 0.0f, 0.0f));
         og0 og0Var = new og0(context, (byte) 1);
         this.b = og0Var;
         xw7.i(og0Var);
@@ -41,21 +41,21 @@ public final class h42 extends FrameLayout {
         og0Var.setTextSize(16);
         og0Var.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z2 = wi6.a0;
-        addView(og0Var, n6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 12.0f, z2 ? 72.0f : 28.0f, 0.0f));
+        addView(og0Var, o6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 12.0f, z2 ? 72.0f : 28.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
         xxaVar.setTextSize(13);
         r1c.W(xxaVar, p0c.k5, k0cVar);
         xxaVar.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z3 = wi6.a0;
-        addView(xxaVar, n6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 36.0f, z3 ? 72.0f : 28.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 36.0f, z3 ? 72.0f : 28.0f, 0.0f));
         yi2 yi2Var = new yi2(21, k0cVar, context);
         this.d = yi2Var;
         yi2Var.b(-1, p0c.X5, p0c.e7);
         yi2Var.setDrawUnchecked(false);
         yi2Var.setDrawBackgroundAsArc(3);
         boolean z4 = wi6.a0;
-        addView(yi2Var, n6f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 44.0f, 37.0f, z4 ? 44.0f : 0.0f, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 44.0f, 37.0f, z4 ? 44.0f : 0.0f, 0.0f));
     }
 
     public final void a(TLRPC.User user, CharSequence charSequence, g42 g42Var, boolean z) {

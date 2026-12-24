@@ -1,42 +1,43 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class s4f {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        return it.hasNext() ? it.next() : str;
+    public static void a(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 1.073741824E9d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & xw7.d4));
     }
 
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (!(iterable instanceof List)) {
-            Iterator it = iterable.iterator();
-            do {
-                next = it.next();
-            } while (it.hasNext());
-            return next;
-        }
-        List list = (List) iterable;
-        if (!list.isEmpty()) {
-            return xr1.p(1, list);
-        }
-        ad5.n();
-        return null;
+    public static void b(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 65536.0d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & xw7.d4));
     }
 
-    public static void c(List list, cu8 cu8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (cu8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
-        }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+    public static void c(ByteBuffer byteBuffer, double d) {
+        short s = (short) (d * 256.0d);
+        byteBuffer.put((byte) ((65280 & s) >> 8));
+        byteBuffer.put((byte) (s & 255));
+    }
+
+    public static void d(int i, ByteBuffer byteBuffer) {
+        f((65535 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & xw7.d4));
+    }
+
+    public static void e(int i, ByteBuffer byteBuffer) {
+        d((16777215 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & xw7.d4));
+    }
+
+    public static void f(int i, ByteBuffer byteBuffer) {
+        byteBuffer.put((byte) (i & xw7.d4));
     }
 }

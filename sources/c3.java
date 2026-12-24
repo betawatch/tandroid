@@ -8,7 +8,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class c3 extends lma {
     public final /* synthetic */ byte b;
@@ -35,7 +35,7 @@ public final class c3 extends lma {
         } catch (ClassCastException | NullPointerException unused) {
             obj2 = null;
         }
-        if (n9f.a(obj2, entry.getValue())) {
+        if (o9f.a(obj2, entry.getValue())) {
             return obj2 != null || i().containsKey(key);
         }
         return false;
@@ -153,7 +153,7 @@ public final class c3 extends lma {
             collection.getClass();
             return super.retainAll(collection);
         } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(o7f.a(collection.size()));
+            HashSet hashSet = new HashSet(p7f.a(collection.size()));
             for (Object obj : collection) {
                 if (this.contains(obj) && (obj instanceof Map.Entry)) {
                     hashSet.add(((Map.Entry) obj).getKey());

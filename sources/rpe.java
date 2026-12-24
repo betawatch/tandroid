@@ -3,7 +3,7 @@
 import java.math.RoundingMode;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rpe {
     public final String a;
@@ -50,7 +50,7 @@ public final class rpe {
                     for (i = 0; i < this.f; i++) {
                         int i3 = this.d;
                         RoundingMode roundingMode2 = RoundingMode.CEILING;
-                        zArr[mlf.a(i << 3, i3)] = true;
+                        zArr[nlf.a(i << 3, i3)] = true;
                     }
                     this.h = z;
                     return;
@@ -121,11 +121,11 @@ public final class rpe {
         for (int i = 0; i < cArr.length; i++) {
             char c = cArr[i];
             if (!(c < 128)) {
-                vi6.i(vjf.a("Non-ASCII character: %s", Character.valueOf(c)));
+                vi6.i(wjf.a("Non-ASCII character: %s", Character.valueOf(c)));
                 throw null;
             }
             if (!(bArr[c] == -1)) {
-                vi6.i(vjf.a("Duplicate character: %s", Character.valueOf(c)));
+                vi6.i(wjf.a("Duplicate character: %s", Character.valueOf(c)));
                 throw null;
             }
             bArr[c] = (byte) i;

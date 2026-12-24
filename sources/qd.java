@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qd implements dz2, atc, vb1, hl0, lza {
     public final /* synthetic */ byte a;
@@ -827,7 +827,7 @@ public final class qd implements dz2, atc, vb1, hl0, lza {
 
     public qd(kv2 kv2Var, int i) {
         this.a = (byte) 20;
-        raf.h(kv2Var);
+        saf.h(kv2Var);
         this.c = kv2Var;
         this.b = i;
     }

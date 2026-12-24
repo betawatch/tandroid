@@ -2,7 +2,7 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class n16 extends xmc {
     public int b;
@@ -23,7 +23,7 @@ public final class n16 extends xmc {
     @Override // java.util.Iterator
     public final boolean hasNext() {
         Object next;
-        uaf.p(this.b != 4);
+        vaf.p(this.b != 4);
         int F = vu8.F(this.b);
         if (F == 0) {
             return true;

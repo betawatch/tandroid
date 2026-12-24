@@ -10,7 +10,7 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class g71 {
     public float A;
@@ -108,7 +108,7 @@ public final class g71 {
                 float sin2 = (float) ((Math.sin(i71.f(f14)) * V1) + f2);
                 int i = width;
                 float f17 = O;
-                int max = (int) (Math.max(0.0f, Math.min(1.0f, bm.V1(1.0f, Math.min(s7f.a(d, sin2, f3, f4) / bm.O(64.0f), 1.0f), f9) * m0c.z((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10))) * 255.0f);
+                int max = (int) (Math.max(0.0f, Math.min(1.0f, bm.V1(1.0f, Math.min(t7f.a(d, sin2, f3, f4) / bm.O(64.0f), 1.0f), f9) * m0c.z((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10))) * 255.0f);
                 Paint paint = this.a;
                 paint.setAlpha(max);
                 float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * m0c.z((float) (Math.sin(r10) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;

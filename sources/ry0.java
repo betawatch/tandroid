@@ -39,7 +39,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ry0 extends Dialog implements jh0 {
     public static final /* synthetic */ int g1 = 0;
@@ -323,7 +323,7 @@ public class ry0 extends Dialog implements jh0 {
             this.X0.p = new jc0(this, (byte) 2);
             mxa mxaVar = new mxa(getContext());
             this.W0 = mxaVar;
-            iy0Var.addView(mxaVar, n6f.c(-1.0f, -1));
+            iy0Var.addView(mxaVar, o6f.c(-1.0f, -1));
         }
         return this.W0;
     }
@@ -422,11 +422,11 @@ public class ry0 extends Dialog implements jh0 {
             this.b.setPadding(this.s0, ((this.t0 ? bm.M(8.0f) : 0) + this.r0) - 1, this.s0, this.u0 ? bm.M(8.0f) : 0);
         }
         this.b.setVisibility(4);
-        iy0Var.addView(this.b, 0, n6f.e(-1, -2, 80));
+        iy0Var.addView(this.b, 0, o6f.e(-1, -2, 80));
         if (this.E == null) {
             FrameLayout frameLayout = new FrameLayout(getContext());
             this.E = frameLayout;
-            iy0Var.addView(frameLayout, iy0Var.indexOfChild(this.b) + 1, n6f.e(-1, -2, 80));
+            iy0Var.addView(frameLayout, iy0Var.indexOfChild(this.b) + 1, o6f.e(-1, -2, 80));
         }
         if (this.O != null) {
             jy0 jy0Var = new jy0(b, getContext(), this);
@@ -456,7 +456,7 @@ public class ry0 extends Dialog implements jh0 {
                 this.k0.setEllipsize(TextUtils.TruncateAt.MIDDLE);
             }
             this.k0.setGravity(16);
-            this.b.addView(this.k0, n6f.c(this.Q ? -2.0f : 48.0f, -1));
+            this.b.addView(this.k0, o6f.c(this.Q ? -2.0f : 48.0f, -1));
             this.k0.setOnTouchListener(new s8((byte) 18));
             i = 48;
         } else {
@@ -470,14 +470,14 @@ public class ry0 extends Dialog implements jh0 {
             boolean z3 = this.R0;
             ViewGroup viewGroup2 = this.b;
             if (z3) {
-                viewGroup2.addView(this.N, n6f.d(-1, -2.0f, this.S0, 0.0f, i, 0.0f, 0.0f));
+                viewGroup2.addView(this.N, o6f.d(-1, -2.0f, this.S0, 0.0f, i, 0.0f, 0.0f));
             } else {
                 viewGroup2.setClipToPadding(false);
                 this.b.setClipChildren(false);
                 iy0Var.setClipToPadding(false);
                 iy0Var.setClipChildren(false);
                 float f = i;
-                this.b.addView(this.N, n6f.d(-1, -2.0f, this.S0, 0.0f, f, 0.0f, 0.0f));
+                this.b.addView(this.N, o6f.d(-1, -2.0f, this.S0, 0.0f, f, 0.0f, 0.0f));
                 ((ViewGroup.MarginLayoutParams) this.N.getLayoutParams()).topMargin = bm.M(f) + (-this.r0);
             }
         } else if (this.L != null) {
@@ -492,7 +492,7 @@ public class ry0 extends Dialog implements jh0 {
                     CharSequence charSequence = this.L[i2];
                     int[] iArr = this.M;
                     ly0Var.a(charSequence, iArr != null ? iArr[i2] : 0, null, this.P);
-                    this.b.addView(ly0Var, n6f.d(-1, 48.0f, 51, 0.0f, i, 0.0f, 0.0f));
+                    this.b.addView(ly0Var, o6f.d(-1, 48.0f, 51, 0.0f, i, 0.0f, 0.0f));
                     i += 48;
                     ly0Var.setTag(Integer.valueOf(i2));
                     ly0Var.setOnClickListener(new lh(this, b2));

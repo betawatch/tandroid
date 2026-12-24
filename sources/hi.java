@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hi implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -474,7 +474,7 @@ public final /* synthetic */ class hi implements View.OnClickListener {
             default:
                 bt1 bt1Var = (bt1) this.b;
                 String str6 = (String) this.c;
-                aic aicVar = (aic) this.d;
+                bic bicVar = (bic) this.d;
                 String str7 = (String) this.e;
                 o8 o8Var4 = (o8) this.f;
                 if (str6 != null) {
@@ -487,10 +487,10 @@ public final /* synthetic */ class hi implements View.OnClickListener {
                     } else {
                         yo9.f0(c0, Boolean.FALSE);
                     }
-                    aic.Q = null;
+                    bic.Q = null;
                 }
-                aicVar.g();
-                aicVar.K(bt1Var.b, true, false);
+                bicVar.g();
+                bicVar.K(bt1Var.b, true, false);
                 j41.b0(bt1Var.c).K(R.raw.msg_translate, qgc.A0(bm.W2(bt1Var.r[0] ? wi6.a0(null, null, 2131754349, str7) : wi6.a0(null, null, 2131754348, str7))), wi6.M0(2131745079, null), new eyb(bt1Var, (byte) 19)).j();
                 o8Var4.d(true);
                 break;

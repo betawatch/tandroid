@@ -6,7 +6,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ha9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -42,9 +42,9 @@ public final /* synthetic */ class ha9 implements Runnable {
             case 2:
                 try {
                     Context context = a.b;
-                    bbf bbfVar = new bbf();
-                    bbfVar.a = 256;
-                    ka9Var.j0 = new jg0(new pud(context, bbfVar));
+                    cbf cbfVar = new cbf();
+                    cbfVar.a = 256;
+                    ka9Var.j0 = new jg0(new pud(context, cbfVar));
                 } catch (Throwable th) {
                     zf4.g(th, true);
                 }
@@ -59,7 +59,7 @@ public final /* synthetic */ class ha9 implements Runnable {
                     cameraView.setAlpha(0.0f);
                     cameraView.setDelegate(new if8((Object) ka9Var, (Object) cameraView, (byte) 19));
                     ka9Var.b = cameraView;
-                    ka9Var.addView(cameraView, 0, n6f.c(-1.0f, -1));
+                    ka9Var.addView(cameraView, 0, o6f.c(-1.0f, -1));
                     break;
                 }
                 break;

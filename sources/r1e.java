@@ -13,7 +13,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class r1e extends ej0 {
     public final Context C;
@@ -38,21 +38,21 @@ public final class r1e extends ej0 {
         syd sydVar = new syd();
         sydVar.b = this;
         sydVar.a = i;
-        jqf jqfVar = new jqf();
-        jqfVar.c = new hzf();
-        kxf kxfVar = new kxf(jqfVar);
-        jqfVar.b = kxfVar;
-        jqfVar.a = syd.class;
+        kqf kqfVar = new kqf();
+        kqfVar.c = new hzf();
+        kxf kxfVar = new kxf(kqfVar);
+        kqfVar.b = kxfVar;
+        kqfVar.a = syd.class;
         try {
-            sydVar.a(jqfVar);
-            jqfVar.a = "billingOverrideService.getBillingOverride";
+            sydVar.a(kqfVar);
+            kqfVar.a = "billingOverrideService.getBillingOverride";
             return kxfVar;
         } catch (Exception e) {
             dpe dpeVar = new dpe(e);
-            okf okfVar = aof.f;
+            pkf pkfVar = bof.f;
             wvf wvfVar = kxfVar.b;
-            if (okfVar.d(wvfVar, null, dpeVar)) {
-                aof.d(wvfVar);
+            if (pkfVar.d(wvfVar, null, dpeVar)) {
+                bof.d(wvfVar);
             }
             return kxfVar;
         }
@@ -149,7 +149,7 @@ public final class r1e extends ej0 {
                 zob zobVar = this.h;
                 zobVar.getClass();
                 try {
-                    zobVar.L(c, (n4f) zobVar.b);
+                    zobVar.L(c, (o4f) zobVar.b);
                 } catch (Throwable th) {
                     d0e.i("BillingLogger", "Unable to log.", th);
                 }

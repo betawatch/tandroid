@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Set;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class s1e extends oid implements Set, j$.util.Set {
     public static final /* synthetic */ int r = 0;
@@ -28,7 +28,7 @@ public abstract class s1e extends oid implements Set, j$.util.Set {
         for (int i5 = 0; i5 < i; i5++) {
             Object obj2 = objArr[i5];
             if (obj2 == null) {
-                hed.f(nu9.k(i5, "at index "));
+                hed.e(nu9.k(i5, "at index "));
                 return null;
             }
             int hashCode = obj2.hashCode();
@@ -122,6 +122,6 @@ public abstract class s1e extends oid implements Set, j$.util.Set {
 
     @Override // java.util.Collection, java.util.Set
     public int hashCode() {
-        return lkf.a(this);
+        return mkf.a(this);
     }
 }

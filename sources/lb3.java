@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class lb3 extends oa {
     public final /* synthetic */ byte d;
@@ -309,7 +309,7 @@ public final class lb3 extends oa {
                     textView.setGravity(17);
                     textView.setTextSize(1, 13.0f);
                     r1c.X(textView, p0c.s6, null);
-                    pb3Var.addView(textView, n6f.d(-1, -2.0f, xw7.D1, 24.0f, 0.0f, 24.0f, 14.0f));
+                    pb3Var.addView(textView, o6f.d(-1, -2.0f, xw7.D1, 24.0f, 0.0f, 24.0f, 14.0f));
                     pb3Var.setTag(-33024);
                     view = pb3Var;
                 } else if (i == 3) {
@@ -373,7 +373,7 @@ public final class lb3 extends oa {
                     hf9Var.v0.setScaleX(0.0f);
                     hf9Var.v0.setScaleY(0.0f);
                     hf9Var.v0.setPadding(bm.M(1.0f), bm.M(1.0f), bm.M(1.0f), bm.M(1.0f));
-                    hf9Var.S.addView(hf9Var.v0, n6f.e(26, 26, 17));
+                    hf9Var.S.addView(hf9Var.v0, o6f.e(26, 26, 17));
                     hf9Var.v0.setOnClickListener(new View.OnClickListener(this) { // from class: xe9
                         public final /* synthetic */ lb3 b;
 
@@ -420,7 +420,7 @@ public final class lb3 extends oa {
                     r1c.R(y73Var2, p0c.g0(M, 0, fp2.p(p0c.v0(null, i5, false), 40)), null, r1c.g(i5, 40), null);
                     hf9Var.w0.setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
                     hf9Var.w0.setContentDescription(wi6.M0(2131754879, null));
-                    hf9Var.T.addView(hf9Var.w0, n6f.e(30, 30, 17));
+                    hf9Var.T.addView(hf9Var.w0, o6f.e(30, 30, 17));
                     hf9Var.w0.setOnClickListener(new View.OnClickListener(this) { // from class: xe9
                         public final /* synthetic */ lb3 b;
 

@@ -2,7 +2,7 @@
 
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class txe {
     public static boolean a(double d) {
@@ -31,14 +31,14 @@ public abstract class txe {
     public static int c(double d) {
         boolean b;
         RoundingMode roundingMode = RoundingMode.CEILING;
-        uaf.e("x must be positive and finite", d > 0.0d && xxe.b(d));
+        vaf.e("x must be positive and finite", d > 0.0d && xxe.b(d));
         int exponent = Math.getExponent(d);
         if (Math.getExponent(d) < -1022) {
             return c(d * 4.503599627370496E15d) - 52;
         }
         switch (xs3.a[roundingMode.ordinal()]) {
             case 1:
-                q7f.b(b(d));
+                r7f.b(b(d));
                 return !r2 ? exponent + 1 : exponent;
             case 2:
                 if (!r2) {

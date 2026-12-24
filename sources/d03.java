@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class d03 extends d2 implements yz2 {
     public static final c03 b = new c03(bm2.b, new b03((byte) 0));
@@ -18,7 +18,7 @@ public abstract class d03 extends d2 implements yz2 {
     }
 
     public d03 f(int i) {
-        a7f.a(i);
+        b7f.a(i);
         return new rb6(this, i);
     }
 

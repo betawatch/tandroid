@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public p66 a;
@@ -96,8 +96,8 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
         o66Var.C = false;
         o66Var.o(a73.h);
         this.b.setItemAnimator(o66Var);
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         this.b.setOnItemClickListener(new wk4(this, (byte) 9));
         this.b.setOnItemLongClickListener(new c45((Object) this, (byte) 23));
         this.b.setOnScrollListener(new zq2(this, (byte) 24));
@@ -171,9 +171,9 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
                 int i3 = xw7.F1;
                 if (i == i2) {
                     boolean z2 = !g0();
-                    aic aicVar = getMessagesController().l4;
-                    SharedPreferences.Editor edit = aicVar.n.a4.edit();
-                    aicVar.s = Boolean.valueOf(z2);
+                    bic bicVar = getMessagesController().l4;
+                    SharedPreferences.Editor edit = bicVar.n.a4.edit();
+                    bicVar.s = Boolean.valueOf(z2);
                     edit.putBoolean("translate_button", z2).apply();
                     ((kxb) view).setChecked(z2);
                     xw7.f(this.currentAccount).k(i3, new Object[0]);
@@ -184,9 +184,9 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
                         showDialog(new lv8((org.telegram.ui.ActionBar.e) this, 13, false));
                         return;
                     }
-                    aic aicVar2 = getMessagesController().l4;
-                    SharedPreferences.Editor edit2 = aicVar2.n.a4.edit();
-                    aicVar2.r = Boolean.valueOf(z3);
+                    bic bicVar2 = getMessagesController().l4;
+                    SharedPreferences.Editor edit2 = bicVar2.n.a4.edit();
+                    bicVar2.r = Boolean.valueOf(z3);
                     edit2.putBoolean("translate_chat_button", z3).apply();
                     xw7.f(this.currentAccount).k(i3, new Object[0]);
                     ((kxb) view).setChecked(z3);
@@ -248,9 +248,9 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
                 if (!z5) {
                     deVar.r(500L);
                 }
-                aic aicVar3 = getMessagesController().l4;
-                aicVar3.c.clear();
-                aicVar3.e.clear();
+                bic bicVar3 = getMessagesController().l4;
+                bicVar3.c.clear();
+                bicVar3.e.clear();
                 int c = wi6.D0().c(ti6Var2, true, false, false, true, this.currentAccount, new vh7((Object) this, (Object) deVar, z5, (byte) 25));
                 if (c != 0) {
                     deVar.setOnCancelListener(new p11(c, b));
@@ -268,7 +268,7 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
                 yo9.f0(hashSet, Boolean.FALSE);
                 pk7.u1(this.currentAccount).l4.g();
                 pk7.u1(this.currentAccount).l4.i();
-                aic.Q = null;
+                bic.Q = null;
             }
         } catch (Exception e) {
             zf4.g(e, true);

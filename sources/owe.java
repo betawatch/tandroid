@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class owe {
     /* JADX WARN: Removed duplicated region for block: B:19:0x007c  */
@@ -27,7 +27,7 @@ public abstract class owe {
         ApplicationInfo applicationInfo;
         gpe pd3Var = Build.VERSION.SDK_INT >= 28 ? new pd3() : new gpe();
         PackageManager packageManager = context.getPackageManager();
-        waf.a(packageManager, "Package manager required to locate emoji font provider");
+        xaf.a(packageManager, "Package manager required to locate emoji font provider");
         Iterator<ResolveInfo> it = packageManager.queryIntentContentProviders(new Intent("androidx.content.action.LOAD_EMOJI_FONT"), 0).iterator();
         while (true) {
             if (!it.hasNext()) {

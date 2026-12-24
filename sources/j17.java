@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class j17 {
     public final f77 a;
@@ -15,12 +15,12 @@ public final class j17 {
 
     public j17(f77 f77Var, long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, boolean z4) {
         boolean z5 = true;
-        uaf.f(!z4 || z2);
-        uaf.f(!z3 || z2);
+        vaf.f(!z4 || z2);
+        vaf.f(!z3 || z2);
         if (z && (z2 || z3 || z4)) {
             z5 = false;
         }
-        uaf.f(z5);
+        vaf.f(z5);
         this.a = f77Var;
         this.b = j;
         this.c = j2;

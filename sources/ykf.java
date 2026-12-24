@@ -1,44 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class ykf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = blf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    vi6.i(nu9.k(i2, "negative size: "));
-                    return;
+    public static String a(jwd jwdVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(jwdVar.size());
+        for (int i = 0; i < jwdVar.size(); i++) {
+            int j = jwdVar.j(i);
+            if (j == 34) {
+                str = "\\\"";
+            } else if (j == 39) {
+                str = "\\'";
+            } else if (j != 92) {
+                switch (j) {
+                    case 7:
+                        str = "\\a";
+                        break;
+                    case 8:
+                        str = "\\b";
+                        break;
+                    case 9:
+                        str = "\\t";
+                        break;
+                    case 10:
+                        str = "\\n";
+                        break;
+                    case 11:
+                        str = "\\v";
+                        break;
+                    case 12:
+                        str = "\\f";
+                        break;
+                    case 13:
+                        str = "\\r";
+                        break;
+                    default:
+                        if (j < 32 || j > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((j >>> 6) & 3) + 48));
+                            sb.append((char) (((j >>> 3) & 7) + 48));
+                            j = (j & 7) + 48;
+                        }
+                        sb.append((char) j);
+                        continue;
                 }
-                a = blf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            } else {
+                str = "\\\\";
             }
-            throw new IndexOutOfBoundsException(a);
+            sb.append(str);
         }
-    }
-
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            xu3.e(d(i, i2, "index"));
-        }
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : blf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return blf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return blf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        vi6.i(nu9.k(i2, "negative size: "));
-        return null;
+        return sb.toString();
     }
 }

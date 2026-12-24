@@ -33,7 +33,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class z92 extends FrameLayout implements nb4, tw7, h0c {
     public a A0;
@@ -204,7 +204,7 @@ public class z92 extends FrameLayout implements nb4, tw7, h0c {
             zv1 zv1Var5 = this.H;
             TLRPC.Chat chat2 = zv1Var5 != null ? zv1Var5.e : null;
             if (chat2 != null && chat2.linked_community_id != 0) {
-                bdf.b(v92Var, 0.05f, 1.2f);
+                cdf.b(v92Var, 0.05f, 1.2f);
             }
             final byte b = 0;
             v92Var.setOnClickListener(new View.OnClickListener(this) { // from class: t92

@@ -1,9 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class jjf {
-    public static int a(Object obj) {
-        return (int) (Integer.rotateLeft((int) ((obj == null ? 0 : obj.hashCode()) * (-862048943)), 15) * 461845907);
+public final class jjf extends enc {
+    @Override // enc
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    @Override // enc
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    @Override // enc
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

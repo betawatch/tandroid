@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class md3 implements qu3 {
     public final Set E;
@@ -36,15 +36,15 @@ public final class md3 implements qu3 {
     public final int[] f;
     public final boolean h;
     public final a57 n;
-    public final klf r;
+    public final llf r;
     public final cq6 s;
     public final int w;
     public final ArrayList x;
     public final Set y;
 
-    public md3(UUID uuid, sl4 sl4Var, HashMap hashMap, boolean z, int[] iArr, boolean z2, klf klfVar) {
+    public md3(UUID uuid, sl4 sl4Var, HashMap hashMap, boolean z, int[] iArr, boolean z2, llf llfVar) {
         uuid.getClass();
-        uaf.e("Use C.CLEARKEY_UUID instead", !x61.c.equals(uuid));
+        vaf.e("Use C.CLEARKEY_UUID instead", !x61.c.equals(uuid));
         this.a = uuid;
         this.b = wv4.d;
         this.c = sl4Var;
@@ -52,7 +52,7 @@ public final class md3 implements qu3 {
         this.e = z;
         this.f = iArr;
         this.h = z2;
-        this.r = klfVar;
+        this.r = llfVar;
         this.n = new a57((byte) 19);
         this.s = new cq6(this, (byte) 23);
         this.x = new ArrayList();
@@ -219,14 +219,14 @@ public final class md3 implements qu3 {
     @Override // qu3
     public final ku3 c(nu3 nu3Var, is4 is4Var) {
         j(false);
-        uaf.p(this.F > 0);
+        vaf.p(this.F > 0);
         this.J.getClass();
         return b(this.J, nu3Var, is4Var, true);
     }
 
     @Override // qu3
     public final pu3 e(nu3 nu3Var, is4 is4Var) {
-        uaf.p(this.F > 0);
+        vaf.p(this.F > 0);
         this.J.getClass();
         ld3 ld3Var = new ld3(this, nu3Var);
         Handler handler = this.K;
@@ -321,7 +321,7 @@ public final class md3 implements qu3 {
                 this.J = looper;
                 this.K = new Handler(looper);
             } else {
-                uaf.p(looper2 == looper);
+                vaf.p(looper2 == looper);
                 this.K.getClass();
             }
         }

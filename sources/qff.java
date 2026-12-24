@@ -1,23 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class qff extends c4 {
-    public static final Parcelable.Creator<qff> CREATOR = new ejf((byte) 3);
-    public final int a;
+public final class qff {
+    public static final ql6 k = new ql6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final upd a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-    public qff(int i) {
-        this.a = i;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        ucf.s(parcel, r);
+    public qff(upd updVar) {
+        this.a = updVar;
     }
 }

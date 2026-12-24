@@ -17,7 +17,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class sw9 extends ViewGroup {
     public final RectF E;
@@ -824,7 +824,7 @@ public final class sw9 extends ViewGroup {
                         ceil = (int) Math.ceil(Layout.getDesiredWidth(text, wq9Var.getPaint()));
                     }
                     i6 = i10;
-                    arrayList.add(kef.b(text, wq9Var.getPaint(), a, pvb.n(tw9Var.b), M6, max, ceil));
+                    arrayList.add(lef.b(text, wq9Var.getPaint(), a, pvb.n(tw9Var.b), M6, max, ceil));
                     i9 = i6 + 1;
                     M = i4;
                     M3 = i5;
@@ -839,7 +839,7 @@ public final class sw9 extends ViewGroup {
         }
         int i11 = M;
         int i12 = M3;
-        System.arraycopy(kef.a(i8, size, M5, arrayList), 0, this.c, 0, i8);
+        System.arraycopy(lef.a(i8, size, M5, arrayList), 0, this.c, 0, i8);
         int i13 = 0;
         for (int i14 : this.c) {
             i13 += i14;

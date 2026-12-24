@@ -13,7 +13,7 @@ import java.util.PriorityQueue;
 import java.util.UUID;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class nv4 implements za4 {
     public static final byte[] P = {-94, 57, 79, 82, 90, -101, 79, 20, -94, 68, 108, 66, 124, 100, -115, -12};
@@ -104,7 +104,7 @@ public final class nv4 implements za4 {
                     arrayList2 = new ArrayList();
                 }
                 byte[] bArr = np7Var.e.a;
-                u89 b = nbf.b(bArr);
+                u89 b = obf.b(bArr);
                 UUID uuid = b == null ? null : (UUID) b.c;
                 if (uuid == null) {
                     rtd.f("FragmentedMp4Extractor", "Skipped pssh atom (failed to extract uuid)");
@@ -1517,7 +1517,7 @@ public final class nv4 implements za4 {
                 ArrayList j3 = f01.j(mp7Var, az4Var, j2, i23, (i22 & 16) != 0, false, new jv4(this, (byte) 0), false);
                 int size2 = j3.size();
                 if (sparseArray.size() == 0) {
-                    String a = o8f.a(j3);
+                    String a = p8f.a(j3);
                     int i26 = 0;
                     while (i26 < size2) {
                         xec xecVar = (xec) j3.get(i26);
@@ -1548,7 +1548,7 @@ public final class nv4 implements za4 {
                                 arrayList = j3;
                                 i2 = i28;
                             }
-                            n8f.f(i29, f, a2, is4Var.m, pn7Var, pn7Var2);
+                            o8f.f(i29, f, a2, is4Var.m, pn7Var, pn7Var2);
                             if (sparseArray2.size() == 1) {
                                 hf3Var = (hf3) sparseArray2.valueAt(0);
                             } else {
@@ -1585,7 +1585,7 @@ public final class nv4 implements za4 {
                         i31++;
                         arrayList12 = arrayList2;
                     }
-                    uaf.p(sparseArray.size() == i32);
+                    vaf.p(sparseArray.size() == i32);
                     for (int i33 = 0; i33 < size2; i33++) {
                         xec xecVar2 = (xec) arrayList2.get(i33);
                         oec oecVar2 = xecVar2.a;

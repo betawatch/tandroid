@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzju implements zzjt {
     public static final zzju zza = new zzju();
@@ -109,7 +109,7 @@ public final class zzju implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 2) {
-            hed.c(4, 3, null);
+            v3f.d(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -117,7 +117,7 @@ public final class zzju implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -127,7 +127,7 @@ public final class zzju implements zzjt {
         if (zza3 != null) {
             zzizVar.zzc().zze(i, zzb(zza2, zza3));
         } else {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
         }
     }
 
@@ -168,7 +168,7 @@ public final class zzju implements zzjt {
                 return dArr;
             }
         }
-        hed.c(4, 5, null);
+        v3f.d(4, 5, null);
         return null;
     }
 }

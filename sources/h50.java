@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class h50 extends bh0 {
     public static final HashMap U;
@@ -167,7 +167,7 @@ public final class h50 extends bh0 {
                 }
                 this.w = g18Var.a(1);
                 if (i6 == 0) {
-                    gic.g("can't parse program_config_element yet");
+                    xhc.g("can't parse program_config_element yet");
                     return;
                 }
                 if (i5 == 6 || i5 == 20) {
@@ -189,25 +189,25 @@ public final class h50 extends bh0 {
                 break;
                 break;
             case 8:
-                gic.g("can't parse CelpSpecificConfig yet");
+                xhc.g("can't parse CelpSpecificConfig yet");
                 return;
             case 9:
-                gic.g("can't parse HvxcSpecificConfig yet");
+                xhc.g("can't parse HvxcSpecificConfig yet");
                 return;
             case 12:
-                gic.g("can't parse TTSSpecificConfig yet");
+                xhc.g("can't parse TTSSpecificConfig yet");
                 return;
             case 13:
             case 14:
             case 15:
             case 16:
-                gic.g("can't parse StructuredAudioSpecificConfig yet");
+                xhc.g("can't parse StructuredAudioSpecificConfig yet");
                 return;
             case 24:
-                gic.g("can't parse ErrorResilientCelpSpecificConfig yet");
+                xhc.g("can't parse ErrorResilientCelpSpecificConfig yet");
                 return;
             case 25:
-                gic.g("can't parse ErrorResilientHvxcSpecificConfig yet");
+                xhc.g("can't parse ErrorResilientHvxcSpecificConfig yet");
                 return;
             case 26:
             case 27:
@@ -245,27 +245,27 @@ public final class h50 extends bh0 {
                 }
                 break;
             case 28:
-                gic.g("can't parse SSCSpecificConfig yet");
+                xhc.g("can't parse SSCSpecificConfig yet");
                 return;
             case xw7.S /* 30 */:
                 this.o = g18Var.a(1);
-                gic.g("can't parse SpatialSpecificConfig yet");
+                xhc.g("can't parse SpatialSpecificConfig yet");
                 return;
             case 32:
             case 33:
             case 34:
-                gic.g("can't parse MPEG_1_2_SpecificConfig yet");
+                xhc.g("can't parse MPEG_1_2_SpecificConfig yet");
                 return;
             case 35:
-                gic.g("can't parse DSTSpecificConfig yet");
+                xhc.g("can't parse DSTSpecificConfig yet");
                 return;
             case 36:
                 this.p = g18Var.a(5);
-                gic.g("can't parse ALSSpecificConfig yet");
+                xhc.g("can't parse ALSSpecificConfig yet");
                 return;
             case 37:
             case 38:
-                gic.g("can't parse SLSSpecificConfig yet");
+                xhc.g("can't parse SLSSpecificConfig yet");
                 return;
             case 39:
                 int i7 = this.h;
@@ -336,7 +336,7 @@ public final class h50 extends bh0 {
                 break;
             case 40:
             case 41:
-                gic.g("can't parse SymbolicMusicSpecificConfig yet");
+                xhc.g("can't parse SymbolicMusicSpecificConfig yet");
                 return;
         }
         int i10 = this.e;
@@ -388,7 +388,7 @@ public final class h50 extends bh0 {
         int a13 = g18Var.a(2);
         this.q = a13;
         if (a13 == 2 || a13 == 3) {
-            gic.g("can't parse ErrorProtectionSpecificConfig yet");
+            xhc.g("can't parse ErrorProtectionSpecificConfig yet");
             return;
         }
         if (a13 == 3) {

@@ -6,7 +6,7 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class c63 implements ScaleGestureDetector.OnScaleGestureListener {
     public final /* synthetic */ byte a;
@@ -62,7 +62,7 @@ public final class c63 implements ScaleGestureDetector.OnScaleGestureListener {
                 return true;
             default:
                 tp4 tp4Var = (tp4) obj;
-                tp4Var.C = t7f.a(scaleGestureDetector.getScaleFactor() * tp4Var.C, 0.75f, tp4Var.D);
+                tp4Var.C = u7f.a(scaleGestureDetector.getScaleFactor() * tp4Var.C, 0.75f, tp4Var.D);
                 tp4Var.A = (int) (tp4Var.i() * tp4Var.C);
                 wo8 wo8Var = tp4Var.b;
                 int X = wo8Var.X();

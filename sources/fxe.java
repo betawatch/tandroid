@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fxe extends uye {
     public final ste a;
@@ -103,7 +103,7 @@ public final class fxe extends uye {
                                 char c4 = (char) i;
                                 char c5 = (char) i5;
                                 if (b2 != -1) {
-                                    cub.b(vjf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                    cub.b(wjf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
                                     return null;
                                 }
                                 copyOf[i5] = b;

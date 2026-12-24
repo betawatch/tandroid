@@ -23,7 +23,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class l25 extends Drawable {
     public NinePatchDrawable a;
@@ -78,7 +78,7 @@ public final class l25 extends Drawable {
             drawable.draw(canvas);
             int i = (intrinsicWidth * 27) / xw7.x2;
             int i2 = (intrinsicHeight << 2) / xw7.Z1;
-            this.a = e9f.a(createBitmap, new Rect(i, i2, (intrinsicWidth * 5) / xw7.x2, i2), (intrinsicWidth * 94) / xw7.x2, (intrinsicHeight * 71) / xw7.Z1);
+            this.a = f9f.a(createBitmap, new Rect(i, i2, (intrinsicWidth * 5) / xw7.x2, i2), (intrinsicWidth * 94) / xw7.x2, (intrinsicHeight * 71) / xw7.Z1);
         }
         if (this.b == null) {
             Drawable drawable2 = a.b.getResources().getDrawable(R.drawable.gift_message_bubble_border_24);
@@ -96,7 +96,7 @@ public final class l25 extends Drawable {
             canvas2.drawRect(0.0f, 0.0f, f, f2, paint);
             int i3 = (intrinsicWidth2 * 27) / xw7.x2;
             int i4 = (intrinsicHeight2 << 2) / xw7.Z1;
-            this.b = e9f.a(createBitmap2, new Rect(i3, i4, (intrinsicWidth2 * 5) / xw7.x2, i4), (intrinsicWidth2 * 94) / xw7.x2, (intrinsicHeight2 * 71) / xw7.Z1);
+            this.b = f9f.a(createBitmap2, new Rect(i3, i4, (intrinsicWidth2 * 5) / xw7.x2, i4), (intrinsicWidth2 * 94) / xw7.x2, (intrinsicHeight2 * 71) / xw7.Z1);
         }
     }
 

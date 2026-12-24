@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
     public int a;
@@ -50,7 +50,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
 
     public final c4a c0() {
         b4a b4aVar = this.c;
-        return b4aVar != null ? b4aVar : ycf.a(this.a);
+        return b4aVar != null ? b4aVar : zcf.a(this.a);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -106,9 +106,9 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             textView.setGravity(17);
             textView.setTypeface(bm.o());
             r1c.X(textView, p0c.Bi, null);
-            frameLayout2.addView(textView, n6f.e(-2, -2, 17));
+            frameLayout2.addView(textView, o6f.e(-2, -2, 17));
             frameLayout2.setOnClickListener(new aw8(this, (byte) 15));
-            frameLayout.addView(frameLayout2, n6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
+            frameLayout.addView(frameLayout2, o6f.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
         }
         e0();
         return this.fragmentView;
@@ -119,7 +119,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             return;
         }
         if (this.c == null) {
-            ycf.f(this.a);
+            zcf.f(this.a);
             return;
         }
         LongSparseArray l = getUserConfig().l(this.a);
@@ -218,7 +218,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             if (b4aVar == null) {
                 this.d = true;
                 this.c = new b4a();
-                d4a a = ycf.a(this.a);
+                d4a a = zcf.a(this.a);
                 b4a b4aVar2 = this.c;
                 b4aVar2.a = a.a;
                 b4aVar2.b = a.b;

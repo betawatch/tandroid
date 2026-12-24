@@ -8,7 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class sec {
     public static final String f;
@@ -26,7 +26,7 @@ public final class sec {
     }
 
     public sec(String str, is4... is4VarArr) {
-        uaf.f(is4VarArr.length > 0);
+        vaf.f(is4VarArr.length > 0);
         this.b = str;
         this.d = is4VarArr;
         this.a = is4VarArr.length;

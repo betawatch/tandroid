@@ -55,7 +55,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
     public static boolean Q1;
@@ -228,7 +228,7 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
         this.P = e;
         r1c.x(this, e, i, k0cVar, PorterDuff.Mode.MULTIPLY);
         textView.setPadding(0, 0, bm.M(10.0f), 0);
-        x62Var.addView(textView, n6f.d(-2, -2.0f, 16, 16.0f, 0.0f, 0.0f, 0.0f));
+        x62Var.addView(textView, o6f.d(-2, -2.0f, 16, 16.0f, 0.0f, 0.0f, 0.0f));
         this.d.E(true);
         k0(false);
         gd7 gd7Var = new gd7(context, R.raw.position_below, wi6.M0(2131752535, null), R.raw.position_above, wi6.M0(2131752534, null), k0cVar);
@@ -293,7 +293,7 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
         this.Q.setLayoutAnimation(null);
         this.Q.setVerticalScrollBarEnabled(false);
         r1c.H(this.Q, p0c.u5, k0cVar);
-        addView(this.Q, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, -48.0f));
+        addView(this.Q, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, -48.0f));
         this.Q.setOnScrollListener(new z62(this, null == true ? 1 : 0));
         r32 r32Var = new r32(this, this.X0, b3);
         this.R = r32Var;
@@ -325,7 +325,7 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
         a64Var.setText(wi6.M0(2131747777, null));
         a64Var.setOnTouchListener(null);
         a64Var.setTextSize(16);
-        addView(a64Var, n6f.c(-2.0f, -1));
+        addView(a64Var, o6f.c(-2.0f, -1));
         if (this.s1) {
             a64Var.b();
         } else {
@@ -343,12 +343,12 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
         b72Var.setAlpha(0.0f);
         b72Var.setTextColor(-1);
         b72Var.setPadding(bm.M(24.0f), bm.M(5.0f), bm.M(10.0f), bm.M(5.0f));
-        ezVar.addView(b72Var, n6f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+        ezVar.addView(b72Var, o6f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
         kd kdVar = new kd((byte) 11, context, (Object) this);
         this.v0 = kdVar;
         kdVar.setVisibility(8);
         kdVar.setAlpha(0.0f);
-        ezVar.addView(kdVar, n6f.e(-1, xw7.J1, 83));
+        ezVar.addView(kdVar, o6f.e(-1, xw7.J1, 83));
         TextView textView2 = new TextView(context);
         this.B0 = textView2;
         textView2.setBackgroundResource(R.drawable.photos_rounded);
@@ -361,7 +361,7 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
         textView2.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.photos_arrow, 0);
         textView2.setCompoundDrawablePadding(bm.M(4.0f));
         textView2.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        ezVar.addView(textView2, n6f.d(-2, 38.0f, 51, 0.0f, 0.0f, 0.0f, 116.0f));
+        ezVar.addView(textView2, o6f.d(-2, 38.0f, 51, 0.0f, 0.0f, 0.0f, 116.0f));
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: e62
             public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
@@ -432,7 +432,7 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
         this.x0 = eidVar;
         eidVar.setVisibility(8);
         eidVar.setAlpha(0.0f);
-        ezVar.addView(eidVar, n6f.d(-2, 50.0f, 51, 0.0f, 0.0f, 0.0f, 116.0f));
+        ezVar.addView(eidVar, o6f.d(-2, 50.0f, 51, 0.0f, 0.0f, 0.0f, 116.0f));
         eidVar.setDelegate(new g62(this, (byte) 3));
         ShutterButton shutterButton = new ShutterButton(context);
         shutterButton.b = new DecelerateInterpolator();
@@ -449,14 +449,14 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
         paint3.setColor(-3324089);
         shutterButton.f = wva.a;
         this.w0 = shutterButton;
-        kdVar.addView(shutterButton, n6f.e(84, 84, 17));
+        kdVar.addView(shutterButton, o6f.e(84, 84, 17));
         shutterButton.setDelegate(new q62(this, k0cVar, ezVar));
         shutterButton.setFocusable(true);
         shutterButton.setContentDescription(wi6.M0(2131754755, null));
         ImageView imageView = new ImageView(context);
         this.D0 = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        kdVar.addView(imageView, n6f.e(48, 48, 21));
+        kdVar.addView(imageView, o6f.e(48, 48, 21));
         final byte b7 = 2;
         imageView.setOnClickListener(new View.OnClickListener(this) { // from class: e62
             public final /* synthetic */ ChatAttachAlertPhotoLayout b;
@@ -530,7 +530,7 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
             this.h0[i4] = new ImageView(context);
             this.h0[i4].setScaleType(ImageView.ScaleType.CENTER);
             this.h0[i4].setVisibility(4);
-            this.v0.addView(this.h0[i4], n6f.e(48, 48, 51));
+            this.v0.addView(this.h0[i4], o6f.e(48, 48, 51));
             ImageView imageView2 = this.h0[i4];
             final Object[] objArr = null == true ? 1 : 0;
             imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: e62
@@ -610,7 +610,7 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
         textView3.setText(wi6.M0(2131743747, null));
         textView3.setShadowLayer(bm.M(3.33333f), 0.0f, bm.M(0.666f), 1275068416);
         textView3.setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
-        this.v0.addView(textView3, n6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
+        this.v0.addView(textView3, o6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
         s62 s62Var6 = new s62(this, context, k0cVar, null == true ? 1 : 0);
         this.K = s62Var6;
         s62Var6.setVerticalScrollBarEnabled(true);
@@ -627,7 +627,7 @@ public class ChatAttachAlertPhotoLayout extends i22 implements tw7 {
         s62Var6.setOverScrollMode(2);
         s62Var6.setVisibility(4);
         s62Var6.setAlpha(0.0f);
-        ezVar.addView(s62Var6, n6f.c(80.0f, -1));
+        ezVar.addView(s62Var6, o6f.c(80.0f, -1));
         ys ysVar = new ys((byte) 3, null == true ? 1 : 0, null == true ? 1 : 0);
         this.L = ysVar;
         s62Var6.setLayoutManager(ysVar);

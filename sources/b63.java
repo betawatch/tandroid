@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class b63 extends FrameLayout {
     public boolean E;
@@ -45,14 +45,14 @@ public abstract class b63 extends FrameLayout {
         addView(y53Var);
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
-        addView(frameLayout, n6f.e(-1, -1, xw7.D1));
+        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
         j63 j63Var = new j63(context);
         this.h = j63Var;
         j63Var.setListener(new z53(this, b2));
-        frameLayout.addView(j63Var, n6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        frameLayout.addView(j63Var, o6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.n = frameLayout2;
-        frameLayout.addView(frameLayout2, n6f.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, o6f.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         final byte b3 = 1;
         xu2.r(textView, 1, 14.0f);
@@ -60,7 +60,7 @@ public abstract class b63 extends FrameLayout {
         textView.setTextColor(-1);
         textView.setText(wi6.M0(2131752564, null));
         textView.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView, n6f.e(-2, -1, xw7.z1));
+        frameLayout2.addView(textView, o6f.e(-2, -1, xw7.z1));
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: x53
             public final /* synthetic */ b63 b;
 
@@ -104,7 +104,7 @@ public abstract class b63 extends FrameLayout {
         textView2.setTextColor(-1);
         textView2.setText(wi6.M0(2131751652, null));
         textView2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView2, n6f.e(-2, -1, xw7.x1));
+        frameLayout2.addView(textView2, o6f.e(-2, -1, xw7.x1));
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: x53
             public final /* synthetic */ b63 b;
 
@@ -148,7 +148,7 @@ public abstract class b63 extends FrameLayout {
         textView3.setTextColor(-15098625);
         textView3.setText(wi6.M0(2131744166, null));
         textView3.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        frameLayout2.addView(textView3, n6f.e(-2, -1, xw7.B1));
+        frameLayout2.addView(textView3, o6f.e(-2, -1, xw7.B1));
         textView3.setOnClickListener(new View.OnClickListener(this) { // from class: x53
             public final /* synthetic */ b63 b;
 

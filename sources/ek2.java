@@ -2,7 +2,7 @@
 
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ek2 {
     public final de0 a;
@@ -30,7 +30,7 @@ public final class ek2 {
         if (a != 1 && a != 2) {
             z2 = false;
         }
-        uaf.f(z2);
+        vaf.f(z2);
         int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
         this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
         long j = de0Var.b * 1000000;

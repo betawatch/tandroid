@@ -15,7 +15,7 @@ import java.util.Map;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class pz3 extends gi9 {
     public final TLRPC.TL_inputStickerSetShortName F;
@@ -216,7 +216,7 @@ public final class pz3 extends gi9 {
                                                 arrayList3 = arrayList11;
                                             }
                                             qz3 qz3Var4 = qz3Var3;
-                                            i9 = odf.c(i9, 1, document.id, arrayList3);
+                                            i9 = pdf.c(i9, 1, document.id, arrayList3);
                                             qz3Var3 = qz3Var4;
                                             j = arrayList12;
                                             document = document;
@@ -517,12 +517,12 @@ public final class pz3 extends gi9 {
             lz3Var.b = -1;
             mf0 mf0Var = new mf0(context2);
             lz3Var.a = mf0Var;
-            lz3Var.addView(mf0Var, n6f.e(36, 36, 17));
+            lz3Var.addView(mf0Var, o6f.e(36, 36, 17));
             TextView textView = new TextView(context2);
             textView.setTextSize(1, 14.0f);
             textView.setTextColor(-8553090);
             textView.setText(wi6.M0(z ? 2131747810 : 2131747746, null));
-            lz3Var.addView(textView, n6f.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
+            lz3Var.addView(textView, o6f.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
             view = lz3Var;
         } else if (i == 4) {
             zz3 zz3Var = new zz3(b04Var, qz3Var.getContext());

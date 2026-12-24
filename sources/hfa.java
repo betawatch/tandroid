@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class hfa {
     public static final /* synthetic */ AtomicLongFieldUpdater b;
@@ -77,11 +77,11 @@ public class hfa {
                 long j5 = andIncrement / ifa.f;
                 while (true) {
                     b2 = mg3.b(jfaVar, j5, ffaVar2);
-                    if (ddf.b(b2)) {
+                    if (edf.b(b2)) {
                         emcVar = emcVar2;
                         break;
                     }
-                    daa a = ddf.a(b2);
+                    daa a = edf.a(b2);
                     while (true) {
                         daa daaVar = (daa) cy.a.getObjectVolatile(this, j4);
                         emcVar = emcVar2;
@@ -115,7 +115,7 @@ public class hfa {
                     emcVar2 = emcVar;
                     j4 = j;
                 }
-                jfa jfaVar2 = (jfa) ddf.a(b2);
+                jfa jfaVar2 = (jfa) edf.a(b2);
                 AtomicReferenceArray atomicReferenceArray = jfaVar2.g;
                 int i = (int) (andIncrement % ifa.f);
                 while (!atomicReferenceArray.compareAndSet(i, null, nr7Var)) {
@@ -184,11 +184,11 @@ public class hfa {
             gfa gfaVar = gfa.a;
             while (true) {
                 b2 = mg3.b(jfaVar, j5, gfaVar);
-                if (ddf.b(b2)) {
+                if (edf.b(b2)) {
                     z = z3;
                     break;
                 }
-                daa a = ddf.a(b2);
+                daa a = edf.a(b2);
                 while (true) {
                     daa daaVar = (daa) cy.a.getObjectVolatile(hfaVar, j4);
                     z = z3;
@@ -218,7 +218,7 @@ public class hfa {
                 z3 = z;
                 j4 = j;
             }
-            jfa jfaVar2 = (jfa) ddf.a(b2);
+            jfa jfaVar2 = (jfa) edf.a(b2);
             AtomicReferenceArray atomicReferenceArray = jfaVar2.g;
             jfaVar2.b();
             boolean z4 = false;

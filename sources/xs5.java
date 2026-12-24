@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class xs5 extends e {
     public h9a a;
@@ -45,15 +45,15 @@ public final class xs5 extends e {
         this.a.setVerticalScrollBarEnabled(false);
         r1c.h(p0c.U6, this.resourceProvider, this.a);
         this.a.addView(u1Var, new FrameLayout.LayoutParams(-1, -2));
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         FrameLayout frameLayout2 = new FrameLayout(context);
         frameLayout2.setTag(-33024);
         frameLayout2.setPadding(0, bm.M(8.0f), 0, bm.M(12.0f));
-        u1Var.addView(frameLayout2, n6f.o(-1, -2));
+        u1Var.addView(frameLayout2, o6f.o(-1, -2));
         y73 y73Var = new y73(this, context, frameLayout2, (byte) 1);
         y73Var.setScaleType(ImageView.ScaleType.FIT_XY);
         this.a.addOnLayoutChangeListener(new yl1(y73Var, (byte) 5));
-        frameLayout2.addView(y73Var, n6f.e(-1, -2, 1));
+        frameLayout2.addView(y73Var, o6f.e(-1, -2, 1));
         TextView textView = new TextView(context);
         r1c.h(p0c.X5, this.resourceProvider, textView);
         r1c.X(textView, p0c.A6, this.resourceProvider);
@@ -62,7 +62,7 @@ public final class xs5 extends e {
         textView.setTextSize(1, 16.0f);
         textView.setLineSpacing(bm.M(2.0f), 1.0f);
         textView.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
-        u1Var.addView(textView, n6f.o(-1, -2));
+        u1Var.addView(textView, o6f.o(-1, -2));
         TextView textView2 = new TextView(context);
         textView2.setTag(-33024);
         r1c.X(textView2, p0c.v6, this.resourceProvider);
@@ -73,7 +73,7 @@ public final class xs5 extends e {
         textView2.setGravity(17);
         textView2.setMovementMethod(new xl((byte) 2));
         textView2.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), bm.M(12.0f));
-        u1Var.addView(textView2, n6f.o(-1, -2));
+        u1Var.addView(textView2, o6f.o(-1, -2));
         TLRPC.EncryptedChat a1 = pk7.u1(this.currentAccount).a1(Integer.valueOf(this.b));
         if (a1 != null) {
             ys5 ys5Var = new ys5();

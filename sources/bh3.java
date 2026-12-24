@@ -25,7 +25,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bh3 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -309,7 +309,7 @@ public final /* synthetic */ class bh3 implements View.OnClickListener {
                                 }
                                 j = -j2;
                             }
-                            i19 = odf.c(i19, 1, j, arrayList2);
+                            i19 = pdf.c(i19, 1, j, arrayList2);
                         }
                         i2++;
                     }
@@ -355,7 +355,7 @@ public final /* synthetic */ class bh3 implements View.OnClickListener {
                             }
                             in5Var.u(wi6.M0(2131744750, null));
                             in5Var.r0 = new oh(in5Var, b2);
-                            fragmentContextView.C0.addView(in5Var, n6f.e(-1, xw7.f2, 55));
+                            fragmentContextView.C0.addView(in5Var, o6f.e(-1, xw7.f2, 55));
                             in5Var.z(fragmentContextView.G, true);
                         }
                     }

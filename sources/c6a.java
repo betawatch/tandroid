@@ -16,7 +16,7 @@ import android.os.ResultReceiver;
 import android.util.Log;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class c6a extends IntentService {
     public final boolean a;
@@ -60,7 +60,7 @@ public abstract class c6a extends IntentService {
         boolean equals = str.equals("com.google.android.googlequicksearchbox");
         boolean z = this.a;
         if (equals || str.equals("com.google.android.apps.assistant")) {
-            if (!"user".equals(Build.TYPE) || cdf.a(this, str)) {
+            if (!"user".equals(Build.TYPE) || ddf.a(this, str)) {
                 if (intent.hasExtra("SearchActionVerificationClientExtraIntent")) {
                     Intent intent2 = (Intent) intent.getParcelableExtra("SearchActionVerificationClientExtraIntent");
                     if (z) {
@@ -144,11 +144,11 @@ public abstract class c6a extends IntentService {
         }
         super.onCreate();
         this.e = new b6a(this);
-        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || cdf.a(this, "com.google.android.googlequicksearchbox"))) {
+        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || ddf.a(this, "com.google.android.googlequicksearchbox"))) {
             bindService(this.c, this.e, 1);
         }
         this.f = new b6a(this);
-        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || cdf.a(this, "com.google.android.apps.assistant"))) {
+        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || ddf.a(this, "com.google.android.apps.assistant"))) {
             bindService(this.d, this.f, 1);
         }
         if (Build.VERSION.SDK_INT >= 26) {

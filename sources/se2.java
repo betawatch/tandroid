@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class se2 {
     public final c8 a;
@@ -259,7 +259,7 @@ public final class se2 {
         FrameLayout frameLayout = new FrameLayout(context);
         this.m = frameLayout;
         r1c.h(p0c.B8, k0cVar, frameLayout);
-        qe2Var.a(frameLayout, n6f.o(-1, 8));
+        qe2Var.a(frameLayout, o6f.o(-1, 8));
         TextView textView = new TextView(context);
         this.n = textView;
         textView.setPadding(bm.M(13.0f), bm.M(8.0f), bm.M(13.0f), bm.M(8.0f));
@@ -267,7 +267,7 @@ public final class se2 {
         r1c.X(textView, p0c.y8, k0cVar);
         frameLayout.setTag(R.id.fit_width_tag, 1);
         textView.setTag(R.id.fit_width_tag, 1);
-        qe2Var.a(textView, n6f.o(-2, -2));
+        qe2Var.a(textView, o6f.o(-2, -2));
         int i2 = p0c.C5;
         tx9 W = p0c.W(p0c.u0(i2, k0cVar), 0, 6);
         n1c M = r1c.M(i2);

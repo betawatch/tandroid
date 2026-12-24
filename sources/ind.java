@@ -9,7 +9,7 @@ import java.util.ListIterator;
 import java.util.RandomAccess;
 import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class ind extends oid implements List, RandomAccess, j$.util.List {
     public static final fnd n = new fnd(knd.w, 0);
@@ -144,7 +144,7 @@ public abstract class ind extends oid implements List, RandomAccess, j$.util.Lis
     @Override // java.util.List
     /* renamed from: y */
     public ind subList(int i, int i2) {
-        iif.b(i, i2, size());
+        jif.b(i, i2, size());
         int i3 = i2 - i;
         return i3 == size() ? this : i3 == 0 ? knd.w : new hnd(this, i, i3);
     }
@@ -156,7 +156,7 @@ public abstract class ind extends oid implements List, RandomAccess, j$.util.Lis
         if (i >= 0 && i <= size) {
             return isEmpty() ? n : new fnd(this, i);
         }
-        xu3.e(iif.c(i, size, "index"));
+        xu3.e(jif.c(i, size, "index"));
         return null;
     }
 }

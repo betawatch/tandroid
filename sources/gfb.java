@@ -40,7 +40,7 @@ import org.telegram.tlgen.TLMethod_stickers_addStickerToSet;
 import org.telegram.tlgen.TLMethod_stickers_createStickerSet;
 import org.telegram.tlgen.TLMethod_stickers_replaceSticker;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gfb extends FrameLayout implements tw7 {
     public volatile boolean E;
@@ -136,7 +136,7 @@ public final class gfb extends FrameLayout implements tw7 {
         textView.setAlpha(0.0f);
         textView.setScaleX(0.3f);
         textView.setScaleY(0.3f);
-        addView(textView, n6f.e(-2, -2, 17));
+        addView(textView, o6f.e(-2, -2, 17));
         paint3.setColor(-1);
         paint3.setStrokeWidth(bm.M(3.0f));
         paint3.setStyle(style);
@@ -162,7 +162,7 @@ public final class gfb extends FrameLayout implements tw7 {
         o78Var.setValueOverride(new hm8(this, (byte) 22));
         o78Var.setTranslationX(-bm.M(18.0f));
         o78Var.setAlpha(0.0f);
-        addView(o78Var, n6f.c(-1.0f, -1));
+        addView(o78Var, o6f.c(-1.0f, -1));
     }
 
     public static void d(dfb dfbVar, int i, int i2) {
@@ -2436,7 +2436,7 @@ public final class gfb extends FrameLayout implements tw7 {
         if (this.T == null) {
             wzb wzbVar = new wzb(getContext(), new web(this, (byte) 0));
             this.T = wzbVar;
-            addView(wzbVar, n6f.c(-1.0f, -1));
+            addView(wzbVar, o6f.c(-1.0f, -1));
         }
         return this.T;
     }
@@ -2547,7 +2547,7 @@ public final class gfb extends FrameLayout implements tw7 {
         r10 r10Var = new r10();
         r10Var.b = true;
         r10Var.c = true;
-        p6e a = eef.a(new rqb(r10Var));
+        p6e a = fef.a(new rqb(r10Var));
         if (b64.k(getContext()).h()) {
             ArrayList arrayList = new ArrayList();
             Bitmap bitmap2 = this.J;
@@ -2567,18 +2567,18 @@ public final class gfb extends FrameLayout implements tw7 {
         a.d(a2).addOnSuccessListener(new eea(r71Var, (byte) 17)).addOnFailureListener(new yg(this, bitmap, i, mk8Var, r71Var));
         if (this.d0 == null) {
             it5 it5Var = it5.b;
-            raf.i(it5Var, "options cannot be null");
+            saf.i(it5Var, "options cannot be null");
             synchronized (iq7.class) {
                 iq7Var = (iq7) eo7.c().a(iq7.class);
             }
             x79 x79Var = (x79) iq7Var.a.get(it5.class);
-            raf.h(x79Var);
+            saf.h(x79Var);
             o6e o6eVar = (o6e) x79Var.get();
             o6eVar.getClass();
-            cnf cnfVar = o6eVar.c;
+            dnf dnfVar = o6eVar.c;
             eq eqVar = new eq();
-            eqVar.c = vbf.b;
-            m0c.c(1, new ne1(cnfVar, new oy(eqVar, 1), gcf.c, cnfVar.b(), (byte) 4));
+            eqVar.c = wbf.b;
+            m0c.c(1, new ne1(dnfVar, new oy(eqVar, 1), hcf.c, dnfVar.b(), (byte) 4));
             new ht5((bq6) o6eVar.a.c(it5Var), (Executor) o6eVar.b.a.get(), new vb4("vision.ica", 1L)).d(a2).addOnSuccessListener(new eea(this, (byte) 18)).addOnFailureListener(new ila((byte) 18));
         }
         ArrayList arrayList2 = uz6.e0(this.a).n;
@@ -2757,7 +2757,7 @@ public final class gfb extends FrameLayout implements tw7 {
                     }
                     ht3Var.setOnCancelListener(new web(gfbVar, (byte) 1));
                     if (gfbVar.e0.getParent() == null) {
-                        gfbVar.addView(gfbVar.e0, n6f.e(-1, -1, 17));
+                        gfbVar.addView(gfbVar.e0, o6f.e(-1, -1, 17));
                     }
                     ht3 ht3Var2 = gfbVar.e0;
                     ht3Var2.F = true;

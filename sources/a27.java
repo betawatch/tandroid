@@ -6,7 +6,7 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class a27 extends ni3 {
     public boolean B0 = false;
@@ -60,11 +60,11 @@ public class a27 extends ni3 {
         }
         if (!this.B0) {
             z17 z17Var = (z17) dqVar;
-            z17Var.getWindow().setLayout(c8f.a(z17Var.getContext()), -2);
+            z17Var.getWindow().setLayout(d8f.a(z17Var.getContext()), -2);
         } else {
             v27 v27Var = (v27) dqVar;
             Context context = v27Var.n;
-            v27Var.getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : c8f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+            v27Var.getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : d8f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
         }
     }
 }

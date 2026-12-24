@@ -3,7 +3,7 @@
 import java.math.RoundingMode;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ch0 {
     public final String a;
@@ -31,7 +31,7 @@ public final class ch0 {
             if (length > 0) {
                 switch (dy5.a[roundingMode2.ordinal()]) {
                     case 1:
-                        q7f.b((length > 0) & (((length + (-1)) & length) == 0));
+                        r7f.b((length > 0) & (((length + (-1)) & length) == 0));
                     case 2:
                     case 3:
                         i = 31 - Integer.numberOfLeadingZeros(length);
@@ -61,7 +61,7 @@ public final class ch0 {
                 for (int i3 = 0; i3 < this.f; i3++) {
                     int i4 = this.d;
                     RoundingMode roundingMode3 = RoundingMode.CEILING;
-                    zArr[k4f.b(i3 << 3, i4)] = true;
+                    zArr[l4f.b(i3 << 3, i4)] = true;
                 }
                 this.h = z;
             }
@@ -110,11 +110,11 @@ public final class ch0 {
         for (int i = 0; i < cArr.length; i++) {
             char c = cArr[i];
             if (!(c < 128)) {
-                vi6.i(ydf.a("Non-ASCII character: %s", Character.valueOf(c)));
+                vi6.i(zdf.a("Non-ASCII character: %s", Character.valueOf(c)));
                 throw null;
             }
             if (!(bArr[c] == -1)) {
-                vi6.i(ydf.a("Duplicate character: %s", Character.valueOf(c)));
+                vi6.i(zdf.a("Duplicate character: %s", Character.valueOf(c)));
                 throw null;
             }
             bArr[c] = (byte) i;

@@ -5,7 +5,7 @@ import j$.util.Objects;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class lp2 {
     public static final String h;
@@ -60,7 +60,7 @@ public final class lp2 {
             int parseInt = Integer.parseInt(str.substring(39));
             Object g = g(h(parseInt), bundle);
             kp2 kp2Var = new kp2();
-            uaf.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", ((lka) kp2Var.d) == null);
+            vaf.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", ((lka) kp2Var.d) == null);
             kp2Var.a = parseInt;
             kp2Var.g = k(h(parseInt), g);
             return kp2Var.a();
@@ -69,7 +69,7 @@ public final class lp2 {
         Object g2 = g(parseInt2 == 40010 ? 5 : 0, bundle);
         kp2 kp2Var2 = new kp2();
         lka lkaVar2 = new lka(parseInt2);
-        uaf.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", kp2Var2.a == -1);
+        vaf.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", kp2Var2.a == -1);
         kp2Var2.d = lkaVar2;
         kp2Var2.g = k(lkaVar2.a == 40010 ? 5 : 0, g2);
         return kp2Var2.a();
@@ -201,31 +201,31 @@ public final class lp2 {
                 if (obj instanceof Integer) {
                     obj = Long.valueOf(((Integer) obj).longValue());
                 }
-                uaf.e("Parameter has incorrect type.", obj instanceof Long);
+                vaf.e("Parameter has incorrect type.", obj instanceof Long);
                 break;
             case 2:
-                uaf.e("Parameter has incorrect type.", obj instanceof Integer);
+                vaf.e("Parameter has incorrect type.", obj instanceof Integer);
                 break;
             case 3:
-                uaf.e("Parameter has incorrect type.", obj instanceof Boolean);
+                vaf.e("Parameter has incorrect type.", obj instanceof Boolean);
                 break;
             case 4:
                 if (obj instanceof Double) {
                     obj = Float.valueOf(((Double) obj).floatValue());
                 }
-                uaf.e("Parameter has incorrect type.", obj instanceof Float);
+                vaf.e("Parameter has incorrect type.", obj instanceof Float);
                 break;
             case 5:
-                uaf.e("Parameter has incorrect type.", obj instanceof td9);
+                vaf.e("Parameter has incorrect type.", obj instanceof td9);
                 break;
             case 6:
-                uaf.e("Parameter has incorrect type.", obj instanceof p07);
+                vaf.e("Parameter has incorrect type.", obj instanceof p07);
                 break;
             case 7:
-                uaf.e("Parameter has incorrect type.", obj instanceof x07);
+                vaf.e("Parameter has incorrect type.", obj instanceof x07);
                 break;
             case 8:
-                uaf.e("Parameter has incorrect type.", obj instanceof bfc);
+                vaf.e("Parameter has incorrect type.", obj instanceof bfc);
                 break;
         }
         return obj;

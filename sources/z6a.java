@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class z6a extends Drawable {
     public final Paint b;
@@ -174,7 +174,7 @@ public final class z6a extends Drawable {
             r23 = 0;
             float d2 = ((this.j == 2 ? d(0.75f) : d(0.2409f)) * f13) + (d(0.2409f) * f12) + (d(0.658f) * f11);
             float e2 = e(0.5f);
-            if (s7f.a(d, e, d2, e2) <= this.p * 0.075f) {
+            if (t7f.a(d, e, d2, e2) <= this.p * 0.075f) {
                 f2 = f13;
                 f3 = 0.0f;
                 f4 = 0.5f;
@@ -204,7 +204,7 @@ public final class z6a extends Drawable {
             float e3 = e(f4);
             float d4 = (d(0.2452f) * f12) + V14;
             float V16 = bm.V1(e(f4), e(0.75f), f12);
-            if (Math.max(s7f.a(d3, V15, V14, e3), s7f.a(d4, V16, V14, e3)) > this.p * 0.075f) {
+            if (Math.max(t7f.a(d3, V15, V14, e3), t7f.a(d4, V16, V14, e3)) > this.p * 0.075f) {
                 this.c.rewind();
                 this.c.moveTo(d3, V15);
                 this.c.lineTo(V14, e3);

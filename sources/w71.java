@@ -12,7 +12,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class w71 extends FrameLayout implements h0c {
     public float[] E;
@@ -53,7 +53,7 @@ public final class w71 extends FrameLayout implements h0c {
         joVar.setText(wi6.M0(2131744297, null));
         joVar.setGravity(17);
         r1c.U(joVar, p0c.A6, null);
-        addView(joVar, n6f.e(-2, 26, 49));
+        addView(joVar, o6f.e(-2, 26, 49));
         int i = 0;
         while (i < 3) {
             this.b[i] = new TextView(context);
@@ -72,7 +72,7 @@ public final class w71 extends FrameLayout implements h0c {
                 this.b[i].setVisibility(4);
             }
             r1c.X(this.b[i], p0c.v6, null);
-            addView(this.b[i], n6f.d(-2, -2.0f, 17, 0.0f, i == 2 ? 12.0f : -6.0f, 0.0f, 0.0f));
+            addView(this.b[i], o6f.d(-2, -2.0f, 17, 0.0f, i == 2 ? 12.0f : -6.0f, 0.0f, 0.0f));
             i++;
         }
         this.d.g(p0c.v0(null, p0c.t8, false), p0c.p1(0.2f, p0c.v0(null, p0c.v6, false)));

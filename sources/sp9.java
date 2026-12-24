@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class sp9 extends FrameLayout {
     public vl0 a;
@@ -32,7 +32,7 @@ public abstract class sp9 extends FrameLayout {
 
     public void e(int i) {
         int i2;
-        int d = lcf.d(this.a);
+        int d = mcf.d(this.a);
         int i3 = 0;
         int d2 = (i > 0 || d > 0) ? d() : 0;
         vl0 vl0Var = this.a;

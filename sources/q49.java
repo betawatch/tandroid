@@ -12,7 +12,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tlgen.TLMethod_payments_saveStarGift;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class q49 implements aqc, bqc {
     public final /* synthetic */ x49 a;
@@ -69,7 +69,7 @@ public final /* synthetic */ class q49 implements aqc, bqc {
                         nl3Var.addView(linearLayout);
                         linearLayout.setOrientation(1);
                         boolean z5 = true;
-                        M.r(nl3Var, n6f.o(-1, -2));
+                        M.r(nl3Var, o6f.o(-1, -2));
                         if (q8bVar.d().size() + 1 < pk7.u1(i6).n4.G.f()) {
                             c8 c8Var = new c8(0, x49Var3.c, x49Var3.getContext(), false, false);
                             c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
@@ -78,7 +78,7 @@ public final /* synthetic */ class q49 implements aqc, bqc {
                             c8Var.i(0.12f, i8);
                             c8Var.k(wi6.M0(2131750010, null), R.drawable.menu_folder_add, null);
                             c8Var.setOnClickListener(new p25(x49Var3, L, savedStarGift3, (byte) 17));
-                            linearLayout.addView(c8Var, n6f.o(-1, -2));
+                            linearLayout.addView(c8Var, o6f.o(-1, -2));
                         }
                         ArrayList d = q8bVar.d();
                         int size = d.size();
@@ -125,7 +125,7 @@ public final /* synthetic */ class q49 implements aqc, bqc {
                             LinearLayout linearLayout3 = linearLayout2;
                             TL_stars.SavedStarGift savedStarGift4 = savedStarGift2;
                             c8Var2.setOnClickListener(new tc7(x49Var4, z3, tL_starGiftCollection, savedStarGift4, L, (byte) 1));
-                            linearLayout3.addView(c8Var2, n6f.o(-1, -2));
+                            linearLayout3.addView(c8Var2, o6f.o(-1, -2));
                             linearLayout2 = linearLayout3;
                             savedStarGift3 = savedStarGift4;
                             x49Var3 = x49Var4;

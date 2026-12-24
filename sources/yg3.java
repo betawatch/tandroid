@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yg3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -79,7 +79,7 @@ public final /* synthetic */ class yg3 implements Runnable {
                         ((mf0) m91Var.b).g(M02, new ad0(M02));
                         m91Var.setBackground(p0c.L0(z));
                         m91Var.setOnClickListener(new xg(deVarArr, zg3Var, longValue, (byte) 1));
-                        i2.addView(m91Var, n6f.o(-1, -2));
+                        i2.addView(m91Var, o6f.o(-1, -2));
                         deVar = deVar2;
                         z2 = z;
                         context2 = context;

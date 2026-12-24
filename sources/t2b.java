@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.graphics.Rect;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class t2b extends c65 implements nb4 {
     public static final /* synthetic */ int w = 0;
@@ -30,7 +30,7 @@ public final class t2b extends c65 implements nb4 {
                 b65VarArr[0].f(true, false);
                 return;
             } else {
-                this.a.addView(b65VarArr[i2], n6f.l(1.0f, 0, -1));
+                this.a.addView(b65VarArr[i2], o6f.l(1.0f, 0, -1));
                 this.n[i2].setOnClickListener(new w0(this, i2, (byte) 27));
                 i2++;
             }

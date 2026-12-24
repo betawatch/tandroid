@@ -27,7 +27,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class fca extends Dialog {
     public final int E;
@@ -84,10 +84,10 @@ public abstract class fca extends Dialog {
         setContentView(bm6Var, new ViewGroup.LayoutParams(-1, -1));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.addView(new g19((byte) 5, context, yaaVar), n6f.t(xw7.p2, xw7.p2, 17, 0, 0, 0, 16));
+        linearLayout.addView(new g19((byte) 5, context, yaaVar), o6f.t(xw7.p2, xw7.p2, 17, 0, 0, 0, 16));
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 0, k0cVar, context);
         this.w = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, n6f.t(-2, -2, 17, 0, 0, 0, 0));
+        linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, o6f.t(-2, -2, 17, 0, 0, 0, 0));
         final byte b2 = 0;
         t7.c(true, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, wi6.M0(2131745116, null), false, k0cVar).setOnClickListener(new View.OnClickListener() { // from class: aca
             @Override // android.view.View.OnClickListener
@@ -177,7 +177,7 @@ public abstract class fca extends Dialog {
             }
         });
         t7.c(false, true, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, wi6.M0(2131745111, null), false, k0cVar).setOnClickListener(new b09(yaaVar, context, (byte) 9));
-        bm6Var.addView(linearLayout, n6f.e(-2, -2, 17));
+        bm6Var.addView(linearLayout, o6f.e(-2, -2, 17));
         Window window = getWindow();
         if (window != null) {
             window.setWindowAnimations(R.style.DialogNoAnimation);

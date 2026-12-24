@@ -15,7 +15,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class reb extends FrameLayout implements tw7, ci9 {
     public static final AccelerateInterpolator O = new AccelerateInterpolator(0.5f);
@@ -64,7 +64,7 @@ public class reb extends FrameLayout implements tw7, ci9 {
         qv8Var.setImageReceiver(qebVar);
         qv8Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         qv8Var.setImageReceiver(qebVar);
-        addView(qv8Var, n6f.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(qv8Var, o6f.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.K = imageView;
         imageView.setImageResource(R.drawable.mini_more_dots);
@@ -76,7 +76,7 @@ public class reb extends FrameLayout implements tw7, ci9 {
         imageView.setBackground(Z);
         r1c.j(imageView, Z, M2, null, k0cVar);
         imageView.setAlpha(0.0f);
-        addView(imageView, n6f.e(-2, -2, 5));
+        addView(imageView, o6f.e(-2, -2, 5));
         setFocusable(true);
     }
 

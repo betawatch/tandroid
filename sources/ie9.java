@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ie9 extends gi9 {
     public final /* synthetic */ int c;
@@ -56,8 +56,8 @@ public final class ie9 extends gi9 {
             ee9Var = new FrameLayout(context);
             View view = new View(context);
             r1c.i(view, r1c.K(0.06f, p0c.y8), this.e);
-            ee9Var.addView(view, n6f.c(8.0f, -1));
-            ee9Var.addView(pe9Var.K, n6f.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
+            ee9Var.addView(view, o6f.c(8.0f, -1));
+            ee9Var.addView(pe9Var.K, o6f.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
         } else {
             ee9Var = new ee9(0, this.c, this.e, this.d, true, this.f);
         }

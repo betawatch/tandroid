@@ -1,30 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes3.dex */
-public abstract class lcf {
-    public static void a(yl9 yl9Var, k0c k0cVar) {
-        yl9Var.p(p0c.u0(p0c.xi, k0cVar), k0cVar != null ? k0cVar.a() : p0c.I.o());
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
+public final class lcf {
+    public static dcf a(Object obj, Object obj2) {
+        dcf dcfVar = (dcf) obj;
+        dcf dcfVar2 = (dcf) obj2;
+        if (!dcfVar2.isEmpty()) {
+            if (!dcfVar.a) {
+                if (dcfVar.isEmpty()) {
+                    dcfVar = new dcf();
+                } else {
+                    dcf dcfVar3 = new dcf(dcfVar);
+                    dcfVar3.a = true;
+                    dcfVar = dcfVar3;
+                }
+            }
+            dcfVar.c();
+            if (!dcfVar2.isEmpty()) {
+                dcfVar.putAll(dcfVar2);
+            }
+        }
+        return dcfVar;
     }
 
-    public static int b(vl0 vl0Var) {
-        if (vl0Var == null) {
-            return 0;
+    public static void b(Object obj, Object obj2) {
+        dcf dcfVar = (dcf) obj;
+        if (obj2 != null) {
+            xhc.e();
+            return;
         }
-        return c(vl0Var) + (Math.max(0, vl0Var.c) > 0 ? bm.M(xr1.l(r4, 1, 24, 28)) : 0);
-    }
-
-    public static int c(vl0 vl0Var) {
-        if ((vl0Var == null ? 0 : vl0Var.k.size()) <= 0) {
-            return 0;
+        if (dcfVar.isEmpty()) {
+            return;
         }
-        return bm.M(((r1 - 1) << 4) + 12);
-    }
-
-    public static int d(vl0 vl0Var) {
-        if ((vl0Var == null ? 0 : vl0Var.k.size()) <= 0) {
-            return 0;
+        Iterator it = dcfVar.entrySet().iterator();
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            entry.getKey();
+            entry.getValue();
+            throw new NoSuchMethodError();
         }
-        return bm.M(((r1 - 1) << 4) + 8);
     }
 }

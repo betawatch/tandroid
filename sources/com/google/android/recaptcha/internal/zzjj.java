@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzjj implements zzjt {
     public static final zzjj zza = new zzjj();
@@ -25,7 +25,7 @@ public final class zzjj implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (!zzb(st.h(zzztVarArr))) {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
             return;
         }
         for (zzzt zzztVar : zzztVarArr) {

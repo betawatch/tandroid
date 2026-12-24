@@ -29,7 +29,7 @@ import org.telegram.tlgen.TLMethod_messages_getInlineBotResults;
 import org.telegram.tlgen.TLMethod_messages_getStickers;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class b97 extends ai9 implements tw7 {
     public Location A0;
@@ -1838,7 +1838,7 @@ public final class b97 extends ai9 implements tw7 {
                     textView.setEllipsize(TextUtils.TruncateAt.END);
                     textView.setMaxLines(1);
                     textView.setGravity(wi6.a0 ? 5 : 3);
-                    uu0Var.addView(textView, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+                    uu0Var.addView(textView, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
                     view = uu0Var;
                 } else if (i == 3) {
                     TextView textView2 = new TextView(context);
@@ -1857,13 +1857,13 @@ public final class b97 extends ai9 implements tw7 {
                         oebVar.a = mf0Var;
                         mf0Var.setAspectFit(true);
                         mf0Var.setLayerNum(1);
-                        oebVar.addView(mf0Var, n6f.d(66, 66.0f, 1, 0.0f, 5.0f, 0.0f, 0.0f));
+                        oebVar.addView(mf0Var, o6f.d(66, 66.0f, 1, 0.0f, 5.0f, 0.0f, 0.0f));
                         oebVar.setFocusable(true);
                         qv8 qv8Var = new qv8(1, null, context);
                         oebVar.n = qv8Var;
                         qv8Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
                         qv8Var.setImageReceiver(mf0Var.getImageReceiver());
-                        oebVar.addView(qv8Var, n6f.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+                        oebVar.addView(qv8Var, o6f.d(24, 24.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
                         view = oebVar;
                     } else {
                         View i82Var = new i82(context, (byte) 13);

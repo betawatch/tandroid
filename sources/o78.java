@@ -9,7 +9,7 @@ import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class o78 extends View {
     public final gn E;
@@ -136,7 +136,7 @@ public final class o78 extends View {
         canvas.restore();
         float f7 = (f - f2) / (f3 - f2);
         float f8 = M2 * 1.5f;
-        a(a73Var.getInterpolation(this.r) * bm.M(32.0f), t7f.a(ho4.z(1.0f, f7, rectF.height(), rectF.top), rectF.top + f6, rectF.bottom - Math.min(f8, f6)), bm.V1(bm.M(12.0f), bm.V1(Math.min(f8, f6), f6, f7), this.r), canvas, false);
+        a(a73Var.getInterpolation(this.r) * bm.M(32.0f), u7f.a(ho4.z(1.0f, f7, rectF.height(), rectF.top), rectF.top + f6, rectF.bottom - Math.min(f8, f6)), bm.V1(bm.M(12.0f), bm.V1(Math.min(f8, f6), f6, f7), this.r), canvas, false);
         if (this.K && this.r != 0.0f && this.w && this.F != null) {
             ml9 ml9Var = this.F;
             float f9 = ml9Var.c.g.a;

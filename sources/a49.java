@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class a49 {
     public static final r66[] y = {new r66(96.0d, 30.0d, 14.0d, 30.0d), new r66(138.0d, 26.0d, -10.0d, 26.0d), new r66(176.0d, 22.0d, 6.0d, 22.0d)};

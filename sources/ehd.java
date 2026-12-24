@@ -5,9 +5,9 @@ import android.view.Window;
 import android.view.WindowInsetsController;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public class ehd extends whf {
+public class ehd extends xhf {
     public final WindowInsetsController a;
     public final Window b;
 
@@ -16,30 +16,30 @@ public class ehd extends whf {
         this.b = window;
     }
 
-    @Override // whf
+    @Override // xhf
     public final void a() {
         this.a.hide(519);
     }
 
-    @Override // whf
+    @Override // xhf
     public boolean b() {
         this.a.setSystemBarsAppearance(0, 0);
         return (this.a.getSystemBarsAppearance() & 16) != 0;
     }
 
-    @Override // whf
+    @Override // xhf
     public boolean c() {
         this.a.setSystemBarsAppearance(0, 0);
         return (this.a.getSystemBarsAppearance() & 8) != 0;
     }
 
-    @Override // whf
+    @Override // xhf
     public final void d() {
         i(16);
         this.a.setSystemBarsAppearance(0, 16);
     }
 
-    @Override // whf
+    @Override // xhf
     public final void e(boolean z) {
         if (z) {
             h(TLObject.FLAG_13);
@@ -50,14 +50,14 @@ public class ehd extends whf {
         }
     }
 
-    @Override // whf
+    @Override // xhf
     public void f() {
         this.b.getDecorView().setTag(356039078, 2);
         i(2048);
         h(TLObject.FLAG_12);
     }
 
-    @Override // whf
+    @Override // xhf
     public final void g() {
         this.a.show(519);
     }

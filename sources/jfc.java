@@ -40,7 +40,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class jfc extends FrameLayout implements h0c {
     public final Drawable E;
@@ -106,11 +106,11 @@ public final class jfc extends FrameLayout implements h0c {
         this.d = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        addView(imageView, n6f.d(46, 46.0f, 51, 13.0f, 12.0f, 0.0f, 15.0f));
+        addView(imageView, o6f.d(46, 46.0f, 51, 13.0f, 12.0f, 0.0f, 15.0f));
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.setRoundRadius(bm.M(23.0f));
-        addView(mf0Var, n6f.d(46, 46.0f, 51, 13.0f, 12.0f, 0.0f, 15.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, 51, 13.0f, 12.0f, 0.0f, 15.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setScaleType(scaleType);
@@ -120,16 +120,16 @@ public final class jfc extends FrameLayout implements h0c {
         gradientDrawable.setShape(1);
         gradientDrawable.setColor(-15431455);
         imageView2.setBackground(gradientDrawable);
-        addView(imageView2, n6f.d(20, 20.0f, 51, 41.0f, 40.0f, 0.0f, 0.0f));
+        addView(imageView2, o6f.d(20, 20.0f, 51, 41.0f, 40.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(0);
-        addView(linearLayout, n6f.d(-1, -1.0f, xw7.D1, 71.0f, 0.0f, 20.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -1.0f, xw7.D1, 71.0f, 0.0f, 20.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
         linearLayout2.setGravity(16);
-        linearLayout.addView(linearLayout2, n6f.l(1.0f, 0, -2));
+        linearLayout.addView(linearLayout2, o6f.l(1.0f, 0, -2));
         TextView textView = new TextView(context);
         this.s = textView;
         textView.setSingleLine(true);
@@ -139,7 +139,7 @@ public final class jfc extends FrameLayout implements h0c {
         textView.setTextSize(1, 15.0f);
         textView.setTypeface(bm.r1("fonts/rmedium.ttf"));
         textView.setMaxWidth(bm.M(120.0f));
-        TextView j = nu9.j(linearLayout2, textView, n6f.k(0.0f, 9.0f, 0.0f, 0.0f, -1, 18), context);
+        TextView j = nu9.j(linearLayout2, textView, o6f.k(0.0f, 9.0f, 0.0f, 0.0f, -1, 18), context);
         this.w = j;
         j.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
@@ -147,32 +147,32 @@ public final class jfc extends FrameLayout implements h0c {
         j.setIncludeFontPadding(false);
         j.setGravity(16);
         j.setTextSize(1, 13.0f);
-        TextView j2 = nu9.j(linearLayout2, j, n6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 16), context);
+        TextView j2 = nu9.j(linearLayout2, j, o6f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 16), context);
         this.x = j2;
         j2.setSingleLine(true);
         j2.setEllipsize(truncateAt);
         j2.setIncludeFontPadding(false);
         j2.setGravity(16);
         j2.setTextSize(1, 13.0f);
-        linearLayout2.addView(j2, n6f.k(0.0f, 2.0f, 0.0f, 10.0f, -1, 16));
+        linearLayout2.addView(j2, o6f.k(0.0f, 2.0f, 0.0f, 10.0f, -1, 16));
         LinearLayout linearLayout3 = new LinearLayout(context);
         this.a0 = linearLayout3;
         linearLayout3.setOrientation(0);
-        linearLayout2.addView(linearLayout3, n6f.k(0.0f, -2.0f, 0.0f, 8.0f, -2, -2));
+        linearLayout2.addView(linearLayout3, o6f.k(0.0f, -2.0f, 0.0f, 8.0f, -2, -2));
         mf0 mf0Var2 = new mf0(context);
         this.b0 = mf0Var2;
         mf0Var2.setRoundRadius(bm.M(8.0f));
-        linearLayout3.addView(mf0Var2, n6f.t(40, 40, 51, 2, 2, 6, 2));
+        linearLayout3.addView(mf0Var2, o6f.t(40, 40, 51, 2, 2, 6, 2));
         LinearLayout linearLayout4 = new LinearLayout(context);
         linearLayout4.setOrientation(1);
-        linearLayout3.addView(linearLayout4, n6f.q(0, -1, 1.0f, 51, 0, 2, 10, 2));
+        linearLayout3.addView(linearLayout4, o6f.q(0, -1, 1.0f, 51, 0, 2, 10, 2));
         TextView textView2 = new TextView(context);
         this.d0 = textView2;
         vu8.w(textView2, 1, 14.0f);
-        TextView j3 = nu9.j(linearLayout4, textView2, n6f.t(-1, -2, 55, 0, 0, 0, 0), context);
+        TextView j3 = nu9.j(linearLayout4, textView2, o6f.t(-1, -2, 55, 0, 0, 0, 0), context);
         this.e0 = j3;
         j3.setTextSize(1, 14.0f);
-        linearLayout4.addView(j3, n6f.t(-1, -2, 55, 0, 0, 0, 0));
+        linearLayout4.addView(j3, o6f.t(-1, -2, 55, 0, 0, 0, 0));
         e9d e9dVar = new e9d(context);
         this.G = e9dVar;
         this.y = e9dVar.a;
@@ -182,7 +182,7 @@ public final class jfc extends FrameLayout implements h0c {
         Drawable e2 = o40.e(context, R.drawable.wallet_nft);
         this.F = e2;
         e2.setBounds(0, 0, bm.M(16.0f), bm.M(16.0f));
-        linearLayout.addView(e9dVar, n6f.q(-2, -1, 0.0f, 53, 8, 0, 0, 0));
+        linearLayout.addView(e9dVar, o6f.q(-2, -1, 0.0f, 53, 8, 0, 0, 0));
         setClipChildren(false);
         setClipToPadding(false);
         gradientDrawable2.setCornerRadius(bm.M(16.0f));
@@ -233,7 +233,7 @@ public final class jfc extends FrameLayout implements h0c {
             y5d y5dVar = new y5d(40, e9dVar.getContext(), true);
             e9dVar.c = y5dVar;
             y5dVar.setContinuousRotation(300.0f);
-            e9dVar.addView(e9dVar.c, n6f.c(40.0f, 40));
+            e9dVar.addView(e9dVar.c, o6f.c(40.0f, 40));
         }
         y5d y5dVar2 = e9dVar.c;
         if (y5dVar2 != null && f == 0.0f) {
@@ -692,8 +692,8 @@ public final class jfc extends FrameLayout implements h0c {
             r1c.x(this, drawable, i6, k0cVar, PorterDuff.Mode.SRC_IN);
             this.j0 = p0c.Z(bm.M(8.0f), p0c.p1(0.1f, u0));
             n1c K = r1c.K(0.1f, i6);
-            cub cubVar = new cub((byte) 26);
-            cub cubVar2 = new cub((byte) 27);
+            cub cubVar = new cub((byte) 27);
+            cub cubVar2 = new cub((byte) 28);
             int i7 = K.a;
             float f = K.d;
             k0c k0cVar2 = this.b;

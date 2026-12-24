@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ya3 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -90,7 +90,7 @@ public final class ya3 extends lsb implements ow4 {
                     }
                 }
                 if (z3 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     boolean z4 = this.c;
                     this.c = z4;
                     this.b = (byte) 1;
@@ -107,7 +107,7 @@ public final class ya3 extends lsb implements ow4 {
                         }
                         boolean z5 = this.c;
                         th = (Throwable) this.f;
-                        icf.b(obj);
+                        jcf.b(obj);
                         z3 = z5;
                         i = ((Number) obj).intValue();
                         th = th;
@@ -116,7 +116,7 @@ public final class ya3 extends lsb implements ow4 {
                         return new z78(acbVar, Boolean.valueOf(z));
                     }
                     boolean z6 = this.c;
-                    icf.b(obj);
+                    jcf.b(obj);
                     z3 = z6;
                 }
                 acbVar = (acb) obj;
@@ -125,7 +125,7 @@ public final class ya3 extends lsb implements ow4 {
             default:
                 byte b3 = this.b;
                 if (b3 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     z2 = this.c;
                     this.c = z2;
                     this.b = (byte) 1;
@@ -140,13 +140,13 @@ public final class ya3 extends lsb implements ow4 {
                             return null;
                         }
                         obj2 = this.f;
-                        icf.b(obj);
+                        jcf.b(obj);
                         i = ((Number) obj).intValue();
                         obj = obj2;
                         return new a93(obj == null ? obj.hashCode() : 0, i, obj);
                     }
                     z2 = this.c;
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 if (z2) {
                     ky5 c2 = eb3Var.c();

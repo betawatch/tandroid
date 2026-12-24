@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class tq2 extends LinearLayout implements h0c {
     public final k0c a;
@@ -35,25 +35,25 @@ public final class tq2 extends LinearLayout implements h0c {
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, n6f.e(24, 24, 17));
+        frameLayout.addView(imageView, o6f.e(24, 24, 17));
         LinearLayout i = nu9.i(context, 1);
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 16.0f);
-        TextView j = nu9.j(i, textView, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        TextView j = nu9.j(i, textView, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
         this.f = j;
         j.setGravity(17);
         j.setMinWidth(bm.M(20.66f));
         j.setPadding(bm.M(6.33f), 0, bm.M(6.33f), 0);
         j.setTextSize(1, 16.0f);
         if (wi6.a0) {
-            addView(j, n6f.j(13.33f, 0.0f));
-            addView(i, n6f.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
-            addView(frameLayout, n6f.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
+            addView(j, o6f.j(13.33f, 0.0f));
+            addView(i, o6f.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
+            addView(frameLayout, o6f.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
         } else {
-            addView(frameLayout, n6f.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
-            addView(i, n6f.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
-            addView(j, n6f.j(0.0f, 13.33f));
+            addView(frameLayout, o6f.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
+            addView(i, o6f.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
+            addView(j, o6f.j(0.0f, 13.33f));
         }
         updateColors();
         setUnreadMode(true);

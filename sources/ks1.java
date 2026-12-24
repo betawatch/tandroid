@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tlgen.TLMethod_feed_setSelectedTab;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ks1 extends owc {
     public final /* synthetic */ byte W;
@@ -296,7 +296,7 @@ public final class ks1 extends owc {
                 oe8 oe8Var = (oe8) obj;
                 float positionAnimated2 = oe8Var.J.getPositionAnimated();
                 oe8Var.N.setSelected(positionAnimated2);
-                oe8Var.e.setProgressToGradient(1.0f - t7f.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
+                oe8Var.e.setProgressToGradient(1.0f - u7f.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
                 oe8Var.L0();
                 he8 G0 = oe8Var.G0();
                 l61 l61Var = oe8Var.R;

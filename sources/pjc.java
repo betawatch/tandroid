@@ -15,7 +15,7 @@ import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pjc implements frb {
     public static final Pattern b = Pattern.compile("^([0-9][0-9]+):([0-9][0-9]):([0-9][0-9])(?:(\\.[0-9]+)|:([0-9][0-9])(?:\\.([0-9]+))?)?$");
@@ -34,7 +34,7 @@ public final class pjc implements frb {
             this.a = newInstance;
             newInstance.setNamespaceAware(true);
         } catch (XmlPullParserException e2) {
-            gic.h("Couldn't create XmlPullParserFactory instance", e2);
+            xhc.h("Couldn't create XmlPullParserFactory instance", e2);
             throw null;
         }
     }
@@ -64,7 +64,7 @@ public final class pjc implements frb {
             String group2 = matcher.group(2);
             group2.getClass();
             int parseInt2 = Integer.parseInt(group2);
-            uaf.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : true);
+            vaf.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : true);
             return parseInt2;
         } catch (NumberFormatException unused) {
             rtd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
@@ -118,7 +118,7 @@ public final class pjc implements frb {
         String attributeValue2 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRateMultiplier");
         if (attributeValue2 != null) {
             String str = spc.a;
-            uaf.e("frameRateMultiplier doesn't have 2 parts", attributeValue2.split(" ", -1).length == 2);
+            vaf.e("frameRateMultiplier doesn't have 2 parts", attributeValue2.split(" ", -1).length == 2);
             f2 = Integer.parseInt(r2[0]) / Integer.parseInt(r2[1]);
         } else {
             f2 = 1.0f;
@@ -169,8 +169,8 @@ public final class pjc implements frb {
         String[] split;
         do {
             xmlPullParser.next();
-            if (bif.c(xmlPullParser, "style")) {
-                String a6 = bif.a(xmlPullParser, "style");
+            if (cif.c(xmlPullParser, "style")) {
+                String a6 = cif.a(xmlPullParser, "style");
                 rjc h2 = h(xmlPullParser, new rjc());
                 if (a6 != null) {
                     String trim = a6.trim();
@@ -188,11 +188,11 @@ public final class pjc implements frb {
                 if (str3 != null) {
                     hashMap.put(str3, h2);
                 }
-            } else if (bif.c(xmlPullParser, "region")) {
-                String a7 = bif.a(xmlPullParser, "id");
+            } else if (cif.c(xmlPullParser, "region")) {
+                String a7 = cif.a(xmlPullParser, "id");
                 if (a7 != null) {
-                    String a8 = bif.a(xmlPullParser, "origin");
-                    if (a8 == null && (a5 = bif.a(xmlPullParser, "style")) != null && (rjcVar3 = (rjc) hashMap.get(a5)) != null) {
+                    String a8 = cif.a(xmlPullParser, "origin");
+                    if (a8 == null && (a5 = cif.a(xmlPullParser, "style")) != null && (rjcVar3 = (rjc) hashMap.get(a5)) != null) {
                         a8 = rjcVar3.t;
                     }
                     int i5 = 2;
@@ -238,8 +238,8 @@ public final class pjc implements frb {
                         f3 = 0.0f;
                         f4 = 0.0f;
                     }
-                    String a9 = bif.a(xmlPullParser, "extent");
-                    if (a9 == null && (a4 = bif.a(xmlPullParser, "style")) != null && (rjcVar2 = (rjc) hashMap.get(a4)) != null) {
+                    String a9 = cif.a(xmlPullParser, "extent");
+                    if (a9 == null && (a4 = cif.a(xmlPullParser, "style")) != null && (rjcVar2 = (rjc) hashMap.get(a4)) != null) {
                         a9 = rjcVar2.u;
                     }
                     if (a9 != null) {
@@ -278,8 +278,8 @@ public final class pjc implements frb {
                         f6 = 1.0f;
                         f7 = 1.0f;
                     }
-                    String a10 = bif.a(xmlPullParser, "displayAlign");
-                    if (a10 == null && (a3 = bif.a(xmlPullParser, "style")) != null && (rjcVar = (rjc) hashMap.get(a3)) != null) {
+                    String a10 = cif.a(xmlPullParser, "displayAlign");
+                    if (a10 == null && (a3 = cif.a(xmlPullParser, "style")) != null && (rjcVar = (rjc) hashMap.get(a3)) != null) {
                         a10 = rjcVar.v;
                     }
                     if (a10 != null) {
@@ -295,7 +295,7 @@ public final class pjc implements frb {
                             i3 = 2;
                         }
                         float f11 = f5 / i2;
-                        a2 = bif.a(xmlPullParser, "writingMode");
+                        a2 = cif.a(xmlPullParser, "writingMode");
                         if (a2 != null) {
                             String c4 = b6e.c(a2);
                             c4.getClass();
@@ -349,7 +349,7 @@ public final class pjc implements frb {
                     f8 = f3;
                     i3 = 0;
                     float f112 = f5 / i2;
-                    a2 = bif.a(xmlPullParser, "writingMode");
+                    a2 = cif.a(xmlPullParser, "writingMode");
                     if (a2 != null) {
                     }
                     i5 = TLObject.FLAG_31;
@@ -361,15 +361,15 @@ public final class pjc implements frb {
                 qjcVar = null;
                 if (qjcVar != null) {
                 }
-            } else if (bif.c(xmlPullParser, "metadata")) {
+            } else if (cif.c(xmlPullParser, "metadata")) {
                 do {
                     xmlPullParser.next();
-                    if (bif.c(xmlPullParser, "image") && (a = bif.a(xmlPullParser, "id")) != null) {
+                    if (cif.c(xmlPullParser, "image") && (a = cif.a(xmlPullParser, "id")) != null) {
                         hashMap3.put(a, xmlPullParser.nextText());
                     }
-                } while (!bif.b(xmlPullParser, "metadata"));
+                } while (!cif.b(xmlPullParser, "metadata"));
             }
-        } while (!bif.b(xmlPullParser, "head"));
+        } while (!cif.b(xmlPullParser, "head"));
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -939,27 +939,27 @@ public final class pjc implements frb {
                             String[] split = TextUtils.split(c9, txb.d);
                             int length = split.length;
                             xv5 p = length != 0 ? length != 1 ? xv5.p(split.length, (Object[]) split.clone()) : new hya(split[0]) : nk9.s;
-                            String str = (String) s4f.a(jdf.d(txb.h, p), "outside");
+                            String str = (String) t4f.a(kdf.d(txb.h, p), "outside");
                             int hashCode2 = str.hashCode();
                             if (hashCode2 == -1392885889) {
                                 str.equals("before");
                             } else if (hashCode2 != -1106037339) {
                                 if (hashCode2 == 92734940 && str.equals("after")) {
                                     i = 2;
-                                    d2 = jdf.d(txb.e, p);
+                                    d2 = kdf.d(txb.e, p);
                                     if (d2.isEmpty()) {
-                                        ima d3 = jdf.d(txb.g, p);
-                                        ima d4 = jdf.d(txb.f, p);
+                                        ima d3 = kdf.d(txb.g, p);
+                                        ima d4 = kdf.d(txb.f, p);
                                         if (d3.isEmpty() && d4.isEmpty()) {
                                             txbVar = new txb(-1, 0, i);
                                         } else {
-                                            String str2 = (String) s4f.a(d3, "filled");
+                                            String str2 = (String) t4f.a(d3, "filled");
                                             int hashCode3 = str2.hashCode();
                                             if (hashCode3 == -1274499742) {
                                                 str2.equals("filled");
                                             } else if (hashCode3 == 3417674 && str2.equals("open")) {
                                                 i2 = 2;
-                                                String str3 = (String) s4f.a(d4, "circle");
+                                                String str3 = (String) t4f.a(d4, "circle");
                                                 hashCode = str3.hashCode();
                                                 if (hashCode != -1360216880) {
                                                     str3.equals("circle");
@@ -976,7 +976,7 @@ public final class pjc implements frb {
                                                 txbVar = new txb(i3, i2, i);
                                             }
                                             i2 = 1;
-                                            String str32 = (String) s4f.a(d4, "circle");
+                                            String str32 = (String) t4f.a(d4, "circle");
                                             hashCode = str32.hashCode();
                                             if (hashCode != -1360216880) {
                                             }
@@ -1000,13 +1000,13 @@ public final class pjc implements frb {
                                 }
                             } else if (str.equals("outside")) {
                                 i = -2;
-                                d2 = jdf.d(txb.e, p);
+                                d2 = kdf.d(txb.e, p);
                                 if (d2.isEmpty()) {
                                 }
                                 rjcVar2.r = txbVar;
                             }
                             i = 1;
-                            d2 = jdf.d(txb.e, p);
+                            d2 = kdf.d(txb.e, p);
                             if (d2.isEmpty()) {
                             }
                             rjcVar2.r = txbVar;
@@ -1202,7 +1202,7 @@ public final class pjc implements frb {
     }
 
     public static mb9 j(XmlPullParser xmlPullParser) {
-        String a = bif.a(xmlPullParser, "extent");
+        String a = cif.a(xmlPullParser, "extent");
         if (a == null) {
             return null;
         }
@@ -1338,7 +1338,7 @@ public final class pjc implements frb {
 
     @Override // frb
     public final void n(byte[] bArr, int i, int i2, erb erbVar, cw2 cw2Var) {
-        v6f.b(k(i, i2, bArr), erbVar, cw2Var);
+        w6f.b(k(i, i2, bArr), erbVar, cw2Var);
     }
 
     @Override // frb

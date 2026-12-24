@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fme {
     public static final fme b = new fme(0);
@@ -18,191 +18,191 @@ public final class fme {
     }
 
     public final boolean a(int i2) {
-        d7f d7fVar = null;
+        Enum r4 = null;
         switch (this.a) {
             case 0:
                 if (i2 == 0) {
-                    d7fVar = hke.b;
+                    r4 = hke.b;
                 } else if (i2 == 1) {
-                    d7fVar = hke.c;
+                    r4 = hke.c;
                 } else if (i2 == 2) {
-                    d7fVar = hke.d;
+                    r4 = hke.d;
                 } else if (i2 == 3) {
-                    d7fVar = hke.e;
+                    r4 = hke.e;
                 }
-                if (d7fVar != null) {
+                if (r4 != null) {
                     break;
                 }
                 break;
             case 1:
                 if (i2 == 0) {
-                    d7fVar = jke.b;
+                    r4 = jke.b;
                 } else if (i2 == 1) {
-                    d7fVar = jke.c;
+                    r4 = jke.c;
                 } else if (i2 == 2) {
-                    d7fVar = jke.d;
+                    r4 = jke.d;
                 } else if (i2 == 3) {
-                    d7fVar = jke.e;
+                    r4 = jke.e;
                 }
-                if (d7fVar != null) {
+                if (r4 != null) {
                     break;
                 }
                 break;
             case 2:
                 if (i2 == 0) {
-                    d7fVar = mke.b;
+                    r4 = mke.b;
                 } else if (i2 == 1) {
-                    d7fVar = mke.c;
+                    r4 = mke.c;
                 } else if (i2 == 2) {
-                    d7fVar = mke.d;
+                    r4 = mke.d;
                 }
-                if (d7fVar != null) {
+                if (r4 != null) {
                     break;
                 }
                 break;
             case 3:
                 if (i2 == 0) {
-                    d7fVar = nke.b;
+                    r4 = nke.b;
                 } else if (i2 == 1) {
-                    d7fVar = nke.c;
+                    r4 = nke.c;
                 } else if (i2 == 2) {
-                    d7fVar = nke.d;
+                    r4 = nke.d;
                 } else if (i2 == 3) {
-                    d7fVar = nke.e;
+                    r4 = nke.e;
                 }
-                if (d7fVar != null) {
+                if (r4 != null) {
                     break;
                 }
                 break;
             case 4:
                 if (i2 == 0) {
-                    d7fVar = oke.b;
+                    r4 = oke.b;
                 } else if (i2 == 1) {
-                    d7fVar = oke.c;
+                    r4 = oke.c;
                 } else if (i2 == 2) {
-                    d7fVar = oke.d;
+                    r4 = oke.d;
                 } else if (i2 == 3) {
-                    d7fVar = oke.e;
+                    r4 = oke.e;
                 }
-                if (d7fVar != null) {
+                if (r4 != null) {
                     break;
                 }
                 break;
             case 5:
                 if (i2 == 0) {
-                    d7fVar = tke.b;
+                    r4 = tke.b;
                 } else if (i2 == 1) {
-                    d7fVar = tke.c;
+                    r4 = tke.c;
                 } else if (i2 == 2) {
-                    d7fVar = tke.d;
+                    r4 = tke.d;
                 } else if (i2 == 3) {
-                    d7fVar = tke.e;
+                    r4 = tke.e;
                 }
-                if (d7fVar != null) {
+                if (r4 != null) {
                     break;
                 }
                 break;
             case 6:
                 switch (i2) {
                     case 0:
-                        d7fVar = cve.b;
+                        r4 = cve.b;
                         break;
                     case 1:
-                        d7fVar = cve.c;
+                        r4 = cve.c;
                         break;
                     case 2:
-                        d7fVar = cve.d;
+                        r4 = cve.d;
                         break;
                     case 3:
-                        d7fVar = cve.e;
+                        r4 = cve.e;
                         break;
                     case 4:
-                        d7fVar = cve.f;
+                        r4 = cve.f;
                         break;
                     case 5:
-                        d7fVar = cve.h;
+                        r4 = cve.h;
                         break;
                     case 6:
-                        d7fVar = cve.n;
+                        r4 = cve.n;
                         break;
                     case 7:
-                        d7fVar = cve.r;
+                        r4 = cve.r;
                         break;
                     case 8:
-                        d7fVar = cve.s;
+                        r4 = cve.s;
                         break;
                     case 9:
-                        d7fVar = cve.w;
+                        r4 = cve.w;
                         break;
                     case 10:
-                        d7fVar = cve.x;
+                        r4 = cve.x;
                         break;
                     case 11:
-                        d7fVar = cve.y;
+                        r4 = cve.y;
                         break;
                     case 12:
-                        d7fVar = cve.E;
+                        r4 = cve.E;
                         break;
                     case 13:
-                        d7fVar = cve.F;
+                        r4 = cve.F;
                         break;
                     case 14:
-                        d7fVar = cve.G;
+                        r4 = cve.G;
                         break;
                     case 16:
-                        d7fVar = cve.H;
+                        r4 = cve.H;
                         break;
                 }
-                if (d7fVar != null) {
+                if (r4 != null) {
                     break;
                 }
                 break;
             default:
                 switch (i2) {
                     case 0:
-                        d7fVar = tve.b;
+                        r4 = tve.b;
                         break;
                     case 1:
-                        d7fVar = tve.c;
+                        r4 = tve.c;
                         break;
                     case 2:
-                        d7fVar = tve.d;
+                        r4 = tve.d;
                         break;
                     case 3:
-                        d7fVar = tve.e;
+                        r4 = tve.e;
                         break;
                     case 4:
-                        d7fVar = tve.f;
+                        r4 = tve.f;
                         break;
                     case 5:
-                        d7fVar = tve.h;
+                        r4 = tve.h;
                         break;
                     case 6:
-                        d7fVar = tve.n;
+                        r4 = tve.n;
                         break;
                     case 7:
-                        d7fVar = tve.r;
+                        r4 = tve.r;
                         break;
                     case 8:
-                        d7fVar = tve.s;
+                        r4 = tve.s;
                         break;
                     case 9:
-                        d7fVar = tve.w;
+                        r4 = tve.w;
                         break;
                     case 10:
-                        d7fVar = tve.x;
+                        r4 = tve.x;
                         break;
                     case 11:
-                        d7fVar = tve.y;
+                        r4 = tve.y;
                         break;
                     case 12:
-                        d7fVar = tve.E;
+                        r4 = tve.E;
                         break;
                     case 13:
-                        d7fVar = tve.F;
+                        r4 = tve.F;
                         break;
                 }
-                if (d7fVar != null) {
+                if (r4 != null) {
                     break;
                 }
                 break;

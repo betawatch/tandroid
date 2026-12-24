@@ -11,7 +11,7 @@ import android.util.Pair;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hd3 extends Handler {
     public final /* synthetic */ byte a = 1;
@@ -39,9 +39,9 @@ public final class hd3 extends Handler {
                 ph6Var.f = SystemClock.elapsedRealtime() - id3Var.c;
                 ph6Var.g = zz6Var.d;
                 qh6 qh6Var = new qh6(ph6Var);
-                klf klfVar = ((jd3) this.c).i;
+                llf llfVar = ((jd3) this.c).i;
                 int i2 = id3Var.e;
-                klfVar.getClass();
+                llfVar.getClass();
                 for (Throwable gn2Var = zz6Var.getCause() instanceof IOException ? (IOException) zz6Var.getCause() : new gn2(zz6Var.getCause()); gn2Var != null; gn2Var = gn2Var.getCause()) {
                     if ((gn2Var instanceof p88) || (gn2Var instanceof FileNotFoundException) || (gn2Var instanceof hp5) || (gn2Var instanceof xh6) || ((gn2Var instanceof aa3) && ((aa3) gn2Var).a == 2008)) {
                         min = -9223372036854775807L;
@@ -114,9 +114,9 @@ public final class hd3 extends Handler {
                     rtd.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
                     obj = e2;
                 }
-                klf klfVar = ((jd3) this.c).i;
+                llf llfVar = ((jd3) this.c).i;
                 long j = id3Var.a;
-                klfVar.getClass();
+                llfVar.getClass();
                 synchronized (this) {
                     if (!this.b) {
                         ((jd3) this.c).n.obtainMessage(message.what, Pair.create(id3Var.d, obj)).sendToTarget();

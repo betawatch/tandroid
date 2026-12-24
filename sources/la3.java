@@ -2,7 +2,7 @@
 
 import android.util.Log;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class la3 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -50,14 +50,14 @@ public final class la3 extends lsb implements ow4 {
     public final Object invokeSuspend(Object obj) {
         switch (this.a) {
             case 0:
-                icf.b(obj);
+                jcf.b(obj);
                 return Boolean.valueOf(!(((acb) this.b) instanceof pl4));
             case 1:
-                icf.b(obj);
+                jcf.b(obj);
                 Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
                 return emc.a;
             default:
-                icf.b(obj);
+                jcf.b(obj);
                 return (pka) this.b;
         }
     }

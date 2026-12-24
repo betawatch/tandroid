@@ -2,7 +2,7 @@
 
 import java.io.EOFException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class grb implements wec {
     public final wec a;
@@ -39,7 +39,7 @@ public final class grb implements wec {
             this.a.a(j, i, i2, i3, vecVar);
             return;
         }
-        uaf.e("DRM on subtitles is not supported", vecVar == null);
+        vaf.e("DRM on subtitles is not supported", vecVar == null);
         int i7 = (this.e - i3) - i2;
         try {
             frbVar = this.g;
@@ -119,7 +119,7 @@ public final class grb implements wec {
     public final void g(is4 is4Var) {
         is4Var.t.getClass();
         String str = is4Var.t;
-        uaf.f(yn7.h(str) == 3);
+        vaf.f(yn7.h(str) == 3);
         boolean equals = is4Var.equals(this.h);
         drb drbVar = this.b;
         if (!equals) {

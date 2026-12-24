@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_getOutboxReadDate;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jd7 extends FrameLayout {
     public final int E;
@@ -61,7 +61,7 @@ public final class jd7 extends FrameLayout {
         this.w = message2 == null ? 0 : message2.edit_date;
         this.x = (message2 == null || (messageFwdHeader = message2.fwd_from) == null) ? 0 : messageFwdHeader.date;
         ImageView imageView = new ImageView(context);
-        addView(imageView, n6f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
         Drawable mutate = context.getDrawable(i == 1 ? pk7.u1(i2).n4.m0.f ? R.drawable.outline_message_time_24 : R.drawable.menu_edited_stamp : i == 2 ? R.drawable.menu_forward_stamp : fc7.b5(fc7Var.k) ? R.drawable.msg_played : R.drawable.msg_seen).mutate();
         r1c.x(this, mutate, p0c.z8, k0cVar, PorterDuff.Mode.MULTIPLY);
         imageView.setImageDrawable(mutate);
@@ -73,17 +73,17 @@ public final class jd7 extends FrameLayout {
         r1c.Y(textView, r1c.K(0.7f, i3), k0cVar);
         textView.setText(spannableStringBuilder);
         textView.setTextSize(1, 13.0f);
-        addView(textView, n6f.d(96, -2.0f, 19, 40.0f, -1.0f, 8.0f, 0.0f));
+        addView(textView, o6f.d(96, -2.0f, 19, 40.0f, -1.0f, 8.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.d = linearLayout;
         linearLayout.setOrientation(0);
         linearLayout.setAlpha(0.0f);
-        addView(linearLayout, n6f.d(-1, -2.0f, 19, 38.0f, 0.0f, 8.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 19, 38.0f, 0.0f, 8.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.e = textView2;
         r1c.X(textView2, i3, k0cVar);
         textView2.setTextSize(1, 14.0f);
-        TextView j = nu9.j(linearLayout, textView2, n6f.t(-2, -2, 19, 0, -1, 0, 0), context);
+        TextView j = nu9.j(linearLayout, textView2, o6f.t(-2, -2, 19, 0, -1, 0, 0), context);
         this.f = j;
         int M = bm.M(20.0f);
         int i4 = p0c.X6;
@@ -94,7 +94,7 @@ public final class jd7 extends FrameLayout {
         r1c.X(j, i3, k0cVar);
         j.setTextSize(1, 11.0f);
         j.setPadding(bm.M(5.33f), bm.M(2.0f), bm.M(5.33f), bm.M(2.33f));
-        linearLayout.addView(j, n6f.t(-2, -2, 19, 4, 0, 0, 0));
+        linearLayout.addView(j, o6f.t(-2, -2, 19, 4, 0, 0, 0));
         a();
     }
 
@@ -116,7 +116,7 @@ public final class jd7 extends FrameLayout {
         n1c M2 = r1c.M(i3);
         fd9Var.setBackground(I);
         r1c.j(fd9Var, I, M2, null, k0cVar);
-        i2.addView(fd9Var, n6f.t(80, 80, 1, 0, 16, 0, 16));
+        i2.addView(fd9Var, o6f.t(80, 80, 1, 0, 16, 0, 16));
         TextView textView = new TextView(context);
         textView.setTypeface(bm.o());
         textView.setGravity(17);
@@ -124,17 +124,17 @@ public final class jd7 extends FrameLayout {
         r1c.X(textView, i4, k0cVar);
         textView.setTextSize(1, 20.0f);
         textView.setText(wi6.M0(z ? 2131746639 : 2131746549, null));
-        i2.addView(textView, n6f.t(-1, -2, 1, 12, 0, 12, 0));
+        i2.addView(textView, o6f.t(-1, -2, 1, 12, 0, 12, 0));
         TextView textView2 = new TextView(context);
         textView2.setGravity(17);
         r1c.X(textView2, i4, k0cVar);
         textView2.setTextSize(1, 14.0f);
         String k = j > 0 ? moc.k(pk7.u1(i).Z1(Long.valueOf(j)), true) : "";
         nu9.r(null, null, z ? P3 ? 2131746635 : 2131746636 : P3 ? 2131746545 : 2131746546, new Object[]{k}, textView2);
-        i2.addView(textView2, n6f.t(-1, -2, 1, 32, 9, 32, 19));
+        i2.addView(textView2, o6f.t(-1, -2, 1, 32, 9, 32, 19));
         l61 i5 = m0c.i(24, k0cVar, context, true);
         i5.i(wi6.M0(z ? 2131746641 : 2131746551, null), false, true);
-        i2.addView(i5, n6f.r(-1, 48, 1));
+        i2.addView(i5, o6f.r(-1, 48, 1));
         i5.setOnClickListener(new yp3(i5, z, i, z71Var, runnable2, context, k0cVar));
         if (!P3) {
             id7 id7Var = new id7(context, k0cVar);
@@ -143,24 +143,24 @@ public final class jd7 extends FrameLayout {
             r1c.W(id7Var, p0c.t6, k0cVar);
             id7Var.l(" " + wi6.M0(2131746623, null) + " ", false);
             id7Var.setTextSize(14);
-            i2.addView(id7Var, n6f.t(xw7.s4, -2, 1, 12, 17, 12, 17));
+            i2.addView(id7Var, o6f.t(xw7.s4, -2, 1, 12, 17, 12, 17));
             TextView textView3 = new TextView(context);
             textView3.setTypeface(bm.o());
             textView3.setGravity(17);
             r1c.X(textView3, i4, k0cVar);
             textView3.setTextSize(1, 20.0f);
             textView3.setText(wi6.M0(z ? 2131746638 : 2131746548, null));
-            i2.addView(textView3, n6f.t(-1, -2, 1, 12, 0, 12, 0));
+            i2.addView(textView3, o6f.t(-1, -2, 1, 12, 0, 12, 0));
             TextView textView4 = new TextView(context);
             textView4.setGravity(17);
             r1c.X(textView4, i4, k0cVar);
             textView4.setTextSize(1, 14.0f);
             nu9.r(null, null, z ? 2131746634 : 2131746544, new Object[]{k}, textView4);
-            i2.addView(textView4, n6f.t(-1, -2, 1, 32, 9, 32, 19));
+            i2.addView(textView4, o6f.t(-1, -2, 1, 32, 9, 32, 19));
             cv8 cv8Var = new cv8(k0cVar, context, true);
             cv8Var.setOnClickListener(new vy2(z, z71Var, runnable, b));
             cv8Var.c(wi6.M0(z ? 2131746640 : 2131746550, null), false, false);
-            i2.addView(cv8Var, n6f.t(-1, 48, 1, 0, 0, 0, 4));
+            i2.addView(cv8Var, o6f.t(-1, 48, 1, 0, 0, 0, 4));
         }
         z71Var.N = i2;
         z71Var.show();

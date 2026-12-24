@@ -19,7 +19,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wv4 implements z84 {
     public static final nm4 d = new nm4((byte) 16);
@@ -30,7 +30,7 @@ public final class wv4 implements z84 {
     public wv4(UUID uuid) {
         uuid.getClass();
         UUID uuid2 = x61.c;
-        uaf.e("Use C.CLEARKEY_UUID instead", !uuid2.equals(uuid));
+        vaf.e("Use C.CLEARKEY_UUID instead", !uuid2.equals(uuid));
         this.a = uuid;
         MediaDrm mediaDrm = new MediaDrm((Build.VERSION.SDK_INT >= 27 || !uuid.equals(x61.d)) ? uuid : uuid2);
         this.b = mediaDrm;
@@ -169,7 +169,7 @@ public final class wv4 implements z84 {
                         hu3 hu3Var4 = (hu3) list.get(i3);
                         byte[] bArr4 = hu3Var4.e;
                         bArr4.getClass();
-                        if (Objects.equals(hu3Var4.d, hu3Var3.d) && Objects.equals(hu3Var4.c, hu3Var3.c) && nbf.b(bArr4) != null) {
+                        if (Objects.equals(hu3Var4.d, hu3Var3.d) && Objects.equals(hu3Var4.c, hu3Var3.c) && obf.b(bArr4) != null) {
                             i2 += bArr4.length;
                         }
                     }
@@ -193,7 +193,7 @@ public final class wv4 implements z84 {
                     hu3 hu3Var5 = (hu3) list.get(i6);
                     byte[] bArr7 = hu3Var5.e;
                     bArr7.getClass();
-                    u89 b2 = nbf.b(bArr7);
+                    u89 b2 = obf.b(bArr7);
                     if ((b2 == null ? (short) -1 : b2.a) == 1) {
                         hu3Var = hu3Var5;
                         break;
@@ -207,7 +207,7 @@ public final class wv4 implements z84 {
             bArr8.getClass();
             UUID uuid2 = x61.f;
             if (uuid2.equals(uuid)) {
-                byte[] c = nbf.c(uuid, bArr8);
+                byte[] c = obf.c(uuid, bArr8);
                 if (c != null) {
                     bArr8 = c;
                 }
@@ -238,11 +238,11 @@ public final class wv4 implements z84 {
                 } else {
                     rtd.e("FrameworkMediaDrm", "Unexpected record count or type. Skipping LA_URL workaround.");
                 }
-                bArr8 = nbf.a(uuid2, null, bArr8);
+                bArr8 = obf.a(uuid2, null, bArr8);
             }
             int i8 = Build.VERSION.SDK_INT;
-            if (i8 < 27 && Objects.equals(uuid, x61.d) && (b = nbf.b(bArr8)) != null) {
-                bArr8 = nbf.a(x61.c, (UUID[]) b.d, b.b);
+            if (i8 < 27 && Objects.equals(uuid, x61.d) && (b = obf.b(bArr8)) != null) {
+                bArr8 = obf.a(x61.c, (UUID[]) b.d, b.b);
             }
             HashSet hashSet = q07.a;
             if (uuid2.equals(uuid) && "Amazon".equals(Build.MANUFACTURER)) {
@@ -253,7 +253,7 @@ public final class wv4 implements z84 {
                         }
                     }
                 }
-                bArr3 = nbf.c(uuid, bArr8);
+                bArr3 = obf.c(uuid, bArr8);
             }
             bArr3 = bArr8;
             String str5 = hu3Var.d;

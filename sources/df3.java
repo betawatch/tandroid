@@ -2,7 +2,7 @@
 
 import java.io.EOFException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class df3 implements j18 {
     public final i18 a;
@@ -19,7 +19,7 @@ public final class df3 implements j18 {
     public long x;
 
     public df3(apb apbVar, long j, long j2, long j3, long j4, boolean z) {
-        uaf.f(j >= 0 && j2 > j);
+        vaf.f(j >= 0 && j2 > j);
         this.d = apbVar;
         this.b = j;
         this.c = j2;

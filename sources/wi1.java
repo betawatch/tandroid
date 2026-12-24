@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wi1 extends FrameLayout implements h0c {
     public final k0c a;
@@ -29,7 +29,7 @@ public final class wi1 extends FrameLayout implements h0c {
         this.c = cc6Var;
         cc6Var.i1(0);
         f1cVar.setLayoutManager(cc6Var);
-        addView(f1cVar, n6f.c(-1.0f, -1));
+        addView(f1cVar, o6f.c(-1.0f, -1));
     }
 
     public final void a(int i, boolean z) {

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hr8 implements nja, h91 {
     public final String a;
@@ -36,7 +36,7 @@ public final class hr8 implements nja, h91 {
         this.f = new List[i3];
         this.g = new boolean[i3];
         this.h = x54.a;
-        this.i = q6f.a(new yv4(this) { // from class: fr8
+        this.i = r6f.a(new yv4(this) { // from class: fr8
             public final /* synthetic */ hr8 b;
 
             {
@@ -76,7 +76,7 @@ public final class hr8 implements nja, h91 {
                                     }
                                     int i9 = f2 - 1;
                                     int i10 = i8 * 31;
-                                    gdf e = hr8Var.i(hr8Var.f() - f2).e();
+                                    hdf e = hr8Var.i(hr8Var.f() - f2).e();
                                     i8 = i10 + (e != null ? e.hashCode() : 0);
                                     f2 = i9;
                                 }
@@ -85,9 +85,9 @@ public final class hr8 implements nja, h91 {
                 }
             }
         });
-        this.j = q6f.a(new gr8(this));
+        this.j = r6f.a(new gr8(this));
         final byte b2 = 1;
-        this.k = q6f.a(new yv4(this) { // from class: fr8
+        this.k = r6f.a(new yv4(this) { // from class: fr8
             public final /* synthetic */ hr8 b;
 
             {
@@ -127,7 +127,7 @@ public final class hr8 implements nja, h91 {
                                     }
                                     int i9 = f2 - 1;
                                     int i10 = i8 * 31;
-                                    gdf e = hr8Var.i(hr8Var.f() - f2).e();
+                                    hdf e = hr8Var.i(hr8Var.f() - f2).e();
                                     i8 = i10 + (e != null ? e.hashCode() : 0);
                                     f2 = i9;
                                 }
@@ -164,7 +164,7 @@ public final class hr8 implements nja, h91 {
     }
 
     @Override // nja
-    public final gdf e() {
+    public final hdf e() {
         return zpb.b;
     }
 
@@ -242,6 +242,6 @@ public final class hr8 implements nja, h91 {
     }
 
     public final String toString() {
-        return co2.f(tbf.a(0, this.c), ", ", this.a.concat("("), ")", new a2((Object) this, (byte) 7), 24);
+        return co2.f(ubf.a(0, this.c), ", ", this.a.concat("("), ")", new a2((Object) this, (byte) 7), 24);
     }
 }

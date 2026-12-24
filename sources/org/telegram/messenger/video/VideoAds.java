@@ -35,8 +35,8 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
 public class VideoAds {
     private static final LruCache<VideoAdsLocation, VideoAdsCache> cached = new LruCache<>(3);
     private int between_delay;
@@ -65,8 +65,7 @@ public class VideoAds {
     private boolean first = true;
     private final Runnable showRunnable = new trc(this, 1);
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-    /* loaded from: classes.dex */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class CloseDrawable extends Drawable {
         private int alpha;
         private final long max_display_duration;
@@ -197,7 +196,7 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     private static class VideoAdsCache {
         final ArrayList<TLRPC.TL_sponsoredMessage> ads = new ArrayList<>();
         int betweenDelay;
@@ -211,8 +210,7 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-    /* loaded from: classes.dex */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     private static class VideoAdsLocation {
         int currentAccount;
         long dialogId;
@@ -494,8 +492,8 @@ public class VideoAds {
         c8Var.k(wi6.M0(2131753742, null), R.drawable.msg_arrow_back, null);
         c8Var.getTextView().setPadding(wi6.a0 ? 0 : bm.M(40.0f), 0, wi6.a0 ? bm.M(40.0f) : 0, 0);
         c8Var.setOnClickListener(new oo1(g16Var, (byte) 3));
-        M.r(c8Var, n6f.o(-1, -2));
-        M.r(new l8(context2, m83Var), n6f.o(-1, 8));
+        M.r(c8Var, o6f.o(-1, -2));
+        M.r(new l8(context2, m83Var), o6f.o(-1, 8));
         ArrayList arrayList = new ArrayList();
         String str2 = tL_sponsoredMessage.url;
         if (str2 != null && !TextUtils.equals(bm.L0(str2, false), pk7.u1(this.currentAccount).P2)) {
@@ -581,13 +579,13 @@ public class VideoAds {
                 FrameLayout frameLayout = new FrameLayout(context2);
                 r1c.h(p0c.X6, m83Var, frameLayout);
                 i = -1;
-                LinearLayout.LayoutParams o = n6f.o(-1, 1);
+                LinearLayout.LayoutParams o = o6f.o(-1, 1);
                 o.height = 1;
                 M.r(frameLayout, o);
             } else {
                 i = -1;
             }
-            M.r(view2, n6f.o(i, -2));
+            M.r(view2, o6f.o(i, -2));
         }
         g16Var.b(R.drawable.msg_channel, wi6.M0(2131744729, null), new j20(g16Var, M, (byte) 13), false);
         if (!znc.h(this.currentAccount).p()) {
@@ -981,7 +979,8 @@ public class VideoAds {
         setWaitingPaused(true);
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+    /* loaded from: classes2.dex */
     public static class AdLayout extends w21 {
         public final ImageView buttonView;
         public final mf0 imageView;
@@ -995,7 +994,7 @@ public class VideoAds {
             mf0 mf0Var = new mf0(context);
             this.imageView = mf0Var;
             mf0Var.setRoundRadius(bm.M(48.0f));
-            addView(mf0Var, n6f.i(36.0f, 36.0f, 8388627, 9.0f, 0.0f, 0.0f, 0.0f));
+            addView(mf0Var, o6f.i(36.0f, 36.0f, 8388627, 9.0f, 0.0f, 0.0f, 0.0f));
             int i = p0c.qj;
             getThemedColor(i);
             int i2 = p0c.pj;
@@ -1003,7 +1002,7 @@ public class VideoAds {
             LinearLayout linearLayout = new LinearLayout(context);
             this.linearLayout = linearLayout;
             linearLayout.setOrientation(1);
-            addView(linearLayout, n6f.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 54.0f, 8.0f));
+            addView(linearLayout, o6f.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 54.0f, 8.0f));
             xxa xxaVar = new xxa(context);
             this.titleTextView = xxaVar;
             xxaVar.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
@@ -1027,7 +1026,7 @@ public class VideoAds {
             n1c K = r1c.K(0.15f, i3);
             imageView.setBackground(d0);
             r1c.j(imageView, d0, null, K, k0cVar);
-            addView(imageView, n6f.i(32.0f, 32.0f, 8388629, 0.0f, 0.0f, 11.0f, 0.0f));
+            addView(imageView, o6f.i(32.0f, 32.0f, 8388629, 0.0f, 0.0f, 11.0f, 0.0f));
         }
 
         @Override // f31
@@ -1037,7 +1036,7 @@ public class VideoAds {
 
         public void hideImage() {
             this.imageView.setVisibility(8);
-            this.linearLayout.setLayoutParams(n6f.i(-2.0f, -2.0f, 8388627, 10.0f, 8.0f, 54.0f, 8.0f));
+            this.linearLayout.setLayoutParams(o6f.i(-2.0f, -2.0f, 8388627, 10.0f, 8.0f, 54.0f, 8.0f));
         }
 
         @Override // f31
@@ -1050,8 +1049,7 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-    /* loaded from: classes3.dex */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class AdOptionsDrawable extends Drawable {
         public final int color;
         public final Drawable icon;

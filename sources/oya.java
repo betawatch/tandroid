@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class oya extends FrameLayout implements h0c {
     public static final /* synthetic */ int T = 0;
@@ -163,7 +163,7 @@ public class oya extends FrameLayout implements h0c {
         if (this.M == null) {
             lya lyaVar = new lya(this, getContext(), (byte) 0);
             this.M = lyaVar;
-            addView(lyaVar, 0, n6f.c(-1.0f, -1));
+            addView(lyaVar, 0, o6f.c(-1.0f, -1));
             mya myaVar = new mya(this, getContext());
             this.N = myaVar;
             addView(myaVar, 1, new FrameLayout.LayoutParams(0, 0, 51));

@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mla {
     public static final String e;
@@ -28,7 +28,7 @@ public final class mla {
         if (xkaVar != null && i >= 0 && i != 1) {
             z = false;
         }
-        uaf.f(z);
+        vaf.f(z);
         this.a = i;
         this.b = new Bundle(bundle);
         this.c = j;

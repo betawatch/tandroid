@@ -7,7 +7,7 @@ import java.util.Set;
 import java.util.SortedSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class xv5 extends fv5 implements Set, j$.util.Set {
     public static final /* synthetic */ int c = 0;
@@ -16,7 +16,7 @@ public abstract class xv5 extends fv5 implements Set, j$.util.Set {
     public static int o(int i) {
         int max = Math.max(i, 2);
         if (max >= 751619276) {
-            uaf.e("collection too large", max < 1073741824);
+            vaf.e("collection too large", max < 1073741824);
             return TLObject.FLAG_30;
         }
         int highestOneBit = Integer.highestOneBit(max - 1) << 1;
@@ -43,7 +43,7 @@ public abstract class xv5 extends fv5 implements Set, j$.util.Set {
         for (int i5 = 0; i5 < i; i5++) {
             Object obj2 = objArr[i5];
             if (obj2 == null) {
-                hed.f(nu9.k(i5, "at index "));
+                hed.e(nu9.k(i5, "at index "));
                 return null;
             }
             int hashCode = obj2.hashCode();
@@ -92,7 +92,7 @@ public abstract class xv5 extends fv5 implements Set, j$.util.Set {
     }
 
     public static xv5 s(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
-        uaf.e("the total number of elements must fit in an int", objArr.length <= 2147483641);
+        vaf.e("the total number of elements must fit in an int", objArr.length <= 2147483641);
         int length = objArr.length + 6;
         Object[] objArr2 = new Object[length];
         objArr2[0] = obj;
@@ -124,12 +124,12 @@ public abstract class xv5 extends fv5 implements Set, j$.util.Set {
         if ((obj instanceof xv5) && (this instanceof nk9) && (((xv5) obj) instanceof nk9) && ((nk9) this).e != obj.hashCode()) {
             return false;
         }
-        return jdf.a(this, obj);
+        return kdf.a(this, obj);
     }
 
     @Override // java.util.Collection, java.util.Set
     public int hashCode() {
-        return jdf.c(this);
+        return kdf.c(this);
     }
 
     public lv5 r() {

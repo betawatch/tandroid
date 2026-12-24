@@ -67,7 +67,7 @@ public abstract class lpd {
             if (context == null) {
                 return false;
             }
-            h = Boolean.valueOf(daf.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
+            h = Boolean.valueOf(eaf.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
         }
         return h.booleanValue();
     }

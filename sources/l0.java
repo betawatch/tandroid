@@ -36,7 +36,7 @@ import org.telegram.ui.UsersSelectActivity;
 import org.telegram.ui.Wallet.c;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l0 implements ph9 {
     public final /* synthetic */ byte a;
@@ -577,17 +577,17 @@ public final /* synthetic */ class l0 implements ph9 {
                     ej ejVar = new ej(context, akVar, uz7Var, do0Var, eo0Var);
                     ejVar.setOrientation(1);
                     FrameLayout frameLayout = new FrameLayout(context);
-                    ejVar.addView(frameLayout, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+                    ejVar.addView(frameLayout, o6f.t(-1, -2, 51, 22, 0, 0, 4));
                     TextView textView = new TextView(context);
                     textView.setText(wi6.M0(2131753274, "BoostingSelectDateTime"));
                     textView.setTextColor(i12);
                     xu2.r(textView, 1, 20.0f);
-                    frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+                    frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                     textView.setOnTouchListener(new s8((byte) 16));
                     LinearLayout linearLayout = new LinearLayout(context);
                     linearLayout.setOrientation(0);
                     linearLayout.setWeightSum(1.0f);
-                    ejVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+                    ejVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
                     long currentTimeMillis = System.currentTimeMillis();
                     Calendar calendar = Calendar.getInstance();
                     calendar.setTimeInMillis(currentTimeMillis);
@@ -601,7 +601,7 @@ public final /* synthetic */ class l0 implements ph9 {
                     calendar2.add(14, (int) f);
                     int i15 = calendar2.get(11);
                     int i16 = calendar.get(12);
-                    linearLayout.addView(uz7Var, n6f.l(0.5f, 0, xw7.s4));
+                    linearLayout.addView(uz7Var, o6f.l(0.5f, 0, xw7.s4));
                     uz7Var.setMinValue(0);
                     uz7Var.setMaxValue(i14 - 1);
                     uz7Var.setWrapSelectorWheel(false);
@@ -612,14 +612,14 @@ public final /* synthetic */ class l0 implements ph9 {
                     uz7Var.setOnValueChangedListener(xn0Var);
                     do0Var2.setMinValue(0);
                     do0Var2.setMaxValue(23);
-                    linearLayout.addView(do0Var2, n6f.l(0.2f, 0, xw7.s4));
+                    linearLayout.addView(do0Var2, o6f.l(0.2f, 0, xw7.s4));
                     do0Var2.setFormatter(new sz((byte) 29));
                     do0Var2.setOnValueChangedListener(xn0Var);
                     eo0Var.setMinValue(0);
                     eo0Var.setMaxValue(11);
                     eo0Var.setValue(0);
                     eo0Var.setFormatter(new yn0((byte) 0));
-                    linearLayout.addView(eo0Var, n6f.l(0.3f, 0, xw7.s4));
+                    linearLayout.addView(eo0Var, o6f.l(0.3f, 0, xw7.s4));
                     eo0Var.setOnValueChangedListener(xn0Var);
                     if (j > 0) {
                         calendar.setTimeInMillis(System.currentTimeMillis());
@@ -646,7 +646,7 @@ public final /* synthetic */ class l0 implements ph9 {
                     acVar.setTypeface(bm.o());
                     acVar.setBackground(g0c.e(akVar.h, 8.0f));
                     acVar.setText(wi6.M0(2131753530, "BoostingConfirm"));
-                    ejVar.addView(acVar, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+                    ejVar.addView(acVar, o6f.t(-1, 48, 83, 16, 15, 16, 16));
                     acVar.setOnClickListener(new rg(calendar, uz7Var, do0Var2, eo0Var, zo0Var, mndVar));
                     ry0 ry0Var = (ry0) mndVar.b;
                     ry0Var.N = ejVar;

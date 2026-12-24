@@ -15,7 +15,7 @@ import java.util.Set;
 import java.util.concurrent.Executor;
 import org.json.JSONException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class CredentialProviderPlayServicesImpl implements a53 {
     public static final t53 Companion = new t53();
@@ -137,7 +137,7 @@ public final class CredentialProviderPlayServicesImpl implements a53 {
     }
 
     private final void runFallbackClearCredFlow(cl2 cl2Var, final CancellationSignal cancellationSignal, final Executor executor, final w43 w43Var) {
-        umd a = e4f.a(this.context);
+        umd a = f4f.a(this.context);
         a.a.getSharedPreferences("com.google.android.gms.signin", 0).edit().clear().apply();
         Set set = s65.a;
         synchronized (set) {
@@ -227,7 +227,7 @@ public final class CredentialProviderPlayServicesImpl implements a53 {
             return;
         }
         if (!(q33Var instanceof i43)) {
-            gic.g("Create Credential request is unsupported, not password or publickeycredential");
+            xhc.g("Create Credential request is unsupported, not password or publickeycredential");
             return;
         }
         boolean isAvailableOnDevice = isAvailableOnDevice(PRE_U_MIN_GMS_APK_VERSION);

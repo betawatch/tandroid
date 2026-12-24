@@ -19,7 +19,7 @@ import org.telegram.tlgen.TLMethod_messages_getAdminsWithInvites;
 import org.telegram.tlgen.TLMethod_messages_getExportedChatInvites;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class or6 extends e implements tw7 {
     public int E;
@@ -168,7 +168,7 @@ public final class or6 extends e implements tw7 {
         qe3Var.m = false;
         this.b.setItemAnimator(qe3Var);
         this.b.setVerticalScrollbarPosition(wi6.a0 ? 1 : 2);
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         this.b.setOnItemClickListener(new l0(this, context, (byte) 15));
         this.b.setOnItemLongClickListener(new cr6(this));
         this.Z = context.getDrawable(R.drawable.msg_link_1);

@@ -6,7 +6,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class fe8 extends LinearLayout implements h0c {
     public final ud6 a;
@@ -25,23 +25,23 @@ public final class fe8 extends LinearLayout implements h0c {
         r1c.h(i, oe8Var.getResourceProvider(), this);
         mf0 mf0Var = new mf0(getContext());
         mf0Var.setImageDrawable(new cd9(R.raw.utyan_draw, bm.M(120.0f), bm.M(120.0f)));
-        addView(mf0Var, n6f.t(xw7.E1, xw7.E1, 1, 0, 6, 0, 0));
+        addView(mf0Var, o6f.t(xw7.E1, xw7.E1, 1, 0, 6, 0, 0));
         Context context2 = getContext();
         int i2 = p0c.s6;
         k0cVar = ((e) oe8Var).resourceProvider;
-        ud6 a = sef.a(context2, 14.0f, i2, false, k0cVar);
+        ud6 a = tef.a(context2, 14.0f, i2, false, k0cVar);
         this.a = a;
         a.setGravity(17);
         a.setText(wi6.M0(!he8Var.n0 ? 2131749994 : 2131749993, null));
-        addView(a, n6f.t(-1, -2, 1, 64, 8, 64, 8));
+        addView(a, o6f.t(-1, -2, 1, 64, 8, 64, 8));
         Context context3 = getContext();
         int i3 = p0c.Rc;
         k0cVar2 = ((e) oe8Var).resourceProvider;
-        ud6 a2 = sef.a(context3, 14.0f, i3, false, k0cVar2);
+        ud6 a2 = tef.a(context3, 14.0f, i3, false, k0cVar2);
         this.b = a2;
         a2.setGravity(17);
         a2.setText(bm.J2(bm.R2(wi6.M0(2131749995, null), -1, 0, new a58(this, (byte) 14), null), true, bm.M(2.6666667f), bm.M(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        addView(a2, n6f.t(-1, -2, 1, 32, 4, 32, 24));
+        addView(a2, o6f.t(-1, -2, 1, 32, 4, 32, 24));
     }
 
     @Override // h0c

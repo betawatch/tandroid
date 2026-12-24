@@ -2,7 +2,7 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class r1b {
     public final String a;
@@ -71,8 +71,8 @@ public final class r1b {
     public static Integer c(String str) {
         try {
             long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
-            uaf.f(parseLong <= 4294967295L);
-            return Integer.valueOf(Color.argb(o4f.b(((parseLong >> 24) & 255) ^ 255), o4f.b(parseLong & 255), o4f.b((parseLong >> 8) & 255), o4f.b((parseLong >> 16) & 255)));
+            vaf.f(parseLong <= 4294967295L);
+            return Integer.valueOf(Color.argb(p4f.b(((parseLong >> 24) & 255) ^ 255), p4f.b(parseLong & 255), p4f.b((parseLong >> 8) & 255), p4f.b((parseLong >> 16) & 255)));
         } catch (IllegalArgumentException e) {
             rtd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
             return null;

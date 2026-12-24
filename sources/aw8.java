@@ -26,7 +26,7 @@ import org.telegram.ui.SaveToGallerySettingsActivity;
 import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aw8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -298,24 +298,24 @@ public final /* synthetic */ class aw8 implements View.OnClickListener {
                     });
                     int M = bm.M(8.0f);
                     imageView.setPadding(M, M, M, M);
-                    frameLayout.addView(imageView, n6f.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
+                    frameLayout.addView(imageView, o6f.d(36, 36.0f, 8388661, 6.0f, 8.0f, 8.0f, 0.0f));
                     ueb uebVar = new ueb(activity, z71Var.a);
                     uebVar.setStickerNum(9);
                     uebVar.getImageReceiver().L(1);
-                    linearLayout.addView(uebVar, n6f.t(xw7.u1, xw7.u1, 1, 0, 26, 0, 0));
+                    linearLayout.addView(uebVar, o6f.t(xw7.u1, xw7.u1, 1, 0, 26, 0, 0));
                     TextView textView = new TextView(activity);
                     textView.setGravity(1);
                     int i4 = p0c.d5;
                     r1c.X(textView, i4, null);
                     xu2.p(20.0f, 1, 2131751302, textView, null);
-                    linearLayout.addView(textView, n6f.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+                    linearLayout.addView(textView, o6f.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
                     TextView textView2 = new TextView(activity);
                     textView2.setGravity(1);
                     textView2.setTextSize(1, 14.0f);
                     r1c.X(textView2, i4, null);
                     textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
                     textView2.setText(wi6.a0("DownloadedFilesMessage", null, 2131751301, new Object[0]));
-                    linearLayout.addView(textView2, n6f.d(-1, -2.0f, 0, 28.0f, 7.0f, 28.0f, 0.0f));
+                    linearLayout.addView(textView2, o6f.d(-1, -2.0f, 0, 28.0f, 7.0f, 28.0f, 0.0f));
                     TextView textView3 = new TextView(activity);
                     textView3.setGravity(17);
                     TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
@@ -334,7 +334,7 @@ public final /* synthetic */ class aw8 implements View.OnClickListener {
                     n1c g = r1c.g(i3, xw7.E1);
                     textView3.setBackground(h0);
                     r1c.j(textView3, h0, M3, g, null);
-                    linearLayout.addView(textView3, n6f.d(-1, 48.0f, 0, 14.0f, 28.0f, 14.0f, 6.0f));
+                    linearLayout.addView(textView3, o6f.d(-1, 48.0f, 0, 14.0f, 28.0f, 14.0f, 6.0f));
                     TextView textView4 = new TextView(activity);
                     textView4.setGravity(17);
                     textView4.setEllipsize(truncateAt);
@@ -350,7 +350,7 @@ public final /* synthetic */ class aw8 implements View.OnClickListener {
                     textView4.setBackground(h02);
                     r1c.j(textView4, h02, null, g2, null);
                     textView4.setLetterSpacing(0.025f);
-                    linearLayout.addView(textView4, n6f.d(-1, 48.0f, 0, 14.0f, 0.0f, 14.0f, 6.0f));
+                    linearLayout.addView(textView4, o6f.d(-1, 48.0f, 0, 14.0f, 0.0f, 14.0f, 6.0f));
                     NestedScrollView nestedScrollView = new NestedScrollView(activity);
                     nestedScrollView.addView(frameLayout);
                     z71Var.N = nestedScrollView;

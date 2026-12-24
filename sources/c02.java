@@ -16,7 +16,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class c02 extends FrameLayout {
     public final /* synthetic */ byte a = 0;
@@ -32,28 +32,28 @@ public final class c02 extends FrameLayout {
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
         TextView textView = new TextView(activity);
         this.d = textView;
         textView.setTextSize(2, 16.0f);
         textView.setGravity(3);
         r1c.X(textView, p0c.A6, null);
-        linearLayout.addView(textView, n6f.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
+        linearLayout.addView(textView, o6f.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
         TextView textView2 = new TextView(activity);
         this.e = textView2;
         textView2.setTextSize(2, 13.0f);
         textView2.setGravity(3);
         r1c.X(textView2, p0c.s6, null);
-        linearLayout.addView(textView2, n6f.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
+        linearLayout.addView(textView2, o6f.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
         setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
         if (z) {
             Switch r3 = new Switch(activity, null);
             this.f = r3;
             r3.setDrawIconType(1);
-            addView(r3, n6f.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+            addView(r3, o6f.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
         }
     }
 
@@ -167,13 +167,13 @@ public final class c02 extends FrameLayout {
         this.b = false;
         xxa xxaVar = new xxa(activity);
         this.c = xxaVar;
-        addView(xxaVar, n6f.c(-1.0f, -1));
+        addView(xxaVar, o6f.c(-1.0f, -1));
         setWillNotDraw(false);
         Drawable drawable = activity.getDrawable(R.drawable.msg_mini_close_tooltip);
         this.f = drawable;
         drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         setClipToPadding(false);
         setClipChildren(false);
-        bdf.a(this);
+        cdf.a(this);
     }
 }

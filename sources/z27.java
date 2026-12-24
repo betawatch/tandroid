@@ -6,7 +6,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class z27 extends cj9 {
     public s37 A;
@@ -27,7 +27,7 @@ public final class z27 extends cj9 {
         this.x = progressBar;
         this.y = (TextView) view.findViewById(R.id.mr_cast_group_name);
         g37 g37Var = e37Var.x;
-        this.z = d8f.c(g37Var.E);
-        d8f.i(g37Var.E, progressBar);
+        this.z = e8f.c(g37Var.E);
+        e8f.i(g37Var.E, progressBar);
     }
 }

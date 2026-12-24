@@ -28,7 +28,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qh implements qz7, ku5, r01, vm7, bk, qh9, gf6, yj6, mh9, mq3, vd, cw2, bqc {
     public final /* synthetic */ byte a;
@@ -71,7 +71,7 @@ public final /* synthetic */ class qh implements qz7, ku5, r01, vm7, bk, qh9, gf
         try {
             try {
                 y96Var2 = (y96) ((cf6) obj).get();
-                uaf.l(y96Var2, "LibraryResult must not be null");
+                vaf.l(y96Var2, "LibraryResult must not be null");
             } catch (InterruptedException e) {
                 e = e;
                 rtd.g("MediaSessionStub", "Library operation failed", e);

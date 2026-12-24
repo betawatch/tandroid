@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzan extends lsb implements ow4 {
     int zza;
@@ -40,7 +40,7 @@ final class zzan extends lsb implements ow4 {
         int i = this.zza;
         j03 j03Var = j03.a;
         if (i == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             zzgrVar = (zzgr) this.zzd;
             zzar zzarVar = this.zzb;
             String str = this.zzc;
@@ -49,11 +49,11 @@ final class zzan extends lsb implements ow4 {
             obj = zzarVar.zze(str, this);
         } else {
             if (i != 1) {
-                icf.b(obj);
+                jcf.b(obj);
                 return obj;
             }
             zzgrVar = (zzgr) this.zzd;
-            icf.b(obj);
+            jcf.b(obj);
         }
         this.zzd = null;
         this.zza = 2;

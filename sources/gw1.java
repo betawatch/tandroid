@@ -11,7 +11,7 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class gw1 extends FrameLayout implements nb4, h0c {
     public static final int[] J = {R.drawable.msg_search, R.drawable.input_gift_s, R.drawable.input_message, R.drawable.msg_help, R.drawable.msg_help};
@@ -57,7 +57,7 @@ public class gw1 extends FrameLayout implements nb4, h0c {
         float M2 = bm.M(22.0f);
         sj sjVar = svc.a;
         frameLayout.setOutlineProvider(new qvc(0, M2));
-        addView(frameLayout, n6f.e(-1, 44, 16));
+        addView(frameLayout, o6f.e(-1, 44, 16));
     }
 
     public final void a() {
@@ -190,10 +190,10 @@ public class gw1 extends FrameLayout implements nb4, h0c {
                     } else if (i == 3) {
                         d.setContentDescription(wi6.M0(2131752855, null));
                     }
-                    bdf.b(d, 0.13f, 2.0f);
+                    cdf.b(d, 0.13f, 2.0f);
                     d.setVisibility(8);
                     d.setOnClickListener(new lb(this, i, b));
-                    addView(d, n6f.c(56.0f, 56));
+                    addView(d, o6f.c(56.0f, 56));
                     oyVarArr[i] = new oy(d, mn0Var);
                     a();
                 }
@@ -301,7 +301,7 @@ public class gw1 extends FrameLayout implements nb4, h0c {
                                                     zv1Var2.Z0.q(false);
                                                     zv1Var2.Z0.u(wi6.M0(2131750163, null));
                                                     zv1Var2.Z0.o(1.0f, (-width) + 7.33f);
-                                                    zv1Var2.n1.addView(zv1Var2.Z0, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
+                                                    zv1Var2.n1.addView(zv1Var2.Z0, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
                                                     in5 in5Var3 = zv1Var2.Z0;
                                                     in5Var3.r0 = new an1(zv1Var2, (byte) 20);
                                                     in5Var3.x();
@@ -320,7 +320,7 @@ public class gw1 extends FrameLayout implements nb4, h0c {
                                                     zv1Var2.b1.q(false);
                                                     zv1Var2.b1.v(wi6.M0(2131743901, null), true);
                                                     zv1Var2.b1.o(1.0f, (-width2) + 7.33f);
-                                                    zv1Var2.n1.addView(zv1Var2.b1, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
+                                                    zv1Var2.n1.addView(zv1Var2.b1, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
                                                     in5 in5Var5 = zv1Var2.b1;
                                                     in5Var5.r0 = new an1(zv1Var2, (byte) 29);
                                                     in5Var5.x();
@@ -354,7 +354,7 @@ public class gw1 extends FrameLayout implements nb4, h0c {
                                                     zv1Var2.Z0.q(false);
                                                     zv1Var2.Z0.u(wi6.M0(2131750163, null));
                                                     zv1Var2.Z0.o(1.0f, (-width) + 7.33f);
-                                                    zv1Var2.n1.addView(zv1Var2.Z0, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
+                                                    zv1Var2.n1.addView(zv1Var2.Z0, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
                                                     in5 in5Var3 = zv1Var2.Z0;
                                                     in5Var3.r0 = new an1(zv1Var2, (byte) 20);
                                                     in5Var3.x();
@@ -373,7 +373,7 @@ public class gw1 extends FrameLayout implements nb4, h0c {
                                                     zv1Var2.b1.q(false);
                                                     zv1Var2.b1.v(wi6.M0(2131743901, null), true);
                                                     zv1Var2.b1.o(1.0f, (-width2) + 7.33f);
-                                                    zv1Var2.n1.addView(zv1Var2.b1, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
+                                                    zv1Var2.n1.addView(zv1Var2.b1, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
                                                     in5 in5Var5 = zv1Var2.b1;
                                                     in5Var5.r0 = new an1(zv1Var2, (byte) 29);
                                                     in5Var5.x();

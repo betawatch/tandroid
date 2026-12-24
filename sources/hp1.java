@@ -38,7 +38,7 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hp1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -323,7 +323,7 @@ public final /* synthetic */ class hp1 implements Runnable {
                 if (chatActivityEnterView.r0 != null) {
                     final Dialog dialog = new Dialog(chatActivityEnterView.getContext(), R.style.TransparentDialogNoAnimation);
                     FrameLayout frameLayout = new FrameLayout(chatActivityEnterView.getContext());
-                    frameLayout.addView(oxaVar, n6f.e(40, 40, 3));
+                    frameLayout.addView(oxaVar, o6f.e(40, 40, 3));
                     dialog.setContentView(frameLayout);
                     dialog.getWindow().setLayout(-1, -1);
                     dialog.getWindow().clearFlags(1024);
@@ -441,12 +441,12 @@ public final /* synthetic */ class hp1 implements Runnable {
                         }
                     });
                     l1b l1bVar6 = new l1b(oxaVar, l1b.o);
-                    l1bVar6.b = t7f.a(M2, f7 - bm.M(6.0f), M2);
+                    l1bVar6.b = u7f.a(M2, f7 - bm.M(6.0f), M2);
                     l1bVar6.c = true;
                     l1bVar6.m = xr1.n(f7, 700.0f, 0.75f);
                     l1bVar6.h = f7 - bm.M(6.0f);
                     l1b l1bVar7 = new l1b(oxaVar, l1b.p);
-                    l1bVar7.b = t7f.a(f6, f6, bm.M(6.0f) + f5);
+                    l1bVar7.b = u7f.a(f6, f6, bm.M(6.0f) + f5);
                     l1bVar7.c = true;
                     l1bVar7.m = xr1.n(f5, 700.0f, 0.75f);
                     l1bVar7.g = bm.M(6.0f) + f5;
@@ -590,20 +590,20 @@ public final /* synthetic */ class hp1 implements Runnable {
                     ?? frameLayout3 = new FrameLayout(context);
                     ?? uiVar = new ui(context, uz7Var, fjVar, gjVar, (byte) 3);
                     uiVar.setOrientation(1);
-                    frameLayout3.addView(uiVar, n6f.c(-1.0f, -1));
-                    frameLayout3.addView(new FrameLayout(context), n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 120.0f));
+                    frameLayout3.addView(uiVar, o6f.c(-1.0f, -1));
+                    frameLayout3.addView(new FrameLayout(context), o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 120.0f));
                     FrameLayout frameLayout4 = new FrameLayout(context);
-                    uiVar.addView(frameLayout4, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+                    uiVar.addView(frameLayout4, o6f.t(-1, -2, 51, 22, 0, 0, 4));
                     TextView textView = new TextView(context);
                     textView.setText(wi6.M0(2131744308, null));
                     textView.setTextColor(v0);
                     xu2.r(textView, 1, 20.0f);
-                    frameLayout4.addView(textView, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+                    frameLayout4.addView(textView, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                     textView.setOnTouchListener(new s8((byte) 6));
                     LinearLayout linearLayout = new LinearLayout(context);
                     linearLayout.setOrientation(0);
                     linearLayout.setWeightSum(1.0f);
-                    uiVar.addView(linearLayout, n6f.q(-1, -2, 1.0f, 0, 0, 23, 0, 23));
+                    uiVar.addView(linearLayout, o6f.q(-1, -2, 1.0f, 0, 0, 23, 0, 23));
                     final TextView textView2 = new TextView(context);
                     textView2.setTextSize(1, 12.0f);
                     r1c.X(textView2, p0c.k5, k0cVar);
@@ -611,8 +611,8 @@ public final /* synthetic */ class hp1 implements Runnable {
                     final Calendar calendar = Calendar.getInstance();
                     ac acVar = new ac(context, (byte) 3);
                     acVar.setText(wi6.M0(2131744309, null));
-                    bdf.b(acVar, 0.02f, 1.2f);
-                    linearLayout.addView(uz7Var, n6f.l(0.5f, 0, xw7.s4));
+                    cdf.b(acVar, 0.02f, 1.2f);
+                    linearLayout.addView(uz7Var, o6f.l(0.5f, 0, xw7.s4));
                     uz7Var.setMinValue(0);
                     uz7Var.setMaxValue(365);
                     uz7Var.setWrapSelectorWheel(false);
@@ -622,14 +622,14 @@ public final /* synthetic */ class hp1 implements Runnable {
                     fjVar.setMinValue(0);
                     fjVar.setMaxValue(23);
                     int i12 = i;
-                    linearLayout.addView(fjVar, n6f.l(0.2f, 0, xw7.s4));
+                    linearLayout.addView(fjVar, o6f.l(0.2f, 0, xw7.s4));
                     fjVar.setFormatter(new vg((byte) 2));
                     fjVar.setOnValueChangedListener(ygVar);
                     gjVar.setMinValue(0);
                     gjVar.setMaxValue(59);
                     gjVar.setValue(0);
                     gjVar.setFormatter(new vg((byte) 3));
-                    linearLayout.addView(gjVar, n6f.l(0.3f, 0, xw7.s4));
+                    linearLayout.addView(gjVar, o6f.l(0.3f, 0, xw7.s4));
                     gjVar.setOnValueChangedListener(ygVar);
                     if (j <= 0 || j == 2147483646) {
                         viewGroup = frameLayout3;
@@ -658,7 +658,7 @@ public final /* synthetic */ class hp1 implements Runnable {
                     acVar.setTextSize(1, 14.0f);
                     acVar.setTypeface(bm.o());
                     acVar.setBackground(g0c.e(i3, 24.0f));
-                    uiVar.addView(acVar, n6f.t(-1, 48, 83, 14, 15, 14, 16));
+                    uiVar.addView(acVar, o6f.t(-1, 48, 83, 14, 15, 14, 16));
                     acVar.setOnClickListener(new View.OnClickListener() { // from class: zg
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
@@ -683,7 +683,7 @@ public final /* synthetic */ class hp1 implements Runnable {
                             ((ry0) mndVar.b).w0.run();
                         }
                     });
-                    uiVar.addView(textView2, n6f.t(-1, -2, 83, 14, 0, 14, 16));
+                    uiVar.addView(textView2, o6f.t(-1, -2, 83, 14, 0, 14, 16));
                     ry0 ry0Var = (ry0) obj5;
                     ry0Var.N = viewGroup;
                     ry0Var.show();
@@ -915,7 +915,7 @@ public final /* synthetic */ class hp1 implements Runnable {
                 jf3Var.getClass();
                 Logger logger = jf3.f;
                 try {
-                    dic a = jf3Var.c.a(str7);
+                    eic a = jf3Var.c.a(str7);
                     if (a == null) {
                         String str8 = "Transport backend '" + str7 + "' is not registered";
                         logger.warning(str8);

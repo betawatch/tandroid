@@ -25,7 +25,7 @@ import org.webrtc.StatsObserver;
 import org.webrtc.VideoSource;
 import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yo6 implements vd, e4c, ru6, ky, cw2, z67, bk7, qh9, jg3, x03, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;

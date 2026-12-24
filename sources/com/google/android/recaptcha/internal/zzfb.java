@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzfb extends lsb implements ow4 {
     int zza;
@@ -55,7 +55,7 @@ final class zzfb extends lsb implements ow4 {
         j03 j03Var = j03.a;
         try {
             if (i == 0) {
-                icf.b(obj);
+                jcf.b(obj);
                 zzhkVar = (zzhk) this.zze;
                 zzfp zzfpVar = this.zzb;
                 zzxn zzxnVar = this.zzc;
@@ -68,15 +68,15 @@ final class zzfb extends lsb implements ow4 {
             } else {
                 if (i != 1) {
                     if (i == 2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return emc.a;
                     }
                     zzcg zzcgVar = (zzcg) this.zze;
-                    icf.b(obj);
+                    jcf.b(obj);
                     throw zzcgVar;
                 }
                 zzhkVar = (zzhk) this.zze;
-                icf.b(obj);
+                jcf.b(obj);
             }
             this.zze = null;
             this.zza = 2;
@@ -89,7 +89,7 @@ final class zzfb extends lsb implements ow4 {
                     ((f26) it.next()).cancel(null);
                 }
             }
-            List a = jja.a(x4f.b(zzfp.zzf(zzfpVar2).zzd().c()).getChildren());
+            List a = jja.a(y4f.b(zzfp.zzf(zzfpVar2).zzd().c()).getChildren());
             this.zze = e;
             this.zza = 3;
             if (y6e.b(a, this) != j03Var) {

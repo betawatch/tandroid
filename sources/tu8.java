@@ -4,7 +4,7 @@ import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tu8 extends gz4 {
     private static final tu8 DEFAULT_INSTANCE;
@@ -82,7 +82,7 @@ public final class tu8 extends gz4 {
                 for (int size3 = ly5Var2.size() - 1; size3 >= size2; size3--) {
                     ly5Var2.remove(size3);
                 }
-                hed.f(str);
+                hed.e(str);
                 return;
             }
             ly5Var2.add(obj);

@@ -5,7 +5,7 @@ import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.os.IInterface;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class bwd implements ServiceConnection {
     public final fj0 a;
@@ -69,24 +69,24 @@ public final class bwd implements ServiceConnection {
             Long a = a(z);
             ej0 ej0Var = this.d;
             if (!z) {
-                q8f p = b9f.p();
+                r8f p = c9f.p();
                 p.b();
-                b9f.n((b9f) p.b, (h2f) s.a());
+                c9f.n((c9f) p.b, (h2f) s.a());
                 if (a != null) {
                     long longValue = a.longValue();
                     p.b();
-                    b9f.o((b9f) p.b, longValue);
+                    c9f.o((c9f) p.b, longValue);
                 }
-                ej0Var.h.I((b9f) p.a());
+                ej0Var.h.I((c9f) p.a());
                 return;
             }
-            x9f r = faf.r();
+            y9f r = gaf.r();
             r.c(false);
             r.d();
             if (a != null) {
                 long longValue2 = a.longValue();
                 r.b();
-                faf.p((faf) r.b, longValue2);
+                gaf.p((gaf) r.b, longValue2);
             }
             vze u = h0f.u();
             u.c(s);
@@ -128,7 +128,7 @@ public final class bwd implements ServiceConnection {
                 s.b();
                 h2f.q((h2f) s.b, xw7.u1);
                 u.c(s);
-                x9f r = faf.r();
+                y9f r = gaf.r();
                 r.c(false);
                 r.d();
                 u.d(r);
@@ -194,13 +194,13 @@ public final class bwd implements ServiceConnection {
                 s.b();
                 h2f.q((h2f) s.b, xw7.t1);
                 u.c(s);
-                x9f r = faf.r();
+                y9f r = gaf.r();
                 r.c(false);
                 r.d();
                 u.d(r);
                 zobVar.D((h0f) u.a());
             } else {
-                zobVar.J(q9f.n());
+                zobVar.J(r9f.n());
             }
         } catch (Throwable th) {
             d0e.i("BillingClient", "Unable to log.", th);

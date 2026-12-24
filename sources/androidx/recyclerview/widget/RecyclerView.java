@@ -34,7 +34,7 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class RecyclerView extends ViewGroup {
     public static final int[] R0 = {R.attr.clipToPadding};
@@ -829,14 +829,14 @@ public class RecyclerView extends ViewGroup {
                     sb.append(X);
                     sb.append(" \n View Holder 2:");
                     sb.append(cj9Var);
-                    gic.i(sb, F());
+                    xhc.i(sb, F());
                     return;
                 }
                 StringBuilder sb2 = new StringBuilder("Two different ViewHolders have the same stable ID. Stable IDs in your adapter MUST BE unique and SHOULD NOT change.\n ViewHolder 1:");
                 sb2.append(X);
                 sb2.append(" \n View Holder 2:");
                 sb2.append(cj9Var);
-                gic.i(sb2, F());
+                xhc.i(sb2, F());
                 return;
             }
         }

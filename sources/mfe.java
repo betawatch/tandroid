@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mfe implements m08 {
     public static final mfe a = new mfe();
@@ -97,10 +97,10 @@ public final class mfe implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        h5f h5fVar = (h5f) obj;
+        i5f i5fVar = (i5f) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, h5fVar.a);
-        n08Var.a(c, h5fVar.b);
+        n08Var.a(b, i5fVar.a);
+        n08Var.a(c, i5fVar.b);
         n08Var.a(d, null);
         n08Var.a(e, null);
         n08Var.a(f, null);
@@ -150,7 +150,7 @@ public final class mfe implements m08 {
         n08Var.a(X, null);
         n08Var.a(Y, null);
         n08Var.a(Z, null);
-        n08Var.a(a0, h5fVar.c);
+        n08Var.a(a0, i5fVar.c);
         n08Var.a(b0, null);
         n08Var.a(c0, null);
         n08Var.a(d0, null);

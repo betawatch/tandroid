@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class dqe extends oqe {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -20,7 +20,7 @@ public final class dqe extends oqe {
     @Override // oqe
     public final void a(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        ujf.b(0, i, bArr.length);
+        vjf.b(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
             rpe rpeVar = this.a;

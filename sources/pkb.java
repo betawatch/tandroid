@@ -19,7 +19,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pkb extends Dialog {
     public float E;
@@ -55,32 +55,32 @@ public final class pkb extends Dialog {
         this.c = u1Var;
         final byte b = 1;
         u1Var.setOrientation(1);
-        bm6Var.addView(u1Var, n6f.d(-2, -2.0f, 17, 8.0f, 8.0f, 8.0f, 8.0f));
+        bm6Var.addView(u1Var, o6f.d(-2, -2.0f, 17, 8.0f, 8.0f, 8.0f, 8.0f));
         mkb mkbVar = new mkb(this, context);
         mkbVar.setWillNotDraw(false);
-        u1Var.addView(mkbVar, n6f.q(-1, -2, 1.0f, 49, 0, 0, 0, 0));
+        u1Var.addView(mkbVar, o6f.q(-1, -2, 1.0f, 49, 0, 0, 0, 0));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setBackgroundColor(-14737633);
-        mkbVar.addView(frameLayout, n6f.e(-1, 56, 55));
+        mkbVar.addView(frameLayout, o6f.e(-1, 56, 55));
         TextView textView = new TextView(context);
         textView.setText(wi6.M0(2131744111, null));
         textView.setTextColor(-1);
         xu2.r(textView, 1, 18.0f);
-        TextView m = vu8.m(frameLayout, textView, n6f.d(-1, -2.0f, 55, 18.0f, 8.33f, 18.0f, 0.0f), context);
+        TextView m = vu8.m(frameLayout, textView, o6f.d(-1, -2.0f, 55, 18.0f, 8.33f, 18.0f, 0.0f), context);
         m.setText(wi6.M0(2131744112, null));
         m.setTextColor(-8421505);
         m.setTextSize(1, 14.0f);
-        frameLayout.addView(m, n6f.d(-1, -2.0f, 55, 18.0f, 31.0f, 18.0f, 0.0f));
+        frameLayout.addView(m, o6f.d(-1, -2.0f, 55, 18.0f, 31.0f, 18.0f, 0.0f));
         m91 m91Var = new m91(this, context);
         this.d = m91Var;
-        mkbVar.addView(m91Var, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 56.0f, 0.0f, 0.0f));
+        mkbVar.addView(m91Var, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 56.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        m91Var.addView(imageView, n6f.e(-1, -1, xw7.D1));
+        m91Var.addView(imageView, o6f.e(-1, -1, xw7.D1));
         nkb nkbVar = new nkb(this, context, bm.p);
         this.f = nkbVar;
-        m91Var.addView(nkbVar, n6f.e(-2, -2, 17));
+        m91Var.addView(nkbVar, o6f.e(-2, -2, 17));
         g16 I = g16.I(bm6Var, n83Var, bm6Var);
         gd7 gd7Var = new gd7(getContext(), R.raw.position_below, wi6.M0(2131744122, null), R.raw.position_above, wi6.M0(2131744121, null), n83Var);
         this.x = gd7Var;
@@ -152,7 +152,7 @@ public final class pkb extends Dialog {
         I.k();
         I.b(R.drawable.msg_select, wi6.M0(2131754203, null), new kkb(this, (byte) 2), false);
         I.b(R.drawable.msg_delete, wi6.M0(2131751317, null), new kkb(this, (byte) 3), true);
-        u1Var.addView(I.H, n6f.p(-2, -2, 0.0f, 85));
+        u1Var.addView(I.H, o6f.p(-2, -2, 0.0f, 85));
         bm6Var.setFitsSystemWindows(true);
         bm6Var.setOnApplyWindowInsetsListener(new okb(this));
     }

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zya extends zo9 implements ow4 {
     public Object b;
@@ -50,7 +50,7 @@ public final class zya extends zo9 implements ow4 {
         j03 j03Var = j03.a;
         if (b2 == 0) {
             b = 1;
-            icf.b(obj);
+            jcf.b(obj);
             i = 0;
             i2 = 0;
             arrayList = new ArrayList(20);
@@ -64,7 +64,7 @@ public final class zya extends zo9 implements ow4 {
                         int i6 = this.d;
                         Iterator it2 = this.c;
                         ox9 ox9Var2 = (ox9) this.b;
-                        icf.b(obj);
+                        jcf.b(obj);
                         ox9Var2.i();
                         while (true) {
                             int i7 = ox9Var2.b;
@@ -108,7 +108,7 @@ public final class zya extends zo9 implements ow4 {
                         i4 = this.e;
                         i5 = this.d;
                         ox9Var = (ox9) this.b;
-                        icf.b(obj);
+                        jcf.b(obj);
                         ox9Var.i();
                     } else {
                         if (b2 != 5) {
@@ -139,14 +139,14 @@ public final class zya extends zo9 implements ow4 {
                     }
                     return emc.a;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 return emc.a;
             }
             b = 1;
             i = this.e;
             int i11 = this.d;
             Iterator it3 = this.c;
-            icf.b(obj);
+            jcf.b(obj);
             arrayList = new ArrayList(20);
             it = it3;
             i3 = i11;

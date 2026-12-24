@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qvf {
     public final Boolean a;
@@ -27,7 +27,7 @@ public final class qvf {
             return false;
         }
         qvf qvfVar = (qvf) obj;
-        return o9f.a(this.a, qvfVar.a) && o9f.a(this.b, qvfVar.b) && o9f.a(this.c, qvfVar.c) && o9f.a(this.d, qvfVar.d) && o9f.a(this.e, qvfVar.e);
+        return p9f.a(this.a, qvfVar.a) && p9f.a(this.b, qvfVar.b) && p9f.a(this.c, qvfVar.c) && p9f.a(this.d, qvfVar.d) && p9f.a(this.e, qvfVar.e);
     }
 
     public final int hashCode() {

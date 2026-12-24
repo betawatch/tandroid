@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class etd extends gtd {
     public final transient int h;
@@ -17,7 +17,7 @@ public final class etd extends gtd {
 
     @Override // java.util.List
     public final Object get(int i) {
-        cmf.a(i, this.n);
+        dmf.a(i, this.n);
         return this.r.get(i + this.h);
     }
 
@@ -39,7 +39,7 @@ public final class etd extends gtd {
     @Override // gtd, java.util.List
     /* renamed from: l */
     public final gtd subList(int i, int i2) {
-        cmf.b(i, i2, this.n);
+        dmf.b(i, i2, this.n);
         int i3 = this.h;
         return this.r.subList(i + i3, i2 + i3);
     }

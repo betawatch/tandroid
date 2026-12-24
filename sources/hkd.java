@@ -6,7 +6,7 @@ import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hkd implements tkd {
     public final vkd a;
@@ -25,7 +25,7 @@ public final class hkd implements tkd {
             th0Var.g.set((old) a57Var.c);
             yo yoVar = th0Var.o;
             k65 k65Var = (k65) qkdVar.F.get(yoVar);
-            raf.i(k65Var, "Appropriate Api was not requested.");
+            saf.i(k65Var, "Appropriate Api was not requested.");
             if (!k65Var.q() && vkdVar.i.containsKey(yoVar)) {
                 th0Var.o(new Status(17, null, null, null));
                 return th0Var;

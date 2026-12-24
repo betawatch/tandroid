@@ -13,7 +13,7 @@ import java.util.List;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jgb extends ai9 {
     public final Context c;
@@ -206,8 +206,8 @@ public final class jgb extends ai9 {
             jp2Var.e = M4;
             jp2Var.f = M5;
             view.setBackground(jp2Var);
-            bdf.a(view);
-            hgbVar.addView(view, n6f.e(56, 56, 17));
+            cdf.a(view);
+            hgbVar.addView(view, o6f.e(56, 56, 17));
             frameLayout = hgbVar;
         }
         return new lh9(frameLayout);

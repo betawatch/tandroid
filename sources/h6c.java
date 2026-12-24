@@ -18,7 +18,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.ui.WallpapersListActivity;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h6c implements Runnable {
     public final /* synthetic */ byte a;
@@ -239,9 +239,9 @@ public final /* synthetic */ class h6c implements Runnable {
                         boolean equals = "1".equals(str6);
                         if (ffdVar.z != equals) {
                             ffdVar.z = equals;
-                            kif kifVar = ffdVar.d;
-                            if (kifVar != null) {
-                                kifVar.getClass();
+                            lif lifVar = ffdVar.d;
+                            if (lifVar != null) {
+                                lifVar.getClass();
                                 zed.E();
                                 break;
                             }

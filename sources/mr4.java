@@ -13,7 +13,7 @@ import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mr4 extends sz0 {
     public static final /* synthetic */ int w2 = 0;
@@ -296,7 +296,7 @@ public final class mr4 extends sz0 {
         ir4Var.f = view;
         int i8 = p0c.xi;
         view.setBackground(g0c.d(0, g0c.b(p0c.v0(null, i8, false)), 8.0f));
-        ir4Var.addView(view, n6f.c(-1.0f, -1));
+        ir4Var.addView(view, o6f.c(-1.0f, -1));
         ShapeDrawable Z = p0c.Z(bm.M(8.0f), p0c.v0(null, i8, false));
         ir4Var.h = Z;
         ir4Var.setBackground(Z);
@@ -325,15 +325,15 @@ public final class mr4 extends sz0 {
         ir4Var.setWillNotDraw(false);
         this.c2 = ir4Var;
         ir4Var.setOnClickListener(new th3(this, (byte) 20));
-        this.b.addView(this.c2, n6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f));
+        this.b.addView(this.c2, o6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f));
         View view2 = new View(getContext());
         this.d2 = view2;
         r1c.h(p0c.U6, null, view2);
-        this.b.addView(this.d2, n6f.d(-1, 1.0f / bm.p, 87, 6.0f, 0.0f, 6.0f, 68.0f));
+        this.b.addView(this.d2, o6f.d(-1, 1.0f / bm.p, 87, 6.0f, 0.0f, 6.0f, 68.0f));
         this.j1.setPadding(bm.M(6.0f), 0, bm.M(6.0f), bm.M(this.c2 != null ? 68.0f : 0.0f));
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.b2 = frameLayout;
-        this.b.addView(frameLayout, n6f.d(-1, 100.0f, 87, 6.0f, 0.0f, 6.0f, 68.0f));
+        this.b.addView(frameLayout, o6f.d(-1, 100.0f, 87, 6.0f, 0.0f, 6.0f, 68.0f));
         G(p0c.v0(null, p0c.b5, false));
         Y0(false);
         this.k1.setTitle(F0());

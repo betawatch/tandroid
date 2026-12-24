@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.tlgen.TLMethod_chatlists_deleteExportedInvite;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class ej4 extends FrameLayout implements h0c {
     public TL_chatlists.TL_exportedChatlistInvite E;
@@ -51,14 +51,14 @@ public abstract class ej4 extends FrameLayout implements h0c {
         joVar.setGravity(wi6.a0 ? 5 : 3);
         joVar.setEllipsizeByGradient(true);
         boolean z = wi6.a0;
-        addView(joVar, n6f.d(-1, 20.0f, 55, z ? 56.0f : 64.0f, 10.33f, z ? 64.0f : 56.0f, 0.0f));
+        addView(joVar, o6f.d(-1, 20.0f, 55, z ? 56.0f : 64.0f, 10.33f, z ? 64.0f : 56.0f, 0.0f));
         jo joVar2 = new jo(context, false, false, false);
         this.h = joVar2;
         joVar2.setTextSize(bm.M(13.0f));
         r1c.U(joVar2, p0c.t6, null);
         joVar2.setGravity(wi6.a0 ? 5 : 3);
         boolean z2 = wi6.a0;
-        addView(joVar2, n6f.d(-1, 16.0f, 55, z2 ? 56.0f : 64.0f, 33.33f, z2 ? 64.0f : 56.0f, 0.0f));
+        addView(joVar2, o6f.d(-1, 16.0f, 55, z2 ? 56.0f : 64.0f, 33.33f, z2 ? 64.0f : 56.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_ab_other));
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -73,7 +73,7 @@ public abstract class ej4 extends FrameLayout implements h0c {
         imageView.setOnClickListener(new th3(this, (byte) 15));
         imageView.setContentDescription(wi6.M0(2131754834, null));
         boolean z3 = wi6.a0;
-        addView(imageView, n6f.d(40, 40.0f, (z3 ? 3 : 5) | 16, z3 ? 8.0f : 4.0f, 4.0f, z3 ? 4.0f : 8.0f, 4.0f));
+        addView(imageView, o6f.d(40, 40.0f, (z3 ? 3 : 5) | 16, z3 ? 8.0f : 4.0f, 4.0f, z3 ? 4.0f : 8.0f, 4.0f));
         Paint paint = new Paint();
         this.n = paint;
         paint.setColor(p0c.v0(null, p0c.xi, false));

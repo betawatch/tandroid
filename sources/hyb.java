@@ -11,7 +11,7 @@ import android.view.ViewGroup;
 import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class hyb extends e74 {
     public Runnable A0;
@@ -55,7 +55,7 @@ public class hyb extends e74 {
         fybVar.setFocusableInTouchMode(true);
         fybVar.setInputType(TLObject.FLAG_14);
         fybVar.setSingleLine(false);
-        addView(fybVar, n6f.e(-2, -2, 51));
+        addView(fybVar, o6f.e(-2, -2, 51));
         if (i3 >= 29) {
             fybVar.setBreakStrategy(0);
         } else {

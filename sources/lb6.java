@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class lb6 extends FrameLayout {
     public final ImageView a;
@@ -26,14 +26,14 @@ public final class lb6 extends FrameLayout {
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         r1c.s(imageView, p0c.uk, k0cVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 24.0f, 0.0f, 24.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 24.0f, 0.0f, 24.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
         xxaVar.setWidthWrapContent(true);
         r1c.W(xxaVar, p0c.d5, k0cVar);
         xxaVar.setTextSize(14);
         boolean z = wi6.a0;
-        addView(xxaVar, n6f.d(-2, -2.0f, (z ? 5 : 3) | 16, z ? 30.0f : 60.0f, 0.0f, z ? 60.0f : 30.0f, 0.0f));
+        addView(xxaVar, o6f.d(-2, -2.0f, (z ? 5 : 3) | 16, z ? 30.0f : 60.0f, 0.0f, z ? 60.0f : 30.0f, 0.0f));
         xxa xxaVar2 = new xxa(context);
         this.d = xxaVar2;
         xxaVar2.setTextColor(-1);
@@ -43,8 +43,8 @@ public final class lb6 extends FrameLayout {
         qp0 qp0Var = new qp0(this, context, k0cVar);
         this.c = qp0Var;
         qp0Var.setWillNotDraw(false);
-        qp0Var.addView(xxaVar2, n6f.e(-2, -2, 17));
-        addView(qp0Var, n6f.c(-1.0f, -1));
+        qp0Var.addView(xxaVar2, o6f.e(-2, -2, 17));
+        addView(qp0Var, o6f.c(-1.0f, -1));
     }
 
     @Override // android.widget.FrameLayout, android.view.View

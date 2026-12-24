@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class i2d extends apb {
     public xcd n;
@@ -30,7 +30,7 @@ public final class i2d extends apb {
         byte b = m88Var.a[0];
         j2d j2dVar = (j2d) xcdVar.a;
         fw5[] fw5VarArr = (fw5[]) xcdVar.d;
-        int i = fw5VarArr[(b >> 1) & (xw7.d4 >>> (8 - mhf.a(fw5VarArr.length - 1)))].b ? j2dVar.f : j2dVar.e;
+        int i = fw5VarArr[(b >> 1) & (xw7.d4 >>> (8 - nhf.a(fw5VarArr.length - 1)))].b ? j2dVar.f : j2dVar.e;
         long j = this.p ? (this.o + i) / 4 : 0;
         byte[] bArr = m88Var.a;
         int length = bArr.length;
@@ -62,7 +62,7 @@ public final class i2d extends apb {
         j2d j2dVar = this.q;
         int i = 4;
         if (j2dVar == null) {
-            mhf.c(1, m88Var, false);
+            nhf.c(1, m88Var, false);
             m88Var.s();
             int A = m88Var.A();
             int s = m88Var.s();
@@ -79,14 +79,14 @@ public final class i2d extends apb {
         } else {
             k59 k59Var = this.r;
             if (k59Var == null) {
-                this.r = mhf.b(m88Var, true, true);
+                this.r = nhf.b(m88Var, true, true);
             } else {
                 int i4 = m88Var.c;
                 byte[] bArr = new byte[i4];
                 System.arraycopy(m88Var.a, 0, bArr, 0, i4);
                 short s2 = j2dVar.a;
                 int i5 = 5;
-                mhf.c(5, m88Var, false);
+                nhf.c(5, m88Var, false);
                 int A3 = m88Var.A() + 1;
                 jf1 jf1Var = new jf1(m88Var.a);
                 int i6 = 3;
@@ -212,8 +212,8 @@ public final class i2d extends apb {
                                     int f14 = jf1Var.f(8) + 1;
                                     for (int i31 = 0; i31 < f14; i31++) {
                                         int i32 = s2 - 1;
-                                        jf1Var.n(mhf.a(i32));
-                                        jf1Var.n(mhf.a(i32));
+                                        jf1Var.n(nhf.a(i32));
+                                        jf1Var.n(nhf.a(i32));
                                     }
                                 }
                                 if (jf1Var.f(2) != 0) {
@@ -252,7 +252,7 @@ public final class i2d extends apb {
                         int f17 = jf1Var.f(24);
                         if (jf1Var.e()) {
                             jf1Var.n(5);
-                            for (int i36 = 0; i36 < f17; i36 += jf1Var.f(mhf.a(f17 - i36))) {
+                            for (int i36 = 0; i36 < f17; i36 += jf1Var.f(nhf.a(f17 - i36))) {
                             }
                         } else {
                             boolean e2 = jf1Var.e();

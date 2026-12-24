@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.nio.channels.FileLock;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rq7 implements ky5 {
     public static final gpe j = new gpe();
@@ -113,7 +113,7 @@ public final class rq7 implements ky5 {
                             i = pq7Var.f;
                             j03Var = j03.a;
                             if (i != 0) {
-                                icf.b(obj);
+                                jcf.b(obj);
                                 pq7Var.a = this;
                                 pq7Var.b = aw4Var;
                                 or7Var = this.g;
@@ -131,7 +131,7 @@ public final class rq7 implements ky5 {
                                         closeable = (Closeable) pq7Var.b;
                                         mr7Var2 = (mr7) pq7Var.a;
                                         try {
-                                            icf.b(obj);
+                                            jcf.b(obj);
                                             if (fileLock != null) {
                                                 fileLock.release();
                                             }
@@ -156,7 +156,7 @@ public final class rq7 implements ky5 {
                                     mr7Var = (mr7) pq7Var.b;
                                     aw4Var3 = (aw4) pq7Var.a;
                                     try {
-                                        icf.b(obj);
+                                        jcf.b(obj);
                                         fileLock2 = (FileLock) obj;
                                         try {
                                             pq7Var.a = mr7Var;
@@ -194,7 +194,7 @@ public final class rq7 implements ky5 {
                                 ?? r8 = (mr7) pq7Var.c;
                                 aw4 aw4Var4 = (aw4) pq7Var.b;
                                 rq7 rq7Var = (rq7) pq7Var.a;
-                                icf.b(obj);
+                                jcf.b(obj);
                                 or7Var = r8;
                                 this = rq7Var;
                                 aw4Var2 = aw4Var4;
@@ -318,7 +318,7 @@ public final class rq7 implements ky5 {
                             r1 = r3.d;
                             or7Var = r3.a;
                             try {
-                                icf.b(obj);
+                                jcf.b(obj);
                                 z = r1;
                                 if (z) {
                                     or7Var.f(null);
@@ -340,7 +340,7 @@ public final class rq7 implements ky5 {
                         fileInputStream = r3.b;
                         or7 or7Var2 = r3.a;
                         try {
-                            icf.b(obj);
+                            jcf.b(obj);
                             r1 = z2;
                             r3 = or7Var2;
                             if (fileLock2 != null) {
@@ -367,7 +367,7 @@ public final class rq7 implements ky5 {
                             throw th;
                         }
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                     or7 or7Var3 = this.g;
                     boolean e = or7Var3.e();
                     j03 j03Var = j03.a;

@@ -18,7 +18,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class FirebaseMessagingService extends Service {
     public static final ArrayDeque h = new ArrayDeque(10);
@@ -135,7 +135,7 @@ public class FirebaseMessagingService extends Service {
                 }
                 break;
             case "gcm":
-                f8f.b(intent);
+                g8f.b(intent);
                 Bundle extras = intent.getExtras();
                 if (extras == null) {
                     extras = new Bundle();
@@ -147,8 +147,8 @@ public class FirebaseMessagingService extends Service {
                     firebaseMessagingService = this;
                     try {
                         if (!new ue3((Object) firebaseMessagingService, (Object) y07Var, (Object) newSingleThreadExecutor, false, (byte) 2).x()) {
-                            if (f8f.d(intent)) {
-                                f8f.c("_nf", intent.getExtras());
+                            if (g8f.d(intent)) {
+                                g8f.c("_nf", intent.getExtras());
                             }
                         }
                         p0aVar = firebaseMessagingService.f;

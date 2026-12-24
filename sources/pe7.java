@@ -26,7 +26,7 @@ import org.telegram.tlgen.TLMethod_stats_getStoryStats;
 import org.telegram.tlgen.TLMethod_stats_loadAsyncGraph;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class pe7 extends e implements tw7 {
     public boolean E;
@@ -206,11 +206,11 @@ public class pe7 extends e implements tw7 {
         textView2.setTag(Integer.valueOf(i2));
         textView2.setText(wi6.M0(2131748445, null));
         textView2.setGravity(1);
-        this.U.addView(this.T, n6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, 20));
-        this.U.addView(textView, n6f.t(-2, -2, 1, 0, 0, 0, 10));
-        this.U.addView(textView2, n6f.r(-2, -2, 1));
+        this.U.addView(this.T, o6f.t(xw7.E1, xw7.E1, 1, 0, 0, 0, 20));
+        this.U.addView(textView, o6f.t(-2, -2, 1, 0, 0, 0, 10));
+        this.U.addView(textView2, o6f.r(-2, -2, 1));
         this.U.setAlpha(0.0f);
-        frameLayout2.addView(this.U, n6f.d(xw7.P3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        frameLayout2.addView(this.U, o6f.d(xw7.P3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
         bi9 bi9Var = new bi9(context, getResourceProvider());
         this.f = bi9Var;
         bi9Var.z1();
@@ -231,10 +231,10 @@ public class pe7 extends e implements tw7 {
         this.e.c();
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.b0 = frameLayout3;
-        frameLayout3.addView(this.f, n6f.c(-1.0f, -1));
-        this.b0.addView(this.e, n6f.c(-1.0f, -1));
+        frameLayout3.addView(this.f, o6f.c(-1.0f, -1));
+        this.b0.addView(this.e, o6f.c(-1.0f, -1));
         this.b0.setVisibility(8);
-        frameLayout2.addView(this.b0, n6f.c(-1.0f, -1));
+        frameLayout2.addView(this.b0, o6f.c(-1.0f, -1));
         bm.h3(this.a0, 300L);
         m0();
         this.f.setEmptyView(this.e);
@@ -295,7 +295,7 @@ public class pe7 extends e implements tw7 {
         } else {
             i3 = 56;
         }
-        this.actionBar.addView(this.c0, 0, n6f.d(-2, -1.0f, 51, this.inPreviewMode ? 0.0f : i3, 0.0f, 40.0f, 0.0f));
+        this.actionBar.addView(this.c0, 0, o6f.d(-2, -1.0f, 51, this.inPreviewMode ? 0.0f : i3, 0.0f, 40.0f, 0.0f));
         k0();
         this.c0.i(p0c.u0(i, getResourceProvider()), p0c.u0(i2, getResourceProvider()));
         View subtitleTextView = this.c0.getSubtitleTextView();

@@ -2,7 +2,7 @@
 
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class w5c {
     public long a;
@@ -92,7 +92,7 @@ public final class w5c {
     }
 
     public final synchronized void h(long j, boolean z) {
-        uaf.p(this.a == 9223372036854775806L);
+        vaf.p(this.a == 9223372036854775806L);
         if (f()) {
             return;
         }

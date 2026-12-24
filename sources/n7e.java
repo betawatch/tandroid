@@ -7,7 +7,7 @@ import android.os.WorkSource;
 import com.google.android.gms.location.LocationRequest;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class n7e extends c4 {
     public static final Parcelable.Creator<n7e> CREATOR = new nzd((byte) 28);
@@ -75,7 +75,7 @@ public final class n7e extends c4 {
                     if (j != -1 && j < 0) {
                         z8 = false;
                     }
-                    raf.a("maxUpdateAgeMillis must be greater than or equal to 0, or IMPLICIT_MAX_UPDATE_AGE", z8);
+                    saf.a("maxUpdateAgeMillis must be greater than or equal to 0, or IMPLICIT_MAX_UPDATE_AGE", z8);
                     j7 = j;
                 }
                 if (j4 != -1) {
@@ -109,7 +109,7 @@ public final class n7e extends c4 {
 
     public final boolean equals(Object obj) {
         if (obj instanceof n7e) {
-            return o9f.a(this.a, ((n7e) obj).a);
+            return p9f.a(this.a, ((n7e) obj).a);
         }
         return false;
     }
@@ -124,8 +124,8 @@ public final class n7e extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.s(parcel, r);
     }
 }

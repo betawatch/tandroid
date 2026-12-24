@@ -91,7 +91,7 @@ import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class yd2 extends rg0 implements m9a, ku5, mt3, xyb, tw7, nb4, mr5, f16 {
     public static final float[] ve = new float[8];
@@ -6588,7 +6588,7 @@ public class yd2 extends rg0 implements m9a, ku5, mt3, xyb, tw7, nb4, mr5, f16 {
                                         eyf eyfVar = new eyf((byte) 27);
                                         uv9Var2.e0 = eyfVar;
                                         i9 = i23;
-                                        uv9Var2.f0 = agf.a(eyfVar, i27, (this.T5.i1() * 100) + uv9Var2.c0);
+                                        uv9Var2.f0 = bgf.a(eyfVar, i27, (this.T5.i1() * 100) + uv9Var2.c0);
                                     } else {
                                         i9 = i23;
                                     }
@@ -6597,15 +6597,15 @@ public class yd2 extends rg0 implements m9a, ku5, mt3, xyb, tw7, nb4, mr5, f16 {
                                     Bitmap bitmap2 = uv9Var2.f0;
                                     fe2 fe2Var3 = fe2Var2;
                                     float f14 = M10;
-                                    int b = agf.b(uv9Var2.e0);
+                                    int b = bgf.b(uv9Var2.e0);
                                     arrayList3 = arrayList2;
                                     fe2Var = fe2Var3;
                                     rect = rect2;
-                                    agf.c(canvas, bitmap2, i27, f14, f13, b, b, paint22);
+                                    bgf.c(canvas, bitmap2, i27, f14, f13, b, b, paint22);
                                     f6 = f13;
                                     Bitmap bitmap3 = uv9Var2.f0;
-                                    int b2 = agf.b(uv9Var2.e0);
-                                    agf.c(canvas, bitmap3, i27, f14, j0 - b2, 0, b2, paint22);
+                                    int b2 = bgf.b(uv9Var2.e0);
+                                    bgf.c(canvas, bitmap3, i27, f14, j0 - b2, 0, b2, paint22);
                                     canvas3 = canvas;
                                     canvas3.restore();
                                 } else {
@@ -11714,7 +11714,7 @@ public class yd2 extends rg0 implements m9a, ku5, mt3, xyb, tw7, nb4, mr5, f16 {
         }
         yd2Var.fa = f;
         yd2Var.ga = f2;
-        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration((long) t7f.a(yd2Var.ha * 0.3f, 250.0f, 550.0f));
+        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration((long) u7f.a(yd2Var.ha * 0.3f, 250.0f, 550.0f));
         duration.setInterpolator(a73.j);
         duration.addUpdateListener(new a02(yd2Var, (byte) 8));
         duration.addListener(new qd2(yd2Var, b));
@@ -14455,10 +14455,10 @@ public class yd2 extends rg0 implements m9a, ku5, mt3, xyb, tw7, nb4, mr5, f16 {
         }
         int i22 = size;
         int i23 = this.d6;
-        aic aicVar = pk7.u1(i23).l4;
-        boolean A = aicVar.A(this.T5);
+        bic bicVar = pk7.u1(i23).l4;
+        boolean A = bicVar.A(this.T5);
         fc7 fc7Var2 = this.T5;
-        boolean z13 = fc7Var2 != null && aic.y(fc7Var2) && aicVar.B(fc7.E0(this.T5.k));
+        boolean z13 = fc7Var2 != null && bic.y(fc7Var2) && bicVar.B(fc7.E0(this.T5.k));
         fc7 fc7Var3 = this.T5;
         boolean z14 = fc7Var3 != null && fc7Var3.k.summarizedOpen;
         if (z13 == (fc7Var3 != null && fc7Var3.M2)) {
@@ -20046,7 +20046,7 @@ public class yd2 extends rg0 implements m9a, ku5, mt3, xyb, tw7, nb4, mr5, f16 {
                                 getCompactRight();
                             }
                             if (!fe2Var.N1.isEmpty() && fe2Var.E2) {
-                                float a = t7f.a(1.0f - ((float) Math.pow(fe2Var.L1, 2.0d)), f7, 1.0f);
+                                float a = u7f.a(1.0f - ((float) Math.pow(fe2Var.L1, 2.0d)), f7, 1.0f);
                                 jd2Var = this.M5;
                                 if (jd2Var == null) {
                                     jd2Var = new jd2(this);
@@ -20056,7 +20056,7 @@ public class yd2 extends rg0 implements m9a, ku5, mt3, xyb, tw7, nb4, mr5, f16 {
                             }
                             arrayList = this.L5;
                             if (!arrayList.isEmpty()) {
-                                float a2 = fe2Var.E2 ? 1.0f - t7f.a(1.0f - ((float) Math.pow(fe2Var.L1, 2.0d)), 0.0f, 1.0f) : 1.0f;
+                                float a2 = fe2Var.E2 ? 1.0f - u7f.a(1.0f - ((float) Math.pow(fe2Var.L1, 2.0d)), 0.0f, 1.0f) : 1.0f;
                                 jd2 jd2Var2 = this.M5;
                                 if (jd2Var2 == null) {
                                     jd2Var2 = new jd2(this);
@@ -20097,7 +20097,7 @@ public class yd2 extends rg0 implements m9a, ku5, mt3, xyb, tw7, nb4, mr5, f16 {
                         i = 1;
                         i2 = 2;
                         if (!fe2Var.N1.isEmpty()) {
-                            float a3 = t7f.a(1.0f - ((float) Math.pow(fe2Var.L1, 2.0d)), f7, 1.0f);
+                            float a3 = u7f.a(1.0f - ((float) Math.pow(fe2Var.L1, 2.0d)), f7, 1.0f);
                             jd2Var = this.M5;
                             if (jd2Var == null) {
                             }

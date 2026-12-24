@@ -4,7 +4,7 @@ import android.app.Application;
 import android.os.Bundle;
 import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class q4a implements kvc {
     public final Application a;
@@ -36,7 +36,7 @@ public final class q4a implements kvc {
         AutoCloseable autoCloseable;
         Application application;
         t43Var.getClass();
-        String str = (String) t43Var.b(kif.e);
+        String str = (String) t43Var.b(lif.e);
         if (str == null) {
             cub.b("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
             return null;
@@ -54,7 +54,7 @@ public final class q4a implements kvc {
         }
         ea6 ea6Var = this.d;
         if (ea6Var == null) {
-            gic.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+            xhc.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
             return null;
         }
         boolean isAssignableFrom2 = cm.class.isAssignableFrom(cls);
@@ -75,7 +75,7 @@ public final class q4a implements kvc {
         Bundle bundle = this.c;
         Bundle c = opVar.c(str);
         Class[] clsArr = i4a.f;
-        i4a a3 = zcf.a(c, bundle);
+        i4a a3 = adf.a(c, bundle);
         j4a j4aVar = new j4a(str, a3);
         j4aVar.a(opVar, ea6Var);
         da6 da6Var = ((oa6) ea6Var).b;

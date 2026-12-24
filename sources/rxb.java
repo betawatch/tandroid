@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class rxb extends FrameLayout {
     public final TextView a;
@@ -28,7 +28,7 @@ public class rxb extends FrameLayout {
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
-        addView(textView, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 10.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 10.0f, 21.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.t6, null);
@@ -38,13 +38,13 @@ public class rxb extends FrameLayout {
         textView2.setMaxLines(1);
         textView2.setSingleLine(true);
         textView2.setPadding(0, 0, 0, 0);
-        addView(textView2, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 35.0f, 21.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 35.0f, 21.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(imageView, p0c.g6, null, PorterDuff.Mode.MULTIPLY);
         imageView.setVisibility(8);
-        addView(imageView, n6f.d(52, 52.0f, (wi6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.d(52, 52.0f, (wi6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
     }
 
     public final void a(String str, String str2, boolean z) {

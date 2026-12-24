@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class sb7 {
     public static final char[] a;
@@ -66,13 +66,13 @@ public abstract class sb7 {
         if (obj instanceof String) {
             sb.append(": \"");
             w61 w61Var = w61.c;
-            sb.append(pef.a(new w61(((String) obj).getBytes(my5.a))));
+            sb.append(qef.a(new w61(((String) obj).getBytes(my5.a))));
             sb.append('\"');
             return;
         }
         if (obj instanceof w61) {
             sb.append(": \"");
-            sb.append(pef.a((w61) obj));
+            sb.append(qef.a((w61) obj));
             sb.append('\"');
             return;
         }

@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xf0 extends c4 {
     public static final Parcelable.Creator<xf0> CREATOR = new nzd(20);
@@ -18,29 +18,29 @@ public final class xf0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         int i2 = this.a;
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(i2);
         int i3 = this.b;
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(i3);
         int i4 = this.c;
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(i4);
         int i5 = this.d;
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(i5);
         int i6 = this.e;
-        ucf.q(parcel, 6, 4);
+        vcf.q(parcel, 6, 4);
         parcel.writeInt(i6);
         int i7 = this.f;
-        ucf.q(parcel, 7, 4);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(i7);
         boolean z = this.h;
-        ucf.q(parcel, 8, 4);
+        vcf.q(parcel, 8, 4);
         parcel.writeInt(z ? 1 : 0);
-        ucf.l(parcel, 9, this.n);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 9, this.n);
+        vcf.s(parcel, r);
     }
 }

@@ -42,13 +42,13 @@ public final class bbe implements yde {
         }
         hhe hheVar2 = hheVar;
         while (i < i2) {
-            int d = kjf.d(bArr, i, ytdVar);
+            int d = ljf.d(bArr, i, ytdVar);
             int i3 = ytdVar.a;
             if (i3 != 11) {
                 byte[] bArr2 = bArr;
                 int i4 = i2;
                 ytd ytdVar2 = ytdVar;
-                i = (i3 & 7) == 2 ? kjf.b(i3, bArr2, d, i4, hheVar2, ytdVar2) : kjf.a(i3, bArr2, d, i4, ytdVar2);
+                i = (i3 & 7) == 2 ? ljf.b(i3, bArr2, d, i4, hheVar2, ytdVar2) : ljf.a(i3, bArr2, d, i4, ytdVar2);
             } else {
                 byte[] bArr3 = bArr;
                 int i5 = i2;
@@ -60,22 +60,22 @@ public final class bbe implements yde {
                         i = d;
                         break;
                     }
-                    i = kjf.d(bArr3, d, ytdVar3);
+                    i = ljf.d(bArr3, d, ytdVar3);
                     int i7 = ytdVar3.a;
                     int i8 = i7 >>> 3;
                     int i9 = i7 & 7;
                     if (i8 != 2) {
                         if (i8 == 3 && i9 == 2) {
-                            d = kjf.i(bArr3, i, ytdVar3);
+                            d = ljf.i(bArr3, i, ytdVar3);
                             jwdVar = (jwd) ytdVar3.c;
                         }
                         if (i7 != 12) {
                             break;
                         } else {
-                            d = kjf.a(i7, bArr3, i, i5, ytdVar3);
+                            d = ljf.a(i7, bArr3, i, i5, ytdVar3);
                         }
                     } else if (i9 == 0) {
-                        d = kjf.d(bArr3, i, ytdVar3);
+                        d = ljf.d(bArr3, i, ytdVar3);
                         i6 = ytdVar3.a;
                     } else if (i7 != 12) {
                     }

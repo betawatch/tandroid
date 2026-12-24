@@ -9,7 +9,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ti8 extends FrameLayout {
     public final TextView a;
@@ -29,7 +29,7 @@ public final class ti8 extends FrameLayout {
         textView.setMaxLines(1);
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, n6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.b = linearLayout;
         linearLayout.setOrientation(0);
@@ -37,10 +37,10 @@ public final class ti8 extends FrameLayout {
             RadioButton radioButton = new RadioButton(context);
             radioButton.setSize(bm.M(20.0f));
             radioButton.setTag(Integer.valueOf(i));
-            this.b.addView(radioButton, n6f.l(1.0f / this.e.length, 0, -1));
+            this.b.addView(radioButton, o6f.l(1.0f / this.e.length, 0, -1));
             radioButton.setOnClickListener(new v17(this, (byte) 16));
         }
-        addView(this.b, n6f.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
+        addView(this.b, o6f.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
     }
 
     public final void a(int i, String str) {

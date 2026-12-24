@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class upe implements m08 {
     public static final upe a = new upe();
@@ -17,13 +17,13 @@ public final class upe implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        naf nafVar = (naf) obj;
+        oaf oafVar = (oaf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, nafVar.a);
-        n08Var.a(c, nafVar.b);
-        n08Var.a(d, nafVar.c);
-        n08Var.a(e, nafVar.d);
-        n08Var.a(f, nafVar.e);
+        n08Var.a(b, oafVar.a);
+        n08Var.a(c, oafVar.b);
+        n08Var.a(d, oafVar.c);
+        n08Var.a(e, oafVar.d);
+        n08Var.a(f, oafVar.e);
         n08Var.a(g, null);
         n08Var.a(h, null);
         n08Var.a(i, null);

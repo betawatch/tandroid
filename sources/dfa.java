@@ -12,7 +12,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class dfa extends FrameLayout {
     public long E;
@@ -55,8 +55,8 @@ public final class dfa extends FrameLayout {
         afa afaVar = new afa(this, qobVar, context);
         this.a = afaVar;
         yeaVar.setAdapter(afaVar);
-        bfaVar.addView(yeaVar, n6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(xeaVar, n6f.c(-1.0f, -1));
+        bfaVar.addView(yeaVar, o6f.d(-1, -1.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(xeaVar, o6f.c(-1.0f, -1));
         addView(bfaVar);
         setVisibility(4);
     }

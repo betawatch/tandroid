@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.tlgen.TLMethod_wallet_sendTransfer;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vm4 implements vpc {
     public final /* synthetic */ byte a = 1;
@@ -146,12 +146,12 @@ public final /* synthetic */ class vm4 implements vpc {
                                 if (i5 <= 4 && i6 >= 1) {
                                     char c = '\b';
                                     if (i6 <= 8) {
-                                        int d = (int) nhf.d(i5, wrap);
-                                        long d2 = nhf.d(i5, wrap);
-                                        nhf.d(i5, wrap);
-                                        nhf.d(i6, wrap);
+                                        int d = (int) ohf.d(i5, wrap);
+                                        long d2 = ohf.d(i5, wrap);
+                                        ohf.d(i5, wrap);
+                                        ohf.d(i6, wrap);
                                         if (d2 == 1 && d >= 1 && d <= bArr3.length) {
-                                            int d3 = (int) nhf.d(i5, wrap);
+                                            int d3 = (int) ohf.d(i5, wrap);
                                             if ((b3 & 128) != 0) {
                                                 wrap.position((i6 * d) + wrap.position());
                                             }
@@ -172,7 +172,7 @@ public final /* synthetic */ class vm4 implements vpc {
                                                         iArr[i8] = new int[i9];
                                                         while (i < i9) {
                                                             int i11 = i;
-                                                            iArr[i8][i11] = (int) nhf.d(i5, wrap);
+                                                            iArr[i8][i11] = (int) ohf.d(i5, wrap);
                                                             int i12 = iArr[i8][i11];
                                                             i = (i12 > i8 && i12 < d) ? i11 + 1 : 0;
                                                         }
@@ -209,18 +209,18 @@ public final /* synthetic */ class vm4 implements vpc {
                                                         b2 = b4;
                                                     }
                                                     byte b5 = b2;
-                                                    int b6 = nhf.b(bArr4[d3], iArr[d3]);
+                                                    int b6 = ohf.b(bArr4[d3], iArr[d3]);
                                                     if (b6 >= 0) {
                                                         byte[] bArr7 = new byte[35];
-                                                        nhf.c(0, bArr7);
+                                                        ohf.c(0, bArr7);
                                                         for (int i17 = 0; i17 < 267; i17++) {
                                                             int i18 = i17 + 4;
-                                                            if (nhf.a(i18, bArr4[d3])) {
-                                                                nhf.c(i18, bArr7);
+                                                            if (ohf.a(i18, bArr4[d3])) {
+                                                                ohf.c(i18, bArr7);
                                                             }
                                                         }
-                                                        nhf.c(xw7.y4, bArr7);
-                                                        nhf.c(xw7.z4, bArr7);
+                                                        ohf.c(xw7.y4, bArr7);
+                                                        ohf.c(xw7.z4, bArr7);
                                                         MessageDigest messageDigest2 = MessageDigest.getInstance("SHA-256");
                                                         messageDigest2.update(b5);
                                                         messageDigest2.update((byte) 69);

@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vk4 extends FrameLayout implements h0c, tw7, nb4 {
     public static final SpannableStringBuilder[] t0 = new SpannableStringBuilder[3];
@@ -123,7 +123,7 @@ public final class vk4 extends FrameLayout implements h0c, tw7, nb4 {
             mk4Var.c = u;
             mk4Var.a.t(u, true, true);
         }
-        addView(mk4Var, n6f.d(-1, 33.0f, 49, 0.0f, -2.0f, 0.0f, 0.0f));
+        addView(mk4Var, o6f.d(-1, 33.0f, 49, 0.0f, -2.0f, 0.0f, 0.0f));
         this.U = new ok4(this);
         this.V = new tk4(this, getContext());
         this.W = new qk4(this, getContext(), 1);

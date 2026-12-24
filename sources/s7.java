@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class s7 extends FrameLayout implements nb4, h0c {
     public int E;
@@ -45,17 +45,17 @@ public final class s7 extends FrameLayout implements nb4, h0c {
         this.n = k0cVar;
         mf0 mf0Var = new mf0(context);
         this.c = mf0Var;
-        addView(mf0Var, n6f.c(32.0f, 32));
+        addView(mf0Var, o6f.c(32.0f, 32));
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setImageResource(R.drawable.ic_close_white);
-        addView(imageView, n6f.d(24, 24.0f, 16, 8.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 16, 8.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTextSize(1, 14.0f);
-        addView(textView, n6f.d(-2, -2.0f, 16, 38.0f, 0.0f, 12.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 16, 38.0f, 0.0f, 12.0f, 0.0f));
         this.x = bm.M(28.0f);
         updateColors();
     }

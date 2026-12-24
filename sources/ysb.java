@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ysb extends FrameLayout implements h0c {
     public int E;
@@ -80,12 +80,12 @@ public final class ysb extends FrameLayout implements h0c {
         xsbVar.setOnValueChangedListener(new wsb(this));
         xsbVar.setImportantForAccessibility(2);
         xsbVar.setValue(hqa.m(i));
-        addView(xsbVar, n6f.d(xw7.P1, -1.0f, 5, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(xsbVar, o6f.d(xw7.P1, -1.0f, 5, 21.0f, 0.0f, 21.0f, 0.0f));
         setWillNotDraw(false);
         this.E = 0;
         for (int i3 = 0; i3 < 2; i3++) {
             this.F[i3] = new fd9(context);
-            addView(this.F[i3], n6f.d(28, 28.0f, 21, 0.0f, 0.0f, 184.0f, 0.0f));
+            addView(this.F[i3], o6f.d(28, 28.0f, 21, 0.0f, 0.0f, 184.0f, 0.0f));
         }
         cd9 a = a(this.h.getValue());
         if (a != null) {

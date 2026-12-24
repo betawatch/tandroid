@@ -4,7 +4,7 @@ import java.math.RoundingMode;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xza implements w30 {
     public float b;
@@ -26,7 +26,7 @@ public final class xza implements w30 {
         if (this.n) {
             wza wzaVar = this.i;
             if (wzaVar != null) {
-                uaf.p(wzaVar.k >= 0);
+                vaf.p(wzaVar.k >= 0);
                 if (wzaVar.i.o() * wzaVar.k * wzaVar.b == 0) {
                 }
             }
@@ -41,7 +41,7 @@ public final class xza implements w30 {
         if (wzaVar != null) {
             uza uzaVar = wzaVar.i;
             int i = wzaVar.b;
-            uaf.p(wzaVar.k >= 0);
+            vaf.p(wzaVar.k >= 0);
             int o = uzaVar.o() * wzaVar.k * i;
             if (o > 0) {
                 if (this.j.capacity() < o) {
@@ -50,7 +50,7 @@ public final class xza implements w30 {
                     this.j.clear();
                 }
                 ByteBuffer byteBuffer = this.j;
-                uaf.p(wzaVar.k >= 0);
+                vaf.p(wzaVar.k >= 0);
                 int min = Math.min(byteBuffer.remaining() / (uzaVar.o() * i), wzaVar.k);
                 uzaVar.b(min, byteBuffer);
                 wzaVar.k -= min;

@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class c7b implements Runnable {
     public final /* synthetic */ byte a;
@@ -160,7 +160,7 @@ public final /* synthetic */ class c7b implements Runnable {
                 en4 en4Var = ((deb) ((k59) obj2).b).e;
                 en4Var.getClass();
                 rn5 rn5Var = (rn5) en4Var.b;
-                uaf.p(rn5Var.k);
+                vaf.p(rn5Var.k);
                 lv5 lv5Var = bebVar.e;
                 HashSet hashSet = rn5Var.h;
                 jv5 listIterator = lv5Var.listIterator(0);
@@ -205,7 +205,7 @@ public final /* synthetic */ class c7b implements Runnable {
                         gk9 f = iv5Var.f();
                         gk9 f2 = iv5Var2.f();
                         HashMap hashMap = ((de3) zd3Var.a).d;
-                        uaf.p(f.d == f2.d ? 1 : b5);
+                        vaf.p(f.d == f2.d ? 1 : b5);
                         for (int i6 = b5; i6 < f.d; i6++) {
                             ce3 ce3Var = (ce3) hashMap.get(f2.get(i6));
                             ce3Var.getClass();

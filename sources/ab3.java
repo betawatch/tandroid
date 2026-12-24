@@ -2,7 +2,7 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ab3 extends lsb implements aw4 {
     public final /* synthetic */ byte a = 1;
@@ -78,7 +78,7 @@ public final class ab3 extends lsb implements aw4 {
                     }
                 }
                 if (b2 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     this.d = mj9Var2;
                     this.b = (byte) 1;
                     obj = ((ch4) eb3Var.j.getValue()).a(new na3(3, (nz2) null), this);
@@ -90,7 +90,7 @@ public final class ab3 extends lsb implements aw4 {
                     if (b2 != 1) {
                         if (b2 == 2) {
                             kj9Var = (kj9) ((Serializable) this.d);
-                            icf.b(obj);
+                            jcf.b(obj);
                             kj9Var.a = ((Number) obj).intValue();
                             return emc.a;
                         }
@@ -99,12 +99,12 @@ public final class ab3 extends lsb implements aw4 {
                             return null;
                         }
                         kj9Var2 = (kj9) ((Serializable) this.d);
-                        icf.b(obj);
+                        jcf.b(obj);
                         kj9Var2.a = ((Number) obj).intValue();
                         return emc.a;
                     }
                     mj9Var = (mj9) ((Serializable) this.d);
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 mj9Var.a = obj;
                 ky5 c = eb3Var.c();
@@ -120,7 +120,7 @@ public final class ab3 extends lsb implements aw4 {
             default:
                 byte b3 = this.b;
                 if (b3 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     this.b = (byte) 1;
                     obj = eb3Var.h(true, this);
                     if (obj == j03Var) {
@@ -134,11 +134,11 @@ public final class ab3 extends lsb implements aw4 {
                                 return null;
                             }
                             Object obj6 = this.d;
-                            icf.b(obj);
+                            jcf.b(obj);
                             return obj6;
                         }
                         a93Var = (a93) this.d;
-                        icf.b(obj);
+                        jcf.b(obj);
                         obj2 = a93Var.b;
                         if ((obj2 == null ? obj2.hashCode() : 0) == a93Var.c) {
                             cub.b("Data in DataStore was mutated but DataStore is only compatible with Immutable types.");
@@ -153,7 +153,7 @@ public final class ab3 extends lsb implements aw4 {
                         }
                         return obj;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 a93Var = (a93) obj;
                 rj1 rj1Var = new rj1((ow4) obj3, a93Var, null, (byte) 4);

@@ -17,7 +17,7 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class ir {
     public int a;
@@ -166,7 +166,7 @@ public class ir {
 
     public final Object i(String str) {
         if (str == null) {
-            hed.f("key == null");
+            hed.e("key == null");
             return null;
         }
         synchronized (this) {
@@ -224,7 +224,7 @@ public class ir {
     }
 
     public final Object n() {
-        uaf.p(this.b > 0);
+        vaf.p(this.b > 0);
         Object[] objArr = (Object[]) this.d;
         int i = this.a;
         Object obj = objArr[i];
@@ -237,7 +237,7 @@ public class ir {
     public Object o(String str, Object obj) {
         Object put;
         if (str == null || obj == null) {
-            hed.f("key == null || value == null");
+            hed.e("key == null || value == null");
             return null;
         }
         synchronized (this) {
@@ -298,7 +298,7 @@ public class ir {
         Object remove;
         ArrayList arrayList;
         if (str == null) {
-            hed.f("key == null");
+            hed.e("key == null");
             return;
         }
         synchronized (this) {

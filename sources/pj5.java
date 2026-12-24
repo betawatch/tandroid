@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class pj5 extends e implements tw7, nb4, View.OnClickListener, xfd {
     public wt4 E;
@@ -294,7 +294,7 @@ public class pj5 extends e implements tw7, nb4, View.OnClickListener, xfd {
         this.n.setVerticalScrollbarPosition(wi6.a0 ? 1 : 2);
         bi9 bi9Var3 = this.n;
         float f = -this.a;
-        kdVar.addView(bi9Var3, n6f.d(-1, -1.0f, xw7.D1, 0.0f, f, 0.0f, f));
+        kdVar.addView(bi9Var3, o6f.d(-1, -1.0f, xw7.D1, 0.0f, f, 0.0f, f));
         kdVar.addView(this.s);
         this.n.setOnItemClickListener(new l0(this, context, b5));
         this.n.setOnScrollListener(new zq2(this, (byte) 19));
@@ -322,11 +322,11 @@ public class pj5 extends e implements tw7, nb4, View.OnClickListener, xfd {
             this.G = new m91(this, context);
             View view = new View(context);
             r1c.h(p0c.X6, this.resourceProvider, view);
-            this.G.addView(view, n6f.d(-1, 1.0f / bm.p, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.G.addView(view, o6f.d(-1, 1.0f / bm.p, 55, 0.0f, 0.0f, 0.0f, 0.0f));
             LinearLayout linearLayout = new LinearLayout(context);
             linearLayout.setOrientation(0);
             linearLayout.setPadding(bm.M(14.0f), bm.M(14.0f), bm.M(14.0f), bm.M(14.0f));
-            this.G.addView(linearLayout, n6f.e(-1, -2, 87));
+            this.G.addView(linearLayout, o6f.e(-1, -2, 87));
             l61 l61Var = new l61(this.resourceProvider, context, true);
             l61Var.f();
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -334,7 +334,7 @@ public class pj5 extends e implements tw7, nb4, View.OnClickListener, xfd {
             spannableStringBuilder.setSpan(new gp2(R.drawable.profile_phone, 0), 0, 1, 33);
             spannableStringBuilder.append((CharSequence) wi6.M0(2131749153, null));
             l61Var.i(spannableStringBuilder, false, true);
-            linearLayout.addView(l61Var, n6f.q(-1, 48, 1.0f, xw7.D1, 0, 0, 6, 0));
+            linearLayout.addView(l61Var, o6f.q(-1, 48, 1.0f, xw7.D1, 0, 0, 6, 0));
             l61Var.setOnClickListener(new dj5(this, b6));
             l61 l61Var2 = new l61(this.resourceProvider, context, true);
             l61Var2.f();
@@ -343,17 +343,17 @@ public class pj5 extends e implements tw7, nb4, View.OnClickListener, xfd {
             spannableStringBuilder2.setSpan(new gp2(R.drawable.profile_video, 0), 0, 1, 33);
             spannableStringBuilder2.append((CharSequence) wi6.M0(2131749154, null));
             l61Var2.i(spannableStringBuilder2, false, true);
-            linearLayout.addView(l61Var2, n6f.q(-1, 48, 1.0f, xw7.D1, 6, 0, 0, 0));
+            linearLayout.addView(l61Var2, o6f.q(-1, 48, 1.0f, xw7.D1, 6, 0, 0, 0));
             l61Var2.setOnClickListener(new dj5(this, (byte) 4));
-            kdVar.addView(this.G, n6f.e(-1, -2, 87));
+            kdVar.addView(this.G, o6f.e(-1, -2, 87));
             i0();
         }
         y0();
         es1 es1Var = new es1(this, context);
         this.d = es1Var;
-        kdVar.addView(es1Var, n6f.e(-1, 0, 48));
+        kdVar.addView(es1Var, o6f.e(-1, 0, 48));
         kdVar.addView(this.actionBar);
-        kdVar.addView(this.f, n6f.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
+        kdVar.addView(this.f, o6f.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
         kdVar.addView(this.h);
         bi9 bi9Var5 = this.n;
         Objects.requireNonNull(bi9Var5);
@@ -362,7 +362,7 @@ public class pj5 extends e implements tw7, nb4, View.OnClickListener, xfd {
         k91 k91Var = new k91(context, this.parentLayout);
         this.e = k91Var;
         ((mn0) k91Var.c).a(false, false);
-        kdVar.addView(this.e, n6f.e(-1, 5, 48));
+        kdVar.addView(this.e, o6f.e(-1, 5, 48));
         LaunchActivity launchActivity = LaunchActivity.L1;
         if (launchActivity != null) {
             launchActivity.g1.d.add(this);
@@ -950,7 +950,7 @@ public class pj5 extends e implements tw7, nb4, View.OnClickListener, xfd {
                         dj2VarArr[0].e(wi6.M0(2131754391, null), "", true, false, false);
                     }
                     dj2VarArr[0].setPadding(wi6.a0 ? bm.M(16.0f) : bm.M(8.0f), 0, wi6.a0 ? bm.M(8.0f) : bm.M(16.0f), 0);
-                    linearLayout.addView(dj2VarArr[0], n6f.o(-1, -2));
+                    linearLayout.addView(dj2VarArr[0], o6f.o(-1, -2));
                     dj2VarArr[0].setOnClickListener(new df(dj2VarArr, (byte) 3));
                     alertDialog$Builder.n(linearLayout);
                 }

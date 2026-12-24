@@ -8,7 +8,7 @@ import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class gf3 {
     public final Context a;
@@ -196,10 +196,10 @@ public class gf3 {
         vu6Var.e = handler;
         vu6Var.f = j94Var;
         vu6Var.g = (byte) 50;
-        uaf.p(!vu6Var.b);
+        vaf.p(!vu6Var.b);
         Handler handler2 = vu6Var.e;
         j94 j94Var2 = vu6Var.f;
-        uaf.p(handler2 != null ? j94Var2 != null : j94Var2 == null);
+        vaf.p(handler2 != null ? j94Var2 != null : j94Var2 == null);
         vu6Var.b = true;
         arrayList.add(new xu6(vu6Var));
         if (i != 0) {

@@ -1,16 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class dlf {
-    public final /* synthetic */ byte a = 1;
+    public static aif a;
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((rvf) this).b.toString();
-            default:
-                return super.toString();
+    public static synchronized ikf a(njf njfVar) {
+        ikf ikfVar;
+        synchronized (dlf.class) {
+            aif aifVar = a;
+            if (aifVar == null) {
+                aifVar = new aif((byte) 1);
+                a = aifVar;
+            }
+            ikfVar = (ikf) aifVar.c(njfVar);
         }
+        return ikfVar;
     }
+
+    public abstract void b(Exception exc);
 }

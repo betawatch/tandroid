@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class joa extends koa {
     public final coa f;
@@ -47,8 +47,8 @@ public final class joa extends koa {
         float f5 = fArr[0];
         float f6 = fArr[1];
         double atan2 = (3.141592653589793d - Math.atan2(f2 - f6, f - f5)) - coaVar.h;
-        double cos = Math.cos(atan2) * s7f.a(f, f2, f5, f6);
-        double sin = Math.sin(atan2) * s7f.a(f, f2, f5, f6);
+        double cos = Math.cos(atan2) * t7f.a(f, f2, f5, f6);
+        double sin = Math.sin(atan2) * t7f.a(f, f2, f5, f6);
         coaVar.d = ((float) Math.abs(cos)) / 2.0f;
         coaVar.e = ((float) Math.abs(sin)) / 2.0f;
         coaVar.b = (f + f5) / 2.0f;

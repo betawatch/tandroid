@@ -39,7 +39,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rd implements cqc {
     public final /* synthetic */ byte a;
@@ -328,7 +328,7 @@ public final /* synthetic */ class rd implements cqc {
                     dj2Var.setBackground(p0c.L0(false));
                     dj2Var.e(wi6.M0(2131748151, null), "", zArr2[0], false, false);
                     dj2Var.setPadding(wi6.a0 ? bm.M(16.0f) : bm.M(8.0f), 0, wi6.a0 ? bm.M(8.0f) : bm.M(16.0f), 0);
-                    frameLayout.addView(dj2Var, n6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                    frameLayout.addView(dj2Var, o6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                     dj2Var.setOnClickListener(new xe(zArr2, (byte) 9));
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jv1Var.a.getResourceProvider(), jv1Var.a.getParentActivity());
@@ -392,7 +392,7 @@ public final /* synthetic */ class rd implements cqc {
                         i31Var.b.setTextSize(1, 15.0f);
                         i31Var.b.setEllipsize(TextUtils.TruncateAt.END);
                         i31Var.b.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-                        i31Var.addView(i31Var.b, n6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+                        i31Var.addView(i31Var.b, o6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
                         i31Var.b.setText(fbb.T0(spannableStringBuilder2, 0.9f, 0.0f, 1.0f));
                         r1c.G(i31Var.b, p0c.pj, zv1Var3.getResourceProvider());
                         i31Var.setTextColor(p0c.u0(p0c.qj, zv1Var3.getResourceProvider()));

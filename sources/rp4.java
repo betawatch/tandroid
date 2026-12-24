@@ -6,7 +6,7 @@ import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class rp4 extends View {
     public final RectF a;
@@ -28,7 +28,7 @@ public final class rp4 extends View {
         wo8 wo8Var = tp4Var.b;
         long duration = wo8Var.getDuration();
         if (duration > 0 && p0c.e2 != null) {
-            float a = t7f.a(wo8Var.k() / duration, 0.0f, 1.0f);
+            float a = u7f.a(wo8Var.k() / duration, 0.0f, 1.0f);
             float O = bm.O(1.5f);
             RectF rectF = this.a;
             rectF.set(O, O, getWidth() - O, getHeight() - O);

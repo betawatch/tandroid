@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pw8 extends yv8 {
     public final ArrayList H2;
@@ -26,7 +26,7 @@ public final class pw8 extends yv8 {
         p8 p8Var = new p8(getContext(), this.H0);
         p8Var.setOnClickListener(new aw8(this, (byte) 2));
         p8Var.setCloseStyle(true);
-        this.b.addView(p8Var, n6f.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(p8Var, o6f.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         bi9 bi9Var = this.j1;
         int i2 = this.s0;
         bi9Var.setPadding(i2, 0, i2, bm.M(64.0f));
@@ -37,16 +37,16 @@ public final class pw8 extends yv8 {
         FrameLayout frameLayout2 = new FrameLayout(context);
         frameLayout2.setClipChildren(false);
         if (arrayList2.size() == 1) {
-            frameLayout.addView(frameLayout2, n6f.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            frameLayout.addView(frameLayout2, o6f.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
             ow8 ow8Var = new ow8(context, 47.0f);
             ow8Var.d = false;
             TLRPC.User user = (TLRPC.User) arrayList2.get(0);
             ad0 ad0Var = ow8Var.e;
             ad0Var.q(user);
             ow8Var.a.g(user, ad0Var);
-            frameLayout2.addView(ow8Var, 0, n6f.e(94, 94, 17));
+            frameLayout2.addView(ow8Var, 0, o6f.e(94, 94, 17));
         } else {
-            frameLayout.addView(frameLayout2, n6f.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            frameLayout.addView(frameLayout2, o6f.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
             int i4 = 0;
             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
                 TLRPC.User user2 = (TLRPC.User) arrayList2.get(i5);
@@ -54,7 +54,7 @@ public final class pw8 extends yv8 {
                 ad0 ad0Var2 = ow8Var2.e;
                 ad0Var2.q(user2);
                 ow8Var2.a.g(user2, ad0Var2);
-                frameLayout2.addView(ow8Var2, 0, n6f.e(83, 83, 17));
+                frameLayout2.addView(ow8Var2, 0, o6f.e(83, 83, 17));
                 ow8Var2.setTranslationX(bm.M(29.0f) * (-i5));
                 if (i5 == 0 && arrayList2.size() > 3) {
                     nw8 nw8Var = ow8Var2.b;
@@ -97,7 +97,7 @@ public final class pw8 extends yv8 {
     public final void V0(d1c d1cVar) {
         View view = this.s2;
         ArrayList arrayList = this.H2;
-        d1cVar.addView(view, n6f.k(0.0f, arrayList.size() == 1 ? 28.0f : 34.0f, 0.0f, arrayList.size() == 1 ? 9.0f : 14.0f, -1, arrayList.size() == 1 ? 94 : 83));
+        d1cVar.addView(view, o6f.k(0.0f, arrayList.size() == 1 ? 28.0f : 34.0f, 0.0f, arrayList.size() == 1 ? 9.0f : 14.0f, -1, arrayList.size() == 1 ? 94 : 83));
     }
 
     @Override // yv8

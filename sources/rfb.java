@@ -9,7 +9,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class rfb extends e74 {
     public final TLRPC.Document s0;
@@ -48,7 +48,7 @@ public class rfb extends e74 {
         }
         bm6 bm6Var = new bm6(this, context);
         this.y0 = bm6Var;
-        addView(bm6Var, n6f.c(-1.0f, -1));
+        addView(bm6Var, o6f.c(-1.0f, -1));
         this.w0 = new gn(bm6Var, 0L, 500L, a73.h);
         ImageReceiver imageReceiver = this.z0;
         imageReceiver.S0 = true;

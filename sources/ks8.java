@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ks8 extends FrameLayout {
     public final TextView a;
@@ -28,7 +28,7 @@ public final class ks8 extends FrameLayout {
         this.c = imageView;
         imageView.setFocusable(false);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.d(28, 28.0f, (wi6.a0 ? 5 : 3) | 48, 18.0f, 16.0f, 18.0f, 9.0f));
+        addView(imageView, o6f.d(28, 28.0f, (wi6.a0 ? 5 : 3) | 48, 18.0f, 16.0f, 18.0f, 9.0f));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, p0c.A6, k0cVar);
@@ -37,7 +37,7 @@ public final class ks8 extends FrameLayout {
         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         boolean z = wi6.a0;
-        addView(textView, n6f.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 66.0f : 64.0f, 8.0f, z ? 64.0f : 66.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 66.0f : 64.0f, 8.0f, z ? 64.0f : 66.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.t6, k0cVar);
@@ -49,14 +49,14 @@ public final class ks8 extends FrameLayout {
         textView2.setEllipsize(null);
         textView2.setLineSpacing(bm.M(1.66f), 1.0f);
         boolean z2 = wi6.a0;
-        addView(textView2, n6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 66.0f : 64.0f, 31.0f, z2 ? 64.0f : 66.0f, 10.0f));
+        addView(textView2, o6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 66.0f : 64.0f, 31.0f, z2 ? 64.0f : 66.0f, 10.0f));
         Switch r3 = new Switch(context, k0cVar);
         this.d = r3;
         int i = p0c.G6;
         int i2 = p0c.H6;
         int i3 = p0c.X5;
         r3.d(i, i2, i3, i3);
-        addView(r3, n6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
+        addView(r3, o6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
         r3.setFocusable(false);
     }
 

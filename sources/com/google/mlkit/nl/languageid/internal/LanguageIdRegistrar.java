@@ -4,7 +4,7 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class LanguageIdRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
@@ -12,7 +12,7 @@ public class LanguageIdRegistrar implements ComponentRegistrar {
         ns2 b = os2.b(hpe.class);
         b.a(ih3.b(Context.class));
         b.a(new ih3(2, 0, ymd.class));
-        b.f = klf.e;
+        b.f = llf.e;
         os2 b2 = b.b();
         ns2 b3 = os2.b(j66.class);
         b3.a(ih3.b(hpe.class));
@@ -22,7 +22,7 @@ public class LanguageIdRegistrar implements ComponentRegistrar {
         for (int i = 0; i < 2; i++) {
             uvf uvfVar = lyf.f;
             if (objArr[i] == null) {
-                hed.f(nu9.k(i, "at index "));
+                hed.e(nu9.k(i, "at index "));
                 return null;
             }
         }

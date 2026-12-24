@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ou4 extends FrameLayout implements nb4, h0c {
     public Runnable E;
@@ -70,29 +70,29 @@ public class ou4 extends FrameLayout implements nb4, h0c {
         if (Build.VERSION.SDK_INT >= 35) {
             n7Var.setLocalePreferredLineHeightForMinimumUsed(false);
         }
-        addView(n7Var, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(n7Var, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setImageResource(R.drawable.outline_search_1_24);
-        addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.h = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, n6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 16, 32.0f, 0.0f, 32.0f, 0.0f));
+        addView(linearLayout, o6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 16, 32.0f, 0.0f, 32.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(R.drawable.miniplayer_close);
         imageView2.setVisibility(8);
         imageView2.setOnClickListener(new th3(this, (byte) 21));
-        addView(imageView2, n6f.d(24, 24.0f, (wi6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView2, o6f.d(24, 24.0f, (wi6.a0 ? 3 : 5) | 16, 12.0f, 0.0f, 12.0f, 0.0f));
         d1c d1cVar = new d1c((byte) 7, getContext(), this);
         this.I = d1cVar;
         d1cVar.setOrientation(0);
         d1cVar.setVisibility(0);
-        addView(d1cVar, n6f.d(-2, 32.0f, (wi6.a0 ? (byte) 5 : (byte) 3) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(d1cVar, o6f.d(-2, 32.0f, (wi6.a0 ? (byte) 5 : (byte) 3) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
         setWillNotDraw(false);
         c();
         updateColors();
@@ -223,7 +223,7 @@ public class ou4 extends FrameLayout implements nb4, h0c {
             s7Var.setData(ml4Var);
             s7Var.setOnClickListener(new bh3(this, s7Var, (byte) 15));
             boolean z = wi6.a0;
-            d1cVar.addView(s7Var, n6f.t(-2, -1, 0, z ? 6 : 0, 0, z ? 0 : 6, 0));
+            d1cVar.addView(s7Var, o6f.t(-2, -1, 0, z ? 6 : 0, 0, z ? 0 : 6, 0));
         }
         int i3 = 0;
         while (i3 < d1cVar.getChildCount()) {

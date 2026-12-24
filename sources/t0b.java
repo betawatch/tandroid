@@ -5,14 +5,14 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class t0b extends qdf {
+public final class t0b extends rdf {
     public final m88 a = new m88();
     public final jf1 b = new jf1();
     public w5c c;
 
-    @Override // qdf
+    @Override // rdf
     public final pn7 b(rn7 rn7Var, ByteBuffer byteBuffer) {
         nn7 v0bVar;
         long j;
@@ -60,7 +60,7 @@ public final class t0b extends qdf {
                         for (int i3 = 0; i3 < A3; i3++) {
                             m88Var.A();
                             m88Var.C();
-                            arrayList3.add(new kif((byte) 26));
+                            arrayList3.add(new lif((byte) 26));
                         }
                         arrayList2 = arrayList3;
                     }

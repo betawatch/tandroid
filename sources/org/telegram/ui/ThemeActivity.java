@@ -41,7 +41,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ThemeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public int A0;
@@ -147,7 +147,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public int z0;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     static class InnerAccentView extends View {
         public final Paint a;
         public ObjectAnimator b;
@@ -277,17 +277,17 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.filled_verify_age);
-        frameLayout.addView(imageView, n6f.e(50, 50, 17));
-        i2.addView(frameLayout, n6f.t(80, 80, 1, 0, 20, 0, 8));
+        frameLayout.addView(imageView, o6f.e(50, 50, 17));
+        i2.addView(frameLayout, o6f.t(80, 80, 1, 0, 20, 0, 8));
         int i4 = p0c.d5;
-        TextView b = sef.b(context, 20.0f, i4, true, k0cVar);
+        TextView b = tef.b(context, 20.0f, i4, true, k0cVar);
         b.setText(wi6.M0(2131754292, null));
         b.setGravity(17);
-        i2.addView(b, n6f.t(-1, -2, 7, 24, 8, 24, 8));
-        TextView b2 = sef.b(context, 14.0f, i4, false, k0cVar);
+        i2.addView(b, o6f.t(-1, -2, 7, 24, 8, 24, 8));
+        TextView b2 = tef.b(context, 14.0f, i4, false, k0cVar);
         b2.setText(bm.W2(wi6.N0("AgeVerificationText" + str2)));
         b2.setGravity(17);
-        i2.addView(b2, n6f.t(-1, -2, 7, 24, 0, 24, 0));
+        i2.addView(b2, o6f.t(-1, -2, 7, 24, 0, 24, 0));
         final l61 l61Var = new l61(k0cVar, context, true);
         l61Var.i(wi6.M0(2131754298, null), false, true);
         l61Var.setOnClickListener(new View.OnClickListener() { // from class: t0c
@@ -306,7 +306,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
                 final int i6 = f;
                 final cqc cqcVar2 = cqcVar;
                 final ry0[] ry0VarArr = r9;
-                haf.c(R.raw.permission_request_camera, 2131754295, new String[]{"android.permission.CAMERA"}, new String[]{"android.permission.CAMERA"}, new cqc() { // from class: u0c
+                iaf.c(R.raw.permission_request_camera, 2131754295, new String[]{"android.permission.CAMERA"}, new String[]{"android.permission.CAMERA"}, new cqc() { // from class: u0c
                     @Override // cqc
                     public final void a(Object obj) {
                         boolean booleanValue = ((Boolean) obj).booleanValue();
@@ -380,7 +380,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
                 });
             }
         });
-        i2.addView(l61Var, n6f.t(-1, 48, 7, 2, 29, 2, 14));
+        i2.addView(l61Var, o6f.t(-1, 48, 7, 2, 29, 2, 14));
         g.show();
         final ry0[] ry0VarArr = {g};
         g.F();
@@ -699,7 +699,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
                                 }
                                 break;
                             default:
-                                haf.c(R.raw.permission_request_microphone, 2131746903, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new co9(themeActivity, atomicReference4, (byte) 25));
+                                iaf.c(R.raw.permission_request_microphone, 2131746903, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new co9(themeActivity, atomicReference4, (byte) 25));
                                 hqa.p0 = true;
                                 hqa.z();
                                 themeActivity.S0 = true;
@@ -755,7 +755,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
                                 }
                                 break;
                             default:
-                                haf.c(R.raw.permission_request_microphone, 2131746903, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new co9(themeActivity, atomicReference4, (byte) 25));
+                                iaf.c(R.raw.permission_request_microphone, 2131746903, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new co9(themeActivity, atomicReference4, (byte) 25));
                                 hqa.p0 = true;
                                 hqa.z();
                                 themeActivity.S0 = true;
@@ -1761,7 +1761,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setAdapter(this.a);
         ((qe3) this.b.getItemAnimator()).C = false;
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         this.b.setOnItemClickListener(new n2a(this, context, (byte) 12));
         if (b2 == 0) {
             qe3 qe3Var = new qe3();
@@ -1931,7 +1931,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements tw7 {
         arrayList.add(new t1c(this.b, 0, new Class[]{os.class}, (Paint) null, (Drawable[]) null, (s1c) null, i4));
         int i5 = p0c.C6;
         arrayList.add(new t1c(this.b, 0, new Class[]{os.class}, (Paint) null, (Drawable[]) null, (s1c) null, i5));
-        arrayList.addAll(rdf.a(new b20(this, (byte) 21), i4, p0c.A6, i5));
+        arrayList.addAll(sdf.a(new b20(this, (byte) 21), i4, p0c.A6, i5));
         return arrayList;
     }
 

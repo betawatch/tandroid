@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class av0 {
     /* JADX WARN: Multi-variable type inference failed */
@@ -44,19 +44,19 @@ public abstract class av0 {
         ad0 ad0Var = new ad0((k0c) null);
         ad0Var.k(chat);
         mf0Var.g(chat, ad0Var);
-        frameLayout2.addView(mf0Var, n6f.e(28, 28, 51));
+        frameLayout2.addView(mf0Var, o6f.e(28, 28, 51));
         mf0 mf0Var2 = new mf0(activity);
         mf0Var2.setEmojiColorFilter(new PorterDuffColorFilter(p0c.v0(null, p0c.t9, false), PorterDuff.Mode.SRC_IN));
         mf0Var2.setAnimatedEmojiDrawable(qm.m(i, botVerifierSettings.icon, null, 3));
-        frameLayout2.addView(mf0Var2, n6f.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout2.addView(mf0Var2, o6f.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
         xxa xxaVar = new xxa(activity);
         r1c.W(xxaVar, p0c.d5, null);
         xxaVar.setTextSize(13);
         xxaVar.setEllipsizeByGradient(true);
         xxaVar.l(str, false);
         xxaVar.setWidthWrapContent(true);
-        frameLayout2.addView(xxaVar, n6f.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
-        frameLayout.addView(frameLayout2, n6f.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
+        frameLayout2.addView(xxaVar, o6f.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
+        frameLayout.addView(frameLayout2, o6f.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
         boolean[] zArr = new boolean[1];
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
         String M02 = wi6.M0(2131752972, null);

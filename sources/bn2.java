@@ -9,7 +9,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class bn2 {
     public static final byte[] a = {0, 0, 0, 1};
@@ -37,9 +37,9 @@ public abstract class bn2 {
         if (d2 == null || !(z = d2.c)) {
             return null;
         }
-        uaf.p(z);
+        vaf.p(z);
         Integer valueOf = Integer.valueOf(d2.a);
-        uaf.p(z);
+        vaf.p(z);
         return new Pair(valueOf, Integer.valueOf(d2.b));
     }
 

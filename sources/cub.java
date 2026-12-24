@@ -11,11 +11,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_toncenter;
+import org.telegram.tgnet.tl.TL_videomessage;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.TimestampAligner;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cub implements Vector.TLDeserializer, ku5, NativeLifecycleLock.NativeDisposer, vd, o1c, p1c, f66 {
     public final /* synthetic */ byte a;
@@ -72,23 +73,23 @@ public final /* synthetic */ class cub implements Vector.TLDeserializer, ku5, Na
             case 10:
                 return TLRPC.DialogPeer.TLdeserialize(inputSerializedData, i, z);
             case 11:
-                return TL_wallet.cardSticker.TLdeserialize(inputSerializedData, i, z);
+                return TL_videomessage.TL_videoMessageTrackEvent.TLdeserialize(inputSerializedData, i, z);
             case 12:
-                return TL_wallet.currencyRate.TLdeserialize(inputSerializedData, i, z);
+                return TL_wallet.cardSticker.TLdeserialize(inputSerializedData, i, z);
             case 13:
-                return TL_wallet.nftAttribute.TLdeserialize(inputSerializedData, i, z);
+                return TL_wallet.currencyRate.TLdeserialize(inputSerializedData, i, z);
             case 14:
-                return TL_wallet.nftItem.TLdeserialize(inputSerializedData, i, z);
+                return TL_wallet.nftAttribute.TLdeserialize(inputSerializedData, i, z);
             case 15:
-                return TL_wallet.tonConnectRequest.TLdeserialize(inputSerializedData, i, z);
+                return TL_wallet.nftItem.TLdeserialize(inputSerializedData, i, z);
             case 16:
-                return TL_wallet.tonConnectSession.TLdeserialize(inputSerializedData, i, z);
+                return TL_wallet.tonConnectRequest.TLdeserialize(inputSerializedData, i, z);
             case 17:
-                return TL_wallet.walletUserAddress.TLdeserialize(inputSerializedData, i, z);
+                return TL_wallet.tonConnectSession.TLdeserialize(inputSerializedData, i, z);
             case 18:
-                return TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, i, z);
+                return TL_wallet.walletUserAddress.TLdeserialize(inputSerializedData, i, z);
             default:
-                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+                return TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, i, z);
         }
     }
 
@@ -114,7 +115,7 @@ public final /* synthetic */ class cub implements Vector.TLDeserializer, ku5, Na
     @Override // vd
     public final void u(de deVar, int i) {
         switch (this.a) {
-            case 23:
+            case 24:
                 deVar.dismiss();
                 break;
             default:

@@ -5,7 +5,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jdb extends LinearLayout implements h0c {
     public final TextView[] a;
@@ -39,9 +39,9 @@ public final class jdb extends LinearLayout implements h0c {
                 i7.addView(this.b[i8]);
                 i6.addView(i7);
                 i6.addView(this.c[i8]);
-                i4.addView(i6, n6f.l(1.0f, -1, -2));
+                i4.addView(i6, o6f.l(1.0f, -1, -2));
             }
-            addView(i4, n6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+            addView(i4, o6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
         }
     }
 

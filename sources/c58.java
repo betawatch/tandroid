@@ -11,7 +11,7 @@ import android.widget.LinearLayout;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class c58 extends HorizontalScrollView implements h0c {
     public int E;
@@ -76,10 +76,10 @@ public final class c58 extends HorizontalScrollView implements h0c {
         b58Var.setFocusable(true);
         b58Var.setGravity(17);
         b58Var.setText(charSequence);
-        bdf.b(b58Var, 0.025f, 1.2f);
+        cdf.b(b58Var, 0.025f, 1.2f);
         b58Var.setOnClickListener(new w0(this, i, (byte) 15));
         b58Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        this.d.addView(b58Var, n6f.k(10.0f, 0.0f, 10.0f, 0.0f, -2, -2));
+        this.d.addView(b58Var, o6f.k(10.0f, 0.0f, 10.0f, 0.0f, -2, -2));
         b58Var.setSelected(i == this.h);
     }
 

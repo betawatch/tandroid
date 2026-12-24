@@ -10,7 +10,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kd7 implements z4a {
     public static final int[] n = new int[0];
@@ -153,7 +153,7 @@ public final class kd7 implements z4a {
         int i34;
         char charAt14;
         if (!(wd9Var instanceof wd9)) {
-            gic.e();
+            xhc.e();
             return null;
         }
         String str = wd9Var.b;
@@ -4372,7 +4372,7 @@ public final class kd7 implements z4a {
         if (this.b[((i / 3) << 1) + 1] == null) {
             return;
         }
-        gic.e();
+        xhc.e();
     }
 
     public final z4a m(int i) {

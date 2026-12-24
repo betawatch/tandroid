@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzah extends lsb implements ow4 {
     Object zza;
@@ -48,7 +48,7 @@ final class zzah extends lsb implements ow4 {
         int i = this.zzd;
         j03 j03Var = j03.a;
         if (i == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             zzxn zzxnVar = this.zze;
             if (!zzxnVar.zzU()) {
                 return new bp9(new ap9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
@@ -66,7 +66,7 @@ final class zzah extends lsb implements ow4 {
                 zzhkVar = (zzhk) this.zzc;
                 it2 = (Iterator) this.zzb;
                 zzxpVar = (zzxp) this.zza;
-                icf.b(obj);
+                jcf.b(obj);
                 this.zza = zzxpVar;
                 this.zzb = it2;
                 this.zzc = null;
@@ -79,7 +79,7 @@ final class zzah extends lsb implements ow4 {
             }
             it = (Iterator) this.zzb;
             zzk = (zzxp) this.zza;
-            icf.b(obj);
+            jcf.b(obj);
         }
         if (!it.hasNext()) {
             return new bp9(emc.a);

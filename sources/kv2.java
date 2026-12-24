@@ -5,7 +5,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kv2 extends c4 {
     public final int a;
@@ -112,7 +112,7 @@ public final class kv2 extends c4 {
             return false;
         }
         kv2 kv2Var = (kv2) obj;
-        return this.b == kv2Var.b && o9f.a(this.c, kv2Var.c) && o9f.a(this.d, kv2Var.d) && o9f.a(this.e, kv2Var.e);
+        return this.b == kv2Var.b && p9f.a(this.c, kv2Var.c) && p9f.a(this.d, kv2Var.d) && p9f.a(this.e, kv2Var.e);
     }
 
     public final int hashCode() {
@@ -130,15 +130,15 @@ public final class kv2 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b);
-        ucf.k(parcel, 3, this.c, i);
-        ucf.l(parcel, 4, this.d);
-        ucf.i(parcel, 5, this.e);
-        ucf.s(parcel, r);
+        vcf.k(parcel, 3, this.c, i);
+        vcf.l(parcel, 4, this.d);
+        vcf.i(parcel, 5, this.e);
+        vcf.s(parcel, r);
     }
 
     public kv2(int i, PendingIntent pendingIntent, String str) {

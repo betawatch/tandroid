@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zs3 extends ai9 {
     public final k0c c;
@@ -119,15 +119,15 @@ public final class zs3 extends ai9 {
             LinearLayout i2 = nu9.i(context, 0);
             ImageView imageView = new ImageView(context);
             imageView.setImageDrawable(pv8.c(context.getDrawable(R.drawable.other_2x_large), pv8.d().a));
-            i2.addView(imageView, n6f.d(40, 28.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
+            i2.addView(imageView, o6f.d(40, 28.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
             TextView textView = new TextView(context);
             textView.setText(wi6.M0(2131751305, null));
             textView.setGravity(17);
             textView.setTextSize(1, 20.0f);
             r1c.X(textView, p0c.A6, k0cVar);
             textView.setTypeface(bm.o());
-            i2.addView(textView, n6f.e(-2, -2, 16));
-            b6Var.addView(i2, n6f.e(-2, -2, 17));
+            i2.addView(textView, o6f.e(-2, -2, 16));
+            b6Var.addView(i2, o6f.e(-2, -2, 17));
             vn4Var = b6Var;
         } else {
             vn4Var = new vn4(context, 64, (byte) 0);

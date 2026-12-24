@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x1c implements Runnable {
     public final /* synthetic */ byte a;
@@ -161,7 +161,7 @@ public final /* synthetic */ class x1c implements Runnable {
                     jn5Var.setAlpha(0.0f);
                     jn5Var.setVisibility(4);
                     jn5Var.setShowingDuration(4000L);
-                    k3cVar.m0.addView(jn5Var, n6f.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
+                    k3cVar.m0.addView(jn5Var, o6f.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
                     if (k3cVar.r1.a()) {
                         jn5Var.setText(wi6.M0(2131746472, null));
                     } else {

@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class u35 extends FrameLayout implements h0c {
     public static final int[] x0 = {-2781403, -3635939};
@@ -91,31 +91,31 @@ public class u35 extends FrameLayout implements h0c {
         this.w0 = p0c.I.o();
         this.a = i;
         this.b = k0cVar;
-        bdf.b(this, 0.04f, 1.5f);
+        cdf.b(this, 0.04f, 1.5f);
         this.c = new boa(this);
         FrameLayout frameLayout = new FrameLayout(context);
         this.d = frameLayout;
         r35 r35Var = new r35(k0cVar, frameLayout, true);
         this.e = r35Var;
         frameLayout.setBackground(r35Var);
-        addView(frameLayout, n6f.e(-1, -1, xw7.D1));
+        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
         v35 v35Var = new v35(context);
         this.f = v35Var;
-        addView(v35Var, n6f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
+        addView(v35Var, o6f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.E = mf0Var;
         mf0Var.getImageReceiver().L(0);
-        FrameLayout.LayoutParams d = n6f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f);
+        FrameLayout.LayoutParams d = o6f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f);
         this.F = d;
         frameLayout.addView(mf0Var, d);
         qv8 qv8Var = new qv8(3, k0cVar, context);
         this.G = qv8Var;
         qv8Var.setImageReceiver(mf0Var.getImageReceiver());
-        frameLayout.addView(qv8Var, n6f.d(30, 30.0f, 49, 0.0f, 38.0f, 0.0f, 0.0f));
+        frameLayout.addView(qv8Var, o6f.d(30, 30.0f, 49, 0.0f, 38.0f, 0.0f, 0.0f));
         qv8 qv8Var2 = new qv8(4, k0cVar, context);
         this.H = qv8Var2;
         qv8Var2.setImageReceiver(mf0Var.getImageReceiver());
-        frameLayout.addView(qv8Var2, n6f.e(44, 44, 17));
+        frameLayout.addView(qv8Var2, o6f.e(44, 44, 17));
         qv8Var2.setAlpha(0.0f);
         qv8Var2.setScaleX(0.3f);
         qv8Var2.setScaleY(0.3f);
@@ -127,12 +127,12 @@ public class u35 extends FrameLayout implements h0c {
         textView.setGravity(17);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(bm.o());
-        TextView m = vu8.m(frameLayout, textView, n6f.d(-1, -2.0f, 48, 0.0f, 89.0f, 0.0f, 0.0f), context);
+        TextView m = vu8.m(frameLayout, textView, o6f.d(-1, -2.0f, 48, 0.0f, 89.0f, 0.0f, 0.0f), context);
         this.J = m;
         r1c.X(m, i2, k0cVar);
         m.setGravity(17);
         m.setTextSize(1, 12.0f);
-        frameLayout.addView(m, n6f.d(-1, -2.0f, 48, 0.0f, 107.0f, 0.0f, 0.0f));
+        frameLayout.addView(m, o6f.d(-1, -2.0f, 48, 0.0f, 107.0f, 0.0f, 0.0f));
         kd kdVar = new kd((byte) 24, context, (Object) this);
         this.K = kdVar;
         TextView textView2 = new TextView(context);
@@ -142,12 +142,12 @@ public class u35 extends FrameLayout implements h0c {
         textView2.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
         textView2.setGravity(17);
         textView2.setTextColor(-13397548);
-        frameLayout.addView(kdVar, n6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 11.0f));
+        frameLayout.addView(kdVar, o6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 11.0f));
         wb wbVar = new wb(context, (byte) 13);
         this.L = wbVar;
         wbVar.setBackgroundColor(-16776961);
-        kdVar.addView(wbVar, n6f.c(0.0f, 0));
-        kdVar.addView(textView2, n6f.e(-2, 26, 17));
+        kdVar.addView(wbVar, o6f.c(0.0f, 0));
+        kdVar.addView(textView2, o6f.e(-2, 26, 17));
         wbVar.setBackground(new z35(p0c.I.o() ? 518759725 : 1088989954));
         TextView textView3 = new TextView(context);
         this.N = textView3;
@@ -155,16 +155,16 @@ public class u35 extends FrameLayout implements h0c {
         textView3.setGravity(17);
         textView3.setTextColor(p0c.I.o() ? -1333971 : -2722014);
         textView3.setVisibility(8);
-        frameLayout.addView(textView3, n6f.d(-2, -2.0f, 49, 0.0f, 161.0f, 0.0f, 8.0f));
+        frameLayout.addView(textView3, o6f.d(-2, -2.0f, 49, 0.0f, 161.0f, 0.0f, 8.0f));
         this.h = new ad0((k0c) null);
         mf0 mf0Var2 = new mf0(context);
         this.n = mf0Var2;
         mf0Var2.setRoundRadius(bm.M(20.0f));
         mf0Var2.setVisibility(8);
-        FrameLayout.LayoutParams d2 = n6f.d(20, 20.0f, 51, 2.0f, 2.0f, 2.0f, 2.0f);
+        FrameLayout.LayoutParams d2 = o6f.d(20, 20.0f, 51, 2.0f, 2.0f, 2.0f, 2.0f);
         this.r = d2;
         frameLayout.addView(mf0Var2, d2);
-        this.s = n6f.d(20, 20.0f, 51, 5.0f, 5.0f, 2.0f, 2.0f);
+        this.s = o6f.d(20, 20.0f, 51, 5.0f, 5.0f, 2.0f, 2.0f);
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.w = frameLayout2;
         frameLayout2.setAlpha(0.0f);
@@ -174,15 +174,15 @@ public class u35 extends FrameLayout implements h0c {
         ImageView k = ho4.k(context, R.drawable.msg_limit_pin);
         k.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         k.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        frameLayout2.addView(k, n6f.a(12.66f, 12.66f, 17));
-        frameLayout.addView(frameLayout2, n6f.d(20, 20.0f, 51, 2.0f, 2.0f, 2.0f, 2.0f));
+        frameLayout2.addView(k, o6f.a(12.66f, 12.66f, 17));
+        frameLayout.addView(frameLayout2, o6f.d(20, 20.0f, 51, 2.0f, 2.0f, 2.0f, 2.0f));
         ImageView imageView = new ImageView(context);
         this.x = imageView;
         imageView.setImageResource(R.drawable.mini_gram_14);
         imageView.setPadding(0, bm.M(2.0f), 0, 0);
         imageView.setVisibility(8);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        frameLayout.addView(imageView, n6f.d(20, 20.0f, 51, 3.0f, 3.0f, 3.0f, 3.0f));
+        frameLayout.addView(imageView, o6f.d(20, 20.0f, 51, 3.0f, 3.0f, 3.0f, 3.0f));
         TextView textView4 = new TextView(context);
         this.y = textView4;
         textView4.setTextSize(1, 10.0f);
@@ -190,7 +190,7 @@ public class u35 extends FrameLayout implements h0c {
         textView4.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
         textView4.setGravity(17);
         textView4.setTextColor(-1);
-        frameLayout.addView(textView4, n6f.d(-2, 17.0f, 51, 4.0f, 4.0f, 0.0f, 0.0f));
+        frameLayout.addView(textView4, o6f.d(-2, 17.0f, 51, 4.0f, 4.0f, 0.0f, 0.0f));
         textView4.setVisibility(8);
         setImportantForAccessibility(1);
         frameLayout.setImportantForAccessibility(4);
@@ -404,7 +404,7 @@ public class u35 extends FrameLayout implements h0c {
             this.o0 = yi2Var;
             yi2Var.b(-1, p0c.X5, p0c.e7);
             this.o0.setDrawUnchecked(false);
-            this.d.addView(this.o0, n6f.d(24, 24.0f, 51, 4.0f, 4.0f, 4.0f, 4.0f));
+            this.d.addView(this.o0, o6f.d(24, 24.0f, 51, 4.0f, 4.0f, 4.0f, 4.0f));
         }
         this.n.setVisibility(8);
         this.o0.a(z, z2);

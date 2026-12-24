@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class jd9 extends FrameLayout {
     public final TextView a;
@@ -30,13 +30,13 @@ public class jd9 extends FrameLayout {
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
-        addView(textView, n6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
         RadioButton radioButton = new RadioButton(context);
         this.b = radioButton;
         radioButton.setSize(bm.M(20.0f));
         r1c.O(radioButton, p0c.a7, p0c.b7, k0cVar);
         boolean z = wi6.a0;
-        addView(radioButton, n6f.d(22, 22.0f, (z ? 3 : 5) | 48, z ? 22 : 0, 14.0f, z ? 0 : 22, 0.0f));
+        addView(radioButton, o6f.d(22, 22.0f, (z ? 3 : 5) | 48, z ? 22 : 0, 14.0f, z ? 0 : 22, 0.0f));
     }
 
     public final void a(boolean z, boolean z2) {

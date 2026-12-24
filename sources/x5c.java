@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class x5c extends e implements tw7 {
     public pmc a;
@@ -136,7 +136,7 @@ public final class x5c extends e implements tw7 {
         this.a = pmcVar;
         pmcVar.z1();
         this.a.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         this.a.setOnScrollListener(new kab(this, (byte) 6));
         LinearLayout linearLayout = new LinearLayout(context);
         this.b = linearLayout;
@@ -145,12 +145,12 @@ public final class x5c extends e implements tw7 {
         mf0 mf0Var = new mf0(context);
         mf0Var.getImageReceiver().z1 = false;
         uz6.e0(this.currentAccount).g2(mf0Var, "RestrictedEmoji", "🌖", "130_130");
-        this.b.addView(mf0Var, n6f.t(xw7.N1, xw7.N1, 49, 0, 42, 0, 12));
+        this.b.addView(mf0Var, o6f.t(xw7.N1, xw7.N1, 49, 0, 42, 0, 12));
         TextView textView = new TextView(context);
         textView.setText(wi6.M0(2131743592, null));
         r1c.X(textView, p0c.s6, this.resourceProvider);
         textView.setTextSize(1, 15.0f);
-        this.b.addView(textView, n6f.t(-2, -2, 49, 0, 0, 0, 0));
+        this.b.addView(textView, o6f.t(-2, -2, 49, 0, 0, 0, 0));
         this.fragmentView = frameLayout;
         return frameLayout;
     }

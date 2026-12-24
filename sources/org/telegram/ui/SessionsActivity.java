@@ -35,7 +35,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public int E;
@@ -138,8 +138,8 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
         r6a r6aVar2 = this.b;
         r6aVar2.X1 = true;
         r6aVar2.Y1 = false;
-        frameLayout.addView(r6aVar2, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.c, n6f.e(-1, -1, 17));
+        frameLayout.addView(r6aVar2, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.c, o6f.e(-1, -1, 17));
         this.b.setAdapter(this.a);
         qe3 qe3Var = new qe3();
         qe3Var.n(350L);
@@ -150,7 +150,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
         if (!z) {
             zla zlaVar = new zla(this, context);
             this.r = zlaVar;
-            frameLayout.addView(zlaVar, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            frameLayout.addView(zlaVar, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         }
         s0();
         return this.fragmentView;
@@ -358,7 +358,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
                 dj2Var.setBackgroundDrawable(p0c.L0(false));
                 dj2Var.e(wi6.a0("TerminateWebSessionStop", null, 2131743679, k), "", false, false, false);
                 dj2Var.setPadding(wi6.a0 ? bm.M(16.0f) : bm.M(8.0f), 0, wi6.a0 ? bm.M(8.0f) : bm.M(16.0f), 0);
-                frameLayout.addView(dj2Var, n6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout.addView(dj2Var, o6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                 dj2Var.setOnClickListener(new xe(zArr, (byte) 13));
                 deVar3.H = (byte) 16;
                 alertDialog$Builder3.n(frameLayout);
@@ -401,17 +401,17 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
             jkaVar.j1 = fd9Var;
             fd9Var.setOnClickListener(new bka(jkaVar));
             fd9Var.setScaleType(ImageView.ScaleType.CENTER);
-            linearLayout2.addView(fd9Var, n6f.t(70, 70, 1, 0, 16, 0, 0));
+            linearLayout2.addView(fd9Var, o6f.t(70, 70, 1, 0, 16, 0, 0));
             TextView textView3 = new TextView(parentActivity);
             xu2.r(textView3, 2, 20.0f);
             r1c.X(textView3, p0c.A6, null);
             textView3.setGravity(17);
-            linearLayout2.addView(textView3, n6f.t(-1, -2, 1, 21, 12, 21, 0));
+            linearLayout2.addView(textView3, o6f.t(-1, -2, 1, 21, 12, 21, 0));
             TextView textView4 = new TextView(parentActivity);
             r1c.X(textView4, p0c.s6, null);
             textView4.setTextSize(2, 13.0f);
             textView4.setGravity(17);
-            linearLayout2.addView(textView4, n6f.t(-1, -2, 1, 21, 4, 21, 21));
+            linearLayout2.addView(textView4, o6f.t(-1, -2, 1, 21, 4, 21, 21));
             textView4.setText((tL_authorization.flags & 1) != 0 ? wi6.M0(2131747419, null) : wi6.x(tL_authorization.date_active, true));
             StringBuilder sb = new StringBuilder();
             if (tL_authorization.device_model.length() != 0) {
@@ -611,7 +611,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements tw7
                 n1c g = r1c.g(i18, xw7.E1);
                 textView5.setBackground(h0);
                 r1c.j(textView5, h0, M7, g, null);
-                linearLayout2.addView(textView5, n6f.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
+                linearLayout2.addView(textView5, o6f.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
                 textView5.setOnClickListener(new ika(jkaVar, amaVar, tL_authorization, this));
             }
             ScrollView scrollView = new ScrollView(parentActivity);

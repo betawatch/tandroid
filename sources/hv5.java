@@ -2,7 +2,7 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hv5 implements Serializable {
     public static final hv5 c = new hv5(new int[0], 0);
@@ -15,7 +15,7 @@ public final class hv5 implements Serializable {
     }
 
     public static hv5 c(int... iArr) {
-        uaf.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
+        vaf.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
         int length = iArr.length + 1;
         int[] iArr2 = new int[length];
         iArr2[0] = 0;
@@ -39,7 +39,7 @@ public final class hv5 implements Serializable {
     }
 
     public final int b(int i) {
-        uaf.j(i, this.b);
+        vaf.j(i, this.b);
         return this.a[i];
     }
 

@@ -40,7 +40,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bf1 implements jc3, vd, aqc, f66, me9, vm7, jr0, cx5, rh9, CameraController.VideoTakeCallback, ji8, r22, sjb, mob, fo4, ResultCallback, rx3, o7 {
     public final /* synthetic */ byte a;
@@ -131,7 +131,7 @@ public final /* synthetic */ class bf1 implements jc3, vd, aqc, f66, me9, vm7, j
     public final cf1 f(b57 b57Var) {
         df1 df1Var = (df1) this.b;
         URL url = (URL) b57Var.b;
-        String c = f7f.c("CctTransportBackend");
+        String c = g7f.c("CctTransportBackend");
         if (Log.isLoggable(c, 4)) {
             Log.i(c, String.format("Making request to: %s", url));
         }
@@ -168,12 +168,12 @@ public final /* synthetic */ class bf1 implements jc3, vd, aqc, f66, me9, vm7, j
                     }
                     int responseCode = httpURLConnection.getResponseCode();
                     Integer valueOf = Integer.valueOf(responseCode);
-                    String c2 = f7f.c("CctTransportBackend");
+                    String c2 = g7f.c("CctTransportBackend");
                     if (Log.isLoggable(c2, 4)) {
                         Log.i(c2, String.format("Status Code: %d", valueOf));
                     }
-                    f7f.a(httpURLConnection.getHeaderField("Content-Type"), "CctTransportBackend", "Content-Type: %s");
-                    f7f.a(httpURLConnection.getHeaderField("Content-Encoding"), "CctTransportBackend", "Content-Encoding: %s");
+                    g7f.a(httpURLConnection.getHeaderField("Content-Type"), "CctTransportBackend", "Content-Type: %s");
+                    g7f.a(httpURLConnection.getHeaderField("Content-Encoding"), "CctTransportBackend", "Content-Encoding: %s");
                     if (responseCode == 302 || responseCode == 301 || responseCode == 307) {
                         return new cf1(responseCode, new URL(httpURLConnection.getHeaderField("Location")), 0L);
                     }
@@ -202,19 +202,19 @@ public final /* synthetic */ class bf1 implements jc3, vd, aqc, f66, me9, vm7, j
             }
         } catch (ConnectException e) {
             e = e;
-            f7f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
+            g7f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
             return new cf1(500, null, 0L);
         } catch (UnknownHostException e2) {
             e = e2;
-            f7f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
+            g7f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
             return new cf1(500, null, 0L);
         } catch (IOException e3) {
             e = e3;
-            f7f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
+            g7f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
             return new cf1(400, null, 0L);
         } catch (n64 e4) {
             e = e4;
-            f7f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
+            g7f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
             return new cf1(400, null, 0L);
         }
     }

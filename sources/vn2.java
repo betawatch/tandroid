@@ -9,7 +9,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vn2 extends FrameLayout {
     public final jo a;
@@ -27,13 +27,13 @@ public final class vn2 extends FrameLayout {
         joVar.setGravity(wi6.a0 ? 5 : 3);
         joVar.setImportantForAccessibility(2);
         joVar.setOnWidthUpdatedListener(new pe2(this, (byte) 9));
-        addView(joVar, n6f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        addView(joVar, o6f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
         View view = new View(context);
         this.b = view;
         Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
         r1c.x(this, mutate, i, k0cVar, PorterDuff.Mode.MULTIPLY);
         view.setBackground(mutate);
-        addView(view, n6f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+        addView(view, o6f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
     public final void a() {

@@ -14,7 +14,7 @@ import java.util.Arrays;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class yj2 {
     public int a;
@@ -395,7 +395,7 @@ public final class yj2 {
                     return cj9Var;
                 }
                 if (!jj2Var.u(indexOfChild)) {
-                    gic.f(view, "trying to unhide a view that was not hidden");
+                    xhc.f(view, "trying to unhide a view that was not hidden");
                     return cj9Var;
                 }
                 jj2Var.p(indexOfChild);
@@ -407,7 +407,7 @@ public final class yj2 {
                 if (q == -1) {
                     StringBuilder sb = new StringBuilder("layout index should not be -1 after unhiding a view:");
                     sb.append(X2);
-                    gic.i(sb, recyclerView.F());
+                    xhc.i(sb, recyclerView.F());
                     return cj9Var;
                 }
                 recyclerView.e.z(q);

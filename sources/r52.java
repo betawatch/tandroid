@@ -4,7 +4,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r52 implements o7, wq5, yq5, vd, xh0 {
     public final /* synthetic */ c62 a;
@@ -56,7 +56,7 @@ public final /* synthetic */ class r52 implements o7, wq5, yq5, vd, xh0 {
         int top = childAt.getTop();
         if (top < (-M)) {
             r15 d = c62Var.V.d();
-            c62Var.a0 = ((kif) a.j()).newCameraUpdateLatLngZoom((xq5) d.b, d.a);
+            c62Var.a0 = ((lif) a.j()).newCameraUpdateLatLngZoom((xq5) d.b, d.a);
             cvVar.C0(0, top + M, null);
         }
     }

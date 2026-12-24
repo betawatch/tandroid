@@ -18,7 +18,7 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class FilesMigrationService extends Service {
     public static boolean c = false;
@@ -66,19 +66,19 @@ public class FilesMigrationService extends Service {
         ueb uebVar = new ueb(parentActivity, kc0Var.a);
         uebVar.setStickerNum(7);
         uebVar.getImageReceiver().L(1);
-        k.addView(uebVar, n6f.t(xw7.Z1, xw7.Z1, 1, 0, 16, 0, 0));
+        k.addView(uebVar, o6f.t(xw7.Z1, xw7.Z1, 1, 0, 16, 0, 0));
         TextView textView = new TextView(parentActivity);
         textView.setGravity(8388611);
         int i2 = p0c.d5;
         xu2.s(textView, i2, null, 1, 20.0f);
         textView.setText(wi6.M0(2131748093, null));
-        k.addView(textView, n6f.d(-1, -2.0f, 0, 21.0f, 30.0f, 21.0f, 0.0f));
+        k.addView(textView, o6f.d(-1, -2.0f, 0, 21.0f, 30.0f, 21.0f, 0.0f));
         TextView textView2 = new TextView(parentActivity);
         textView2.setGravity(8388611);
         textView2.setTextSize(1, 15.0f);
         r1c.X(textView2, i2, null);
         textView2.setText(bm.W2(wi6.M0(2131748094, null)));
-        k.addView(textView2, n6f.d(-1, -2.0f, 0, 21.0f, 15.0f, 21.0f, 16.0f));
+        k.addView(textView2, o6f.d(-1, -2.0f, 0, 21.0f, 15.0f, 21.0f, 16.0f));
         TextView textView3 = new TextView(parentActivity);
         textView3.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         textView3.setGravity(17);
@@ -87,7 +87,7 @@ public class FilesMigrationService extends Service {
         textView3.setText(wi6.M0(2131748095, null));
         r1c.X(textView3, p0c.Bi, null);
         textView3.setBackground(g0c.f(p0c.xi, 6.0f));
-        k.addView(textView3, n6f.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
+        k.addView(textView3, o6f.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
         textView3.setOnClickListener(new th3(kc0Var, (byte) 11));
         ScrollView scrollView = new ScrollView(parentActivity);
         scrollView.addView(k);

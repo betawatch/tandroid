@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hp9 extends j26 {
     public final k26 e;
@@ -20,7 +20,7 @@ public final class hp9 extends j26 {
         boolean z = v instanceof hs2;
         k26 k26Var = this.e;
         if (z) {
-            k26Var.resumeWith(icf.a(((hs2) v).a));
+            k26Var.resumeWith(jcf.a(((hs2) v).a));
         } else {
             k26Var.resumeWith(ltd.a(v));
         }

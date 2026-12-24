@@ -25,7 +25,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class e35 extends sz0 implements tw7 {
     public static e35 o2;
@@ -132,13 +132,13 @@ public final class e35 extends sz0 implements tw7 {
             j02Var.setFadeHeightBottom(bm.M(24.0f));
             ViewGroup viewGroup = this.b;
             int i6 = this.s0;
-            viewGroup.addView(j02Var, n6f.f(72.0f, -1, 80, i6, 0, i6, 0));
+            viewGroup.addView(j02Var, o6f.f(72.0f, -1, 80, i6, 0, i6, 0));
             l61 i7 = m0c.i(24, k0cVar, context, true);
             this.W1 = i7;
             i7.setShowZero(false);
             i7.i(a35Var.b, false, true);
             i7.setOnClickListener(new th3(this, (byte) 28));
-            this.b.addView(i7, n6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f)));
+            this.b.addView(i7, o6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f)));
             i7.c(linkedHashMap.size(), false);
             i7.setEnabled(!linkedHashMap.isEmpty());
         }

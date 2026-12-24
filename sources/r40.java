@@ -2,10 +2,10 @@
 
 import java.nio.ShortBuffer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public interface r40 {
-    public static final klf i = new klf((byte) 18);
+    public static final llf i = new llf((byte) 18);
     public static final gpe j = new gpe();
     public static final nm5 k = new nm5(23);
     public static final bm2 l = new bm2(27);

@@ -4,7 +4,7 @@ import java.util.concurrent.CancellationException;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class gc1 extends ds3 implements ec1, k03, l2d {
     public static final /* synthetic */ long f;
@@ -476,7 +476,7 @@ public class gc1 extends ds3 implements ec1, k03, l2d {
         if (f26Var == null) {
             return null;
         }
-        hs3 c = x4f.c(f26Var, true, new gj2(this));
+        hs3 c = y4f.c(f26Var, true, new gj2(this));
         while (true) {
             Unsafe unsafe = cy.a;
             long j = h;

@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class u3d extends ct7 {
     public final /* synthetic */ ViewGroup S1;
@@ -45,7 +45,7 @@ public final class u3d extends ct7 {
             if (viewArr[0] == null) {
                 kfa kfaVar = new kfa(this, this.U1);
                 viewArr[0] = kfaVar;
-                this.b.addView(kfaVar, 0, n6f.e(-1, 50, 80));
+                this.b.addView(kfaVar, 0, o6f.e(-1, 50, 80));
             }
             this.b.setBackground(null);
             this.b.setPadding(0, 0, 0, 0);

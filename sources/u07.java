@@ -6,7 +6,7 @@ import com.google.android.gms.cast.MediaInfo;
 import java.util.Arrays;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class u07 extends c4 {
     public final MediaInfo a;
@@ -48,7 +48,7 @@ public final class u07 extends c4 {
             return false;
         }
         u07 u07Var = (u07) obj;
-        return a46.a(this.n, u07Var.n) && o9f.a(this.a, u07Var.a) && o9f.a(this.b, u07Var.b) && o9f.a(this.c, u07Var.c) && this.d == u07Var.d && this.e == u07Var.e && Arrays.equals(this.f, u07Var.f) && o9f.a(this.r, u07Var.r) && o9f.a(this.s, u07Var.s) && o9f.a(this.w, u07Var.w) && o9f.a(this.x, u07Var.x) && this.y == u07Var.y;
+        return a46.a(this.n, u07Var.n) && p9f.a(this.a, u07Var.a) && p9f.a(this.b, u07Var.b) && p9f.a(this.c, u07Var.c) && this.d == u07Var.d && this.e == u07Var.e && Arrays.equals(this.f, u07Var.f) && p9f.a(this.r, u07Var.r) && p9f.a(this.s, u07Var.s) && p9f.a(this.w, u07Var.w) && p9f.a(this.x, u07Var.x) && this.y == u07Var.y;
     }
 
     public final int hashCode() {
@@ -59,22 +59,22 @@ public final class u07 extends c4 {
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.n;
         this.h = jSONObject == null ? null : jSONObject.toString();
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
-        ucf.k(parcel, 3, this.b, i);
-        ucf.a(parcel, 4, this.c);
-        ucf.q(parcel, 5, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
+        vcf.k(parcel, 3, this.b, i);
+        vcf.a(parcel, 4, this.c);
+        vcf.q(parcel, 5, 8);
         parcel.writeLong(this.d);
-        ucf.q(parcel, 6, 8);
+        vcf.q(parcel, 6, 8);
         parcel.writeDouble(this.e);
-        ucf.j(parcel, 7, this.f);
-        ucf.l(parcel, 8, this.h);
-        ucf.l(parcel, 9, this.r);
-        ucf.l(parcel, 10, this.s);
-        ucf.l(parcel, 11, this.w);
-        ucf.l(parcel, 12, this.x);
-        ucf.q(parcel, 13, 8);
+        vcf.j(parcel, 7, this.f);
+        vcf.l(parcel, 8, this.h);
+        vcf.l(parcel, 9, this.r);
+        vcf.l(parcel, 10, this.s);
+        vcf.l(parcel, 11, this.w);
+        vcf.l(parcel, 12, this.x);
+        vcf.q(parcel, 13, 8);
         parcel.writeLong(this.y);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

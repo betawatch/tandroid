@@ -9,7 +9,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class kn0 extends lmc {
     public gb f;
@@ -187,7 +187,7 @@ public final class kn0 extends lmc {
         tebVar.e.setVisibility(8);
         tebVar.e(false, false);
         tebVar.setAnimateLayoutChange(true);
-        ((FrameLayout) this.fragmentView).addView(tebVar, n6f.c(-1.0f, -1));
+        ((FrameLayout) this.fragmentView).addView(tebVar, o6f.c(-1.0f, -1));
         this.a.setEmptyView(tebVar);
         return this.fragmentView;
     }

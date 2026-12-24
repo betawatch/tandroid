@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class qg0 extends FrameLayout {
     public final k0c a;
@@ -34,7 +34,7 @@ public abstract class qg0 extends FrameLayout {
         this.a = k0cVar;
         View view = new View(context);
         this.r = view;
-        addView(view, n6f.o(-1, -1));
+        addView(view, o6f.o(-1, -1));
         r1c.h(p0c.b5, k0cVar, view);
         ad0Var.r = bm.M(40.0f);
         mf0 mf0Var = new mf0(context);
@@ -88,7 +88,7 @@ public abstract class qg0 extends FrameLayout {
         float f2;
         float f3;
         float f4;
-        this.c.setLayoutParams(n6f.d(40, 40.0f, (wi6.a0 ? 5 : 3) | 16, b() ? 53.0f : 16.0f, 0.0f, b() ? 53.0f : 16.0f, 0.0f));
+        this.c.setLayoutParams(o6f.d(40, 40.0f, (wi6.a0 ? 5 : 3) | 16, b() ? 53.0f : 16.0f, 0.0f, b() ? 53.0f : 16.0f, 0.0f));
         boolean z = wi6.a0;
         int i = (z ? 5 : 3) | 16;
         if (z) {
@@ -101,7 +101,7 @@ public abstract class qg0 extends FrameLayout {
         } else {
             f2 = 20.0f;
         }
-        this.d.setLayoutParams(n6f.d(-1, -2.0f, i, f, 0.0f, f2, 0.0f));
+        this.d.setLayoutParams(o6f.d(-1, -2.0f, i, f, 0.0f, f2, 0.0f));
         boolean z2 = wi6.a0;
         int i2 = (z2 ? 5 : 3) | 16;
         if (z2) {
@@ -114,9 +114,9 @@ public abstract class qg0 extends FrameLayout {
         } else {
             f4 = 20.0f;
         }
-        this.e.setLayoutParams(n6f.d(-1, -2.0f, i2, f3, 0.0f, f4, 0.0f));
+        this.e.setLayoutParams(o6f.d(-1, -2.0f, i2, f3, 0.0f, f4, 0.0f));
         boolean z3 = wi6.a0;
-        this.f.setLayoutParams(n6f.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
+        this.f.setLayoutParams(o6f.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.View

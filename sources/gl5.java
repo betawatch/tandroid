@@ -6,7 +6,7 @@ import java.nio.ByteBuffer;
 import java.util.HashMap;
 import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gl5 extends h2 {
     public static final /* synthetic */ gm3 E;
@@ -52,11 +52,11 @@ public final class gl5 extends h2 {
     @Override // h2, z1
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        this.w = p4f.g(byteBuffer);
-        this.e = p4f.b(byteBuffer);
-        this.h = p4f.g(byteBuffer);
-        this.n = p4f.g(byteBuffer);
-        this.r = p4f.g(byteBuffer);
+        this.w = q4f.g(byteBuffer);
+        this.e = q4f.b(byteBuffer);
+        this.h = q4f.g(byteBuffer);
+        this.n = q4f.g(byteBuffer);
+        this.r = q4f.g(byteBuffer);
         if (byteBuffer.remaining() <= 0) {
             this.s = false;
             return;
@@ -87,7 +87,7 @@ public final class gl5 extends h2 {
         byteBuffer.putInt((int) this.r);
         String str = this.f;
         if (str != null) {
-            byteBuffer.put(chf.a(str));
+            byteBuffer.put(dhf.a(str));
         }
         if (this.s) {
             byteBuffer.put((byte) 0);
@@ -98,7 +98,7 @@ public final class gl5 extends h2 {
     public final long getContentSize() {
         boolean z = this.s;
         String str = this.f;
-        return z ? chf.b(str) + 25 : chf.b(str) + 24;
+        return z ? dhf.b(str) + 25 : dhf.b(str) + 24;
     }
 
     public final String toString() {

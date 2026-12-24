@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class h14 extends FrameLayout {
     public final ud6 a;
@@ -102,7 +102,7 @@ public final class h14 extends FrameLayout {
                 marginLayoutParams.width = M;
                 ((ViewGroup.MarginLayoutParams) cv8Var.getTextView().getLayoutParams()).leftMargin = bm.M(3.0f);
                 cv8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                addView(cv8Var, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+                addView(cv8Var, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
                 cv8Var.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), TLObject.FLAG_30));
                 f4 = (bm.M(16.0f) + cv8Var.getMeasuredWidth()) / bm.p;
             }
@@ -158,7 +158,7 @@ public final class h14 extends FrameLayout {
                     }
                 }
             });
-            addView(textView, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            addView(textView, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
             textView.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(f2), TLObject.FLAG_30));
             float max = Math.max(f5, (bm.M(f3) + textView.getMeasuredWidth()) / bm.p);
             TextView textView2 = new TextView(context);
@@ -212,7 +212,7 @@ public final class h14 extends FrameLayout {
                 }
             });
             textView2.setClickable(false);
-            addView(textView2, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            addView(textView2, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
             textView2.setScaleX(0.0f);
             textView2.setScaleY(0.0f);
             textView2.setAlpha(0.0f);
@@ -233,7 +233,7 @@ public final class h14 extends FrameLayout {
         r1c.X(ud6Var, p0c.d5, l14Var.H0);
         if (!z) {
             ud6Var.setTextSize(1, 17.0f);
-            addView(ud6Var, n6f.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
+            addView(ud6Var, o6f.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
             TextView textView3 = new TextView(context);
             this.b = textView3;
             textView3.setTextSize(1, 13.0f);
@@ -241,11 +241,11 @@ public final class h14 extends FrameLayout {
             textView3.setEllipsize(truncateAt);
             textView3.setSingleLine(true);
             textView3.setLines(1);
-            addView(textView3, n6f.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
+            addView(textView3, o6f.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
             return;
         }
         ud6Var.setTextSize(1, 20.0f);
-        addView(ud6Var, n6f.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
+        addView(ud6Var, o6f.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
         t7 t7Var = new t7(context, null, 0, p0c.u0(p0c.sj, l14Var.H0), false, l14Var.H0);
         this.f = t7Var;
         t7Var.setLongClickEnabled(false);
@@ -257,7 +257,7 @@ public final class h14 extends FrameLayout {
         k0c k0cVar3 = l14Var.H0;
         t7Var.setBackground(d0);
         r1c.j(t7Var, d0, null, M3, k0cVar3);
-        addView(t7Var, n6f.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (l14Var.s0 / bm.p), 0.0f));
+        addView(t7Var, o6f.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (l14Var.s0 / bm.p), 0.0f));
         t7Var.e(1, R.drawable.msg_share, wi6.M0(2131744327, null));
         t7Var.e(2, R.drawable.msg_link, wi6.M0(2131751718, null));
         final byte b4 = 3;

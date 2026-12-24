@@ -18,7 +18,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.NumberTextView;
 import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rw1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -567,7 +567,7 @@ public final /* synthetic */ class rw1 implements View.OnClickListener {
                             chatActivityEnterView.n0.c.setOnItemClickListener(new sy1(chatActivityEnterView));
                             chatActivityEnterView.n0.c.setOnItemLongClickListener(new hy1(chatActivityEnterView));
                             chatActivityEnterView.n0.setClipToPadding(false);
-                            chatActivityEnterView.b2.addView(chatActivityEnterView.n0, n6f.e(-1, -1, 80));
+                            chatActivityEnterView.b2.addView(chatActivityEnterView.n0, o6f.e(-1, -1, 80));
                             chatActivityEnterView.n0.setVisibility(8);
                             kp6 kp6Var = chatActivityEnterView.y7;
                             if (kp6Var != null) {

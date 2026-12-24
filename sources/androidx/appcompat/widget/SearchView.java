@@ -36,7 +36,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class SearchView extends xb6 implements wn2 {
     public static final so7 x0;
@@ -159,7 +159,7 @@ public class SearchView extends xb6 implements wn2 {
         imageView4.setImageDrawable(on9Var.u(16));
         imageView5.setImageDrawable(on9Var.u(13));
         this.V = on9Var.u(12);
-        xff.a(imageView, getResources().getString(R.string.abc_searchview_description_search));
+        yff.a(imageView, getResources().getString(R.string.abc_searchview_description_search));
         this.W = obtainStyledAttributes.getResourceId(15, R.layout.abc_search_dropdown_item_icons_2line);
         this.a0 = obtainStyledAttributes.getResourceId(5, 0);
         imageView.setOnClickListener(aVar);
@@ -767,7 +767,7 @@ public class SearchView extends xb6 implements wn2 {
         t();
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static class SearchAutoComplete extends kp {
         public int e;
         public SearchView f;

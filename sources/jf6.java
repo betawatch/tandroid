@@ -7,7 +7,7 @@ import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jf6 {
     public final Thread a;
@@ -47,7 +47,7 @@ public final class jf6 {
 
     public final void b() {
         if (this.i) {
-            uaf.p(Thread.currentThread() == this.a);
+            vaf.p(Thread.currentThread() == this.a);
         }
         ArrayDeque arrayDeque = this.f;
         if (arrayDeque.isEmpty()) {
@@ -79,14 +79,14 @@ public final class jf6 {
 
     public final void c(int i, gf6 gf6Var) {
         if (this.i) {
-            uaf.p(Thread.currentThread() == this.a);
+            vaf.p(Thread.currentThread() == this.a);
         }
         this.f.add(new ga5((Object) new CopyOnWriteArraySet(this.d), i, (Object) gf6Var, (byte) 6));
     }
 
     public final void d() {
         if (this.i) {
-            uaf.p(Thread.currentThread() == this.a);
+            vaf.p(Thread.currentThread() == this.a);
         }
         synchronized (this.g) {
             this.h = true;

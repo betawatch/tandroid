@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class z9c extends ai9 {
     public int c;
@@ -112,21 +112,21 @@ public final class z9c extends ai9 {
             TextView textView = new TextView(context);
             xu2.s(textView, i2, null, 1, 20.0f);
             textView.setGravity(17);
-            dacVar.addView(textView, n6f.d(-1, -2.0f, 51, 52.0f, 75.0f, 52.0f, 0.0f));
+            dacVar.addView(textView, o6f.d(-1, -2.0f, 51, 52.0f, 75.0f, 52.0f, 0.0f));
             TextView textView2 = new TextView(context);
             dacVar.a = textView2;
             r1c.X(textView2, p0c.a9, null);
             textView2.setTextSize(1, 14.0f);
             textView2.setGravity(17);
-            dacVar.addView(textView2, n6f.d(-1, -2.0f, 51, 36.0f, 110.0f, 36.0f, 0.0f));
+            dacVar.addView(textView2, o6f.d(-1, -2.0f, 51, 36.0f, 110.0f, 36.0f, 0.0f));
             TextPaint textPaint = new TextPaint(1);
             textPaint.setColor(-1);
             textPaint.setTextSize(bm.M(12.0f));
             textPaint.setTypeface(bm.o());
             m91 m91Var = new m91(context, new Paint(1), textPaint);
             m91Var.setWillNotDraw(false);
-            m91Var.addView(imageView, n6f.e(-2, -2, 1));
-            dacVar.addView(m91Var, n6f.d(-2, -2.0f, 49, 0.0f, 12.0f, 0.0f, 6.0f));
+            m91Var.addView(imageView, o6f.e(-2, -2, 1));
+            dacVar.addView(m91Var, o6f.d(-2, -2.0f, 49, 0.0f, 12.0f, 0.0f, 6.0f));
             textView.setText(wi6.M0(2131743516, null));
             imageView.setImageResource(R.drawable.groups_limit1);
             cac cacVar = this.r;

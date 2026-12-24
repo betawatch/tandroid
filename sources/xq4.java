@@ -39,7 +39,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, SuccessContinuation, ujb {
     public final /* synthetic */ byte a;
@@ -140,7 +140,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -179,7 +179,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -197,7 +197,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -234,7 +234,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -254,7 +254,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -272,7 +272,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -300,7 +300,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -318,7 +318,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -346,7 +346,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -364,7 +364,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -382,7 +382,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -506,7 +506,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
                 Object obj = wq4Var.a;
                 i = wq4Var.b;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     fn4 fn4Var = (fn4) this.b;
                     tq4 tq4Var2 = new tq4((la3) this.c, kq4Var);
                     try {
@@ -531,7 +531,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
                     }
                     tq4Var = wq4Var.d;
                     try {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } catch (j1 e3) {
                         e = e3;
                         if (e.a != tq4Var) {
@@ -681,7 +681,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
             R.writeInt(i);
             epeVar.V(R, 16);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -913,7 +913,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -960,7 +960,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
         Iterator it = ((CopyOnWriteArrayList) this.c).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 if (!z) {
                     throw null;
@@ -1116,7 +1116,7 @@ public final class xq4 implements jq4, ll9, w79, f5c, ja9, ce6, vq9, atc, v79, S
 
     public xq4(epe epeVar) {
         this.a = (byte) 2;
-        raf.h(epeVar);
+        saf.h(epeVar);
         this.b = epeVar;
     }
 

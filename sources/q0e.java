@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class q0e extends d1e {
     public final transient d1e r;
@@ -18,7 +18,7 @@ public final class q0e extends d1e {
     @Override // java.util.List
     public final Object get(int i) {
         d1e d1eVar = this.r;
-        ujf.a(i, d1eVar.size());
+        vjf.a(i, d1eVar.size());
         return d1eVar.get((d1eVar.size() - 1) - i);
     }
 
@@ -54,7 +54,7 @@ public final class q0e extends d1e {
     /* renamed from: z */
     public final d1e subList(int i, int i2) {
         d1e d1eVar = this.r;
-        ujf.b(i, i2, d1eVar.size());
+        vjf.b(i, i2, d1eVar.size());
         return d1eVar.subList(d1eVar.size() - i2, d1eVar.size() - i).y();
     }
 }

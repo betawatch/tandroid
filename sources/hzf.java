@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class hzf extends aof {
+public final class hzf extends bof {
     public final boolean i(Object obj) {
-        if (!aof.f.d(this, null, aof.h)) {
+        if (!bof.f.d(this, null, bof.h)) {
             return false;
         }
-        aof.d(this);
+        bof.d(this);
         return true;
     }
 }

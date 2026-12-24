@@ -4,7 +4,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class am2 extends sw5 {
     public static final Pattern e = dt6.n;
@@ -40,7 +40,7 @@ public final class am2 extends sw5 {
             dt6 dt6Var2 = this.a;
             int i2 = this.d;
             dt6Var2.g = i2;
-            int a = b7f.a(i2, dt6Var2.f);
+            int a = c7f.a(i2, dt6Var2.f);
             if (a == -1) {
                 str = null;
             } else {
@@ -60,7 +60,7 @@ public final class am2 extends sw5 {
                     dt6 dt6Var3 = this.a;
                     int i5 = this.d;
                     dt6Var3.g = i5;
-                    int c = b7f.c(i5, dt6Var3.f);
+                    int c = c7f.c(i5, dt6Var3.f);
                     if (c == -1) {
                         str2 = null;
                     } else {
@@ -88,7 +88,7 @@ public final class am2 extends sw5 {
                     dt6Var5.g = i6;
                     if (i6 < dt6Var5.f.length() && dt6Var5.f.charAt(dt6Var5.g) == '[') {
                         int i7 = dt6Var5.g + 1;
-                        int b = b7f.b(i7, dt6Var5.f);
+                        int b = c7f.b(i7, dt6Var5.f);
                         int i8 = b - i7;
                         if (b != -1 && i8 <= 999 && b < dt6Var5.f.length() && dt6Var5.f.charAt(b) == ']') {
                             dt6Var5.g = b + 1;
@@ -132,7 +132,7 @@ public final class am2 extends sw5 {
                 jq6 jq6Var3 = (jq6) bt5Var.c;
                 jq6 jq6Var4 = (jq6) bt5Var.d;
                 if (jq6Var3 != jq6Var4) {
-                    i4f.b(jq6Var3, jq6Var4);
+                    j4f.b(jq6Var3, jq6Var4);
                 }
                 exbVar.g();
                 dt6 dt6Var9 = this.a;

@@ -8,7 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class vn3 extends LinearLayout implements tw7 {
     public final int a;
@@ -52,20 +52,20 @@ public abstract class vn3 extends LinearLayout implements tw7 {
             }
         });
         a();
-        un3Var.addView(mf0Var, n6f.r(xw7.N1, xw7.N1, 49));
+        un3Var.addView(mf0Var, o6f.r(xw7.N1, xw7.N1, 49));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setGravity(17);
         textView.setTextSize(1, 18.0f);
         r1c.X(textView, p0c.A6, null);
         textView.setTypeface(bm.o());
-        un3Var.addView(textView, n6f.t(-1, -2, 49, 0, 6, 0, 0));
+        un3Var.addView(textView, o6f.t(-1, -2, 49, 0, 6, 0, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setGravity(17);
         textView2.setTextSize(1, 14.0f);
         r1c.X(textView2, p0c.s6, null);
-        un3Var.addView(textView2, n6f.t(-1, -2, 49, 0, 7, 0, 0));
+        un3Var.addView(textView2, o6f.t(-1, -2, 49, 0, 7, 0, 0));
         TextView textView3 = new TextView(context);
         this.e = textView3;
         textView3.setGravity(17);
@@ -89,8 +89,8 @@ public abstract class vn3 extends LinearLayout implements tw7 {
                 }
             }
         });
-        un3Var.addView(textView3, n6f.t(-1, -2, 49, 0, 18, 0, 0));
-        addView(un3Var, n6f.o(-1, -2));
+        un3Var.addView(textView3, o6f.t(-1, -2, 49, 0, 18, 0, 0));
+        addView(un3Var, o6f.o(-1, -2));
         set(null);
     }
 

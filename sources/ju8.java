@@ -3,7 +3,7 @@
 import java.util.LinkedHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ju8 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -54,7 +54,7 @@ public final class ju8 extends lsb implements ow4 {
             case 0:
                 boolean z = this.b;
                 if (!z) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     ir7 ir7Var = (ir7) this.c;
                     this.b = true;
                     obj = ow4Var.invoke(ir7Var, this);
@@ -66,7 +66,7 @@ public final class ju8 extends lsb implements ow4 {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 ir7 ir7Var2 = (ir7) obj;
                 ir7Var2.getClass();
@@ -75,7 +75,7 @@ public final class ju8 extends lsb implements ow4 {
             default:
                 boolean z2 = this.b;
                 if (!z2) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     ir7 ir7Var3 = new ir7(new LinkedHashMap(((ir7) this.c).a()), false);
                     this.c = ir7Var3;
                     this.b = true;
@@ -86,7 +86,7 @@ public final class ju8 extends lsb implements ow4 {
                     return null;
                 }
                 ir7 ir7Var4 = (ir7) this.c;
-                icf.b(obj);
+                jcf.b(obj);
                 return ir7Var4;
         }
     }

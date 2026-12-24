@@ -25,7 +25,7 @@ import org.telegram.tlgen.TLMethod_account_resetWallPapers;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public static final int[][] h0 = {new int[]{-2368069, -9722489, -2762611, -7817084}, new int[]{-7487253, -4599318, -3755537, -1320977}, new int[]{-6832405, -5117462, -3755537, -1067044}, new int[]{-7676942, -7827988, -1859606, -9986835}, new int[]{-5190165, -6311702, -4461867, -5053475}, new int[]{-2430264, -6114049, -1258497, -4594945}, new int[]{-2298990, -7347754, -9985038, -8006011}, new int[]{-1399954, -990074, -876865, -1523602}, new int[]{-15438, -1916673, -6222, -471346}, new int[]{-2891798}, new int[]{-5913125}, new int[]{-9463352}, new int[]{-2956375}, new int[]{-5974898}, new int[]{-8537234}, new int[]{-1647186}, new int[]{-2769263}, new int[]{-3431303}, new int[]{-1326919}, new int[]{-2054243}, new int[]{-3573648}, new int[]{-1328696}, new int[]{-2056777}, new int[]{-2984557}, new int[]{-2440467}, new int[]{-2906649}, new int[]{-4880430}, new int[]{-4013331}, new int[]{-5921305}, new int[]{-8421424}, new int[]{-4005139}, new int[]{-5908761}, new int[]{-8406320}, new int[]{-2702663}, new int[]{-6518654}, new int[]{-16777216}};
@@ -629,7 +629,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         ys ysVar = new ys((byte) 19, i, z2);
         this.J = ysVar;
         bi9Var3.setLayoutManager(ysVar);
-        frameLayout.addView(this.G, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.G, o6f.e(-1, -1, 51));
         bi9 bi9Var4 = this.G;
         mad madVar = new mad(this, context);
         this.H = madVar;
@@ -645,7 +645,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         r1c.h(i2, null, this.L);
         this.L.setText(wi6.M0(2131747764, null));
         this.G.setEmptyView(this.L);
-        frameLayout.addView(this.L, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.L, o6f.c(-1.0f, -1));
         I0();
         return this.fragmentView;
     }

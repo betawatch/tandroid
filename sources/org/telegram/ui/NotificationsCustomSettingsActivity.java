@@ -37,7 +37,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public final int[] E;
@@ -201,8 +201,8 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         this.a.setSectionsDrawBackground(true);
         this.a.setLayoutManager(new cc6(1, false));
         this.a.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.c, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.c, o6f.c(-1.0f, -1));
         bi9 bi9Var2 = this.a;
         g81 g81Var = new g81(this, context, b);
         this.b = g81Var;
@@ -614,7 +614,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                                         textView2.setGravity(19);
                                         textView2.setCompoundDrawablePadding(bm.M(26.0f));
                                         textView2.setText(strArr[i7]);
-                                        linearLayout.addView(textView2, n6f.r(-1, 48, 51));
+                                        linearLayout.addView(textView2, o6f.r(-1, 48, 51));
                                         final ArrayList arrayList7 = arrayList6;
                                         final boolean z16 = x;
                                         arrayList3 = arrayList2;

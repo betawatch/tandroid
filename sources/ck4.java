@@ -23,7 +23,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tlgen.TLMethod_messages_updateDialogFiltersOrder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class ck4 extends FrameLayout {
     public qp0 A0;
@@ -170,7 +170,7 @@ public abstract class ck4 extends FrameLayout {
         cvVar.setOnScrollListener(new zq2(this, (byte) 12));
         cvVar.z2 = true;
         cvVar.setOverScrollMode(2);
-        addView(cvVar, n6f.e(-1, 36, 48));
+        addView(cvVar, o6f.e(-1, 36, 48));
     }
 
     private void setUnreadOnlyBannerProgress(float f) {
@@ -605,7 +605,7 @@ public abstract class ck4 extends FrameLayout {
         if (z && this.A0 == null) {
             qp0 qp0Var = new qp0(this, getContext());
             this.A0 = qp0Var;
-            addView(qp0Var, n6f.d(-1, 48.0f, 48, 0.0f, 36.0f, 0.0f, 0.0f));
+            addView(qp0Var, o6f.d(-1, 48.0f, 48, 0.0f, 36.0f, 0.0f, 0.0f));
         }
         ValueAnimator valueAnimator = this.D0;
         if (valueAnimator != null) {

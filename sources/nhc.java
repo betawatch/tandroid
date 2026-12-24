@@ -2,17 +2,17 @@
 
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class nhc implements g66, f66 {
-    public final /* synthetic */ aic a;
+    public final /* synthetic */ bic a;
     public final /* synthetic */ TL_stories.StoryItem b;
-    public final /* synthetic */ yhc c;
+    public final /* synthetic */ zhc c;
 
-    public /* synthetic */ nhc(aic aicVar, TL_stories.StoryItem storyItem, yhc yhcVar) {
-        this.a = aicVar;
+    public /* synthetic */ nhc(bic bicVar, TL_stories.StoryItem storyItem, zhc zhcVar) {
+        this.a = bicVar;
         this.b = storyItem;
-        this.c = yhcVar;
+        this.c = zhcVar;
     }
 
     @Override // g66

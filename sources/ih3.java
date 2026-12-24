@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ih3 {
     public final kb9 a;
@@ -9,7 +9,7 @@ public final class ih3 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public ih3(kb9 kb9Var, int i, int i2) {
-        vaf.a(kb9Var, "Null dependency anInterface.");
+        waf.a(kb9Var, "Null dependency anInterface.");
         this.a = kb9Var;
         this.b = i;
         this.c = i2;

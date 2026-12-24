@@ -35,7 +35,7 @@ import org.json.JSONObject;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kp8 {
     public static final Pattern e = Pattern.compile("^(?:([A-Za-z0-9_-]{1,24})\\.lproj/)?(icon|logo|strip|thumbnail|background|footer)(@[23]x)?\\.png$");
@@ -67,7 +67,7 @@ public final class kp8 {
         JSONObject jSONObject;
         int i4;
         int i5;
-        zhd klfVar;
+        zhd llfVar;
         kg0 kg0Var;
         int i6;
         String str2;
@@ -385,22 +385,22 @@ public final class kp8 {
                             h64 h64Var = h64.b;
                             enumMap.put((EnumMap) h64Var, (h64) str7);
                             if (i5 == 1) {
-                                klfVar = new klf((byte) 24);
+                                llfVar = new llf((byte) 24);
                                 enumMap.put((EnumMap) h64.a, (h64) "M");
                                 kg0Var = kg0.d;
                             } else if (i5 == 2) {
-                                klfVar = new gxf((byte) 22);
+                                llfVar = new gxf((byte) 22);
                                 kg0Var = kg0.c;
                             } else if (i5 != 3) {
-                                klfVar = new hm2();
+                                llfVar = new hm2();
                                 enumMap.remove(h64Var);
                                 kg0Var = kg0.b;
                             } else {
-                                klfVar = new mo7((byte) 14);
+                                llfVar = new mo7((byte) 14);
                                 kg0Var = kg0.a;
                             }
                             try {
-                                al0 p = klfVar.p(optString4, kg0Var, enumMap);
+                                al0 p = llfVar.p(optString4, kg0Var, enumMap);
                                 int i16 = p.a;
                                 int i17 = p.b;
                                 if (i16 > 0 && i17 > 0 && i16 <= 1024 && i17 <= 1024) {

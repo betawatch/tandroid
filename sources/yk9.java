@@ -8,7 +8,7 @@ import java.util.Map;
 import javax.net.ssl.HttpsURLConnection;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class yk9 extends lsb implements ow4 {
     public byte a;
@@ -54,7 +54,7 @@ public final class yk9 extends lsb implements ow4 {
             }
         }
         if (b == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             URLConnection openConnection = this.b.a().openConnection();
             openConnection.getClass();
             HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
@@ -91,13 +91,13 @@ public final class yk9 extends lsb implements ow4 {
                 }
             }
         } else if (b == 1 || b == 2) {
-            icf.b(obj);
+            jcf.b(obj);
         } else {
             if (b != 3) {
                 cub.b("call to 'resume' before 'invoke' with coroutine");
                 return null;
             }
-            icf.b(obj);
+            jcf.b(obj);
         }
         return emcVar;
     }

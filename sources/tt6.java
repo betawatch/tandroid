@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tt6 implements za4 {
     public static final byte[] r0 = {49, 10, 48, 48, 58, 48, 48, 58, 48, 48, 44, 48, 48, 48, 32, 45, 45, 62, 32, 48, 48, 58, 48, 48, 58, 48, 48, 44, 48, 48, 48, 10};
@@ -147,7 +147,7 @@ public final class tt6 implements za4 {
     }
 
     public static byte[] j(long j, long j2, String str) {
-        uaf.f(j != -9223372036854775807L);
+        vaf.f(j != -9223372036854775807L);
         int i = (int) (j / 3600000000L);
         long j3 = j - (i * 3600000000L);
         int i2 = (int) (j3 / 60000000);
@@ -804,7 +804,7 @@ public final class tt6 implements za4 {
         int i17 = i + m88Var.c;
         if (!"V_MPEG4/ISO/AVC".equals(st6Var.c) && !"V_MPEGH/ISO/HEVC".equals(st6Var.c)) {
             if (st6Var.W != null) {
-                uaf.p(m88Var.c == 0);
+                vaf.p(m88Var.c == 0);
                 st6Var.W.c(sd3Var);
             }
             while (true) {

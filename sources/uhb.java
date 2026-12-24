@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
 import org.telegram.tlgen.TLMethod_stories_deleteStories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class uhb implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -101,7 +101,7 @@ public final /* synthetic */ class uhb implements RequestDelegate {
                                                     i4 = i9;
                                                     int i14 = 0;
                                                     while (i14 < tL_inputPrivacyValueDisallowUsers.users.size()) {
-                                                        i14 = odf.c(i14, 1, tL_inputPrivacyValueDisallowUsers.users.get(i14).user_id, tL_privacyValueDisallowUsers.users);
+                                                        i14 = pdf.c(i14, 1, tL_inputPrivacyValueDisallowUsers.users.get(i14).user_id, tL_privacyValueDisallowUsers.users);
                                                         i7 = i7;
                                                         arrayList2 = arrayList2;
                                                         i12 = i12;
@@ -119,7 +119,7 @@ public final /* synthetic */ class uhb implements RequestDelegate {
                                                     if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers) {
                                                         TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = (TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule;
                                                         TLRPC.TL_privacyValueAllowUsers tL_privacyValueAllowUsers = new TLRPC.TL_privacyValueAllowUsers();
-                                                        for (int i15 = 0; i15 < tL_inputPrivacyValueAllowUsers.users.size(); i15 = odf.c(i15, 1, tL_inputPrivacyValueAllowUsers.users.get(i15).user_id, tL_privacyValueAllowUsers.users)) {
+                                                        for (int i15 = 0; i15 < tL_inputPrivacyValueAllowUsers.users.size(); i15 = pdf.c(i15, 1, tL_inputPrivacyValueAllowUsers.users.get(i15).user_id, tL_privacyValueAllowUsers.users)) {
                                                         }
                                                         arrayList3.add(tL_privacyValueAllowUsers);
                                                     }

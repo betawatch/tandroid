@@ -6,7 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class in4 {
     public static final in4 a = new in4();
@@ -48,7 +48,7 @@ public final class in4 {
                 nz2 nz2Var2 = null;
                 byte b2 = 1;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     Map map = b;
                     map.getClass();
                     LinkedHashMap linkedHashMap2 = new LinkedHashMap(ss6.b(map.size()));
@@ -66,7 +66,7 @@ public final class in4 {
                     ola olaVar = hn4Var.c;
                     it = hn4Var.b;
                     LinkedHashMap linkedHashMap3 = hn4Var.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                     olaVar.getClass();
                     h13 h13Var = a(olaVar).b;
                     if (h13Var == null) {

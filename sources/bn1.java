@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bn1 implements View.OnClickListener {
     public final /* synthetic */ byte a = 1;
@@ -48,7 +48,7 @@ public final /* synthetic */ class bn1 implements View.OnClickListener {
                     LinearLayout linearLayout = new LinearLayout(zv1Var.getParentActivity());
                     linearLayout.setOrientation(1);
                     TextView textView = new TextView(zv1Var.getParentActivity());
-                    linearLayout.addView(textView, n6f.t(-1, -1, 0, 21, 0, 21, 8));
+                    linearLayout.addView(textView, o6f.t(-1, -1, 0, 21, 0, 21, 8));
                     r1c.X(textView, p0c.A6, null);
                     textView.setTextSize(1, 16.0f);
                     textView.setText(bm.W2(wi6.a0("ChatWithAdminMessage", null, 2131752148, str, wi6.s(i, false))));
@@ -69,7 +69,7 @@ public final /* synthetic */ class bn1 implements View.OnClickListener {
                     n1c M3 = r1c.M(i3);
                     textView2.setBackground(h0);
                     r1c.j(textView2, h0, M2, M3, null);
-                    linearLayout.addView(textView2, n6f.t(-1, 48, 0, 16, 12, 16, 8));
+                    linearLayout.addView(textView2, o6f.t(-1, 48, 0, 16, 12, 16, 8));
                     j.N = linearLayout;
                     j.show();
                     textView2.setOnClickListener(new lh(j, b2));

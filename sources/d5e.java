@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class d5e extends b3e {
     public static final d5e y;
@@ -82,7 +82,7 @@ public final class d5e extends b3e {
             collection = ((h4e) collection).zza();
         }
         Comparator comparator = this.s;
-        if (!pkf.a(comparator, collection) || collection.size() <= 1) {
+        if (!qkf.a(comparator, collection) || collection.size() <= 1) {
             return super.containsAll(collection);
         }
         izd listIterator = this.x.listIterator(0);
@@ -132,7 +132,7 @@ public final class d5e extends b3e {
                     return true;
                 }
                 Comparator comparator = this.s;
-                if (!pkf.a(comparator, set)) {
+                if (!qkf.a(comparator, set)) {
                     return containsAll(set);
                 }
                 Iterator it = set.iterator();

@@ -12,7 +12,7 @@ import java.util.concurrent.Executors;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class c0a {
     public boolean A;
@@ -517,7 +517,7 @@ public final class c0a {
         if (i3 <= 0) {
             i3 = this.p.a;
         }
-        mz9 a = pcf.a(file, xy9Var, j, j2, z, new lz9(s, i4, i3));
+        mz9 a = qcf.a(file, xy9Var, j, j2, z, new lz9(s, i4, i3));
         this.V.g();
         long h = this.V.h();
         oy9 oy9Var2 = this.m;

@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rw5 implements pw5 {
     public static final Pattern i = Pattern.compile("^[!\"#\\$%&'\\(\\)\\*\\+,\\-\\./:;<=>\\?@\\[\\\\\\]\\^_`\\{\\|\\}~\\p{Pc}\\p{Pd}\\p{Pe}\\p{Pf}\\p{Pi}\\p{Po}\\p{Ps}]");
@@ -286,7 +286,7 @@ public final class rw5 implements pw5 {
                                                 Pattern pattern = q;
                                                 d(pattern);
                                                 i3 = 1;
-                                                int a = b7f.a(this.f, this.e);
+                                                int a = c7f.a(this.f, this.e);
                                                 if (a == -1) {
                                                     str2 = null;
                                                 } else {
@@ -302,7 +302,7 @@ public final class rw5 implements pw5 {
                                                     String str8 = this.e;
                                                     int i10 = this.f;
                                                     if (s.matcher(str8.substring(i10 - 1, i10)).matches()) {
-                                                        int c = b7f.c(this.f, this.e);
+                                                        int c = c7f.c(this.f, this.e);
                                                         if (c == -1) {
                                                             str3 = null;
                                                         } else {
@@ -325,7 +325,7 @@ public final class rw5 implements pw5 {
                                                         int i11 = this.f;
                                                         if (i11 < this.e.length() && this.e.charAt(this.f) == '[') {
                                                             int i12 = this.f + 1;
-                                                            int b2 = b7f.b(i12, this.e);
+                                                            int b2 = c7f.b(i12, this.e);
                                                             int i13 = b2 - i12;
                                                             if (b2 != -1 && i13 <= 999 && b2 < this.e.length() && this.e.charAt(b2) == ']') {
                                                                 this.f = b2 + 1;
@@ -492,7 +492,7 @@ public final class rw5 implements pw5 {
                                 String replace = this.e.substring(i27, this.f - d3.length()).replace('\n', ' ');
                                 if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
                                     int length2 = replace.length();
-                                    if (z9f.b(' ', replace, 0, length2) != length2) {
+                                    if (aaf.b(' ', replace, 0, length2) != length2) {
                                         replace = xu2.l(1, 1, replace);
                                     }
                                 }

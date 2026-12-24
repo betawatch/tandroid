@@ -21,7 +21,7 @@ import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.Stories.ProfileStoriesView;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class sa8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -168,9 +168,9 @@ public final class sa8 extends AnimatorListenerAdapter {
                         ((cc6) q37Var.f).getClass();
                         ni9.w0(view);
                         ((bi9) q37Var.e).removeView(view);
-                        ybf ybfVar = (ybf) q37Var.i;
-                        if (ybfVar != null) {
-                            ybfVar.d(view);
+                        zbf zbfVar = (zbf) q37Var.i;
+                        if (zbfVar != null) {
+                            zbfVar.d(view);
                         }
                     }
                     ((bi9) q37Var.e).setScrollEnabled(true);
@@ -200,9 +200,9 @@ public final class sa8 extends AnimatorListenerAdapter {
                     if (dh9Var != null) {
                         dh9Var.E();
                     }
-                    ybf ybfVar2 = (ybf) q37Var.i;
-                    if (ybfVar2 != null) {
-                        ybfVar2.a();
+                    zbf zbfVar2 = (zbf) q37Var.i;
+                    if (zbfVar2 != null) {
+                        zbfVar2.a();
                     }
                     ((SparseArray) q37Var.j).clear();
                     q37Var.g = null;

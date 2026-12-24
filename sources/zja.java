@@ -4,7 +4,7 @@ import android.content.Context;
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class zja {
     public static final ql6 b = new ql6("Session", null);
@@ -22,7 +22,7 @@ public abstract class zja {
     }
 
     public final String a() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         mtd mtdVar = this.a;
         if (mtdVar != null) {
             try {
@@ -39,7 +39,7 @@ public abstract class zja {
     }
 
     public final boolean b() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         mtd mtdVar = this.a;
         if (mtdVar != null) {
             try {
@@ -57,7 +57,7 @@ public abstract class zja {
     }
 
     public final boolean c() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         mtd mtdVar = this.a;
         if (mtdVar != null) {
             try {
@@ -90,7 +90,7 @@ public abstract class zja {
     }
 
     public final int e() {
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         mtd mtdVar = this.a;
         if (mtdVar != null) {
             try {

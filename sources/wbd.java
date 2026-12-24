@@ -8,7 +8,7 @@ import java.util.Locale;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wbd extends c4 {
     public static final Parcelable.Creator<wbd> CREATOR = new fkd((byte) 9);
@@ -38,7 +38,7 @@ public final class wbd extends c4 {
         }
         if (obj != null && (obj instanceof wbd)) {
             wbd wbdVar = (wbd) obj;
-            if (o9f.a(this.b, wbdVar.b) && this.c == wbdVar.c && this.d == wbdVar.d) {
+            if (p9f.a(this.b, wbdVar.b) && this.c == wbdVar.c && this.d == wbdVar.d) {
                 return true;
             }
         }
@@ -59,15 +59,15 @@ public final class wbd extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        ucf.k(parcel, 2, this.b, i);
-        ucf.q(parcel, 3, 4);
+        vcf.k(parcel, 2, this.b, i);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.c);
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(this.d);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 
     public wbd(Uri uri, int i, int i2) {

@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fhc implements g66, f66 {
-    public final /* synthetic */ aic a;
+    public final /* synthetic */ bic a;
     public final /* synthetic */ fc7 b;
     public final /* synthetic */ b31 c;
     public final /* synthetic */ ir2 d;
 
-    public /* synthetic */ fhc(aic aicVar, fc7 fc7Var, b31 b31Var, ir2 ir2Var) {
-        this.a = aicVar;
+    public /* synthetic */ fhc(bic bicVar, fc7 fc7Var, b31 b31Var, ir2 ir2Var) {
+        this.a = bicVar;
         this.b = fc7Var;
         this.c = b31Var;
         this.d = ir2Var;

@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jy1 extends zia {
     public final /* synthetic */ ChatActivityEnterView I;
@@ -33,7 +33,7 @@ public final class jy1 extends zia {
         this.t = tL_channels_sendAsPeers;
         bm6 bm6Var = new bm6((byte) 21, context, this);
         this.u = bm6Var;
-        bm6Var.setLayoutParams(n6f.c(-2.0f, -2));
+        bm6Var.setLayoutParams(o6f.c(-2.0f, -2));
         setContentView(bm6Var);
         setWidth(-2);
         setHeight(-2);
@@ -89,8 +89,8 @@ public final class jy1 extends zia {
         drawable.setAlpha(xw7.i2);
         view.setBackground(drawable);
         view.setAlpha(0.0f);
-        frameLayout.addView(view, n6f.c(4.0f, -1));
-        tiaVar.addView(frameLayout, n6f.c(-2.0f, -1));
+        frameLayout.addView(view, o6f.c(4.0f, -1));
+        tiaVar.addView(frameLayout, o6f.c(-2.0f, -1));
         bm6Var.addView(tiaVar);
     }
 

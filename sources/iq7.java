@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class iq7 {
     public final HashMap a = new HashMap();
@@ -17,7 +17,7 @@ public final class iq7 {
             hq7Var.getClass();
             if (this.a.containsKey(it5.class)) {
                 Integer num = (Integer) hashMap.get(it5.class);
-                raf.h(num);
+                saf.h(num);
                 if (num.intValue() <= 0) {
                 }
             }

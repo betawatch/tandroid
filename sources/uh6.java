@@ -7,7 +7,7 @@ import android.os.SystemClock;
 import android.os.Trace;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uh6 extends Handler implements Runnable {
     public final int a;
@@ -127,7 +127,7 @@ public final class uh6 extends Handler implements Runnable {
                     j2 = Math.min((this.f - 1) * 1000, 5000);
                 }
                 b57 b57Var = this.s;
-                uaf.p(((uh6) b57Var.c) == null);
+                vaf.p(((uh6) b57Var.c) == null);
                 b57Var.c = this;
                 if (j2 > 0) {
                     sendEmptyMessageDelayed(1, j2);

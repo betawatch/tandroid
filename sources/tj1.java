@@ -3,7 +3,7 @@
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tj1 extends ng0 {
     public hv5 i;
@@ -31,7 +31,7 @@ public final class tj1 extends ng0 {
                                                 if (i2 != 1879048192) {
                                                     if (i2 != 1895825408) {
                                                         if (i2 != 1912602624) {
-                                                            hed.d(this.b.c, "Unexpected encoding: ");
+                                                            hed.c(this.b.c, "Unexpected encoding: ");
                                                             return;
                                                         }
                                                     }
@@ -51,8 +51,8 @@ public final class tj1 extends ng0 {
                                 u += 2;
                             }
                             int i3 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
-                            uaf.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
-                            uaf.f(l.remaining() >= 3);
+                            vaf.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
+                            vaf.f(l.remaining() >= 3);
                             l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & xw7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & xw7.d4 : (i3 & 16711680) >> 16));
                         }
                         l.putFloat(byteBuffer.getFloat(u));

@@ -9,7 +9,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zztv<T> implements zzug<T> {
     private static final int[] zza = new int[0];
@@ -111,7 +111,7 @@ final class zztv<T> implements zzug<T> {
             long j = zzu;
             Object object = unsafe.getObject(obj2, j);
             if (object == null) {
-                tsf.d(this.zzc[i], obj2);
+                v3f.e(this.zzc[i], obj2);
                 return;
             }
             zzug zzx = zzx(i);
@@ -146,7 +146,7 @@ final class zztv<T> implements zzug<T> {
             long j = zzu;
             Object object = unsafe.getObject(obj2, j);
             if (object == null) {
-                tsf.d(iArr[i], obj2);
+                v3f.e(iArr[i], obj2);
                 return;
             }
             zzug zzx = zzx(i);
@@ -1110,14 +1110,14 @@ final class zztv<T> implements zzug<T> {
             switch (zzt) {
                 case 0:
                     if (zztvVar.zzO(obj2, i5, i8, i6, i)) {
-                        i7 = odf.d(i11 << 3, 8, i7);
+                        i7 = pdf.d(i11 << 3, 8, i7);
                     }
                     i5 += 3;
                     obj2 = obj;
                     i4 = 1048575;
                 case 1:
                     if (zztvVar.zzO(obj2, i5, i8, i6, i)) {
-                        i7 = odf.d(i11 << 3, 4, i7);
+                        i7 = pdf.d(i11 << 3, 4, i7);
                     }
                     zztvVar = this;
                     i5 += 3;
@@ -1158,7 +1158,7 @@ final class zztv<T> implements zzug<T> {
                     i4 = 1048575;
                 case 5:
                     if (zztvVar.zzO(obj2, i5, i8, i6, i)) {
-                        i7 = odf.d(i11 << 3, 8, i7);
+                        i7 = pdf.d(i11 << 3, 8, i7);
                     }
                     zztvVar = this;
                     i5 += 3;
@@ -1166,7 +1166,7 @@ final class zztv<T> implements zzug<T> {
                     i4 = 1048575;
                 case 6:
                     if (zztvVar.zzO(obj2, i5, i8, i6, i)) {
-                        i7 = odf.d(i11 << 3, 4, i7);
+                        i7 = pdf.d(i11 << 3, 4, i7);
                     }
                     zztvVar = this;
                     i5 += 3;
@@ -1174,7 +1174,7 @@ final class zztv<T> implements zzug<T> {
                     i4 = 1048575;
                 case 7:
                     if (zztvVar.zzO(obj2, i5, i8, i6, i)) {
-                        i7 = odf.d(i11 << 3, 1, i7);
+                        i7 = pdf.d(i11 << 3, 1, i7);
                     }
                     zztvVar = this;
                     i5 += 3;
@@ -1223,7 +1223,7 @@ final class zztv<T> implements zzug<T> {
                     i4 = 1048575;
                 case 11:
                     if (zztvVar.zzO(obj2, i5, i8, i6, i)) {
-                        i7 = odf.d(unsafe.getInt(obj2, j), zzqv.zzA(i11 << 3), i7);
+                        i7 = pdf.d(unsafe.getInt(obj2, j), zzqv.zzA(i11 << 3), i7);
                     }
                     zztvVar = this;
                     i5 += 3;
@@ -1242,7 +1242,7 @@ final class zztv<T> implements zzug<T> {
                     i4 = 1048575;
                 case 13:
                     if (zztvVar.zzO(obj2, i5, i8, i6, i)) {
-                        i7 = odf.d(i11 << 3, 4, i7);
+                        i7 = pdf.d(i11 << 3, 4, i7);
                     }
                     zztvVar = this;
                     i5 += 3;
@@ -1250,7 +1250,7 @@ final class zztv<T> implements zzug<T> {
                     i4 = 1048575;
                 case 14:
                     if (zztvVar.zzO(obj2, i5, i8, i6, i)) {
-                        i7 = odf.d(i11 << 3, 8, i7);
+                        i7 = pdf.d(i11 << 3, 8, i7);
                     }
                     zztvVar = this;
                     i5 += 3;
@@ -1259,7 +1259,7 @@ final class zztv<T> implements zzug<T> {
                 case 15:
                     if (zztvVar.zzO(obj2, i5, i8, i6, i)) {
                         int i16 = unsafe.getInt(obj2, j);
-                        i7 = odf.d((i16 << 1) ^ (i16 >> 31), zzqv.zzA(i11 << 3), i7);
+                        i7 = pdf.d((i16 << 1) ^ (i16 >> 31), zzqv.zzA(i11 << 3), i7);
                     }
                     zztvVar = this;
                     i5 += 3;
@@ -1383,7 +1383,7 @@ final class zztv<T> implements zzug<T> {
                                 Object zzc2 = zzteVar.zzc();
                                 if (zzc2 instanceof zzqm) {
                                     int zzd3 = ((zzqm) zzc2).zzd();
-                                    zzA4 = odf.d(zzd3, zzd3, zzA4);
+                                    zzA4 = pdf.d(zzd3, zzd3, zzA4);
                                 } else {
                                     zzA4 = zzqv.zzz((String) zzc2) + zzA4;
                                 }
@@ -1393,7 +1393,7 @@ final class zztv<T> implements zzug<T> {
                                 Object obj3 = list5.get(i23);
                                 if (obj3 instanceof zzqm) {
                                     int zzd4 = ((zzqm) obj3).zzd();
-                                    zzA4 = odf.d(zzd4, zzd4, zzA4);
+                                    zzA4 = pdf.d(zzd4, zzd4, zzA4);
                                 } else {
                                     zzA4 = zzqv.zzz((String) obj3) + zzA4;
                                 }
@@ -1422,7 +1422,7 @@ final class zztv<T> implements zzug<T> {
                             Object obj4 = list6.get(i25);
                             if (obj4 instanceof zztd) {
                                 int zza3 = ((zztd) obj4).zza();
-                                zzA6 = odf.d(zza3, zza3, zzA6);
+                                zzA6 = pdf.d(zza3, zza3, zzA6);
                             } else {
                                 zzA6 = zzqv.zzy((zzts) obj4, zzx) + zzA6;
                             }
@@ -1440,7 +1440,7 @@ final class zztv<T> implements zzug<T> {
                         zzA4 = zzqv.zzA(i11 << 3) * size5;
                         for (int i27 = 0; i27 < list7.size(); i27++) {
                             int zzd5 = ((zzqm) list7.get(i27)).zzd();
-                            zzA4 = odf.d(zzd5, zzd5, zzA4);
+                            zzA4 = pdf.d(zzd5, zzd5, zzA4);
                         }
                         i7 += zzA4;
                         i5 += 3;
@@ -1783,14 +1783,14 @@ final class zztv<T> implements zzug<T> {
                     i4 = 1048575;
                 case xw7.n0 /* 51 */:
                     if (zztvVar.zzR(obj2, i11, i5)) {
-                        i7 = odf.d(i11 << 3, 8, i7);
+                        i7 = pdf.d(i11 << 3, 8, i7);
                     }
                     i5 += 3;
                     obj2 = obj;
                     i4 = 1048575;
                 case xw7.o0 /* 52 */:
                     if (zztvVar.zzR(obj2, i11, i5)) {
-                        i7 = odf.d(i11 << 3, 4, i7);
+                        i7 = pdf.d(i11 << 3, 4, i7);
                     }
                     i5 += 3;
                     obj2 = obj;
@@ -1839,21 +1839,21 @@ final class zztv<T> implements zzug<T> {
                     }
                 case 56:
                     if (zztvVar.zzR(obj2, i11, i5)) {
-                        i7 = odf.d(i11 << 3, 8, i7);
+                        i7 = pdf.d(i11 << 3, 8, i7);
                     }
                     i5 += 3;
                     obj2 = obj;
                     i4 = 1048575;
                 case xw7.t0 /* 57 */:
                     if (zztvVar.zzR(obj2, i11, i5)) {
-                        i7 = odf.d(i11 << 3, 4, i7);
+                        i7 = pdf.d(i11 << 3, 4, i7);
                     }
                     i5 += 3;
                     obj2 = obj;
                     i4 = 1048575;
                 case xw7.u0 /* 58 */:
                     if (zztvVar.zzR(obj2, i11, i5)) {
-                        i7 = odf.d(i11 << 3, 1, i7);
+                        i7 = pdf.d(i11 << 3, 1, i7);
                     }
                     i5 += 3;
                     obj2 = obj;
@@ -1913,7 +1913,7 @@ final class zztv<T> implements zzug<T> {
                     }
                 case xw7.y0 /* 62 */:
                     if (zztvVar.zzR(obj2, i11, i5)) {
-                        i7 = odf.d(zzp(obj2, j), zzqv.zzA(i11 << 3), i7);
+                        i7 = pdf.d(zzp(obj2, j), zzqv.zzA(i11 << 3), i7);
                     }
                     i5 += 3;
                     obj2 = obj;
@@ -1934,14 +1934,14 @@ final class zztv<T> implements zzug<T> {
                     }
                 case 64:
                     if (zztvVar.zzR(obj2, i11, i5)) {
-                        i7 = odf.d(i11 << 3, 4, i7);
+                        i7 = pdf.d(i11 << 3, 4, i7);
                     }
                     i5 += 3;
                     obj2 = obj;
                     i4 = 1048575;
                 case 65:
                     if (zztvVar.zzR(obj2, i11, i5)) {
-                        i7 = odf.d(i11 << 3, 8, i7);
+                        i7 = pdf.d(i11 << 3, 8, i7);
                     }
                     i5 += 3;
                     obj2 = obj;
@@ -1949,7 +1949,7 @@ final class zztv<T> implements zzug<T> {
                 case xw7.C0 /* 66 */:
                     if (zztvVar.zzR(obj2, i11, i5)) {
                         int zzp3 = zzp(obj2, j);
-                        i7 = odf.d((zzp3 << 1) ^ (zzp3 >> 31), zzqv.zzA(i11 << 3), i7);
+                        i7 = pdf.d((zzp3 << 1) ^ (zzp3 >> 31), zzqv.zzA(i11 << 3), i7);
                     }
                     i5 += 3;
                     obj2 = obj;

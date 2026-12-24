@@ -9,20 +9,20 @@ import android.os.Bundle;
 import android.os.RemoteException;
 import android.util.Log;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class eqd {
     public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
 
-    public static Intent a(Context context, zlf zlfVar) {
+    public static Intent a(Context context, amf amfVar) {
         Bundle bundle;
         ContentProviderClient acquireUnstableContentProviderClient;
-        String str = zlfVar.a;
+        String str = amfVar.a;
         Intent intent = null;
         if (str == null) {
             return new Intent().setComponent(null);
         }
-        if (zlfVar.c) {
+        if (amfVar.c) {
             Bundle bundle2 = new Bundle();
             bundle2.putString("serviceActionBundleKey", str);
             try {
@@ -61,6 +61,6 @@ public abstract class eqd {
                 throw th;
             }
         }
-        return intent == null ? new Intent(str).setPackage(zlfVar.b) : intent;
+        return intent == null ? new Intent(str).setPackage(amfVar.b) : intent;
     }
 }

@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zn4 implements za4 {
     public bb4 f;
@@ -102,7 +102,7 @@ public final class zn4 implements za4 {
                             m88 m88Var3 = new m88(f2);
                             sd3Var2.c(m88Var3.a, 0, f2, false);
                             m88Var3.O(i2);
-                            pn7 a2 = k2d.a(Arrays.asList((String[]) mhf.b(m88Var3, false, false).b));
+                            pn7 a2 = k2d.a(Arrays.asList((String[]) nhf.b(m88Var3, false, false).b));
                             if (pn7Var != null) {
                                 a2 = pn7Var.b(a2);
                             }

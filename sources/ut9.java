@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class ut9 {
     public static EditTextBoldCursor a(Context context, k0c k0cVar, String str, String str2) {
@@ -187,7 +187,7 @@ public abstract class ut9 {
         TL_iv.pageBlockButtonRow d = et9Var.d();
         TL_keyboard.PageButton pageButton = (d == null || i3 < 0 || i3 >= d.buttons.size()) ? null : d.buttons.get(i3);
         EditTextBoldCursor a = a(context, k0cVar, M0, pageButton == null ? "" : fx9.l(pageButton.text));
-        i.addView(a, n6f.o(-1, 64));
+        i.addView(a, o6f.o(-1, 64));
         sj7 sj7Var = new sj7((Object) a, (Object) eVar, z, (Object) et9Var, (byte) 12);
         AlertDialog$Builder alertDialog$Builder = z ? new AlertDialog$Builder(0, k0cVar, context) : new ie(0, k0cVar, context);
         String M02 = wi6.M0(c ? 2131745589 : 2131745593, null);
@@ -219,8 +219,8 @@ public abstract class ut9 {
         TL_keyboard.PageButton pageButton = (d == null || i2 < 0 || i2 >= d.buttons.size()) ? null : d.buttons.get(i2);
         EditTextBoldCursor a = a(context, k0cVar, M0, pageButton == null ? "" : fx9.l(pageButton.text));
         EditTextBoldCursor a2 = a(context, k0cVar, str2, str3);
-        i.addView(a, n6f.o(-1, 64));
-        i.addView(a2, n6f.o(-1, 64));
+        i.addView(a, o6f.o(-1, 64));
+        i.addView(a2, o6f.o(-1, 64));
         AlertDialog$Builder alertDialog$Builder = z ? new AlertDialog$Builder(0, k0cVar, context) : new ie(0, k0cVar, context);
         alertDialog$Builder.a.S = str;
         alertDialog$Builder.n(i);

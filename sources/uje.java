@@ -8,7 +8,7 @@ import android.os.Parcel;
 import android.text.TextUtils;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uje extends th0 {
     public final /* synthetic */ byte q = 0;
@@ -21,7 +21,7 @@ public final class uje extends th0 {
         super(l3a.a, bldVar);
         this.r = bArr;
         this.s = str;
-        this.t = new gsf(this);
+        this.t = new hsf(this);
     }
 
     @Override // com.google.android.gms.common.api.internal.BasePendingResult, uh0
@@ -42,7 +42,7 @@ public final class uje extends th0 {
             case 0:
                 return new qle(status, -1);
             default:
-                return new kqf(status, null);
+                return new lqf(status, null);
         }
     }
 
@@ -77,7 +77,7 @@ public final class uje extends th0 {
                 }
             default:
                 spd spdVar = (spd) k65Var;
-                gsf gsfVar = (gsf) obj;
+                hsf hsfVar = (hsf) obj;
                 if (TextUtils.isEmpty(str)) {
                     Context context = spdVar.F;
                     str = "";
@@ -96,10 +96,10 @@ public final class uje extends th0 {
                 obtain = Parcel.obtain();
                 obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
                 int i2 = f0e.a;
-                if (gsfVar == null) {
+                if (hsfVar == null) {
                     obtain.writeStrongBinder(null);
                 } else {
-                    obtain.writeStrongBinder(gsfVar);
+                    obtain.writeStrongBinder(hsfVar);
                 }
                 obtain.writeByteArray(bArr);
                 obtain.writeString(str);

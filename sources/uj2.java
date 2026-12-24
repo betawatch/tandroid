@@ -4,7 +4,7 @@ import android.util.Log;
 import com.google.android.gms.cast.MediaError;
 import com.google.android.gms.cast.MediaInfo;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uj2 extends rk9 {
     public final sk9 a;
@@ -91,7 +91,7 @@ public final class uj2 extends rk9 {
         String h = xj2.h();
         zj2 c = this.g < this.d.a.size() ? this.d.c(this.g) : xj2.l;
         u07 u07Var = new u07(new MediaInfo(xj2.i(h, c.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, c.a, c.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         sk9 sk9Var = this.a;
         if (sk9Var.w()) {
             sk9.x(new usd(sk9Var, u07Var, (byte) 1));

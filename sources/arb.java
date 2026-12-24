@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class arb implements za4 {
     public final frb a;
@@ -126,10 +126,10 @@ public final class arb implements za4 {
     public final int b(ab4 ab4Var, b31 b31Var) {
         int i;
         byte b = this.j;
-        uaf.p((b == 0 || b == 5) ? false : true);
+        vaf.p((b == 0 || b == 5) ? false : true);
         byte b2 = this.j;
         if (b2 == 1) {
-            int b3 = ((sd3) ab4Var).c != -1 ? o4f.b(((sd3) ab4Var).c) : 1024;
+            int b3 = ((sd3) ab4Var).c != -1 ? p4f.b(((sd3) ab4Var).c) : 1024;
             if (b3 > this.e.length) {
                 this.e = new byte[b3];
             }
@@ -160,7 +160,7 @@ public final class arb implements za4 {
             i = 0;
         }
         if (this.j == 3) {
-            if (((sd3) ab4Var).l(((sd3) ab4Var).c != -1 ? o4f.b(((sd3) ab4Var).c) : 1024) == -1) {
+            if (((sd3) ab4Var).l(((sd3) ab4Var).c != -1 ? p4f.b(((sd3) ab4Var).c) : 1024) == -1) {
                 long j2 = this.l;
                 for (int f = j2 == -9223372036854775807L ? i : spc.f(this.k, j2, true); f < arrayList.size(); f++) {
                     g((zqb) arrayList.get(f));
@@ -183,7 +183,7 @@ public final class arb implements za4 {
     public final void d(long j, long j2) {
         byte b = this.j;
         byte b2 = 1;
-        uaf.p((b == 0 || b == 5) ? false : true);
+        vaf.p((b == 0 || b == 5) ? false : true);
         this.l = j2;
         byte b3 = this.j;
         if (b3 == 2) {
@@ -204,7 +204,7 @@ public final class arb implements za4 {
 
     @Override // za4
     public final void f(bb4 bb4Var) {
-        uaf.p(this.j == 0);
+        vaf.p(this.j == 0);
         this.g = bb4Var;
         wec r0 = bb4Var.r0(0, 3);
         this.f = r0;

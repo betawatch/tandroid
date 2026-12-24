@@ -3,7 +3,7 @@
 import j$.util.Objects;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class w4c extends y4c {
     public final gk9 e;
@@ -19,7 +19,7 @@ public final class w4c extends y4c {
         int i3 = gk9Var3.d;
         int i4 = gk9Var3.d;
         int i5 = 1;
-        uaf.f(i3 == iArr.length);
+        vaf.f(i3 == iArr.length);
         this.g = iArr;
         this.h = new int[iArr.length];
         for (int i6 = 0; i6 < iArr.length; i6++) {
@@ -48,7 +48,7 @@ public final class w4c extends y4c {
         }
         this.e = p.f();
         iv5 p2 = lv5.p();
-        HashMap hashMap = new HashMap(o7f.a(gk9Var2.d));
+        HashMap hashMap = new HashMap(p7f.a(gk9Var2.d));
         for (int i8 = 0; i8 < gk9Var2.d; i8++) {
             v4c v4cVar = (v4c) gk9Var2.get(i8);
             if (v4cVar.b == null) {

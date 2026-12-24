@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class q64 extends FrameLayout {
     public final p64 a;
@@ -21,7 +21,7 @@ public final class q64 extends FrameLayout {
         setWillNotDraw(false);
         p64 p64Var = new p64(activity);
         this.a = p64Var;
-        addView(p64Var, n6f.e(52, 52, 5));
+        addView(p64Var, o6f.e(52, 52, 5));
         TransitionSet transitionSet = new TransitionSet();
         this.b = transitionSet;
         transitionSet.setOrdering(0);

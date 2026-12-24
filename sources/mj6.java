@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mj6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final /* synthetic */ class mj6 implements Runnable {
                 if (ck6Var.H != null && ck6Var.getParentActivity() != null) {
                     try {
                         ((ko2) uq5Var).w();
-                        ((kif) a.j()).initializeMaps(a.b);
+                        ((lif) a.j()).initializeMaps(a.b);
                         ((ko2) ck6Var.H).p(new dx(ck6Var, (byte) 9));
                         ck6Var.x0 = true;
                         if (ck6Var.y0) {

@@ -219,7 +219,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pk7 extends zg0 implements tw7 {
     public static volatile long u5 = 0;
@@ -457,7 +457,7 @@ public final class pk7 extends zg0 implements tw7 {
     public final ConcurrentHashMap l1;
     public TLRPC.WebPage l2;
     public int l3;
-    public final aic l4;
+    public final bic l4;
     public final LongSparseArray l5;
     public final kp6 m0;
     public final int m1;
@@ -1006,7 +1006,7 @@ public final class pk7 extends zg0 implements tw7 {
         sbcVar.s = new kp6();
         this.j4 = sbcVar;
         this.k4 = new f71(i);
-        this.l4 = new aic(this);
+        this.l4 = new bic(this);
         Utilities.e.b(new cg7(this, (byte) 17));
     }
 
@@ -5779,7 +5779,7 @@ public final class pk7 extends zg0 implements tw7 {
         }
         getUserConfig().b();
         be4.a(be4.k.d(this.currentAccount, 0, 0, false));
-        ndf.a(this.currentAccount);
+        odf.a(this.currentAccount);
         ArrayList arrayList2 = (ArrayList) getNotificationCenter().a.get(xw7.J2);
         if (arrayList2 == null) {
             arrayList = null;
@@ -9279,7 +9279,7 @@ public final class pk7 extends zg0 implements tw7 {
                         kp6 kp6Var29 = pk7Var4.V;
                         SparseArray sparseArray2 = pk7Var4.X;
                         kp6 kp6Var30 = pk7Var4.T;
-                        aic aicVar = pk7Var4.l4;
+                        bic bicVar = pk7Var4.l4;
                         byte b11 = b4;
                         if (b11 == 4) {
                             pk7Var4.P = true;
@@ -9306,7 +9306,7 @@ public final class pk7 extends zg0 implements tw7 {
                                 SparseBooleanArray sparseBooleanArray5 = sparseBooleanArray4;
                                 long j21 = ((TLRPC.UserFull) arrayList17.get(i43)).id;
                                 pk7Var4.d1.k(j21, (TLRPC.UserFull) arrayList17.get(i43));
-                                aicVar.N(j21);
+                                bicVar.N(j21);
                                 i43++;
                                 sparseBooleanArray4 = sparseBooleanArray5;
                                 kp6Var29 = kp6Var29;
@@ -9398,8 +9398,8 @@ public final class pk7 extends zg0 implements tw7 {
                                     }
                                     i37 = i46;
                                     kp6Var24 = kp6Var31;
-                                    if (aicVar.v(j22)) {
-                                        aicVar.e(j22);
+                                    if (bicVar.v(j22)) {
+                                        bicVar.e(j22);
                                     }
                                     kp6Var25 = kp6Var28;
                                     arrayList14 = arrayList16;
@@ -9483,8 +9483,8 @@ public final class pk7 extends zg0 implements tw7 {
                                                     i54 = i39 + 1;
                                                 }
                                             }
-                                            if (aicVar.v(j22)) {
-                                                aicVar.e(j22);
+                                            if (bicVar.v(j22)) {
+                                                bicVar.e(j22);
                                             }
                                             kp6Var25 = kp6Var28;
                                             i48 = i50;
@@ -9558,8 +9558,8 @@ public final class pk7 extends zg0 implements tw7 {
                                         }
                                     }
                                     kp6Var25 = kp6Var28;
-                                    if (aicVar.v(j22)) {
-                                        aicVar.e(j22);
+                                    if (bicVar.v(j22)) {
+                                        bicVar.e(j22);
                                     }
                                     i48 = i50;
                                 }
@@ -12985,7 +12985,7 @@ public final class pk7 extends zg0 implements tw7 {
                                                     i32 = i39;
                                                     j7 = 0;
                                                 }
-                                                i49 = odf.c(i49, 1, j7, arrayList19);
+                                                i49 = pdf.c(i49, 1, j7, arrayList19);
                                                 i39 = i32;
                                             }
                                         }

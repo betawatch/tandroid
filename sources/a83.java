@@ -9,7 +9,7 @@ import android.widget.EditText;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class a83 extends ViewGroup {
     public final y73 a;
@@ -93,7 +93,7 @@ public final class a83 extends ViewGroup {
             }
             View view = viewArr[i];
             if (view != null) {
-                bdf.b(view, 0.02f, 1.2f);
+                cdf.b(view, 0.02f, 1.2f);
                 a(i, view);
             }
             i++;

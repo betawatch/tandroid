@@ -1,21 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
-public final class fmf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-    public /* synthetic */ fmf(j8f j8fVar) {
-        this.a = j8fVar.a;
-        this.b = j8fVar.b;
-        this.c = j8fVar.c;
-        this.d = j8fVar.d;
-        this.e = j8fVar.e;
-        this.f = j8fVar.f;
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
+public abstract class fmf {
+    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, bof bofVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(bofVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(bofVar) != obj && atomicReferenceFieldUpdater.get(bofVar) != obj) {
+                return false;
+            }
+        }
+        return true;
     }
 }

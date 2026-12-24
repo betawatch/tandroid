@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.PriorityQueue;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xy4 {
     public int a;
@@ -67,8 +67,8 @@ public final class xy4 {
             }
             pl9 pl9Var3 = arrayDeque.isEmpty() ? new pl9() : (pl9) arrayDeque.pop();
             ArrayList arrayList = pl9Var3.a;
-            uaf.f(j != -9223372036854775807L);
-            uaf.p(arrayList.isEmpty());
+            vaf.f(j != -9223372036854775807L);
+            vaf.p(arrayList.isEmpty());
             pl9Var3.b = j;
             arrayList.add(m88Var2);
             priorityQueue.add(pl9Var3);
@@ -338,7 +338,7 @@ public final class xy4 {
     }
 
     public final void o(int i) {
-        uaf.p(i >= 0);
+        vaf.p(i >= 0);
         this.a = i;
         d(i);
     }

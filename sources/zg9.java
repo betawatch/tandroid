@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zg9 extends FrameLayout {
     public final rd6 a;
@@ -22,7 +22,7 @@ public final class zg9 extends FrameLayout {
         checkBoxSquare.setFocusable(false);
         checkBoxSquare.setFocusableInTouchMode(false);
         checkBoxSquare.setClickable(false);
-        addView(checkBoxSquare, n6f.d(18, 18.0f, (wi6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(checkBoxSquare, o6f.d(18, 18.0f, (wi6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
         rd6 rd6Var = new rd6(this);
         this.a = rd6Var;
         ud6 ud6Var = new ud6(context, rd6Var, k0cVar);
@@ -34,7 +34,7 @@ public final class zg9 extends FrameLayout {
         ud6Var.setGravity((wi6.a0 ? 5 : 3) | 16);
         ud6Var.setEllipsize(TextUtils.TruncateAt.END);
         boolean z = wi6.a0;
-        addView(ud6Var, n6f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
+        addView(ud6Var, o6f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
         setWillNotDraw(false);
     }
 

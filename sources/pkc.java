@@ -16,9 +16,9 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public class pkc extends ogf {
+public class pkc extends pgf {
     public static Class a = null;
     public static Constructor b = null;
     public static Method c = null;
@@ -62,18 +62,18 @@ public class pkc extends ogf {
         d = method;
     }
 
-    @Override // ogf
+    @Override // pgf
     public Typeface a(Context context, as4 as4Var, Resources resources, int i) {
         g();
         try {
             Object newInstance = b.newInstance(null);
             for (bs4 bs4Var : as4Var.a) {
-                File c2 = pgf.c(context);
+                File c2 = qgf.c(context);
                 if (c2 == null) {
                     return null;
                 }
                 try {
-                    if (pgf.a(c2, resources, bs4Var.f) && f(newInstance, c2.getPath(), bs4Var.b, bs4Var.c)) {
+                    if (qgf.a(c2, resources, bs4Var.f) && f(newInstance, c2.getPath(), bs4Var.b, bs4Var.c)) {
                         c2.delete();
                     }
                 } catch (RuntimeException unused) {
@@ -100,7 +100,7 @@ public class pkc extends ogf {
     }
 
     /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // ogf
+    @Override // pgf
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -111,7 +111,7 @@ public class pkc extends ogf {
         String readlink;
         if (es4VarArr.length >= 1) {
             try {
-                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(ogf.e(es4VarArr, i).a, "r", null);
+                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(pgf.e(es4VarArr, i).a, "r", null);
                 if (openFileDescriptor != null) {
                     try {
                         try {
@@ -129,7 +129,7 @@ public class pkc extends ogf {
                                 return createFromFile2;
                             }
                             FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                            c2 = pgf.c(context);
+                            c2 = qgf.c(context);
                             if (c2 != null) {
                                 try {
                                 } catch (RuntimeException unused2) {
@@ -137,7 +137,7 @@ public class pkc extends ogf {
                                     c2.delete();
                                     throw th;
                                 }
-                                if (pgf.b(c2, fileInputStream)) {
+                                if (qgf.b(c2, fileInputStream)) {
                                     createFromFile = Typeface.createFromFile(c2.getPath());
                                     c2.delete();
                                     fileInputStream.close();
@@ -151,7 +151,7 @@ public class pkc extends ogf {
                             openFileDescriptor.close();
                             return createFromFile;
                         }
-                        c2 = pgf.c(context);
+                        c2 = qgf.c(context);
                         if (c2 != null) {
                         }
                         createFromFile = null;

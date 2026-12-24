@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class zo8 {
     public final wo8 a;
@@ -158,7 +158,7 @@ public final class zo8 {
         int i;
         byte b;
         if (this.c != 0) {
-            hed.d(this.c, "startFloating in state ");
+            hed.c(this.c, "startFloating in state ");
             return null;
         }
         xe3 xe3Var2 = this.b;
@@ -258,7 +258,7 @@ public final class zo8 {
         tp4Var.k = new lp4(tp4Var, activity2, b2);
         sp4 sp4Var = new sp4(tp4Var, activity2);
         tp4Var.j = sp4Var;
-        sp4Var.addView(tp4Var.k, n6f.c(-1.0f, -1));
+        sp4Var.addView(tp4Var.k, o6f.c(-1.0f, -1));
         lp4 lp4Var = tp4Var.k;
         if (z2) {
             lp4Var.setOutlineProvider(svc.a);
@@ -273,11 +273,11 @@ public final class zo8 {
         tp4Var.n = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_XY);
         tp4Var.n.setVisibility(8);
-        tp4Var.k.addView(tp4Var.n, n6f.c(-1.0f, -1));
+        tp4Var.k.addView(tp4Var.n, o6f.c(-1.0f, -1));
         if (z2) {
             rp4 rp4Var = new rp4(tp4Var, activity2);
             tp4Var.r = rp4Var;
-            tp4Var.k.addView(rp4Var, n6f.c(-1.0f, -1));
+            tp4Var.k.addView(rp4Var, o6f.c(-1.0f, -1));
             xe3Var = xe3Var2;
             f = -1.0f;
             i = -1;
@@ -291,7 +291,7 @@ public final class zo8 {
             tp4Var.o.setAlpha(0.0f);
             View view = new View(activity2);
             view.setBackgroundColor(1275068416);
-            tp4Var.o.addView(view, n6f.c(-1.0f, -1));
+            tp4Var.o.addView(view, o6f.c(-1.0f, -1));
             int M3 = bm.M(8.0f);
             ImageView imageView2 = new ImageView(activity2);
             imageView2.setImageResource(R.drawable.pip_video_close);
@@ -345,7 +345,7 @@ public final class zo8 {
                     }
                 }
             });
-            tp4Var.o.addView(imageView2, n6f.d(38, 38.0f, 5, 0.0f, 4.0f, 4.0f, 0.0f));
+            tp4Var.o.addView(imageView2, o6f.d(38, 38.0f, 5, 0.0f, 4.0f, 4.0f, 0.0f));
             ImageView imageView3 = new ImageView(activity2);
             imageView3.setImageResource(R.drawable.pip_video_expand);
             r1c.s(imageView3, i2, null, mode);
@@ -395,7 +395,7 @@ public final class zo8 {
                     }
                 }
             });
-            tp4Var.o.addView(imageView3, n6f.d(38, 38.0f, 5, 0.0f, 4.0f, 48.0f, 0.0f));
+            tp4Var.o.addView(imageView3, o6f.d(38, 38.0f, 5, 0.0f, 4.0f, 48.0f, 0.0f));
             ImageView imageView4 = new ImageView(activity2);
             tp4Var.p = imageView4;
             r1c.s(imageView4, i2, null, mode);
@@ -442,20 +442,20 @@ public final class zo8 {
                 }
             });
             tp4Var.p.setVisibility(wo8Var.x0() ? 0 : 8);
-            tp4Var.o.addView(tp4Var.p, n6f.e(38, 38, 17));
+            tp4Var.o.addView(tp4Var.p, o6f.e(38, 38, 17));
             es1 es1Var = new es1(tp4Var, activity2);
             tp4Var.q = es1Var;
             es1Var.setVisibility(wo8Var.x0() ? 0 : 8);
             f = -1.0f;
             i = -1;
-            tp4Var.o.addView(tp4Var.q, n6f.c(-1.0f, -1));
-            tp4Var.k.addView(tp4Var.o, n6f.c(-1.0f, -1));
+            tp4Var.o.addView(tp4Var.q, o6f.c(-1.0f, -1));
+            tp4Var.k.addView(tp4Var.o, o6f.c(-1.0f, -1));
         }
         View O = wo8Var.O();
         tp4Var.m = O;
         if (O != null) {
             bm.F2(O);
-            tp4Var.k.addView(tp4Var.m, 0, n6f.c(f, i));
+            tp4Var.k.addView(tp4Var.m, 0, o6f.c(f, i));
         } else {
             ap8 ap8Var = new ap8(activity2);
             tp4Var.l = ap8Var;
@@ -463,7 +463,7 @@ public final class zo8 {
                 ap8Var.setScaleX(1.0166667f);
                 tp4Var.l.setScaleY(1.0166667f);
             }
-            tp4Var.k.addView(tp4Var.l, 0, n6f.c(-1.0f, -1));
+            tp4Var.k.addView(tp4Var.l, 0, o6f.c(-1.0f, -1));
         }
         byte b6 = 3;
         if (bitmap != null && tp4Var.l != null) {

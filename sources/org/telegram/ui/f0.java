@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class f0 extends ai9 {
     public final Context c;
@@ -556,12 +556,12 @@ public final class f0 extends ai9 {
                 textView.setEllipsize(TextUtils.TruncateAt.END);
                 textView.setGravity((wi6.a0 ? 5 : 3) | 16);
                 boolean z = wi6.a0;
-                w3cVar.addView(textView, n6f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 71.0f : 21.0f, 0.0f, z ? 21.0f : 23.0f, 0.0f));
+                w3cVar.addView(textView, o6f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 71.0f : 21.0f, 0.0f, z ? 21.0f : 23.0f, 0.0f));
                 ImageView imageView = new ImageView(context);
                 w3cVar.b = imageView;
                 r1c.s(imageView, p0c.vi, null, PorterDuff.Mode.MULTIPLY);
                 imageView.setImageResource(R.drawable.sticker_added);
-                w3cVar.addView(imageView, n6f.d(19, 14.0f, (wi6.a0 ? (byte) 3 : (byte) 5) | 16, 23.0f, 0.0f, 23.0f, 0.0f));
+                w3cVar.addView(imageView, o6f.d(19, 14.0f, (wi6.a0 ? (byte) 3 : (byte) 5) | 16, 23.0f, 0.0f, 23.0f, 0.0f));
                 view = w3cVar;
                 break;
             case 5:
@@ -600,11 +600,11 @@ public final class f0 extends ai9 {
                         pc2 pc2Var = new pc2(qc2Var, context);
                         qc2Var.d = pc2Var;
                         pc2Var.setSize(bm.M(20.0f));
-                        qc2Var.addView(pc2Var, n6f.d(22, 22.0f, 53, 0.0f, 26.0f, 10.0f, 0.0f));
+                        qc2Var.addView(pc2Var, o6f.d(22, 22.0f, 53, 0.0f, 26.0f, 10.0f, 0.0f));
                         boolean z3 = hqa.m1;
                         pc2Var.a(!z2 ? z3 : !z3, false);
                         qc2VarArr[i5] = qc2Var;
-                        w3cVar.addView(((qc2[]) w3cVar.b)[i5], n6f.m(0.5f, -1, -1, i5 == 1 ? 10 : 0, 0, 0));
+                        w3cVar.addView(((qc2[]) w3cVar.b)[i5], o6f.m(0.5f, -1, -1, i5 == 1 ? 10 : 0, 0, 0));
                         ((qc2[]) w3cVar.b)[i5].setOnClickListener(new x6(r0, w3cVar, z2));
                         i5++;
                     }

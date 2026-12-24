@@ -75,7 +75,7 @@ import org.telegram.ui.Components.ThemeEditorView;
 import org.telegram.ui.Components.q;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class p0c {
     public static int A;
@@ -3955,7 +3955,7 @@ public abstract class p0c {
         im = new ThreadLocal();
         jm = new ThreadLocal();
         km = new ThreadLocal();
-        Zl = xef.b();
+        Zl = yef.b();
         int i879 = X5;
         sparseIntArray.put(i856, i879);
         int i880 = U6;
@@ -6514,7 +6514,7 @@ public abstract class p0c {
                                             intValue = Utilities.z(substring2).intValue();
                                         }
                                     }
-                                    int d10 = xef.d(substring);
+                                    int d10 = yef.d(substring);
                                     if (d10 >= 0) {
                                         sparseIntArray.put(d10, intValue);
                                     }
@@ -6798,9 +6798,9 @@ public abstract class p0c {
         Color.colorToHSV(i10, O02);
         float f12 = O02[1];
         if (f12 > 0.1f && f12 < 0.9f) {
-            O02[1] = t7f.a(f12 + f10, 0.0f, 1.0f);
+            O02[1] = u7f.a(f12 + f10, 0.0f, 1.0f);
         }
-        O02[2] = t7f.a(O02[2] + f11, 0.0f, 1.0f);
+        O02[2] = u7f.a(O02[2] + f11, 0.0f, 1.0f);
         return Color.HSVToColor(Color.alpha(i10), O02);
     }
 
@@ -8061,7 +8061,7 @@ public abstract class p0c {
     }
 
     public static int p1(float f10, int i10) {
-        return f10 == 1.0f ? i10 : fp2.p(i10, t7f.b((int) (Color.alpha(i10) * f10), 0, xw7.d4));
+        return f10 == 1.0f ? i10 : fp2.p(i10, u7f.b((int) (Color.alpha(i10) * f10), 0, xw7.d4));
     }
 
     public static void q(o0c o0cVar, boolean z10, boolean z11) {
@@ -8655,7 +8655,7 @@ public abstract class p0c {
                 if (i19 < iArr.length) {
                     int i20 = iArr[i19];
                     if ((!(drawable instanceof BitmapDrawable) && a12 == null) || (i18 != i19 && i17 != i19 && i16 != i19 && i15 != i19)) {
-                        sb2.append(xef.c(i19));
+                        sb2.append(yef.c(i19));
                         sb2.append("=");
                         sb2.append(i20);
                         sb2.append("\n");
@@ -8717,7 +8717,7 @@ public abstract class p0c {
             int keyAt = sparseIntArray.keyAt(i21);
             int valueAt = sparseIntArray.valueAt(i21);
             if ((!(drawable instanceof BitmapDrawable) && a12 == null) || (i18 != keyAt && i17 != keyAt && i16 != keyAt && i15 != keyAt)) {
-                sb2.append(xef.c(keyAt));
+                sb2.append(yef.c(keyAt));
                 sb2.append("=");
                 sb2.append(valueAt);
                 sb2.append("\n");

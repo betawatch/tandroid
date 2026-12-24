@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.lang.reflect.Proxy;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzjo implements zzjt {
     public static final zzjo zza = new zzjo();
@@ -15,7 +15,7 @@ public final class zzjo implements zzjt {
         final int i2;
         int length = zzztVarArr.length;
         if (length != 4 && length != 5) {
-            hed.c(4, 3, null);
+            v3f.d(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -24,7 +24,7 @@ public final class zzjo implements zzjt {
         }
         final String str = (String) zza2;
         if (str == null) {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -32,7 +32,7 @@ public final class zzjo implements zzjt {
             zza3 = null;
         }
         if (zza3 == null) {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
             return;
         }
         Object zza4 = zzizVar.zzc().zza(zzztVarArr[2]);
@@ -41,7 +41,7 @@ public final class zzjo implements zzjt {
         }
         String str2 = (String) zza4;
         if (str2 == null) {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
             return;
         }
         String zza5 = zzizVar.zzh().zza(str2);
@@ -53,7 +53,7 @@ public final class zzjo implements zzjt {
             }
             Integer num = (Integer) zza7;
             if (num == null) {
-                hed.c(4, 5, null);
+                v3f.d(4, 5, null);
                 return;
             }
             i2 = num.intValue();
@@ -79,7 +79,7 @@ public final class zzjo implements zzjt {
                 }
             }, zza5, zza6)));
         } catch (Exception e) {
-            hed.c(6, 20, e);
+            v3f.d(6, 20, e);
         }
     }
 }

@@ -22,7 +22,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class r35 extends Drawable {
     public static y35 G = new y35();
@@ -204,7 +204,7 @@ public final class r35 extends Drawable {
                         c = 0;
                         f3 = 0.0f;
                         i = color2;
-                        ninePatchDrawable2 = e9f.b(y35Var.a, 0, y35Var.g, bm.M(1.66f), u02, bm.M(0.33f), 0);
+                        ninePatchDrawable2 = f9f.b(y35Var.a, 0, y35Var.g, bm.M(1.66f), u02, bm.M(0.33f), 0);
                         y35Var.b = ninePatchDrawable2;
                     } else {
                         f3 = 0.0f;
@@ -230,14 +230,14 @@ public final class r35 extends Drawable {
                     if (ninePatchDrawable == null || (y35Var2.j != u03 && y35Var2.k != u02)) {
                         y35Var2.j = u03;
                         y35Var2.k = u02;
-                        ninePatchDrawable = e9f.b(y35Var2.e, u03, y35Var2.g, bm.M(1.66f), u02, bm.M(0.33f), u03);
+                        ninePatchDrawable = f9f.b(y35Var2.e, u03, y35Var2.g, bm.M(1.66f), u02, bm.M(0.33f), u03);
                         y35Var2.f = ninePatchDrawable;
                     }
                 } else {
                     NinePatchDrawable ninePatchDrawable3 = y35Var2.d;
                     if (ninePatchDrawable3 == null || y35Var2.i != u03) {
                         y35Var2.i = u03;
-                        ninePatchDrawable3 = e9f.b(y35Var2.c, u03, y35Var2.g, 0.0f, 0, 0.0f, u03);
+                        ninePatchDrawable3 = f9f.b(y35Var2.c, u03, y35Var2.g, 0.0f, 0, 0.0f, u03);
                         y35Var2.d = ninePatchDrawable3;
                     }
                     ninePatchDrawable = ninePatchDrawable3;

@@ -19,7 +19,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ql8 implements q7, wo8 {
     public final /* synthetic */ PhotoViewer a;
@@ -329,7 +329,7 @@ public final class ql8 implements q7, wo8 {
                 if (viewGroup != null) {
                     viewGroup.removeView(ym8Var.f);
                 }
-                ym8Var.addView(ym8Var.f, 0, n6f.e(-1, -1, 51));
+                ym8Var.addView(ym8Var.f, 0, o6f.e(-1, -1, 51));
                 zo8 zo8Var = ym8Var.b.W8;
                 if (zo8Var != null) {
                     zo8Var.a(new hn0((byte) 19));
@@ -484,7 +484,7 @@ public final class ql8 implements q7, wo8 {
             return;
         }
         bm.F2(textureView);
-        photoViewer.z2.addView(photoViewer.C2, 0, n6f.e(-1, -1, 17));
+        photoViewer.z2.addView(photoViewer.C2, 0, o6f.e(-1, -1, 17));
         ctc ctcVar2 = photoViewer.G2;
         if (ctcVar2 != null) {
             ctcVar2.z0(photoViewer.C2);

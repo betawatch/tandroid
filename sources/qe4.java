@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qe4 {
     public static final /* synthetic */ int c = 0;
@@ -123,13 +123,13 @@ public final class qe4 {
         if (!fzaVar.c) {
             if (fzaVar.a.size() > 0) {
                 fzaVar.d(0).getKey().getClass();
-                gic.e();
+                xhc.e();
                 return;
             } else {
                 Iterator it = fzaVar.e().iterator();
                 if (it.hasNext()) {
                     ((Map.Entry) it.next()).getKey().getClass();
-                    gic.e();
+                    xhc.e();
                     return;
                 }
             }
@@ -148,7 +148,7 @@ public final class qe4 {
         if (fzaVar.a.size() > 0) {
             Map.Entry d = fzaVar.d(0);
             if (d.getKey() != null) {
-                gic.e();
+                xhc.e();
                 return null;
             }
             d.getValue();
@@ -160,7 +160,7 @@ public final class qe4 {
         }
         Map.Entry entry = (Map.Entry) it.next();
         if (entry.getKey() != null) {
-            gic.e();
+            xhc.e();
             return null;
         }
         entry.getValue();

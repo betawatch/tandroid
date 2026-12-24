@@ -12,7 +12,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xtd extends n37 {
     public static final ql6 f = new ql6("MRDiscoveryCallback", null);
@@ -129,7 +129,7 @@ public final class xtd extends n37 {
                 synchronized (this.c) {
                     try {
                         for (String str2 : this.c.keySet()) {
-                            otd otdVar2 = (otd) this.c.get(wkf.a(str2));
+                            otd otdVar2 = (otd) this.c.get(xkf.a(str2));
                             if (otdVar2 == null) {
                                 int i = une.r;
                                 z3 = iqe.G;

@@ -19,7 +19,7 @@ import android.widget.TextView;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class sr extends TextView implements b6c {
     public final xy4 a;
@@ -132,7 +132,7 @@ public class sr extends TextView implements b6c {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return wef.d(super.getCustomSelectionActionModeCallback());
+        return xef.d(super.getCustomSelectionActionModeCallback());
     }
 
     @Override // android.widget.TextView
@@ -200,7 +200,7 @@ public class sr extends TextView implements b6c {
                 if (Build.VERSION.SDK_INT >= 29) {
                     throw null;
                 }
-                wef.a(this);
+                xef.a(this);
                 throw null;
             } catch (InterruptedException | ExecutionException unused) {
             }
@@ -219,7 +219,7 @@ public class sr extends TextView implements b6c {
     }
 
     public au8 getTextMetricsParamsCompat() {
-        return wef.a(this);
+        return xef.a(this);
     }
 
     @Override // android.widget.TextView, android.view.View
@@ -253,7 +253,7 @@ public class sr extends TextView implements b6c {
                 if (Build.VERSION.SDK_INT >= 29) {
                     throw null;
                 }
-                wef.a(this);
+                xef.a(this);
                 throw null;
             } catch (InterruptedException | ExecutionException unused) {
             }
@@ -374,7 +374,7 @@ public class sr extends TextView implements b6c {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(wef.e(callback, this));
+        super.setCustomSelectionActionModeCallback(xef.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -391,7 +391,7 @@ public class sr extends TextView implements b6c {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().C(i);
         } else {
-            wef.b(this, i);
+            xef.b(this, i);
         }
     }
 
@@ -400,7 +400,7 @@ public class sr extends TextView implements b6c {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().t(i);
         } else {
-            wef.c(this, i);
+            xef.c(this, i);
         }
     }
 
@@ -419,7 +419,7 @@ public class sr extends TextView implements b6c {
         if (Build.VERSION.SDK_INT >= 29) {
             throw null;
         }
-        wef.a(this);
+        xef.a(this);
         throw null;
     }
 
@@ -530,7 +530,7 @@ public class sr extends TextView implements b6c {
             typeface2 = null;
         } else {
             Context context = getContext();
-            ogf ogfVar = okc.a;
+            pgf pgfVar = okc.a;
             if (context == null) {
                 vi6.i("Context cannot be null");
                 return;

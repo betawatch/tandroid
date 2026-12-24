@@ -2,7 +2,7 @@
 
 import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uo implements TypeEvaluator {
     public yb8[] a;
@@ -11,12 +11,12 @@ public final class uo implements TypeEvaluator {
     public final Object evaluate(float f, Object obj, Object obj2) {
         yb8[] yb8VarArr = (yb8[]) obj;
         yb8[] yb8VarArr2 = (yb8[]) obj2;
-        if (!caf.a(yb8VarArr, yb8VarArr2)) {
+        if (!daf.a(yb8VarArr, yb8VarArr2)) {
             vi6.i("Can't interpolate between two incompatible pathData");
             return null;
         }
-        if (!caf.a(this.a, yb8VarArr)) {
-            this.a = caf.e(yb8VarArr);
+        if (!daf.a(this.a, yb8VarArr)) {
+            this.a = daf.e(yb8VarArr);
         }
         int i = 0;
         while (true) {

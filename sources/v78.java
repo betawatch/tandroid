@@ -27,7 +27,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class v78 {
     public final Bitmap A;
@@ -165,7 +165,7 @@ public final class v78 {
     public final void b() {
         GLES20.glBindFramebuffer(36160, i());
         GLES20.glFramebufferTexture2D(36160, 36064, 3553, g(), 0);
-        dhf.a();
+        ehf.a();
         if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
             jya jyaVar = this.g;
             GLES20.glViewport(0, 0, (int) jyaVar.a, (int) jyaVar.b);
@@ -507,7 +507,7 @@ public final class v78 {
             int[] iArr = new int[1];
             GLES20.glGenFramebuffers(1, iArr, 0);
             this.o = iArr[0];
-            dhf.a();
+            ehf.a();
         }
         return this.o;
     }
@@ -550,7 +550,7 @@ public final class v78 {
         if (rb8Var != null) {
             GLES20.glBindFramebuffer(36160, i());
             GLES20.glFramebufferTexture2D(36160, 36064, 3553, g(), 0);
-            dhf.a();
+            ehf.a();
             RectF rectF = null;
             if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
                 jya jyaVar = this.g;
@@ -917,7 +917,7 @@ public final class v78 {
                     } else {
                         GLES20.glDrawArrays(5, 0, 4);
                     }
-                    dhf.a();
+                    ehf.a();
                 }
                 nzb nzbVar = this.z;
                 if (nzbVar != null) {
@@ -932,7 +932,7 @@ public final class v78 {
             GLES20.glEnableVertexAttribArray(1);
             if (obj == null) {
             }
-            dhf.a();
+            ehf.a();
         }
     }
 
@@ -978,7 +978,7 @@ public final class v78 {
             GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) this.n);
             GLES20.glEnableVertexAttribArray(1);
             GLES20.glDrawArrays(5, 0, 4);
-            dhf.a();
+            ehf.a();
         }
     }
 

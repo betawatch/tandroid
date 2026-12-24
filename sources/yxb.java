@@ -34,7 +34,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yxb implements fb7 {
     public final float A;
@@ -353,7 +353,7 @@ public final class yxb implements fb7 {
             paint3.setColor(-1);
             Q1.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
             Q1.c(canvas, paint3);
-            Q1.F = new NinePatchDrawable(createBitmap, e9f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, -1).array(), new Rect(), null);
+            Q1.F = new NinePatchDrawable(createBitmap, f9f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, -1).array(), new Rect(), null);
             Q1.setBounds(rect);
         }
         if (Q1.G != u0) {

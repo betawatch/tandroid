@@ -5,7 +5,7 @@ import android.webkit.WebView;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzly extends zzg {
     public ds2 zza;
@@ -26,13 +26,13 @@ public final class zzly extends zzg {
 
     public zzly() {
         int i = zzby.zza;
-        this.zzi = q6f.b(zzlm.zza);
-        this.zzj = q6f.b(zzln.zza);
-        this.zzk = q6f.b(zzlo.zza);
-        this.zzl = q6f.b(zzlp.zza);
-        this.zzm = q6f.b(zzlq.zza);
-        this.zzn = q6f.b(zzlr.zza);
-        this.zzo = q6f.b(zzls.zza);
+        this.zzi = r6f.b(zzlm.zza);
+        this.zzj = r6f.b(zzln.zza);
+        this.zzk = r6f.b(zzlo.zza);
+        this.zzl = r6f.b(zzlp.zza);
+        this.zzm = r6f.b(zzlq.zza);
+        this.zzn = r6f.b(zzlr.zza);
+        this.zzo = r6f.b(zzls.zza);
     }
 
     private final Application zzC() {

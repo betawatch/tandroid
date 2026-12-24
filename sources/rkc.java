@@ -18,7 +18,7 @@ import java.nio.ByteBuffer;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class rkc extends pkc {
     public final Class f;
@@ -70,7 +70,7 @@ public class rkc extends pkc {
         return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class);
     }
 
-    @Override // pkc, ogf
+    @Override // pkc, pgf
     public final Typeface a(Context context, as4 as4Var, Resources resources, int i) {
         Object obj;
         if (this.h == null) {
@@ -118,7 +118,7 @@ public class rkc extends pkc {
         return null;
     }
 
-    @Override // pkc, ogf
+    @Override // pkc, pgf
     public final Typeface b(Context context, es4[] es4VarArr, int i) {
         Object obj;
         Typeface i2;
@@ -126,7 +126,7 @@ public class rkc extends pkc {
         if (es4VarArr.length >= 1) {
             if (this.h == null) {
                 Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-                es4 e = ogf.e(es4VarArr, i);
+                es4 e = pgf.e(es4VarArr, i);
                 try {
                     ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(e.a, "r", null);
                     if (openFileDescriptor != null) {
@@ -148,7 +148,7 @@ public class rkc extends pkc {
                     if (es4Var.e == 0) {
                         Uri uri = es4Var.a;
                         if (!hashMap.containsKey(uri)) {
-                            hashMap.put(uri, pgf.d(context, uri));
+                            hashMap.put(uri, qgf.d(context, uri));
                         }
                     }
                 }
@@ -193,7 +193,7 @@ public class rkc extends pkc {
         return null;
     }
 
-    @Override // ogf
+    @Override // pgf
     public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
         Object obj;
         if (this.h == null) {

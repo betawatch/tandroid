@@ -15,7 +15,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gwb extends LinearLayout {
     public final int a;
@@ -42,13 +42,13 @@ public final class gwb extends LinearLayout {
         ha1Var.P(cx8.d(null, i, j, p0c.I.o()));
         sta staVar = new sta(context, i);
         this.c = staVar;
-        ha1Var.addView(staVar, n6f.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
+        ha1Var.addView(staVar, o6f.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
         this.d = new ad0((k0c) null);
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.setRoundRadius(bm.M(21.0f));
-        ha1Var.addView(mf0Var, n6f.d(42, 42.0f, 83, 8.0f, 0.0f, 0.0f, 12.0f));
-        addView(ha1Var, n6f.r(-1, -2, 7));
+        ha1Var.addView(mf0Var, o6f.d(42, 42.0f, 83, 8.0f, 0.0f, 0.0f, 12.0f));
+        addView(ha1Var, o6f.r(-1, -2, 7));
         ms8 ms8Var = new ms8(context, 0, null, k0cVar);
         this.f = ms8Var;
         EditTextBoldCursor textView = ms8Var.getTextView();
@@ -58,8 +58,8 @@ public final class gwb extends LinearLayout {
         ms8Var.setTextRight(xw7.y1);
         ImageView k = ho4.k(context, R.drawable.menu_delete_old);
         r1c.s(k, p0c.s6, k0cVar, PorterDuff.Mode.SRC_IN);
-        ms8Var.addView(k, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
-        bdf.a(k);
+        ms8Var.addView(k, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 20.0f, 0.0f));
+        cdf.a(k);
         k.setOnClickListener(new k(textView, (byte) 3));
         jo joVar = new jo(context, false, true, false);
         this.h = joVar;
@@ -70,9 +70,9 @@ public final class gwb extends LinearLayout {
         joVar.setGravity(17);
         joVar.setAllowCancel(true);
         joVar.setScaleProperty(0.6f);
-        ms8Var.addView(joVar, n6f.d(56, 50.0f, xw7.B1, 0.0f, 0.0f, 44.0f, 0.0f));
+        ms8Var.addView(joVar, o6f.d(56, 50.0f, xw7.B1, 0.0f, 0.0f, 44.0f, 0.0f));
         textView.addTextChangedListener(new fn6(this, (byte) 19));
-        addView(ms8Var, n6f.r(-1, -2, 7));
+        addView(ms8Var, o6f.r(-1, -2, 7));
         staVar.setDelegate(new awb(this, textView, (byte) 0));
     }
 
@@ -106,13 +106,13 @@ public final class gwb extends LinearLayout {
         mf0 mf0Var = new mf0(context);
         mf0Var.setImageResource(R.drawable.large_user_tag);
         mf0Var.setBackground(p0c.I(bm.M(80.0f), i8));
-        i7.addView(mf0Var, n6f.t(80, 80, 49, 0, 18, 0, 0));
+        i7.addView(mf0Var, o6f.t(80, 80, 49, 0, 18, 0, 0));
         int i9 = p0c.A6;
-        TextView b = sef.b(context, 20.0f, i9, true, null);
+        TextView b = tef.b(context, 20.0f, i9, true, null);
         b.setGravity(17);
         b.setText(wi6.M0(z5 ? 2131743754 : z ? 2131743762 : 2131743756, null));
-        i7.addView(b, n6f.d(-1, -2.0f, 49, 32.0f, 15.0f, 32.0f, 0.0f));
-        TextView b2 = sef.b(context, 14.0f, i9, false, null);
+        i7.addView(b, o6f.d(-1, -2.0f, 49, 32.0f, 15.0f, 32.0f, 0.0f));
+        TextView b2 = tef.b(context, 14.0f, i9, false, null);
         b2.setGravity(17);
         b2.setLineSpacing(bm.M(3.0f), 1.0f);
         if (str == null) {
@@ -136,18 +136,18 @@ public final class gwb extends LinearLayout {
                 spannableStringBuilder.setSpan(new fs4(p0c.Yd, null), 0, spannableStringBuilder.length(), 33);
                 i3 = 2;
                 b2.setText(bm.K2(bm.W2(wi6.a0(null, null, !z5 ? 2131743755 : z ? 2131743763 : 2131743757, moc.k(user, true), M0.title)), spannableStringBuilder, "un1"));
-                i7.addView(b2, n6f.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
+                i7.addView(b2, o6f.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(0);
-                i7.addView(linearLayout, n6f.t(-1, -2, 7, 16, 0, 16, 16));
+                i7.addView(linearLayout, o6f.t(-1, -2, 7, 16, 0, 16, 16));
                 i4 = 0;
                 while (i4 < i3) {
                     dwb dwbVar = new dwb(context, i6);
                     dwbVar.setDelegate(new ewb(i4 == 1, z5));
                     fwb fwbVar = new fwb(context, dwbVar);
                     fwbVar.P(cx8.d(null, i6, j, p0c.I.o()));
-                    fwbVar.addView(dwbVar, n6f.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
-                    linearLayout.addView(fwbVar, n6f.q(0, -1, 1.0f, xw7.D1, i4 == 1 ? 6 : 0, 0, i4 == 0 ? 6 : 0, 0));
+                    fwbVar.addView(dwbVar, o6f.d(-1, -2.0f, 87, 0.0f, 12.0f, 0.0f, 12.0f));
+                    linearLayout.addView(fwbVar, o6f.q(0, -1, 1.0f, xw7.D1, i4 == 1 ? 6 : 0, 0, i4 == 0 ? 6 : 0, 0));
                     fwbVar.setClipToOutline(true);
                     fwbVar.setOutlineProvider(new zvb());
                     TLRPC.TL_message tL_message = new TLRPC.TL_message();
@@ -177,11 +177,11 @@ public final class gwb extends LinearLayout {
                 l61 i10 = m0c.i(24, k0cVar, context, true);
                 z4 = (!bf2.w(25, M0) && (!z || ((!z2 && z3) || moc.D(user)))) || (bf2.h(M0) && moc.D(user));
                 if (!z4 && !bf2.w(25, M0) && !M0.creator && M0.admin_rights == null && !z2) {
-                    TextView b3 = sef.b(context, 12.0f, p0c.s6, false, null);
+                    TextView b3 = tef.b(context, 12.0f, p0c.s6, false, null);
                     nu9.q(b3, 1, null, 2131752538);
-                    i7.addView(b3, n6f.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
+                    i7.addView(b3, o6f.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
                 }
-                i7.addView(i10, n6f.t(-1, 48, 7, 16, 16, 16, 16));
+                i7.addView(i10, o6f.t(-1, 48, 7, 16, 16, 16, 16));
                 final boolean[] zArr = new boolean[1];
                 if (z4) {
                     i10.setText(o6b.k2(wi6.M0(2131743365, null)));
@@ -224,10 +224,10 @@ public final class gwb extends LinearLayout {
         spannableStringBuilder.setSpan(new cwb(i2, paint, str2), 0, spannableStringBuilder.length(), 33);
         i3 = 2;
         b2.setText(bm.K2(bm.W2(wi6.a0(null, null, !z5 ? 2131743755 : z ? 2131743763 : 2131743757, moc.k(user, true), M0.title)), spannableStringBuilder, "un1"));
-        i7.addView(b2, n6f.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
+        i7.addView(b2, o6f.d(-1, -2.0f, 49, 32.0f, 10.0f, 32.0f, 25.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
-        i7.addView(linearLayout2, n6f.t(-1, -2, 7, 16, 0, 16, 16));
+        i7.addView(linearLayout2, o6f.t(-1, -2, 7, 16, 0, 16, 16));
         i4 = 0;
         while (i4 < i3) {
         }
@@ -235,11 +235,11 @@ public final class gwb extends LinearLayout {
         if (bf2.w(25, M0)) {
         }
         if (!z4) {
-            TextView b32 = sef.b(context, 12.0f, p0c.s6, false, null);
+            TextView b32 = tef.b(context, 12.0f, p0c.s6, false, null);
             nu9.q(b32, 1, null, 2131752538);
-            i7.addView(b32, n6f.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
+            i7.addView(b32, o6f.k(32.0f, 0.0f, 32.0f, 0.0f, -1, -2));
         }
-        i7.addView(i102, n6f.t(-1, 48, 7, 16, 16, 16, 16));
+        i7.addView(i102, o6f.t(-1, 48, 7, 16, 16, 16, 16));
         final boolean[] zArr2 = new boolean[1];
         if (z4) {
         }
@@ -259,9 +259,9 @@ public final class gwb extends LinearLayout {
         g.N = i2;
         LinearLayout linearLayout = new LinearLayout(context);
         int i3 = p0c.A6;
-        TextView b = sef.b(context, 20.0f, i3, true, null);
+        TextView b = tef.b(context, 20.0f, i3, true, null);
         b.setText(wi6.M0(2131748296, null));
-        linearLayout.addView(b, n6f.q(0, -2, 1.0f, 19, 22, 0, 22, 0));
+        linearLayout.addView(b, o6f.q(0, -2, 1.0f, 19, 22, 0, 22, 0));
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.ic_close_white);
@@ -271,8 +271,8 @@ public final class gwb extends LinearLayout {
         n1c M = r1c.M(i4);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, M, k0cVar);
-        linearLayout.addView(imageView, n6f.t(32, 32, 21, 0, 0, 10, 0));
-        i2.addView(linearLayout, n6f.k(0.0f, 6.0f, 0.0f, 6.0f, -1, -2));
+        linearLayout.addView(imageView, o6f.t(32, 32, 21, 0, 0, 10, 0));
+        i2.addView(linearLayout, o6f.k(0.0f, 6.0f, 0.0f, 6.0f, -1, -2));
         final l61 i5 = m0c.i(24, k0cVar, context, true);
         boolean z3 = !TextUtils.isEmpty(str) || z;
         i5.setText(wi6.M0((TextUtils.isEmpty(str) && !z && z3) ? 2131748301 : z3 ? 2131748302 : 2131748303, null));
@@ -292,11 +292,11 @@ public final class gwb extends LinearLayout {
                 i5.i(wi6.M0((isEmpty && !z && z5) ? 2131748301 : z5 ? 2131748302 : 2131748303, null), true, true);
             }
         });
-        i2.addView(gwbVar, n6f.s(-1, -2, 7, 12.0f, 12.0f, 12.0f, 1.66f));
+        i2.addView(gwbVar, o6f.s(-1, -2, 7, 12.0f, 12.0f, 12.0f, 1.66f));
         wxb wxbVar = new wxb(22, k0cVar, context);
         wxbVar.setText(moc.D(user) ? wi6.M0(2131748298, null) : wi6.a0(null, null, 2131748297, moc.r(user)));
-        i2.addView(wxbVar, n6f.t(-1, -2, 7, 0, 0, 0, 0));
-        i2.addView(i5, n6f.t(-1, 48, 7, 14, 19, 14, 12));
+        i2.addView(wxbVar, o6f.t(-1, -2, 7, 0, 0, 0, 0));
+        i2.addView(i5, o6f.t(-1, 48, 7, 14, 19, 14, 12));
         g.O0 = true;
         g.q0(p0c.U6);
         i5.setOnClickListener(new ih1(i5, gwbVar, u1, j, user, strArr, i, g, (!TextUtils.isEmpty(str) || z || z2) ? false : true, k0cVar));

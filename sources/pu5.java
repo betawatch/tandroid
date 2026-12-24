@@ -5,7 +5,7 @@ import android.os.Trace;
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pu5 extends ei0 {
     public final fl0 K;
@@ -54,7 +54,7 @@ public final class pu5 extends ei0 {
             int A = A(fn4Var, ic3Var, 2);
             if (A != -5) {
                 if (A == -4) {
-                    uaf.p(ic3Var.isEndOfStream());
+                    vaf.p(ic3Var.isEndOfStream());
                     this.N = true;
                     this.O = true;
                     return;
@@ -103,7 +103,7 @@ public final class pu5 extends ei0 {
                 el0 el0Var = (el0) this.V.c();
                 if (el0Var != null) {
                     if (!el0Var.isEndOfStream()) {
-                        uaf.l(el0Var.a, "Non-EOS buffer came back from the decoder without bitmap.");
+                        vaf.l(el0Var.a, "Non-EOS buffer came back from the decoder without bitmap.");
                         this.Y = el0Var.a;
                         el0Var.release();
                     } else {

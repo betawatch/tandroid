@@ -2,7 +2,7 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mt6 {
     public static final mt6 j = new mt6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
@@ -32,22 +32,22 @@ public final class mt6 {
     }
 
     public static mt6 a(ByteBuffer byteBuffer) {
-        double d = p4f.d(byteBuffer);
-        double d2 = p4f.d(byteBuffer);
-        double c = p4f.c(byteBuffer);
-        return new mt6(d, d2, p4f.d(byteBuffer), p4f.d(byteBuffer), c, p4f.c(byteBuffer), p4f.c(byteBuffer), p4f.d(byteBuffer), p4f.d(byteBuffer));
+        double d = q4f.d(byteBuffer);
+        double d2 = q4f.d(byteBuffer);
+        double c = q4f.c(byteBuffer);
+        return new mt6(d, d2, q4f.d(byteBuffer), q4f.d(byteBuffer), c, q4f.c(byteBuffer), q4f.c(byteBuffer), q4f.d(byteBuffer), q4f.d(byteBuffer));
     }
 
     public final void b(ByteBuffer byteBuffer) {
-        r4f.b(byteBuffer, this.d);
-        r4f.b(byteBuffer, this.e);
-        r4f.a(byteBuffer, this.a);
-        r4f.b(byteBuffer, this.f);
-        r4f.b(byteBuffer, this.g);
-        r4f.a(byteBuffer, this.b);
-        r4f.b(byteBuffer, this.h);
-        r4f.b(byteBuffer, this.i);
-        r4f.a(byteBuffer, this.c);
+        s4f.b(byteBuffer, this.d);
+        s4f.b(byteBuffer, this.e);
+        s4f.a(byteBuffer, this.a);
+        s4f.b(byteBuffer, this.f);
+        s4f.b(byteBuffer, this.g);
+        s4f.a(byteBuffer, this.b);
+        s4f.b(byteBuffer, this.h);
+        s4f.b(byteBuffer, this.i);
+        s4f.a(byteBuffer, this.c);
     }
 
     public final boolean equals(Object obj) {

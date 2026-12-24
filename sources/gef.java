@@ -1,11 +1,19 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class gef {
-    public static zrb a(zrb zrbVar) {
-        return !(zrbVar instanceof bsb) ? zrbVar instanceof asb ? zrbVar : zrbVar instanceof Serializable ? new asb(zrbVar) : new bsb(zrbVar) : zrbVar;
+public final class gef implements m08 {
+    public static final gef a = new gef();
+    public static final pe4 b = new pe4("errorCode", o40.o(m0c.p(m1e.class, new gzd(1))));
+    public static final pe4 c = new pe4("durationMs", o40.o(m0c.p(m1e.class, new gzd(2))));
+    public static final pe4 d = new pe4("subjectSegmenterOptions", o40.o(m0c.p(m1e.class, new gzd(3))));
+
+    @Override // k64
+    public final void a(Object obj, Object obj2) {
+        ouf oufVar = (ouf) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, oufVar.a);
+        n08Var.a(c, oufVar.b);
+        n08Var.a(d, oufVar.c);
     }
 }

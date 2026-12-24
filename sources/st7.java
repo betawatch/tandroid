@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class st7 implements Runnable {
     public final /* synthetic */ byte a = 3;
@@ -105,11 +105,11 @@ public final /* synthetic */ class st7 implements Runnable {
                                     c0aVar2 = c0aVar2;
                                     c0aVar2.i.post(new pz9(c0aVar2, e, (byte) 0));
                                     if (file4 != 0) {
-                                        pcf.c(file4);
+                                        qcf.c(file4);
                                     }
                                     if (z) {
                                         file = xy9Var.a;
-                                        pcf.c(file);
+                                        qcf.c(file);
                                         return;
                                     }
                                     return;
@@ -117,7 +117,7 @@ public final /* synthetic */ class st7 implements Runnable {
                             }
                             c0aVar.W = null;
                             if (file2 != null) {
-                                pcf.c(file2);
+                                qcf.c(file2);
                             }
                         } catch (Exception e2) {
                             e = e2;
@@ -125,10 +125,10 @@ public final /* synthetic */ class st7 implements Runnable {
                     } catch (Throwable th3) {
                         th = th3;
                         if (file4 != 0) {
-                            pcf.c(file4);
+                            qcf.c(file4);
                         }
                         if (z) {
-                            pcf.c(xy9Var.a);
+                            qcf.c(xy9Var.a);
                         }
                         throw th;
                     }
@@ -146,7 +146,7 @@ public final /* synthetic */ class st7 implements Runnable {
                 }
                 if (z) {
                     file = xy9Var.a;
-                    pcf.c(file);
+                    qcf.c(file);
                     return;
                 }
                 return;

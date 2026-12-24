@@ -40,7 +40,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oi7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -649,7 +649,7 @@ public final /* synthetic */ class oi7 implements Runnable {
                                                 }
                                                 lz9 lz9Var = new lz9(s, i2, i);
                                                 file = null;
-                                                mz9 a = pcf.a(file2, xy9Var2, j, j3, true, lz9Var);
+                                                mz9 a = qcf.a(file2, xy9Var2, j, j3, true, lz9Var);
                                                 j2 = a.b;
                                                 r1.m.b("resume trim remux completed: requested=" + r1.L + ".." + r1.M + ", actualStartMs=" + a.a + ", mode=" + a.c + ", retainedDurationMs=" + j2 + ", outputSize=" + r1.V.a.length() + ", elapsedMs=" + c0a.f(nanoTime));
                                                 file3 = file4;
@@ -661,10 +661,10 @@ public final /* synthetic */ class oi7 implements Runnable {
                                                 r4 = z;
                                                 r1.i.post(new pz9(r1, e, r4));
                                                 if (file2 != null) {
-                                                    pcf.c(file2);
+                                                    qcf.c(file2);
                                                 }
                                                 if (file3 == null) {
-                                                    pcf.c(file3);
+                                                    qcf.c(file3);
                                                     return;
                                                 }
                                                 return;
@@ -681,10 +681,10 @@ public final /* synthetic */ class oi7 implements Runnable {
                                     th = th5;
                                     file3 = file4;
                                     if (file2 != null) {
-                                        pcf.c(file2);
+                                        qcf.c(file2);
                                     }
                                     if (file3 != null) {
-                                        pcf.c(file3);
+                                        qcf.c(file3);
                                     }
                                     throw th;
                                 }
@@ -715,10 +715,10 @@ public final /* synthetic */ class oi7 implements Runnable {
                     }
                     r1.i.post(new qz9(r1, j2, b));
                     if (file2 != null) {
-                        pcf.c(file2);
+                        qcf.c(file2);
                     }
                     if (file3 != null) {
-                        pcf.c(file3);
+                        qcf.c(file3);
                     }
                 } catch (Exception e9) {
                     e = e9;

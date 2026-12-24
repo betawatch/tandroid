@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qn5 {
     public final yd3 a;
@@ -59,7 +59,7 @@ public final class qn5 {
             }
         }
         sec secVar = this.i;
-        int[] e = o4f.e(arrayList);
+        int[] e = p4f.e(arrayList);
         on5 on5Var = new on5(0, secVar, e);
         on5Var.h = on5Var.e(secVar.d[e[0]]);
         this.s = on5Var;
@@ -206,7 +206,7 @@ public final class qn5 {
         if (xn5Var.y) {
             return 0;
         }
-        return Objects.equals(Uri.parse(xgf.c(b.a, xn5Var.a)), sn5Var.b.a) ? 1 : 2;
+        return Objects.equals(Uri.parse(ygf.c(b.a, xn5Var.a)), sn5Var.b.a) ? 1 : 2;
     }
 
     public final int d(long j, boolean z) {

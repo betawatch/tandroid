@@ -28,7 +28,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class zs6 {
     public static final Pattern a = Pattern.compile("^\\[\\^([^\\]]+)\\]:[ \\t]*(.*)$");
@@ -547,7 +547,7 @@ public abstract class zs6 {
             StringBuilder sb = new StringBuilder();
             ArrayList arrayList2 = new ArrayList();
             ArrayList arrayList3 = new ArrayList();
-            ct6 ct6Var = new ct6(new qof((byte) 20), new bm2((byte) 28));
+            ct6 ct6Var = new ct6(new rof((byte) 20), new bm2((byte) 28));
             ArrayList<TL_iv.RichText> arrayList4 = textconcat2.texts;
             int size = arrayList4.size();
             int i3 = 0;
@@ -917,7 +917,7 @@ public abstract class zs6 {
         arrayList2.add(new xs6());
         ko2 ko2Var = new ko2((byte) 6);
         if (asList == null) {
-            hed.f("extensions must not be null");
+            hed.e("extensions must not be null");
             return null;
         }
         for (na4 na4Var : asList) {

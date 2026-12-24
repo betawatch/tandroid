@@ -3,19 +3,19 @@ package com.google.mlkit.vision.label.defaults.thin;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class ThinLabelRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
         ns2 b = os2.b(nce.class);
         b.a(ih3.b(eo7.class));
-        b.f = kif.r;
+        b.f = lif.r;
         os2 b2 = b.b();
         ns2 b3 = os2.b(o6e.class);
         b3.a(ih3.b(nce.class));
         b3.a(ih3.b(m84.class));
-        b3.f = qof.s;
+        b3.f = rof.s;
         os2 b4 = b3.b();
         ns2 b5 = os2.b(hq7.class);
         b5.e = true;
@@ -24,7 +24,7 @@ public class ThinLabelRegistrar implements ComponentRegistrar {
         os2 b6 = b5.b();
         ivd ivdVar = tvd.f;
         Object[] objArr = {b2, b4, b6};
-        zjf.a(3, objArr);
+        akf.a(3, objArr);
         return new myd(3, objArr);
     }
 }

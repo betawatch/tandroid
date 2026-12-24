@@ -6,7 +6,7 @@ import android.text.TextWatcher;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vc1 implements TextWatcher {
     public int a;
@@ -79,7 +79,7 @@ public final class vc1 implements TextWatcher {
                 c.q(v7e.i(ad1Var.a));
                 wc1Var2.setBackgroundDrawable(c);
             }
-            ad1Var.b.addView(ad1Var.N, n6f.e(-1, -1, 83));
+            ad1Var.b.addView(ad1Var.N, o6f.e(-1, -1, 83));
             ad1Var.w();
         }
         if (ad1Var.N.getAdapter() != null) {

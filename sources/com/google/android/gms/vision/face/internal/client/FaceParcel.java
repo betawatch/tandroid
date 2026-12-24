@@ -3,7 +3,7 @@ package com.google.android.gms.vision.face.internal.client;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class FaceParcel extends c4 {
     public static final Parcelable.Creator<FaceParcel> CREATOR = new nzd((byte) 21);
@@ -29,36 +29,36 @@ public class FaceParcel extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b);
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeFloat(this.c);
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeFloat(this.d);
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeFloat(this.e);
-        ucf.q(parcel, 6, 4);
+        vcf.q(parcel, 6, 4);
         parcel.writeFloat(this.f);
-        ucf.q(parcel, 7, 4);
+        vcf.q(parcel, 7, 4);
         parcel.writeFloat(this.h);
-        ucf.q(parcel, 8, 4);
+        vcf.q(parcel, 8, 4);
         parcel.writeFloat(this.n);
-        ucf.o(parcel, 9, this.s, i);
-        ucf.q(parcel, 10, 4);
+        vcf.o(parcel, 9, this.s, i);
+        vcf.q(parcel, 10, 4);
         parcel.writeFloat(this.w);
-        ucf.q(parcel, 11, 4);
+        vcf.q(parcel, 11, 4);
         parcel.writeFloat(this.x);
-        ucf.q(parcel, 12, 4);
+        vcf.q(parcel, 12, 4);
         parcel.writeFloat(this.y);
-        ucf.o(parcel, 13, this.E, i);
-        ucf.q(parcel, 14, 4);
+        vcf.o(parcel, 13, this.E, i);
+        vcf.q(parcel, 14, 4);
         parcel.writeFloat(this.r);
-        ucf.q(parcel, 15, 4);
+        vcf.q(parcel, 15, 4);
         parcel.writeFloat(this.F);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 
     public FaceParcel(int i, int i2, float f, float f2, float f3, float f4, float f5, float f6, float f7, LandmarkParcel[] landmarkParcelArr, float f8, float f9, float f10, znd[] zndVarArr, float f11) {

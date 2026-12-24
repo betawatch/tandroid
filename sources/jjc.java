@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jjc implements za4 {
     public final byte a;
@@ -125,7 +125,7 @@ public final class jjc implements za4 {
                             break;
                         }
                         if (m88Var.a[i2] == 71) {
-                            j = fgf.a(m88Var, i2, i);
+                            j = ggf.a(m88Var, i2, i);
                             if (j != -9223372036854775807L) {
                                 break;
                             }
@@ -167,7 +167,7 @@ public final class jjc implements za4 {
                         } else {
                             i8++;
                             if (i8 == 5) {
-                                long a = fgf.a(m88Var, i6, i);
+                                long a = ggf.a(m88Var, i6, i);
                                 if (a != -9223372036854775807L) {
                                     j3 = a;
                                     break;
@@ -358,7 +358,7 @@ public final class jjc implements za4 {
     @Override // za4
     public final void d(long j, long j2) {
         yn4 yn4Var;
-        uaf.p(this.a != 2);
+        vaf.p(this.a != 2);
         List list = this.c;
         int size = list.size();
         for (int i = 0; i < size; i++) {

@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class njc {
     public final String a;
@@ -171,7 +171,7 @@ public final class njc {
                     qjc qjcVar = (qjc) hashMap.get(str3);
                     qjcVar.getClass();
                     int i6 = qjcVar.j;
-                    rjc a2 = igf.a(this.f, this.g, map2);
+                    rjc a2 = jgf.a(this.f, this.g, map2);
                     SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) b73Var.a;
                     if (spannableStringBuilder == null) {
                         spannableStringBuilder = new SpannableStringBuilder();
@@ -212,17 +212,17 @@ public final class njc {
                                 cub.b("Font color has not been defined.");
                                 return;
                             }
-                            udf.a(spannableStringBuilder, new ForegroundColorSpan(a2.b), intValue, intValue2);
+                            vdf.a(spannableStringBuilder, new ForegroundColorSpan(a2.b), intValue, intValue2);
                         }
                         if (a2.e) {
                             if (!a2.e) {
                                 cub.b("Background color has not been defined.");
                                 return;
                             }
-                            udf.a(spannableStringBuilder, new BackgroundColorSpan(a2.d), intValue, intValue2);
+                            vdf.a(spannableStringBuilder, new BackgroundColorSpan(a2.d), intValue, intValue2);
                         }
                         if (a2.a != null) {
-                            udf.a(spannableStringBuilder, new TypefaceSpan(a2.a), intValue, intValue2);
+                            vdf.a(spannableStringBuilder, new TypefaceSpan(a2.a), intValue, intValue2);
                         }
                         txb txbVar = a2.r;
                         if (txbVar != null) {
@@ -237,7 +237,7 @@ public final class njc {
                             if (i11 == -2) {
                                 i11 = 1;
                             }
-                            udf.a(spannableStringBuilder, new uxb(i10, b, i11), intValue, intValue2);
+                            vdf.a(spannableStringBuilder, new uxb(i10, b, i11), intValue, intValue2);
                         }
                         int i12 = a2.m;
                         if (i12 == 2) {
@@ -247,7 +247,7 @@ public final class njc {
                                     njcVar2 = null;
                                     break;
                                 }
-                                rjc a3 = igf.a(njcVar2.f, njcVar2.g, map2);
+                                rjc a3 = jgf.a(njcVar2.f, njcVar2.g, map2);
                                 if (a3 != null && a3.m == 1) {
                                     break;
                                 } else {
@@ -263,7 +263,7 @@ public final class njc {
                                         break;
                                     }
                                     njc njcVar3 = (njc) arrayDeque.pop();
-                                    rjc a4 = igf.a(njcVar3.f, njcVar3.g, map2);
+                                    rjc a4 = jgf.a(njcVar3.f, njcVar3.g, map2);
                                     if (a4 != null && a4.m == 3) {
                                         njcVar = njcVar3;
                                         break;
@@ -278,25 +278,25 @@ public final class njc {
                                         if (njcVar.b(0).b != null) {
                                             String str5 = njcVar.b(0).b;
                                             String str6 = spc.a;
-                                            rjc a5 = igf.a(njcVar.f, njcVar.g, map2);
+                                            rjc a5 = jgf.a(njcVar.f, njcVar.g, map2);
                                             int i13 = a5 != null ? a5.n : -1;
-                                            if (i13 == -1 && (a = igf.a(njcVar2.f, njcVar2.g, map2)) != null) {
+                                            if (i13 == -1 && (a = jgf.a(njcVar2.f, njcVar2.g, map2)) != null) {
                                                 i13 = a.n;
                                             }
                                             spannableStringBuilder.setSpan(new p2a(str5, i13), intValue, intValue2, 33);
                                             if (a2.q == 1) {
-                                                udf.a(spannableStringBuilder, new xo5(), intValue, intValue2);
+                                                vdf.a(spannableStringBuilder, new xo5(), intValue, intValue2);
                                             }
                                             i3 = a2.j;
                                             float f2 = 100.0f;
                                             if (i3 == 1) {
                                                 it = it2;
                                                 f = 100.0f;
-                                                udf.a(spannableStringBuilder, new AbsoluteSizeSpan((int) a2.k, true), intValue, intValue2);
+                                                vdf.a(spannableStringBuilder, new AbsoluteSizeSpan((int) a2.k, true), intValue, intValue2);
                                             } else if (i3 == 2) {
                                                 it = it2;
                                                 f = 100.0f;
-                                                udf.a(spannableStringBuilder, new RelativeSizeSpan(a2.k), intValue, intValue2);
+                                                vdf.a(spannableStringBuilder, new RelativeSizeSpan(a2.k), intValue, intValue2);
                                             } else if (i3 != 3) {
                                                 it = it2;
                                                 f = 100.0f;

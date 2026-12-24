@@ -18,7 +18,7 @@ import org.telegram.tlgen.TLMethod_users_getFullUser;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dh implements cqc {
     public final /* synthetic */ byte a = 0;
@@ -198,13 +198,13 @@ public final /* synthetic */ class dh implements cqc {
                                 spannableStringBuilder.setSpan(new ForegroundColorSpan(((i12 / 4) + (i12 % 4)) % 2 == 0 ? u0 : u02), length2, spannableStringBuilder.length(), 33);
                             }
                             textView.setText(spannableStringBuilder);
-                            linearLayout.addView(textView, n6f.k(20.0f, 0.0f, 20.0f, 14.0f, -1, -2));
+                            linearLayout.addView(textView, o6f.k(20.0f, 0.0f, 20.0f, 14.0f, -1, -2));
                         }
                         TextView textView2 = new TextView(o6bVar.getContext());
                         textView2.setTextSize(1, 15.0f);
                         r1c.X(textView2, p0c.d5, o6bVar.H0);
                         nu9.q(textView2, 17, null, 2131750020);
-                        linearLayout.addView(textView2, n6f.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
+                        linearLayout.addView(textView2, o6f.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
                         LinearLayout linearLayout2 = new LinearLayout(o6bVar.getContext());
                         linearLayout2.setOrientation(0);
                         linearLayout2.setGravity(16);
@@ -212,7 +212,7 @@ public final /* synthetic */ class dh implements cqc {
                         o6bVar.Y0(linearLayout2, R.drawable.msg_settings, 14, i14, wi6.M0(2131745079, null), true);
                         o6bVar.Y0(linearLayout2, R.drawable.mini_gram_14, 15, p0c.xi, wi6.M0(2131742666, null), true);
                         o6bVar.Y0(linearLayout2, R.drawable.menu_gift, 14, i14, wi6.M0(2131742641, null), false);
-                        linearLayout.addView(linearLayout2, n6f.t(-2, -2, 1, 0, 7, 0, 3));
+                        linearLayout.addView(linearLayout2, o6f.t(-2, -2, 1, 0, 7, 0, 3));
                         o6bVar.y3 = true;
                         dj2 dj2Var = new dj2(1, o6bVar.H0, o6bVar.getContext());
                         int i15 = p0c.c6;
@@ -229,7 +229,7 @@ public final /* synthetic */ class dh implements cqc {
                         dj2Var.e(wi6.M0(2131750050, null), "", true, false, false);
                         dj2Var.setPadding(wi6.a0 ? bm.M(4.0f) : 0, bm.M(12.0f), wi6.a0 ? 0 : bm.M(4.0f), bm.M(12.0f));
                         dj2Var.setOnClickListener(new b09(o6bVar, dj2Var, (byte) 21));
-                        linearLayout.addView(dj2Var, n6f.k(8.0f, 4.0f, 8.0f, 0.0f, -1, -2));
+                        linearLayout.addView(dj2Var, o6f.k(8.0f, 4.0f, 8.0f, 0.0f, -1, -2));
                         alertDialog$Builder3.n(linearLayout);
                         deVar2.H = (byte) 20;
                         r5 = 0;
@@ -260,17 +260,17 @@ public final /* synthetic */ class dh implements cqc {
                     } else {
                         LinearLayout linearLayout3 = new LinearLayout(o6bVar.getContext());
                         linearLayout3.setOrientation(1);
-                        linearLayout3.addView(new p5b(o6bVar.getContext(), tL_starGiftUnique), n6f.t(-1, -2, 48, 0, -4, 0, 0));
+                        linearLayout3.addView(new p5b(o6bVar.getContext(), tL_starGiftUnique), o6f.t(-1, -2, 48, 0, -4, 0, 0));
                         TextView textView3 = new TextView(o6bVar.getContext());
                         int i16 = p0c.d5;
                         xu2.s(textView3, i16, o6bVar.H0, 1, 20.0f);
                         textView3.setText(wi6.M0(2131750124, null));
-                        linearLayout3.addView(textView3, n6f.t(-1, -2, 48, 24, 4, 24, 14));
+                        linearLayout3.addView(textView3, o6f.t(-1, -2, 48, 24, 4, 24, 14));
                         TextView textView4 = new TextView(o6bVar.getContext());
                         r1c.X(textView4, i16, o6bVar.H0);
                         textView4.setTextSize(1, 16.0f);
                         nu9.r(null, null, 2131750125, new Object[]{o6bVar.r1()}, textView4);
-                        linearLayout3.addView(textView4, n6f.t(-1, -2, 48, 24, 0, 24, 4));
+                        linearLayout3.addView(textView4, o6f.t(-1, -2, 48, 24, 0, 24, 4));
                         AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(0, o6bVar.H0, o6bVar.getContext());
                         alertDialog$Builder4.n(linearLayout3);
                         r5 = 0;

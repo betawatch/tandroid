@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class qfb extends FrameLayout {
     public static int H;
@@ -42,13 +42,13 @@ public final class qfb extends FrameLayout {
             mf0Var.setLayerNum(1);
             mf0Var.setAspectFit(false);
             mf0Var.setRoundRadius(bm.M(6.0f));
-            addView(mf0Var, n6f.e(26, 26, 17));
+            addView(mf0Var, o6f.e(26, 26, 17));
             this.n = mf0Var;
         } else if (i == 1) {
             ImageView imageView = new ImageView(context);
             this.f = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            addView(imageView, n6f.e(24, 24, 17));
+            addView(imageView, o6f.e(24, 24, 17));
             this.n = imageView;
         } else {
             mf0 mf0Var2 = new mf0(getContext());
@@ -56,7 +56,7 @@ public final class qfb extends FrameLayout {
             mf0Var2.setLayerNum(1);
             mf0Var2.setAspectFit(true);
             mf0Var2.setRoundRadius(bm.M(6.0f));
-            addView(mf0Var2, n6f.e(26, 26, 17));
+            addView(mf0Var2, o6f.e(26, 26, 17));
             this.n = mf0Var2;
         }
         cc9 cc9Var = new cc9(context, (byte) 5);
@@ -67,7 +67,7 @@ public final class qfb extends FrameLayout {
         cc9Var.setTextSize(1, 11.0f);
         cc9Var.setGravity(1);
         r1c.X(cc9Var, p0c.A6, null);
-        addView(cc9Var, n6f.d(-1, -2.0f, 81, 8.0f, 0.0f, 8.0f, 10.0f));
+        addView(cc9Var, o6f.d(-1, -2.0f, 81, 8.0f, 0.0f, 8.0f, 10.0f));
         cc9Var.setVisibility(8);
     }
 

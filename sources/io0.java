@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class io0 extends gwc {
     public final /* synthetic */ byte a;
@@ -145,7 +145,7 @@ public final class io0 extends gwc {
                 if (!eVar.hasOwnBackground() && fragmentView.getBackground() == null) {
                     r1c.h(p0c.X5, null, fragmentView);
                 }
-                frameLayout2.addView(fragmentView, n6f.c(-1.0f, -1));
+                frameLayout2.addView(fragmentView, o6f.c(-1.0f, -1));
                 if (eVar.getActionBar() != null && eVar.getActionBar().L) {
                     bm.F2(eVar.getActionBar());
                     frameLayout2.addView(eVar.getActionBar());
@@ -225,7 +225,7 @@ public final class io0 extends gwc {
                 hu7Var.setClipChildren(false);
                 hu7Var.setClipToPadding(false);
                 su7Var.C0(context2, i);
-                ou7Var.j.addView(ou7Var.k, n6f.e(-2, 60, 49));
+                ou7Var.j.addView(ou7Var.k, o6f.e(-2, 60, 49));
                 su7Var.d2(i);
                 return ou7Var.j;
             case 4:
@@ -300,7 +300,7 @@ public final class io0 extends gwc {
                 }
                 bm.F2(a5bVar);
                 FrameLayout frameLayout3 = new FrameLayout((Context) obj2);
-                frameLayout3.addView(a5bVar, n6f.e(-1, -1, xw7.D1));
+                frameLayout3.addView(a5bVar, o6f.e(-1, -1, xw7.D1));
                 return frameLayout3;
             case 8:
                 FrameLayout frameLayout4 = new FrameLayout((Activity) obj2);

@@ -3,7 +3,7 @@
 import java.nio.charset.Charset;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ppc {
     public final /* synthetic */ byte a;
@@ -54,7 +54,7 @@ public final class ppc {
                                 i += 2;
                                 byte b4 = bArr[i5];
                                 int i7 = i4 + 1;
-                                if (b2 < -62 || zgf.a(b4)) {
+                                if (b2 < -62 || ahf.a(b4)) {
                                     throw zy5.a();
                                 }
                                 cArr[i4] = (char) (((b2 & 31) << 6) | (b4 & 63));
@@ -68,7 +68,7 @@ public final class ppc {
                                 i += 3;
                                 byte b6 = bArr[i8];
                                 int i9 = i4 + 1;
-                                if (zgf.a(b5) || ((b2 == -32 && b5 < -96) || ((b2 == -19 && b5 >= -96) || zgf.a(b6)))) {
+                                if (ahf.a(b5) || ((b2 == -32 && b5 < -96) || ((b2 == -19 && b5 >= -96) || ahf.a(b6)))) {
                                     throw zy5.a();
                                 }
                                 cArr[i4] = (char) (((b2 & 15) << 12) | ((b5 & 63) << 6) | (b6 & 63));
@@ -83,7 +83,7 @@ public final class ppc {
                                 i += 4;
                                 byte b9 = bArr[i10];
                                 int i11 = i4 + 1;
-                                if (zgf.a(b7) || (((b7 + 112) + (b2 << 28)) >> 30) != 0 || zgf.a(b8) || zgf.a(b9)) {
+                                if (ahf.a(b7) || (((b7 + 112) + (b2 << 28)) >> 30) != 0 || ahf.a(b8) || ahf.a(b9)) {
                                     throw zy5.a();
                                 }
                                 int i12 = ((b2 & 7) << 18) | ((b7 & 63) << 12) | ((b8 & 63) << 6) | (b9 & 63);
@@ -156,7 +156,7 @@ public final class ppc {
                                     if (55296 <= charAt3 && charAt3 <= 57343 && ((i3 = i7 + 1) == str.length() || !Character.isSurrogatePair(charAt3, str.charAt(i3)))) {
                                         throw new qpc(i7, length);
                                     }
-                                    tsf.g(charAt3, i9);
+                                    v3f.h(charAt3, i9);
                                     return 0;
                                 }
                                 int i11 = i7 + 1;

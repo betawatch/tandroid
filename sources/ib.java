@@ -24,7 +24,7 @@ import org.json.JSONObject;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ib extends FrameLayout {
     public final gb E;
@@ -69,7 +69,7 @@ public final class ib extends FrameLayout {
         zaVar.g3.r = false;
         zaVar.setOverScrollMode(2);
         zaVar.setPadding(0, 0, 0, 0);
-        addView(zaVar, n6f.e(-1, -1, xw7.D1));
+        addView(zaVar, o6f.e(-1, -1, xw7.D1));
         FrameLayout frameLayout = new FrameLayout(activity);
         this.d = frameLayout;
         FrameLayout frameLayout2 = new FrameLayout(activity);
@@ -77,36 +77,36 @@ public final class ib extends FrameLayout {
         tx9 X = p0c.X(this.H, this.J, 15, 15);
         this.c = X;
         frameLayout2.setBackground(X);
-        bdf.b(frameLayout2, 0.04f, 1.25f);
-        frameLayout.addView(frameLayout2, n6f.d(-1, -2.0f, 7, 12.0f, 0.0f, 12.0f, 15.0f));
+        cdf.b(frameLayout2, 0.04f, 1.25f);
+        frameLayout.addView(frameLayout2, o6f.d(-1, -2.0f, 7, 12.0f, 0.0f, 12.0f, 15.0f));
         ImageView imageView = new ImageView(activity);
         this.f = imageView;
-        frameLayout2.addView(imageView, n6f.d(24, 24.0f, 19, 16.0f, 16.0f, 16.0f, 16.0f));
+        frameLayout2.addView(imageView, o6f.d(24, 24.0f, 19, 16.0f, 16.0f, 16.0f, 16.0f));
         ImageView imageView2 = new ImageView(activity);
         this.n = imageView2;
-        bdf.a(imageView2);
+        cdf.a(imageView2);
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
         imageView2.setImageResource(R.drawable.msg_copy);
         tx9 X2 = p0c.X(0, 0, 6, 6);
         this.h = X2;
         imageView2.setBackground(X2);
-        frameLayout2.addView(imageView2, n6f.d(32, 32.0f, 53, 14.0f, 14.0f, 14.0f, 14.0f));
+        frameLayout2.addView(imageView2, o6f.d(32, 32.0f, 53, 14.0f, 14.0f, 14.0f, 14.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        frameLayout2.addView(linearLayout, n6f.d(-1, -2.0f, 16, 54.0f, 9.0f, 54.0f, 9.0f));
+        frameLayout2.addView(linearLayout, o6f.d(-1, -2.0f, 16, 54.0f, 9.0f, 54.0f, 9.0f));
         TextView textView = new TextView(activity);
         this.r = textView;
         textView.setTextSize(1, 16.0f);
         textView.setTypeface(bm.o());
         textView.setMaxLines(4);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView, n6f.t(-1, -2, 55, 0, 0, 0, 2));
+        linearLayout.addView(textView, o6f.t(-1, -2, 55, 0, 0, 0, 2));
         TextView textView2 = new TextView(activity);
         this.s = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setMaxLines(3);
         textView2.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        linearLayout.addView(textView2, n6f.t(-1, -2, 55, 0, 0, 0, 0));
+        linearLayout.addView(textView2, o6f.t(-1, -2, 55, 0, 0, 0, 0));
         this.E = new gb(null, i, new c1(this, (byte) 6));
         this.w = new i82(activity, (byte) 1);
         int i3 = p0c.yl;

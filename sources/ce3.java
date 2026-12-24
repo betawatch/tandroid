@@ -5,7 +5,7 @@ import android.os.SystemClock;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ce3 {
     public final no5 a;
@@ -31,7 +31,7 @@ public final class ce3 {
     public final boolean a(long j, Uri uri, String str) {
         Uri uri2;
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         be3Var.r = SystemClock.elapsedRealtime() + j;
@@ -57,7 +57,7 @@ public final class ce3 {
 
     public final co5 b(Uri uri) {
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         return be3Var.e;
@@ -65,7 +65,7 @@ public final class ce3 {
 
     public final boolean c(long j, Uri uri) {
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         return j <= be3Var.r;
@@ -73,7 +73,7 @@ public final class ce3 {
 
     public final void d(Uri uri, Uri uri2) {
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         be3Var.c(uri2);
@@ -81,7 +81,7 @@ public final class ce3 {
 
     public final void e(Uri uri, boolean z) {
         HashMap hashMap = this.b;
-        uaf.p(hashMap.containsKey(uri));
+        vaf.p(hashMap.containsKey(uri));
         be3 be3Var = (be3) hashMap.get(uri);
         be3Var.getClass();
         be3Var.c(z ? be3Var.a() : be3Var.a);
@@ -115,7 +115,7 @@ public final class ce3 {
             return false;
         }
         Uri b = no5Var.b();
-        uaf.p(no5Var.b.containsKey(str));
+        vaf.p(no5Var.b.containsKey(str));
         no5Var.d = str;
         Uri b2 = no5Var.b();
         de3 de3Var = this.d;

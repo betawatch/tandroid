@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class f31 extends FrameLayout implements h0c {
     public static final ro4 IN_OUT_OFFSET_Y = new z21(0);
@@ -60,7 +60,7 @@ public abstract class f31 extends FrameLayout implements h0c {
         f();
         setPadding(bm.M(16.0f), bm.M(8.0f), bm.M(16.0f), bm.M(8.0f));
         setWillNotDraw(false);
-        bdf.b(this, 0.02f, 1.5f);
+        cdf.b(this, 0.02f, 1.5f);
     }
 
     public static boolean d() {
@@ -108,7 +108,7 @@ public abstract class f31 extends FrameLayout implements h0c {
     }
 
     public e31 createTransition() {
-        return new klf((byte) 14);
+        return new llf((byte) 14);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -127,7 +127,7 @@ public abstract class f31 extends FrameLayout implements h0c {
         if (hm0Var.c == null) {
             hm0Var2.b(getMeasuredWidth(), getMeasuredHeight(), 6.0f, bm.M(10.0f));
         }
-        this.blurVisibilityDrawable.i = t7f.b((int) nu9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, xw7.d4);
+        this.blurVisibilityDrawable.i = u7f.b((int) nu9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, xw7.d4);
         this.blurVisibilityDrawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
         this.blurVisibilityDrawable.draw(canvas);
     }
@@ -213,7 +213,7 @@ public abstract class f31 extends FrameLayout implements h0c {
 
     public final void f() {
         if (this.pillStyle) {
-            setLayoutParams(n6f.e(-2, -2, (this.top ? 48 : 80) | 1));
+            setLayoutParams(o6f.e(-2, -2, (this.top ? 48 : 80) | 1));
             return;
         }
         boolean d = d();
@@ -224,7 +224,7 @@ public abstract class f31 extends FrameLayout implements h0c {
         } else if (z) {
             r1 = 48;
         }
-        setLayoutParams(n6f.e(i, -2, r1));
+        setLayoutParams(o6f.e(i, -2, r1));
     }
 
     public CharSequence getAccessibilityText() {

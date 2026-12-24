@@ -3,7 +3,7 @@ package com.google.mlkit.common.internal;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class CommonComponentRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
@@ -41,7 +41,7 @@ public class CommonComponentRegistrar implements ComponentRegistrar {
         os2 b16 = b15.b();
         gpd gpdVar = wpd.n;
         Object[] objArr = {pua.b, b2, b4, b6, b8, b10, b12, b14, b16};
-        tif.a(9, objArr);
+        uif.a(9, objArr);
         return new grd(9, objArr);
     }
 }

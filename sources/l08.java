@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class l08 {
     public static final Logger a = Logger.getLogger(l08.class.getName());
@@ -46,7 +46,7 @@ public abstract class l08 {
 
     public static bh0 a(int i, ByteBuffer byteBuffer) {
         bh0 qmcVar;
-        int i2 = p4f.i(byteBuffer);
+        int i2 = q4f.i(byteBuffer);
         Integer valueOf = Integer.valueOf(i);
         HashMap hashMap = b;
         Map map = (Map) hashMap.get(valueOf);
@@ -68,11 +68,11 @@ public abstract class l08 {
             }
         }
         qmcVar.a = i2;
-        int a2 = p4f.a(byteBuffer.get());
+        int a2 = q4f.a(byteBuffer.get());
         qmcVar.b = a2 & xw7.K1;
         int i3 = 1;
         while ((a2 >>> 7) == 1) {
-            a2 = p4f.a(byteBuffer.get());
+            a2 = q4f.a(byteBuffer.get());
             i3++;
             qmcVar.b = (qmcVar.b << 7) | (a2 & xw7.K1);
         }

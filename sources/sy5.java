@@ -38,7 +38,7 @@ import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sy5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -77,7 +77,7 @@ public final /* synthetic */ class sy5 implements View.OnClickListener {
                         SpannableStringBuilder append = new SpannableStringBuilder("x ").append((CharSequence) wi6.M0(c ? 2131746853 : 2131746852, null));
                         append.setSpan(new gp2(c ? R.drawable.menu_quality_hd_filled : R.drawable.menu_quality_sd_filled, 0), 0, 1, 33);
                         photoViewer.l1.u(append);
-                        photoViewer.f0.addView(photoViewer.l1, n6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 48.0f));
+                        photoViewer.f0.addView(photoViewer.l1, o6f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 48.0f));
                         photoViewer.l1.setTranslationY(photoViewer.Q0.getTranslationY());
                         photoViewer.l1.p(0.0f, (photoViewer.k1.getWidth() / 2.0f) + photoViewer.k1.getX() + photoViewer.I0.getX());
                         in5 in5Var2 = photoViewer.l1;
@@ -107,7 +107,7 @@ public final /* synthetic */ class sy5 implements View.OnClickListener {
                 macVar.setTextSize(1, 14.0f);
                 macVar.setPadding(bm.M(8.0f), bm.M(7.0f), bm.M(8.0f), bm.M(7.0f));
                 macVar.setGravity(16);
-                mn8Var.addView(macVar, n6f.d(-2, -2.0f, 51, 5.0f, 0.0f, 5.0f, 3.0f));
+                mn8Var.addView(macVar, o6f.d(-2, -2.0f, 51, 5.0f, 0.0f, 5.0f, 3.0f));
                 macVar.setVisibility(8);
                 photoViewer.n1 = macVar;
             }
@@ -315,26 +315,26 @@ public final /* synthetic */ class sy5 implements View.OnClickListener {
                                 ?? frameLayout = new FrameLayout(qb6Var.getContext());
                                 mf0 mf0Var = new mf0(qb6Var.getContext());
                                 mf0Var.setRoundRadius(bm.M(30.0f));
-                                frameLayout.addView(mf0Var, n6f.c(60.0f, 60));
+                                frameLayout.addView(mf0Var, o6f.c(60.0f, 60));
                                 frameLayout.setClipChildren(false);
                                 Paint paint = new Paint(1);
                                 paint.setColor(p0c.v0(null, p0c.b5, false));
-                                frameLayout.addView(new fb6(qb6Var.getContext(), paint, qb6Var.getContext().getDrawable(R.drawable.filled_limit_boost)), n6f.d(28, 28.0f, 0, 34.0f, 34.0f, 0.0f, 0.0f));
+                                frameLayout.addView(new fb6(qb6Var.getContext(), paint, qb6Var.getContext().getDrawable(R.drawable.filled_limit_boost)), o6f.d(28, 28.0f, 0, 34.0f, 34.0f, 0.0f, 0.0f));
                                 ImageView imageView = new ImageView(qb6Var.getContext());
                                 imageView.setImageResource(R.drawable.msg_arrow_avatar);
                                 r1c.s(imageView, p0c.g6, null, PorterDuff.Mode.SRC_ATOP);
-                                frameLayout.addView(imageView, n6f.e(24, 24, 17));
+                                frameLayout.addView(imageView, o6f.e(24, 24, 17));
                                 mf0 mf0Var2 = new mf0(qb6Var.getContext());
                                 mf0Var2.setRoundRadius(bm.M(30.0f));
-                                frameLayout.addView(mf0Var2, n6f.d(60, 60.0f, 0, 96.0f, 0.0f, 0.0f, 0.0f));
+                                frameLayout.addView(mf0Var2, o6f.d(60, 60.0f, 0, 96.0f, 0.0f, 0.0f, 0.0f));
                                 ?? frameLayout2 = new FrameLayout(qb6Var.getContext());
-                                frameLayout2.addView(frameLayout, n6f.e(-2, 60, 1));
+                                frameLayout2.addView(frameLayout, o6f.e(-2, 60, 1));
                                 frameLayout2.setClipChildren(false);
                                 TextView textView = new TextView(context);
                                 textView.setLetterSpacing(0.025f);
                                 r1c.X(textView, p0c.d5, null);
                                 textView.setTextSize(1, 16.0f);
-                                frameLayout2.addView(textView, n6f.t(-1, -2, 0, 24, 80, 24, 0));
+                                frameLayout2.addView(textView, o6f.t(-1, -2, 0, 24, 80, 24, 0));
                                 ad0 ad0Var = new ad0((k0c) null);
                                 TLRPC.Chat M0 = pk7.u1(qb6Var.a).M0(Long.valueOf(-qb6Var.T1.c));
                                 ad0Var.p(M0);

@@ -4,7 +4,7 @@ import android.os.AsyncTask;
 import java.util.Locale;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class spb extends AsyncTask {
     public final /* synthetic */ String a;
@@ -23,7 +23,7 @@ public final class spb extends AsyncTask {
     public final Object doInBackground(Object[] objArr) {
         hm8 hm8Var = this.d;
         try {
-            on9 c = vpb.c(cef.a(this.b), new kf3(this.a, (byte) 1));
+            on9 c = vpb.c(def.a(this.b), new kf3(this.a, (byte) 1));
             Object obj = hm8Var.b;
             return new tpb(c, null);
         } catch (wpb e) {

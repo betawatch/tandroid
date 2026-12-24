@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class ep9 {
     public final float a;
@@ -12,7 +12,7 @@ public abstract class ep9 {
     }
 
     public static float a(ep9 ep9Var, ep9 ep9Var2) {
-        return s7f.a(ep9Var.a, ep9Var.b, ep9Var2.a, ep9Var2.b);
+        return t7f.a(ep9Var.a, ep9Var.b, ep9Var2.a, ep9Var2.b);
     }
 
     public final boolean equals(Object obj) {

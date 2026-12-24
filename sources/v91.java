@@ -23,7 +23,7 @@ import org.telegram.tlgen.TLMethod_messages_getSearchResultsCalendar;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class v91 extends e implements tw7 {
     public long E;
@@ -348,7 +348,7 @@ public final class v91 extends e implements tw7 {
         this.b.l(new y(this, (byte) 12));
         final byte b2 = 0;
         boolean z = this.f0 == 0 && this.e0;
-        this.a.addView(this.b, n6f.d(-1, -1.0f, 0, 0.0f, 36.0f, 0.0f, z ? 48.0f : 0.0f));
+        this.a.addView(this.b, o6f.d(-1, -1.0f, 0, 0.0f, 36.0f, 0.0f, z ? 48.0f : 0.0f));
         k91 k91Var = new k91(this, context, new String[]{wi6.M0(2131752615, null), wi6.M0(2131752611, null), wi6.M0(2131752610, null), wi6.M0(2131752612, null), wi6.M0(2131752616, null), wi6.M0(2131752614, null), wi6.M0(2131752613, null)}, b2);
         this.k0 = k91Var;
         k91Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
@@ -424,7 +424,7 @@ public final class v91 extends e implements tw7 {
                                     v91Var2.P = in5Var;
                                     in5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
                                     v91Var2.P.l(v91Var2.getBaseSimpleGlass().c);
-                                    v91Var2.a.addView(v91Var2.P, n6f.e(-1, xw7.f2, 55));
+                                    v91Var2.a.addView(v91Var2.P, o6f.e(-1, xw7.f2, 55));
                                     v91Var2.P.u(wi6.M0(2131745243, null));
                                 }
                                 v91Var2.P.z(v91Var2.c0, true);
@@ -434,7 +434,7 @@ public final class v91 extends e implements tw7 {
                 }
             });
             this.h.setText(wi6.M0(2131745244, null));
-            this.c0.addView(this.h, n6f.e(-2, 38, 17));
+            this.c0.addView(this.h, o6f.e(-2, 38, 17));
             TextView textView2 = new TextView(context);
             this.n = textView2;
             textView2.setGravity(17);
@@ -476,7 +476,7 @@ public final class v91 extends e implements tw7 {
                                     v91Var2.P = in5Var;
                                     in5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
                                     v91Var2.P.l(v91Var2.getBaseSimpleGlass().c);
-                                    v91Var2.a.addView(v91Var2.P, n6f.e(-1, xw7.f2, 55));
+                                    v91Var2.a.addView(v91Var2.P, o6f.e(-1, xw7.f2, 55));
                                     v91Var2.P.u(wi6.M0(2131745243, null));
                                 }
                                 v91Var2.P.z(v91Var2.c0, true);
@@ -486,8 +486,8 @@ public final class v91 extends e implements tw7 {
                 }
             });
             this.n.setVisibility(8);
-            this.c0.addView(this.n, n6f.e(-2, 38, 17));
-            this.a.addView(this.c0, n6f.e(-1, 50, 80));
+            this.c0.addView(this.n, o6f.e(-2, 38, 17));
+            this.a.addView(this.c0, o6f.e(-1, 50, 80));
             this.c0.a(this.h, false);
             int M4 = bm.M(19.0f);
             TextView textView3 = this.h;
@@ -501,9 +501,9 @@ public final class v91 extends e implements tw7 {
         }
         View view = new View(context);
         this.l0 = view;
-        this.a.addView(view, n6f.e(-1, 0, 48));
+        this.a.addView(view, o6f.e(-1, 0, 48));
         this.l0.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.mSystemInsets.b;
-        this.a.addView(this.k0, n6f.d(-1, 56.0f, 0, -4.0f, 0.0f, -4.0f, 0.0f));
+        this.a.addView(this.k0, o6f.d(-1, 56.0f, 0, -4.0f, 0.0f, -4.0f, 0.0f));
         return this.fragmentView;
     }
 

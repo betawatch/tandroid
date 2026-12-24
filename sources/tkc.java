@@ -12,9 +12,9 @@ import android.util.Log;
 import java.io.IOException;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class tkc extends ogf {
+public final class tkc extends pgf {
     public static Font f(FontFamily fontFamily, int i) {
         FontStyle fontStyle = new FontStyle((i & 1) != 0 ? 700 : 400, (i & 2) != 0 ? 1 : 0);
         Font font = fontFamily.getFont(0);
@@ -73,7 +73,7 @@ public final class tkc extends ogf {
         return (Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100) + (fontStyle.getSlant() == fontStyle2.getSlant() ? 0 : 2);
     }
 
-    @Override // ogf
+    @Override // pgf
     public final Typeface a(Context context, as4 as4Var, Resources resources, int i) {
         try {
             FontFamily.Builder builder = null;
@@ -99,7 +99,7 @@ public final class tkc extends ogf {
         }
     }
 
-    @Override // ogf
+    @Override // pgf
     public final Typeface b(Context context, es4[] es4VarArr, int i) {
         try {
             FontFamily g = g(es4VarArr, context.getContentResolver());
@@ -113,7 +113,7 @@ public final class tkc extends ogf {
         }
     }
 
-    @Override // ogf
+    @Override // pgf
     public final Typeface c(Context context, List list, int i) {
         ContentResolver contentResolver = context.getContentResolver();
         try {
@@ -135,7 +135,7 @@ public final class tkc extends ogf {
         }
     }
 
-    @Override // ogf
+    @Override // pgf
     public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
         try {
             Font build = new Font.Builder(resources, i).build();

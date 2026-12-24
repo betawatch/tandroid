@@ -22,7 +22,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vvb extends TableLayout implements h0c {
     public final k0c a;
@@ -180,7 +180,7 @@ public final class vvb extends TableLayout implements h0c {
         ud6Var.setText(charSequence);
         ud6Var.setDisablePaddingsOffsetY(true);
         ud6Var.setPadding(bm.M(12.66f), bm.M(9.33f), bm.M(10.66f), bm.M(9.33f));
-        frameLayout.addView(ud6Var, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 34.0f, 0.0f));
+        frameLayout.addView(ud6Var, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 34.0f, 0.0f));
         if (str2 != null) {
             i61 i61Var = new i61(str2, k3dVar, k0cVar);
             h61 h61Var = new h61(getContext(), k0cVar);
@@ -191,7 +191,7 @@ public final class vvb extends TableLayout implements h0c {
             h61Var.setText(spannableString);
             float f2 = (c7bVar != null ? 34 : 0) + 12.66f;
             ((FrameLayout.LayoutParams) ud6Var.getLayoutParams()).rightMargin = bm.M(f2) + i61Var.a();
-            frameLayout.addView(h61Var, n6f.d(-2, -2.0f, 53, 0.0f, 0.0f, f2, 0.0f));
+            frameLayout.addView(h61Var, o6f.d(-2, -2.0f, 53, 0.0f, 0.0f, f2, 0.0f));
             frameLayout.addOnLayoutChangeListener(new z3b(ud6Var, h61Var, b));
         }
         if (c7bVar != null) {
@@ -201,12 +201,12 @@ public final class vvb extends TableLayout implements h0c {
             int i3 = p0c.p6;
             r1c.s(imageView, i3, k0cVar, PorterDuff.Mode.SRC_IN);
             imageView.setOnClickListener(new sub(charSequence, c7bVar, (byte) 2));
-            bdf.a(imageView);
+            cdf.a(imageView);
             tx9 d0 = p0c.d0(p0c.p1(0.1f, p0c.u0(i3, k0cVar)), 7, -1);
             n1c K = r1c.K(0.1f, i3);
             imageView.setBackground(d0);
             r1c.j(imageView, d0, null, K, k0cVar);
-            frameLayout.addView(imageView, n6f.e(30, 30, 21));
+            frameLayout.addView(imageView, o6f.e(30, 30, 21));
         }
         return m(frameLayout, str);
     }

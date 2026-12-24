@@ -2,17 +2,17 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class f8e {
-    public final acf a;
+    public final bcf a;
     public final Boolean b;
-    public final mgf c;
+    public final ngf c;
 
     public /* synthetic */ f8e(b0e b0eVar) {
-        this.a = (acf) b0eVar.b;
+        this.a = (bcf) b0eVar.b;
         this.b = (Boolean) b0eVar.c;
-        this.c = (mgf) b0eVar.d;
+        this.c = (ngf) b0eVar.d;
     }
 
     public final boolean equals(Object obj) {
@@ -23,7 +23,7 @@ public final class f8e {
             return false;
         }
         f8e f8eVar = (f8e) obj;
-        return o9f.a(this.a, f8eVar.a) && o9f.a(this.b, f8eVar.b) && o9f.a(null, null) && o9f.a(this.c, f8eVar.c);
+        return p9f.a(this.a, f8eVar.a) && p9f.a(this.b, f8eVar.b) && p9f.a(null, null) && p9f.a(this.c, f8eVar.c);
     }
 
     public final int hashCode() {

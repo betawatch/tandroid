@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yac extends e {
     public zv1 E;
@@ -98,7 +98,7 @@ public final class yac extends e {
         this.e.setSingleLine(true);
         EditTextBoldCursor editTextBoldCursor2 = this.e;
         editTextBoldCursor2.setInputType(editTextBoldCursor2.getInputType() | TLObject.FLAG_14);
-        frameLayout.addView(this.e, n6f.d(-1, -1.0f, 0, 51.0f, 4.0f, 21.0f, 4.0f));
+        frameLayout.addView(this.e, o6f.d(-1, -1.0f, 0, 51.0f, 4.0f, 21.0f, 4.0f));
         this.e.addTextChangedListener(new fn6(this, (byte) 21));
         wac wacVar = new wac(context, b2);
         wacVar.setOnClickListener(new View.OnClickListener(this) { // from class: sac
@@ -148,9 +148,9 @@ public final class yac extends e {
         for (int i2 = 0; i2 < 2; i2++) {
             mf0 mf0Var = new mf0(context);
             mf0VarArr[i2] = mf0Var;
-            wacVar.addView(mf0Var, n6f.e(28, 28, 17));
+            wacVar.addView(mf0Var, o6f.e(28, 28, 17));
         }
-        frameLayout.addView(wacVar, n6f.d(40, 40.0f, 16, 10.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(wacVar, o6f.d(40, 40.0f, 16, 10.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
         linearLayout2.addView(jm5Var);
@@ -162,7 +162,7 @@ public final class yac extends e {
         k0c resourceProvider = getResourceProvider();
         linearLayout2.setBackground(b0);
         r1c.j(linearLayout2, b0, M2, null, resourceProvider);
-        linearLayout.addView(linearLayout2, n6f.t(-1, -2, 48, 9, 1, 9, 0));
+        linearLayout.addView(linearLayout2, o6f.t(-1, -2, 48, 9, 1, 9, 0));
         FrameLayout frameLayout2 = new FrameLayout(context);
         frameLayout2.setClipChildren(false);
         TLRPC.TL_forumTopic tL_forumTopic4 = this.x;
@@ -171,7 +171,7 @@ public final class yac extends e {
             this.f = xacVar;
             xacVar.setAnimationsEnabled(this.fragmentBeginToShow);
             this.f.setClipChildren(false);
-            frameLayout2.addView(this.f, n6f.d(-1, -1.0f, 0, 12.0f, 12.0f, 12.0f, 12.0f));
+            frameLayout2.addView(this.f, o6f.d(-1, -1.0f, 0, 12.0f, 12.0f, 12.0f, 12.0f));
             jp2 d = ps4.d(this.F, "");
             this.y = (ms4) d.a;
             this.w = new vl9(context);
@@ -199,8 +199,8 @@ public final class yac extends e {
         } else {
             ImageView k = ho4.k(context, R.drawable.msg_filled_general);
             r1c.s(k, p0c.ld, getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-            wacVar.addView(k, n6f.e(22, 22, 17));
-            frameLayout2.addView(new View(context), n6f.c(8.0f, -1));
+            wacVar.addView(k, o6f.e(22, 22, 17));
+            frameLayout2.addView(new View(context), o6f.c(8.0f, -1));
             FrameLayout frameLayout3 = new FrameLayout(context);
             InsetDrawable b02 = p0c.b0(bm.M(16.0f), getThemedColor(i3));
             n1c M3 = r1c.M(i3);
@@ -259,13 +259,13 @@ public final class yac extends e {
                     }
                 }
             });
-            frameLayout3.addView(this.d, n6f.e(-1, 50, xw7.D1));
-            frameLayout2.addView(frameLayout3, n6f.d(-1, 56.0f, 48, 9.0f, 8.0f, 9.0f, 0.0f));
+            frameLayout3.addView(this.d, o6f.e(-1, 50, xw7.D1));
+            frameLayout2.addView(frameLayout3, o6f.d(-1, 56.0f, 48, 9.0f, 8.0f, 9.0f, 0.0f));
             wxb wxbVar = new wxb(context);
             wxbVar.setText(wi6.M0(2131751170, null));
-            frameLayout2.addView(wxbVar, n6f.d(-1, -2.0f, 48, 0.0f, 58.0f, 0.0f, 0.0f));
+            frameLayout2.addView(wxbVar, o6f.d(-1, -2.0f, 48, 0.0f, 58.0f, 0.0f, 0.0f));
         }
-        linearLayout.addView(frameLayout2, n6f.c(-1.0f, -1));
+        linearLayout.addView(frameLayout2, o6f.c(-1.0f, -1));
         TLRPC.TL_forumTopic tL_forumTopic5 = this.x;
         if (tL_forumTopic5 != null) {
             this.e.setText(tL_forumTopic5.title);

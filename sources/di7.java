@@ -52,7 +52,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.web.BotWebViewContainer$WebViewProxy;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class di7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -326,7 +326,7 @@ public final /* synthetic */ class di7 implements Runnable {
                     imageView.setBackground(I);
                     r1c.j(imageView, I, M2, null, null);
                     imageView.setImageResource(R.drawable.msg_round_file_s);
-                    linearLayout.addView(imageView, n6f.t(44, 44, 19, 0, 0, 10, 0));
+                    linearLayout.addView(imageView, o6f.t(44, 44, 19, 0, 0, 10, 0));
                     ?? linearLayout2 = new LinearLayout(context);
                     linearLayout2.setOrientation(1);
                     TextView textView = new TextView(context);
@@ -334,7 +334,7 @@ public final /* synthetic */ class di7 implements Runnable {
                     textView.setTypeface(bm.o());
                     textView.setText(str7);
                     r1c.X(textView, p0c.h5, null);
-                    linearLayout2.addView(textView, n6f.k(0.0f, 0.0f, 0.0f, 3.0f, -1, -2));
+                    linearLayout2.addView(textView, o6f.k(0.0f, 0.0f, 0.0f, 3.0f, -1, -2));
                     ?? joVar = new jo(context, true, true, true);
                     joVar.setTextSize(bm.M(12.0f));
                     SpannableString spannableString = new SpannableString("l");
@@ -352,8 +352,8 @@ public final /* synthetic */ class di7 implements Runnable {
                         new nq0(str6, cVar).execute(str6);
                     }
                     r1c.U(joVar, i5, null);
-                    linearLayout2.addView(joVar, n6f.o(-1, 15));
-                    linearLayout.addView(linearLayout2, n6f.t(-1, -2, 23, 0, 0, 0, 2));
+                    linearLayout2.addView(joVar, o6f.o(-1, 15));
+                    linearLayout.addView(linearLayout2, o6f.t(-1, -2, 23, 0, 0, 0, 2));
                     alertDialog$Builder.n(linearLayout);
                     final boolean[] zArr = new boolean[1];
                     alertDialog$Builder.g(wi6.M0(2131752564, null), new vd() { // from class: mq0

@@ -4,7 +4,7 @@ import android.net.Uri;
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wn5 {
     public final String a;
@@ -29,7 +29,7 @@ public final class wn5 {
     public final String t;
 
     public wn5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
-        uaf.f(uri == null ? uri2 != null : uri2 == null);
+        vaf.f(uri == null ? uri2 != null : uri2 == null);
         this.a = str;
         this.b = uri;
         this.c = uri2;

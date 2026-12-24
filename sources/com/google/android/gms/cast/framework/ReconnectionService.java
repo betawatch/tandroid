@@ -6,7 +6,7 @@ import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class ReconnectionService extends Service {
     public static final ql6 b = new ql6("ReconnectionService", null);
@@ -48,7 +48,7 @@ public class ReconnectionService extends Service {
             fla.c.a(e, "Unable to call %s on %s.", "getWrappedThis", ttd.class.getSimpleName());
             xr5Var = null;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         bpd bpdVar = c.d;
         bpdVar.getClass();
         try {

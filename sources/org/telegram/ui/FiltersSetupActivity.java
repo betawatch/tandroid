@@ -15,7 +15,7 @@ import org.telegram.tlgen.TLMethod_messages_updateDialogFiltersOrder;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public cv a;
@@ -98,7 +98,7 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
         m16 m16Var = new m16(new bk4(this));
         this.c = m16Var;
         m16Var.h(this.a);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         cv cvVar2 = this.a;
         fl4 fl4Var = new fl4(this, context);
         this.b = fl4Var;
@@ -121,7 +121,7 @@ public class FiltersSetupActivity extends org.telegram.ui.ActionBar.e implements
             FrameLayout frameLayout = (FrameLayout) this.fragmentView;
             UndoView undoView = new UndoView(getParentActivity());
             this.d = undoView;
-            frameLayout.addView(undoView, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            frameLayout.addView(undoView, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
             this.d.setTranslationY(-getBottomInset());
         }
         return this.d;

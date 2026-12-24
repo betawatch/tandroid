@@ -1,27 +1,66 @@
 // default package
 
-import android.os.Bundle;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.RemoteException;
+import android.util.Log;
+import java.io.UnsupportedEncodingException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class z5f extends c4 {
-    public static final Parcelable.Creator<z5f> CREATOR = new t0f((byte) 17);
-    public Bundle a;
-    public vb4[] b;
-    public int c;
-    public mv2 d;
+public abstract class z5f extends hid implements IInterface {
+    public final int b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.b(parcel, 1, this.a);
-        ucf.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        ucf.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        ucf.k(parcel, 4, this.d, i);
-        ucf.s(parcel, r);
+    public z5f(byte[] bArr) {
+        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
+        saf.b(bArr.length == 25);
+        this.b = Arrays.hashCode(bArr);
+    }
+
+    public static byte[] U(String str) {
+        try {
+            return str.getBytes("ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            o67.b(e);
+            return null;
+        }
+    }
+
+    public abstract byte[] T();
+
+    @Override // hid
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            o08 o08Var = new o08(T());
+            parcel2.writeNoException();
+            rzd.b(parcel2, o08Var);
+            return true;
+        }
+        if (i != 2) {
+            return false;
+        }
+        parcel2.writeNoException();
+        parcel2.writeInt(this.b);
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof z5f) {
+            try {
+                z5f z5fVar = (z5f) obj;
+                if (z5fVar.b == this.b) {
+                    return Arrays.equals(T(), (byte[]) o08.U(new o08(z5fVar.T())));
+                }
+            } catch (RemoteException e) {
+                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

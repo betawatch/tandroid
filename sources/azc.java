@@ -13,7 +13,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class azc implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -51,12 +51,12 @@ public final /* synthetic */ class azc implements Runnable {
                 if (!zVar.A && (ffdVar = zVar.R) != null) {
                     byte b = 19;
                     if (i != 19) {
-                        kif kifVar = ffdVar.d;
-                        if (kifVar == null) {
+                        lif lifVar = ffdVar.d;
+                        if (lifVar == null) {
                             ffdVar.b(3, null, j);
                             break;
                         } else {
-                            kifVar.getClass();
+                            lifVar.getClass();
                             wed g = zed.g(ffdVar);
                             if (g != null && g.i && (!z || zed.F(g))) {
                                 TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();

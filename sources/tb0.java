@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tb0 extends ux9 {
     public final String b;
@@ -11,18 +11,18 @@ public final class tb0 extends ux9 {
 
     public tb0(String str, String str2, String str3, String str4, long j) {
         if (str == null) {
-            hed.f("Null rolloutId");
+            hed.e("Null rolloutId");
             throw null;
         }
         this.b = str;
         if (str2 == null) {
-            hed.f("Null parameterKey");
+            hed.e("Null parameterKey");
             throw null;
         }
         this.c = str2;
         this.d = str3;
         if (str4 == null) {
-            hed.f("Null variantId");
+            hed.e("Null variantId");
             throw null;
         }
         this.e = str4;

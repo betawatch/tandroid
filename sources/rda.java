@@ -6,7 +6,7 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class rda extends qg0 {
     public final yi2 s;
@@ -29,7 +29,7 @@ public final class rda extends qg0 {
         yi2Var.setDrawBackgroundAsArc(10);
         addView(yi2Var);
         yi2Var.a(false, false);
-        yi2Var.setLayoutParams(n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
+        yi2Var.setLayoutParams(o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
     }
 
     @Override // qg0
@@ -53,11 +53,11 @@ public final class rda extends qg0 {
     @Override // qg0
     public final void d() {
         boolean z = wi6.a0;
-        this.d.setLayoutParams(n6f.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 52.0f, 0.0f, z ? 52.0f : 20.0f, 0.0f));
+        this.d.setLayoutParams(o6f.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 52.0f, 0.0f, z ? 52.0f : 20.0f, 0.0f));
         boolean z2 = wi6.a0;
-        this.e.setLayoutParams(n6f.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 52.0f, 0.0f, z2 ? 52.0f : 20.0f, 0.0f));
+        this.e.setLayoutParams(o6f.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 52.0f, 0.0f, z2 ? 52.0f : 20.0f, 0.0f));
         boolean z3 = wi6.a0;
-        this.f.setLayoutParams(n6f.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
+        this.f.setLayoutParams(o6f.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
     }
 
     public final void f() {

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class m4c {
     public static final l4c Companion = new l4c();
@@ -10,7 +10,7 @@ public final class m4c {
 
     public /* synthetic */ m4c(int i, long j, long j2, long j3) {
         if (1 != (i & 1)) {
-            paf.a(i, 1, k4c.a.d());
+            qaf.a(i, 1, k4c.a.d());
             throw null;
         }
         this.a = j;

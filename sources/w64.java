@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class w64 extends LinearLayout {
     public final zw3 a;
@@ -42,13 +42,13 @@ public final class w64 extends LinearLayout {
         textView.setTextSize(1, 16.0f);
         r1c.X(textView, p0c.d5, k0cVar);
         if (!wi6.a0) {
-            addView(textView, n6f.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(zw3Var, n6f.t(-1, -2, 16, 36, 0, 20, 0));
+            addView(textView, o6f.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(zw3Var, o6f.t(-1, -2, 16, 36, 0, 20, 0));
         } else {
-            LinearLayout.LayoutParams t = n6f.t(-1, -2, 16, 20, 0, 36, 0);
+            LinearLayout.LayoutParams t = o6f.t(-1, -2, 16, 20, 0, 36, 0);
             t.weight = 1.0f;
             addView(zw3Var, t);
-            addView(textView, n6f.t(-2, -2, 16, 0, 0, 20, 0));
+            addView(textView, o6f.t(-2, -2, 16, 0, 0, 20, 0));
         }
     }
 

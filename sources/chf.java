@@ -1,29 +1,24 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class chf {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        try {
-            return str.getBytes("UTF-8");
-        } catch (UnsupportedEncodingException e) {
-            throw new Error(e);
-        }
-    }
+public final class chf {
+    public final ne4 a;
+    public final AtomicLong b;
 
-    public static int b(String str) {
-        if (str == null) {
-            return 0;
-        }
-        try {
-            return str.getBytes("UTF-8").length;
-        } catch (UnsupportedEncodingException unused) {
-            throw new RuntimeException();
+    public chf(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new ne4(context, ne4.o, new xwb("mlkit:vision"), m65.c);
+                break;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new ne4(context, ne4.o, new xwb("mlkit:natural_language"), m65.c);
+                break;
         }
     }
 }

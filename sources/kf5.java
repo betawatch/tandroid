@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class kf5 extends d6 {
     public final /* synthetic */ LaunchActivity a;
@@ -182,7 +182,7 @@ public final class kf5 extends d6 {
             editTextBoldCursor.setCursorSize(bm.M(20.0f));
             editTextBoldCursor.setCursorWidth(1.5f);
             editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
-            linearLayout.addView(editTextBoldCursor, n6f.t(-1, 36, 51, 24, 6, 24, 0));
+            linearLayout.addView(editTextBoldCursor, o6f.t(-1, 36, 51, 24, 6, 24, 0));
             editTextBoldCursor.setOnEditorActionListener(new bi4(alertDialog$Builder3, b));
             editTextBoldCursor.addTextChangedListener(new ei4(editTextBoldCursor, b));
             if (!TextUtils.isEmpty(jg5Var.P2.b.title)) {

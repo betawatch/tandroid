@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class cl1 implements al1 {
     public final long a;
@@ -11,7 +11,7 @@ public final class cl1 implements al1 {
     public final z56 d;
 
     public cl1(long j, long j2, boolean z, z56 z56Var) {
-        uaf.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
+        vaf.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
         this.a = j;
         this.b = j2;
         this.c = z;
@@ -40,7 +40,7 @@ public final class cl1 implements al1 {
     }
 
     public final int hashCode() {
-        int b = (((l7f.b(this.b) + ((l7f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        int b = (((m7f.b(this.b) + ((m7f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
         z56 z56Var = this.d;
         return b + (z56Var != null ? z56Var.hashCode() : 0);
     }

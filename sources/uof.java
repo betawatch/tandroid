@@ -1,37 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class uof extends xxf {
-    private static final uof zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public final class uof {
+    public final dwf a;
+    public final sof b;
+    public final ynf c;
+    public final auf d;
+    public final ouf e;
+    public final luf f;
+    public final vbe g;
 
-    static {
-        uof uofVar = new uof();
-        zzb = uofVar;
-        xxf.e(uof.class, uofVar);
-    }
-
-    @Override // xxf
-    public final Object h(int i, xxf xxfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new uzf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", klf.r, "zzf", gpe.h});
-        }
-        if (i2 == 3) {
-            return new uof();
-        }
-        if (i2 == 4) {
-            return new xre(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public /* synthetic */ uof(qac qacVar) {
+        this.a = (dwf) qacVar.b;
+        this.b = (sof) qacVar.c;
+        this.c = (ynf) qacVar.d;
+        this.d = (auf) qacVar.e;
+        this.e = (ouf) qacVar.f;
+        this.f = (luf) qacVar.g;
+        this.g = (vbe) qacVar.h;
     }
 }

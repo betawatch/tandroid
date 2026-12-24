@@ -1,29 +1,37 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class qmf implements anf {
-    public final ArrayList a;
+public enum qmf implements z0e {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(8),
+    b(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF69(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF78(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF91(9);
 
-    public qmf(Context context, jmf jmfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        jmfVar.getClass();
-        arrayList.add(new snf(context, jmfVar));
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    qmf(int i) {
+        this.a = i;
     }
 
-    @Override // anf
-    public final void a(oy oyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((anf) obj).a(oyVar);
-        }
+    @Override // z0e
+    public final int zza() {
+        return this.a;
     }
 }

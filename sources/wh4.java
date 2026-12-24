@@ -14,7 +14,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wh4 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -53,11 +53,11 @@ public final /* synthetic */ class wh4 implements View.OnClickListener {
                     ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(fi4Var2.getContext(), null);
                     c8 c8Var = new c8(fi4Var2.getContext(), true, false);
                     c8Var.k(wi6.M0(2131751220, null), org.telegram.messenger.beta.R.drawable.msg_edit, null);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var, n6f.o(-1, 48));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var, o6f.o(-1, 48));
                     c8Var.setOnClickListener(new wh4(fi4Var2, (byte) 4));
                     c8 c8Var2 = new c8(fi4Var2.getContext(), false, false);
                     c8Var2.k(wi6.M0(2131750386, null), org.telegram.messenger.beta.R.drawable.msg_qrcode, null);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var2, n6f.o(-1, 48));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var2, o6f.o(-1, 48));
                     c8Var2.setOnClickListener(new wh4(fi4Var2, (byte) 5));
                     c8 c8Var3 = new c8(fi4Var2.getContext(), false, true);
                     c8Var3.k(wi6.M0(2131751490, null), org.telegram.messenger.beta.R.drawable.msg_delete, null);
@@ -65,7 +65,7 @@ public final /* synthetic */ class wh4 implements View.OnClickListener {
                     c8Var3.c(i, i);
                     c8Var3.i(0.12f, i);
                     c8Var3.setOnClickListener(new wh4(fi4Var2, b3));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var3, n6f.o(-1, 48));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var3, o6f.o(-1, 48));
                     FrameLayout overlayContainerView = fi4Var2.r.getParentLayout().getOverlayContainerView();
                     if (overlayContainerView != null) {
                         zh4.a(frameLayout, overlayContainerView, fArr);
@@ -73,7 +73,7 @@ public final /* synthetic */ class wh4 implements View.OnClickListener {
                         k91 k91Var = new k91(fi4Var2, fi4Var2.getContext(), overlayContainerView, (byte) 6);
                         jb jbVar = new jb(k91Var, (byte) 3);
                         overlayContainerView.getViewTreeObserver().addOnPreDrawListener(jbVar);
-                        overlayContainerView.addView(k91Var, n6f.c(-1.0f, -1));
+                        overlayContainerView.addView(k91Var, o6f.c(-1.0f, -1));
                         float f2 = 0.0f;
                         k91Var.setAlpha(0.0f);
                         k91Var.animate().alpha(1.0f).setDuration(150L);
@@ -154,7 +154,7 @@ public final /* synthetic */ class wh4 implements View.OnClickListener {
                     editTextBoldCursor.setCursorSize(bm.M(20.0f));
                     editTextBoldCursor.setCursorWidth(1.5f);
                     editTextBoldCursor.setPadding(0, bm.M(4.0f), 0, 0);
-                    linearLayout.addView(editTextBoldCursor, n6f.t(-1, 36, 51, 24, 6, 24, 0));
+                    linearLayout.addView(editTextBoldCursor, o6f.t(-1, 36, 51, 24, 6, 24, 0));
                     editTextBoldCursor.setOnEditorActionListener(new bi4(alertDialog$Builder, b4));
                     editTextBoldCursor.addTextChangedListener(new ei4(editTextBoldCursor, b4));
                     if (!TextUtils.isEmpty(tL_exportedChatlistInvite.title)) {

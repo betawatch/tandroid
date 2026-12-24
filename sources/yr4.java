@@ -10,7 +10,7 @@ import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class yr4 {
     public static final up6 a = new up6(16);
@@ -51,7 +51,7 @@ public abstract class yr4 {
         int i2;
         Typeface b2;
         up6 up6Var = a;
-        cgf.a("getFontSync");
+        dgf.a("getFontSync");
         try {
             Typeface typeface = (Typeface) up6Var.a(str);
             if (typeface != null) {
@@ -68,8 +68,8 @@ public abstract class yr4 {
                                 xr4Var = new xr4(i2);
                             } else if (list2.size() <= 1 || Build.VERSION.SDK_INT < 29) {
                                 es4[] es4VarArr = (es4[]) list2.get(0);
-                                ogf ogfVar = okc.a;
-                                cgf.a("TypefaceCompat.createFromFontInfo");
+                                pgf pgfVar = okc.a;
+                                dgf.a("TypefaceCompat.createFromFontInfo");
                                 try {
                                     b2 = okc.a.b(context, es4VarArr, i);
                                     Trace.endSection();
@@ -82,8 +82,8 @@ public abstract class yr4 {
                                 } finally {
                                 }
                             } else {
-                                ogf ogfVar2 = okc.a;
-                                cgf.a("TypefaceCompat.createFromFontInfoWithFallback");
+                                pgf pgfVar2 = okc.a;
+                                dgf.a("TypefaceCompat.createFromFontInfoWithFallback");
                                 try {
                                     b2 = okc.a.c(context, list2, i);
                                     Trace.endSection();

@@ -8,7 +8,7 @@ import android.view.View;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class a7b extends View implements h0c {
     public final of0 a;
@@ -115,7 +115,7 @@ public final class a7b extends View implements h0c {
             if (i < 0) {
                 b = 18;
             } else {
-                b = t7f.b(i <= 10 ? i - 1 : (i / 10) + 8, 0, 17);
+                b = u7f.b(i <= 10 ? i - 1 : (i / 10) + 8, 0, 17);
             }
             Context context = of0Var.a;
             if (of0Var.n != b || of0Var.c == null || of0Var.d == null) {

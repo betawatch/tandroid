@@ -16,7 +16,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class fzb extends FrameLayout {
     public byte E;
@@ -51,14 +51,14 @@ public final class fzb extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
         r1c.X(textView, p0c.A6, k0cVar);
-        addView(textView, n6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
         jo joVar = new jo(context, true, true, !wi6.a0);
         this.c = joVar;
         joVar.b(0.55f, 320L, a73.h);
         joVar.setTextSize(bm.M(16.0f));
         joVar.setGravity((wi6.a0 ? 3 : 5) | 16);
         r1c.U(joVar, p0c.C6, k0cVar);
-        addView(joVar, n6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, 17.0f, 0.0f, 17.0f, 0.0f));
+        addView(joVar, o6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, 17.0f, 0.0f, 17.0f, 0.0f));
         fd9 fd9Var = new fd9(context);
         this.d = fd9Var;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -67,13 +67,13 @@ public final class fzb extends FrameLayout {
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         r1c.s(fd9Var, i2, k0cVar, mode);
         fd9Var.setVisibility(8);
-        addView(fd9Var, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(fd9Var, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setScaleType(scaleType);
         imageView.setVisibility(4);
         r1c.s(imageView, i2, k0cVar, mode);
-        addView(imageView, n6f.d(-2, -2.0f, (wi6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(imageView, o6f.d(-2, -2.0f, (wi6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
     public final void a(ArrayList arrayList, boolean z) {
@@ -131,18 +131,18 @@ public final class fzb extends FrameLayout {
         removeView(textView);
         int i2 = (wi6.a0 ? 5 : 3) | 48;
         float f = this.s;
-        addView(textView, n6f.d(-1, -1.0f, i2, f, 0.0f, f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, i2, f, 0.0f, f, 0.0f));
         int i3 = wi6.a0 ? 3 : 5;
         jo joVar = this.c;
         joVar.setGravity(i3 | 16);
         removeView(joVar);
-        addView(joVar, n6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f));
+        addView(joVar, o6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f));
         View view = this.d;
         removeView(view);
-        addView(view, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(view, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
         View view2 = this.f;
         removeView(view2);
-        addView(view2, n6f.d(-2, -2.0f, (wi6.a0 ? 3 : 5) | 16, f, 0.0f, f, 0.0f));
+        addView(view2, o6f.d(-2, -2.0f, (wi6.a0 ? 3 : 5) | 16, f, 0.0f, f, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -224,7 +224,7 @@ public final class fzb extends FrameLayout {
             mf0 mf0Var = new mf0(getContext());
             this.e = mf0Var;
             float f = this.s - 4;
-            addView(mf0Var, n6f.d(24, 24.0f, (wi6.a0 ? 3 : 5) | 16, f, 0.0f, f, 0.0f));
+            addView(mf0Var, o6f.d(24, 24.0f, (wi6.a0 ? 3 : 5) | 16, f, 0.0f, f, 0.0f));
         }
         return this.e;
     }

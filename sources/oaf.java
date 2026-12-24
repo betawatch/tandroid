@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class oaf implements m08 {
-    public static final oaf a = new oaf();
+public final class oaf {
+    public final Long a;
+    public final bcf b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ oaf(ko2 ko2Var) {
+        this.a = (Long) ko2Var.b;
+        this.b = (bcf) ko2Var.c;
+        this.c = (Boolean) ko2Var.d;
+        this.d = (Boolean) ko2Var.e;
+        this.e = (Boolean) ko2Var.f;
     }
 }

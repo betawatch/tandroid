@@ -1,404 +1,201 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.nio.ByteOrder;
-import java.security.AccessController;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class ljf {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final enc c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
-
-    /* JADX WARN: Removed duplicated region for block: B:20:0x012a  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x028b  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x029c  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x029f  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0130 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    static {
-        Unsafe unsafe;
-        Class<?> cls;
-        Class<?> cls2;
-        Class<?> cls3;
-        boolean z;
-        Unsafe unsafe2;
-        boolean z2;
-        boolean z3;
-        Class<?> cls4;
-        Field m;
-        enc encVar;
-        enc encVar2 = null;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 5));
-        } catch (Throwable unused) {
-            unsafe = null;
+    public static int a(int i, byte[] bArr, int i2, int i3, ytd ytdVar) {
+        if ((i >>> 3) == 0) {
+            throw new b4e("Protocol message contained an invalid tag (zero).");
         }
-        a = unsafe;
-        b = lxe.a;
-        Class<?> cls5 = Long.TYPE;
-        boolean k = k(cls5);
-        Class<?> cls6 = Integer.TYPE;
-        boolean k2 = k(cls6);
-        if (unsafe != null) {
-            if (!lxe.a()) {
-                encVar2 = new ijf(unsafe);
-            } else if (k) {
-                encVar2 = new hjf(unsafe, (byte) 1);
-            } else if (k2) {
-                encVar2 = new hjf(unsafe, (byte) 0);
+        int i4 = i & 7;
+        if (i4 == 0) {
+            return e(bArr, i2, ytdVar);
+        }
+        if (i4 == 1) {
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            return d(bArr, i2, ytdVar) + ytdVar.a;
+        }
+        if (i4 != 3) {
+            if (i4 == 5) {
+                return i2 + 4;
             }
+            throw new b4e("Protocol message contained an invalid tag (zero).");
         }
-        c = encVar2;
-        Class<?> cls7 = Byte.TYPE;
-        if (unsafe == null) {
-            cls = cls5;
+        int i5 = (i & (-8)) | 4;
+        int i6 = 0;
+        while (i2 < i3) {
+            i2 = d(bArr, i2, ytdVar);
+            i6 = ytdVar.a;
+            if (i6 == i5) {
+                break;
+            }
+            i2 = a(i6, bArr, i2, i3, ytdVar);
+        }
+        if (i2 > i3 || i6 != i5) {
+            throw b4e.b();
+        }
+        return i2;
+    }
+
+    public static int b(int i, byte[] bArr, int i2, int i3, hhe hheVar, ytd ytdVar) {
+        if ((i >>> 3) == 0) {
+            throw new b4e("Protocol message contained an invalid tag (zero).");
+        }
+        int i4 = i & 7;
+        if (i4 == 0) {
+            int e = e(bArr, i2, ytdVar);
+            hheVar.a(i, Long.valueOf(ytdVar.b));
+            return e;
+        }
+        if (i4 == 1) {
+            hheVar.a(i, Long.valueOf(h(i2, bArr)));
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            int d = d(bArr, i2, ytdVar);
+            int i5 = ytdVar.a;
+            hheVar.a(i, i5 == 0 ? jwd.c : jwd.i(d, i5, bArr));
+            return d + i5;
+        }
+        if (i4 != 3) {
+            if (i4 != 5) {
+                throw new b4e("Protocol message contained an invalid tag (zero).");
+            }
+            hheVar.a(i, Integer.valueOf(f(i2, bArr)));
+            return i2 + 4;
+        }
+        hhe b = hhe.b();
+        int i6 = (i & (-8)) | 4;
+        int i7 = 0;
+        while (true) {
+            if (i2 >= i3) {
+                break;
+            }
+            int d2 = d(bArr, i2, ytdVar);
+            int i8 = ytdVar.a;
+            if (i8 == i6) {
+                i7 = i8;
+                i2 = d2;
+                break;
+            }
+            i2 = b(i8, bArr, d2, i3, b, ytdVar);
+            i7 = i8;
+        }
+        if (i2 > i3 || i7 != i6) {
+            throw b4e.b();
+        }
+        hheVar.a(i, b);
+        return i2;
+    }
+
+    public static int c(int i, byte[] bArr, int i2, ytd ytdVar) {
+        int i3;
+        int i4 = i & xw7.K1;
+        int i5 = i2 + 1;
+        byte b = bArr[i2];
+        if (b >= 0) {
+            i3 = b << 7;
         } else {
-            try {
-                cls3 = unsafe.getClass();
-                cls = cls5;
-                try {
-                    cls3.getMethod("objectFieldOffset", Field.class);
-                    cls3.getMethod("getLong", Object.class, cls);
-                } catch (Throwable th) {
-                    th = th;
-                    Logger logger = Logger.getLogger(ljf.class.getName());
-                    Level level = Level.WARNING;
-                    String valueOf = String.valueOf(th);
-                    cls2 = cls6;
-                    StringBuilder sb = new StringBuilder(valueOf.length() + 71);
-                    sb.append("platform method missing - proto runtime falling back to safer methods: ");
-                    sb.append(valueOf);
-                    logger.logp(level, "com.google.protobuf.UnsafeUtil", "supportsUnsafeByteBufferOperations", sb.toString());
-                    z = false;
-                    d = z;
-                    unsafe2 = a;
-                    if (unsafe2 == null) {
-                    }
-                    z2 = true;
-                    e = z3;
-                    f = f(byte[].class);
-                    f(boolean[].class);
-                    i(boolean[].class);
-                    f(int[].class);
-                    i(int[].class);
-                    f(long[].class);
-                    i(long[].class);
-                    f(float[].class);
-                    i(float[].class);
-                    f(double[].class);
-                    i(double[].class);
-                    f(Object[].class);
-                    i(Object[].class);
-                    m = m();
-                    if (m != null) {
-                    }
-                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                cls = cls5;
+            int i6 = i4 | ((b & Byte.MAX_VALUE) << 7);
+            int i7 = i2 + 2;
+            byte b2 = bArr[i5];
+            if (b2 >= 0) {
+                ytdVar.a = i6 | (b2 << 14);
+                return i7;
             }
-            if (m() != null) {
-                if (!lxe.a()) {
-                    cls3.getMethod("getByte", cls);
-                    cls3.getMethod("putByte", cls, cls7);
-                    cls3.getMethod("getInt", cls);
-                    cls3.getMethod("putInt", cls, cls6);
-                    cls3.getMethod("getLong", cls);
-                    cls3.getMethod("putLong", cls, cls);
-                    cls3.getMethod("copyMemory", cls, cls, cls);
-                    cls3.getMethod("copyMemory", Object.class, cls, Object.class, cls, cls);
+            i4 = i6 | ((b2 & Byte.MAX_VALUE) << 14);
+            i5 = i2 + 3;
+            byte b3 = bArr[i7];
+            if (b3 >= 0) {
+                i3 = b3 << 21;
+            } else {
+                int i8 = i4 | ((b3 & Byte.MAX_VALUE) << 21);
+                int i9 = i2 + 4;
+                byte b4 = bArr[i5];
+                if (b4 >= 0) {
+                    ytdVar.a = i8 | (b4 << 28);
+                    return i9;
                 }
-                cls2 = cls6;
-                z = true;
-                d = z;
-                unsafe2 = a;
-                if (unsafe2 == null) {
-                    z3 = false;
-                } else {
-                    try {
-                        cls4 = unsafe2.getClass();
-                        try {
-                            cls4.getMethod("objectFieldOffset", Field.class);
-                            cls4.getMethod("arrayBaseOffset", Class.class);
-                            cls4.getMethod("arrayIndexScale", Class.class);
-                            cls4.getMethod("getInt", Object.class, cls);
-                            cls4.getMethod("putInt", Object.class, cls, cls2);
-                            cls4.getMethod("getLong", Object.class, cls);
-                            Class<?>[] clsArr = new Class[3];
-                            clsArr[0] = Object.class;
-                            clsArr[1] = cls;
-                            clsArr[2] = cls;
-                            cls4.getMethod("putLong", clsArr);
-                            Class<?>[] clsArr2 = new Class[2];
-                            clsArr2[0] = Object.class;
-                            z2 = true;
-                            try {
-                                clsArr2[1] = cls;
-                                cls4.getMethod("getObject", clsArr2);
-                                Class<?>[] clsArr3 = new Class[3];
-                                clsArr3[0] = Object.class;
-                                clsArr3[1] = cls;
-                                clsArr3[2] = Object.class;
-                                cls4.getMethod("putObject", clsArr3);
-                            } catch (Throwable th3) {
-                                th = th3;
-                                Logger logger2 = Logger.getLogger(ljf.class.getName());
-                                Level level2 = Level.WARNING;
-                                String valueOf2 = String.valueOf(th);
-                                StringBuilder sb2 = new StringBuilder(valueOf2.length() + 71);
-                                sb2.append("platform method missing - proto runtime falling back to safer methods: ");
-                                sb2.append(valueOf2);
-                                logger2.logp(level2, "com.google.protobuf.UnsafeUtil", "supportsUnsafeArrayOperations", sb2.toString());
-                                z3 = false;
-                                e = z3;
-                                f = f(byte[].class);
-                                f(boolean[].class);
-                                i(boolean[].class);
-                                f(int[].class);
-                                i(int[].class);
-                                f(long[].class);
-                                i(long[].class);
-                                f(float[].class);
-                                i(float[].class);
-                                f(double[].class);
-                                i(double[].class);
-                                f(Object[].class);
-                                i(Object[].class);
-                                m = m();
-                                if (m != null) {
-                                }
-                                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
-                            }
-                        } catch (Throwable th4) {
-                            th = th4;
-                            z2 = true;
-                        }
-                    } catch (Throwable th5) {
-                        th = th5;
-                        z2 = true;
+                int i10 = i8 | ((b4 & Byte.MAX_VALUE) << 28);
+                while (true) {
+                    int i11 = i9 + 1;
+                    if (bArr[i9] >= 0) {
+                        ytdVar.a = i10;
+                        return i11;
                     }
-                    if (!lxe.a()) {
-                        Class<?>[] clsArr4 = new Class[2];
-                        clsArr4[0] = Object.class;
-                        clsArr4[1] = cls;
-                        cls4.getMethod("getByte", clsArr4);
-                        Class<?>[] clsArr5 = new Class[3];
-                        clsArr5[0] = Object.class;
-                        clsArr5[1] = cls;
-                        clsArr5[2] = cls7;
-                        cls4.getMethod("putByte", clsArr5);
-                        Class<?>[] clsArr6 = new Class[2];
-                        clsArr6[0] = Object.class;
-                        clsArr6[1] = cls;
-                        cls4.getMethod("getBoolean", clsArr6);
-                        Class<?>[] clsArr7 = new Class[3];
-                        clsArr7[0] = Object.class;
-                        clsArr7[1] = cls;
-                        clsArr7[2] = Boolean.TYPE;
-                        cls4.getMethod("putBoolean", clsArr7);
-                        Class<?>[] clsArr8 = new Class[2];
-                        clsArr8[0] = Object.class;
-                        clsArr8[1] = cls;
-                        cls4.getMethod("getFloat", clsArr8);
-                        Class<?>[] clsArr9 = new Class[3];
-                        clsArr9[0] = Object.class;
-                        clsArr9[1] = cls;
-                        clsArr9[2] = Float.TYPE;
-                        cls4.getMethod("putFloat", clsArr9);
-                        Class<?>[] clsArr10 = new Class[2];
-                        clsArr10[0] = Object.class;
-                        z2 = true;
-                        clsArr10[1] = cls;
-                        cls4.getMethod("getDouble", clsArr10);
-                        cls4.getMethod("putDouble", Object.class, cls, Double.TYPE);
-                        z3 = true;
-                        e = z3;
-                        f = f(byte[].class);
-                        f(boolean[].class);
-                        i(boolean[].class);
-                        f(int[].class);
-                        i(int[].class);
-                        f(long[].class);
-                        i(long[].class);
-                        f(float[].class);
-                        i(float[].class);
-                        f(double[].class);
-                        i(double[].class);
-                        f(Object[].class);
-                        i(Object[].class);
-                        m = m();
-                        if (m != null && (encVar = c) != null) {
-                            encVar.a.objectFieldOffset(m);
-                        }
-                        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
-                    }
-                    z3 = true;
+                    i9 = i11;
                 }
-                z2 = true;
-                e = z3;
-                f = f(byte[].class);
-                f(boolean[].class);
-                i(boolean[].class);
-                f(int[].class);
-                i(int[].class);
-                f(long[].class);
-                i(long[].class);
-                f(float[].class);
-                i(float[].class);
-                f(double[].class);
-                i(double[].class);
-                f(Object[].class);
-                i(Object[].class);
-                m = m();
-                if (m != null) {
-                    encVar.a.objectFieldOffset(m);
-                }
-                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
             }
         }
-        cls2 = cls6;
-        z = false;
-        d = z;
-        unsafe2 = a;
-        if (unsafe2 == null) {
+        ytdVar.a = i4 | i3;
+        return i5;
+    }
+
+    public static int d(byte[] bArr, int i, ytd ytdVar) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b < 0) {
+            return c(b, bArr, i2, ytdVar);
         }
-        z2 = true;
-        e = z3;
-        f = f(byte[].class);
-        f(boolean[].class);
-        i(boolean[].class);
-        f(int[].class);
-        i(int[].class);
-        f(long[].class);
-        i(long[].class);
-        f(float[].class);
-        i(float[].class);
-        f(double[].class);
-        i(double[].class);
-        f(Object[].class);
-        i(Object[].class);
-        m = m();
-        if (m != null) {
+        ytdVar.a = b;
+        return i2;
+    }
+
+    public static int e(byte[] bArr, int i, ytd ytdVar) {
+        int i2 = i + 1;
+        long j = bArr[i];
+        if (j >= 0) {
+            ytdVar.b = j;
+            return i2;
         }
-        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z2 : false;
-    }
-
-    public static byte a(long j, byte[] bArr) {
-        return c.j(f + j, bArr);
-    }
-
-    public static int b(long j, Object obj) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static void c(long j, Object obj, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void d(long j, Object obj, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static void e(byte[] bArr, long j, byte b2) {
-        c.l(f + j, bArr, b2);
-    }
-
-    public static int f(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
+        int i3 = i + 2;
+        byte b = bArr[i2];
+        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (r10 & Byte.MAX_VALUE) << i4;
+            b = bArr[i3];
+            i3 = i5;
         }
-        return -1;
+        ytdVar.b = j2;
+        return i3;
     }
 
-    public static long g(long j, Object obj) {
-        return c.a.getLong(obj, j);
+    public static int f(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
     }
 
-    public static void h(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int b3 = b(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (b3 & (~(xw7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void i(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
+    public static int g(byte[] bArr, int i, ytd ytdVar) {
+        int d = d(bArr, i, ytdVar);
+        int i2 = ytdVar.a;
+        if (i2 == 0) {
+            ytdVar.c = "";
+            return d;
         }
-    }
-
-    public static void j(Object obj, long j, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        c(j2, obj, (b(j2, obj) & (~(xw7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static boolean k(Class cls) {
-        if (!lxe.a()) {
-            return false;
+        int i3 = d + i2;
+        if (!pje.a.b(bArr, d, i3)) {
+            throw new b4e("Protocol message had invalid UTF-8.");
         }
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
+        ytdVar.c = new String(bArr, d, i2, k2e.a);
+        return i3;
     }
 
-    public static Object l(Object obj, long j) {
-        return c.a.getObject(obj, j);
+    public static long h(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
     }
 
-    public static Field m() {
-        Field field;
-        Field field2;
-        if (lxe.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-            } catch (Throwable unused) {
-                field2 = null;
-            }
-            if (field2 != null) {
-                return field2;
-            }
+    public static int i(byte[] bArr, int i, ytd ytdVar) {
+        int d = d(bArr, i, ytdVar);
+        int i2 = ytdVar.a;
+        if (i2 == 0) {
+            ytdVar.c = jwd.c;
+            return d;
         }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        if (field == null || field.getType() != Long.TYPE) {
-            return null;
-        }
-        return field;
-    }
-
-    public static byte n(long j, Object obj) {
-        return (byte) (b((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
-    }
-
-    public static byte o(long j, Object obj) {
-        return (byte) (b((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
+        ytdVar.c = jwd.i(d, i2, bArr);
+        return d + i2;
     }
 }

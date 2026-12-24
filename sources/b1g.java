@@ -2,7 +2,7 @@
 
 import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class b1g extends lyf {
     public final /* synthetic */ hod h;
@@ -16,7 +16,7 @@ public final class b1g extends lyf {
     @Override // java.util.List
     public final /* synthetic */ Object get(int i) {
         hod hodVar = this.h;
-        mmf.a(i, hodVar.r ? 1 : 0);
+        nmf.a(i, hodVar.r ? 1 : 0);
         int i2 = i << 1;
         Object[] objArr = hodVar.n;
         Object obj = objArr[i2];

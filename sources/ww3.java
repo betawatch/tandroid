@@ -9,7 +9,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ww3 implements ActionMode.Callback {
     public final /* synthetic */ byte a;
@@ -62,9 +62,9 @@ public final class ww3 implements ActionMode.Callback {
                             }
                             czbVar.t();
                             czbVar.e(true);
-                            tef tefVar = czbVar.D;
-                            if (tefVar != null) {
-                                tefVar.b();
+                            uef uefVar = czbVar.D;
+                            if (uefVar != null) {
+                                uefVar.b();
                             }
                         }
                     } else if (itemId == 16908319) {
@@ -201,7 +201,7 @@ public final class ww3 implements ActionMode.Callback {
                     this.b = null;
                     b(menu);
                 } else {
-                    e6f.b(((czb) this.c).q().toString(), new oyb(this, menu), new oyb(this, menu), false);
+                    f6f.b(((czb) this.c).q().toString(), new oyb(this, menu), new oyb(this, menu), false);
                 }
                 return true;
         }

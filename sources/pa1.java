@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pa1 extends FrameLayout {
     public final int a;
@@ -30,7 +30,7 @@ public final class pa1 extends FrameLayout {
         int i2 = -bm.M(7.0f);
         d69Var.b0 = M;
         d69Var.c0 = i2;
-        addView(d69Var, n6f.c(-1.0f, -1));
+        addView(d69Var, o6f.c(-1.0f, -1));
         sd0 sd0Var = new sd0(context, false);
         this.b = sd0Var;
         sd0Var.setAvatarsTextSize(bm.M(18.0f));
@@ -38,7 +38,7 @@ public final class pa1 extends FrameLayout {
         sd0Var.setSize(bm.M(29.0f));
         sd0Var.setCentered(true);
         sd0Var.setVisibility(8);
-        addView(sd0Var, n6f.d(72, -1.0f, wi6.a0 ? 5 : 3, -2.0f, 0.0f, 0.0f, 0.0f));
+        addView(sd0Var, o6f.d(72, -1.0f, wi6.a0 ? 5 : 3, -2.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         r1c.s(imageView, p0c.Rl, null, PorterDuff.Mode.SRC_IN);
@@ -49,7 +49,7 @@ public final class pa1 extends FrameLayout {
         r1c.j(imageView, d0, null, M2, null);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setContentDescription(wi6.M0(2131752609, null));
-        addView(imageView, n6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
         yi2 yi2Var = new yi2(21, null, context);
         this.e = yi2Var;
         CheckBoxBase checkBoxBase = yi2Var.getCheckBoxBase();
@@ -61,6 +61,6 @@ public final class pa1 extends FrameLayout {
         yi2Var.b(-1, p0c.X5, p0c.e7);
         yi2Var.setDrawUnchecked(false);
         yi2Var.setDrawBackgroundAsArc(3);
-        addView(yi2Var, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
     }
 }

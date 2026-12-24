@@ -9,7 +9,7 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class cu3 {
     public final long A;
@@ -274,7 +274,7 @@ public final class cu3 {
         if (nativeByteBuffer.remaining() > 0) {
             this.f0 = TLRPC.InputPeer.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true);
         }
-        if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == 1137015880) {
+        if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == 884090137) {
             this.X = nativeByteBuffer.readString(true);
             this.Z = nativeByteBuffer.readInt64(true);
             this.a0 = nativeByteBuffer.readInt64(true);

@@ -20,7 +20,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.utils.twidget.z;
 import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class n68 implements Runnable {
     public final /* synthetic */ byte a;
@@ -204,7 +204,7 @@ public final /* synthetic */ class n68 implements Runnable {
                 en4 en4Var = ((deb) k59Var.b).e;
                 en4Var.getClass();
                 rn5 rn5Var = (rn5) en4Var.b;
-                uaf.p(rn5Var.k);
+                vaf.p(rn5Var.k);
                 if (z11 && rn5Var.m == null) {
                     rn5Var.f();
                     break;
@@ -287,7 +287,7 @@ public final /* synthetic */ class n68 implements Runnable {
                             ffdVar.n();
                             if (objArr != null) {
                                 if (ffdVar.d != null) {
-                                    kif.d(ffdVar, true);
+                                    lif.d(ffdVar, true);
                                     break;
                                 } else {
                                     ffdVar.a();
@@ -309,7 +309,7 @@ public final /* synthetic */ class n68 implements Runnable {
                             }
                             ffdVar.n();
                             if (ffdVar.d != null) {
-                                kif.d(ffdVar, z);
+                                lif.d(ffdVar, z);
                             } else if (z) {
                                 ffdVar.a();
                             }

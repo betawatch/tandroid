@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bj4 extends jm5 {
     public final mj r;
@@ -14,7 +14,7 @@ public final class bj4 extends jm5 {
         mjVar.setGravity(wi6.a0 ? 3 : 5);
         r1c.U(mjVar, p0c.F6, k0cVar);
         mjVar.setTextSize(bm.O(15.0f));
-        addView(mjVar, n6f.d(-1, 18.0f, (wi6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        bdf.b(mjVar, 0.04f, 1.2f);
+        addView(mjVar, o6f.d(-1, 18.0f, (wi6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
+        cdf.b(mjVar, 0.04f, 1.2f);
     }
 }

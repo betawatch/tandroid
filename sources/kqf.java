@@ -1,20 +1,45 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class kqf implements cp9 {
-    public final Status a;
-    public final xnd b;
+public final class kqf {
+    public Object a;
+    public kxf b;
+    public hzf c;
+    public boolean d;
 
-    public kqf(Status status, xnd xndVar) {
-        this.a = status;
-        this.b = xndVar;
+    public final void a(Object obj) {
+        this.d = true;
+        kxf kxfVar = this.b;
+        if (kxfVar != null) {
+            wvf wvfVar = kxfVar.b;
+            wvfVar.getClass();
+            if (obj == null) {
+                obj = bof.h;
+            }
+            if (bof.f.d(wvfVar, null, obj)) {
+                bof.d(wvfVar);
+                this.a = null;
+                this.b = null;
+                this.c = null;
+            }
+        }
     }
 
-    @Override // cp9
-    public final Status a() {
-        return this.a;
+    public final void finalize() {
+        hzf hzfVar;
+        kxf kxfVar = this.b;
+        if (kxfVar != null) {
+            wvf wvfVar = kxfVar.b;
+            if (!wvfVar.isDone()) {
+                if (bof.f.d(wvfVar, null, new dpe(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
+                    bof.d(wvfVar);
+                }
+            }
+        }
+        if (this.d || (hzfVar = this.c) == null) {
+            return;
+        }
+        hzfVar.i(null);
     }
 }

@@ -1,15 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
-public final class j7f {
-    public final lye a;
-    public final oze b;
-    public final j6f c;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-    public /* synthetic */ j7f(b0e b0eVar) {
-        this.a = (lye) b0eVar.b;
-        this.b = (oze) b0eVar.c;
-        this.c = (j6f) b0eVar.d;
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
+public abstract class j7f {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw i8f.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw i8f.a();
+            }
+        } catch (i8f e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static q6f b(Object obj, Object obj2) {
+        q6f q6fVar = (q6f) ((swe) obj);
+        m6f m6fVar = (m6f) q6fVar.d(5);
+        m6fVar.a(q6fVar);
+        swe sweVar = (swe) obj2;
+        if (m6fVar.a.getClass().isInstance(sweVar)) {
+            m6fVar.a((q6f) sweVar);
+            return m6fVar.e();
+        }
+        vi6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

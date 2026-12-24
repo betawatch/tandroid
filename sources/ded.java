@@ -25,7 +25,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class ded {
     public static final Pattern a = Pattern.compile("^(\\S+)\\s+-->\\s+(\\S+)((?:.|\\f)*+)?$");
@@ -205,7 +205,7 @@ public abstract class ded {
                     i2 = 1;
                     i3 = (i13 == 1 ? 1 : 0) | (xddVar.m == 1 ? 2 : 0);
                 }
-                udf.a(spannableStringBuilder, new StyleSpan(i3), i4, length);
+                vdf.a(spannableStringBuilder, new StyleSpan(i3), i4, length);
             } else {
                 i2 = 1;
             }
@@ -220,25 +220,25 @@ public abstract class ded {
                     cub.b("Font color not defined");
                     return;
                 }
-                udf.a(spannableStringBuilder, new ForegroundColorSpan(xddVar.f), i4, length);
+                vdf.a(spannableStringBuilder, new ForegroundColorSpan(xddVar.f), i4, length);
             }
             if (xddVar.i) {
                 if (!xddVar.i) {
                     cub.b("Background color not defined.");
                     return;
                 }
-                udf.a(spannableStringBuilder, new BackgroundColorSpan(xddVar.h), i4, length);
+                vdf.a(spannableStringBuilder, new BackgroundColorSpan(xddVar.h), i4, length);
             }
             if (xddVar.e != null) {
-                udf.a(spannableStringBuilder, new TypefaceSpan(xddVar.e), i4, length);
+                vdf.a(spannableStringBuilder, new TypefaceSpan(xddVar.e), i4, length);
             }
             int i14 = xddVar.n;
             if (i14 == 1) {
-                udf.a(spannableStringBuilder, new AbsoluteSizeSpan((int) xddVar.o, true), i4, length);
+                vdf.a(spannableStringBuilder, new AbsoluteSizeSpan((int) xddVar.o, true), i4, length);
             } else if (i14 == 2) {
-                udf.a(spannableStringBuilder, new RelativeSizeSpan(xddVar.o), i4, length);
+                vdf.a(spannableStringBuilder, new RelativeSizeSpan(xddVar.o), i4, length);
             } else if (i14 == 3) {
-                udf.a(spannableStringBuilder, new RelativeSizeSpan(xddVar.o / 100.0f), i4, length);
+                vdf.a(spannableStringBuilder, new RelativeSizeSpan(xddVar.o / 100.0f), i4, length);
             }
             if (xddVar.q) {
                 spannableStringBuilder.setSpan(new xo5(), i4, length, 33);
@@ -566,7 +566,7 @@ public abstract class ded {
                     String substring2 = str2.substring(i4, i3);
                     if (!substring2.trim().isEmpty()) {
                         String trim = substring2.trim();
-                        uaf.f(!trim.isEmpty());
+                        vaf.f(!trim.isEmpty());
                         String str4 = spc.a;
                         String str5 = trim.split("[ \\.]", 2)[0];
                         str5.getClass();
@@ -657,7 +657,7 @@ public abstract class ded {
                                 } else if (!z2) {
                                     int length = spannableStringBuilder.length();
                                     String trim2 = substring2.trim();
-                                    uaf.f(!trim2.isEmpty());
+                                    vaf.f(!trim2.isEmpty());
                                     int indexOf4 = trim2.indexOf(" ");
                                     if (indexOf4 == -1) {
                                         c3 = 0;

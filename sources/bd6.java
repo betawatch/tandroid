@@ -17,7 +17,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bd6 extends e {
     public wxb E;
@@ -249,7 +249,7 @@ public final class bd6 extends e {
             i = ho4.g(iArr[i], i, 1, arrayList);
         }
         this.d.b(3, null, wi6.G(1, "Hours", new Object[0]), wi6.G(1, "Days", new Object[0]), wi6.G(1, "Weeks", new Object[0]), wi6.M0(2131747799, null));
-        vc6Var.addView(this.x, n6f.o(-1, 50));
+        vc6Var.addView(this.x, o6f.o(-1, 50));
         wxb wxbVar = new wxb(12, this.resourceProvider, context);
         this.E = wxbVar;
         wxbVar.setText(wi6.M0(2131743617, null));
@@ -272,7 +272,7 @@ public final class bd6 extends e {
         this.G.setKeyListener(DigitsKeyListener.getInstance("0123456789."));
         this.G.setInputType(2);
         this.G.addTextChangedListener(new xc6(this, (byte) 0));
-        vc6Var.addView(this.G, n6f.o(-1, 50));
+        vc6Var.addView(this.G, o6f.o(-1, 50));
         wxb wxbVar2 = new wxb(12, this.resourceProvider, context);
         this.H = wxbVar2;
         wxbVar2.setText(wi6.M0(2131743098, null));
@@ -288,7 +288,7 @@ public final class bd6 extends e {
         this.f.setTag(Integer.valueOf(i2));
         this.f.f(wi6.M0(2131754192, null), false, false);
         this.f.setOnClickListener(new x6((byte) 4, this, z2));
-        vc6Var.addView(this.f, n6f.o(-1, 56));
+        vc6Var.addView(this.f, o6f.o(-1, 56));
         wxb wxbVar3 = new wxb(12, this.resourceProvider, context);
         this.h = wxbVar3;
         if (z2) {
@@ -311,7 +311,7 @@ public final class bd6 extends e {
                     this.n.setEnabled(false);
                 }
                 this.n.setOnClickListener(new sy5(this, new Runnable[1], (byte) 8));
-                vc6Var.addView(this.n, n6f.o(-1, 48));
+                vc6Var.addView(this.n, o6f.o(-1, 48));
                 TextView textView2 = new TextView(context);
                 this.s = textView2;
                 textView2.setTextSize(1, 16.0f);
@@ -324,7 +324,7 @@ public final class bd6 extends e {
                 zc6 zc6Var2 = this.r;
                 zc6Var2.getClass();
                 zc6Var2.d(new z82(zc6Var2, b));
-                this.r.addView(this.s, n6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
+                this.r.addView(this.s, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
                 zc6 zc6Var3 = this.r;
                 Drawable mutate = getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate();
                 zc6Var3.getClass();
@@ -332,7 +332,7 @@ public final class bd6 extends e {
                 ImageView imageView = new ImageView(zc6Var3.getContext());
                 imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 imageView.setImageDrawable(mutate);
-                zc6Var3.addView(imageView, n6f.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+                zc6Var3.addView(imageView, o6f.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
                 ax3 ax3Var = zc6Var3.d;
                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) ax3Var.getLayoutParams();
                 layoutParams.leftMargin = bm.M(24.0f);
@@ -341,7 +341,7 @@ public final class bd6 extends e {
                 imageView.setScaleY(0.83f);
                 imageView.setTranslationY(bm.M(-1.0f));
                 imageView.setTranslationX(bm.M(1.0f));
-                vc6Var.addView(this.r, n6f.o(-1, 48));
+                vc6Var.addView(this.r, o6f.o(-1, 48));
                 this.r.setVisibility(8);
                 wxb wxbVar4 = new wxb(12, this.resourceProvider, context);
                 this.w = wxbVar4;
@@ -350,7 +350,7 @@ public final class bd6 extends e {
                 } else {
                     wxbVar4.setText(bm.c4(wi6.M0(2131745748, null), new uc6(this, (byte) 0)));
                 }
-                vc6Var.addView(this.w, n6f.o(-1, -2));
+                vc6Var.addView(this.w, o6f.o(-1, -2));
                 wc6 wc6Var2 = new wc6(context, (byte) 1);
                 this.L = wc6Var2;
                 wc6Var2.addTextChangedListener(new xc6(this, (byte) 1));
@@ -368,7 +368,7 @@ public final class bd6 extends e {
                 int i4 = p0c.A6;
                 r1c.X(wc6Var4, i4, null);
                 this.L.setTextSize(1, 16.0f);
-                vc6Var.addView(this.L, n6f.o(-1, 50));
+                vc6Var.addView(this.L, o6f.o(-1, 50));
                 wxb wxbVar5 = new wxb(12, this.resourceProvider, context);
                 this.M = wxbVar5;
                 wxbVar5.setText(wi6.M0(2131748566, null));
@@ -382,12 +382,12 @@ public final class bd6 extends e {
                     this.J.setOnClickListener(new uf5(this, (byte) 22));
                     vc6Var.addView(this.J);
                 }
-                ha1Var.addView(this.K, n6f.c(f, -1));
+                ha1Var.addView(this.K, o6f.c(f, -1));
                 FrameLayout frameLayout = new FrameLayout(context);
                 this.I = frameLayout;
                 r1c.h(p0c.U6, getResourceProvider(), frameLayout);
                 new r46(ha1Var, false, new hn0((byte) 16));
-                ha1Var.addView(this.I, n6f.e(-1, -2, 80));
+                ha1Var.addView(this.I, o6f.e(-1, -2, 80));
                 r1c.h(i2, null, this.y);
                 r1c.h(i2, null, this.d);
                 r1c.h(i2, null, this.x);
@@ -425,19 +425,19 @@ public final class bd6 extends e {
         int i42 = p0c.A6;
         r1c.X(wc6Var42, i42, null);
         this.L.setTextSize(1, 16.0f);
-        vc6Var.addView(this.L, n6f.o(-1, 50));
+        vc6Var.addView(this.L, o6f.o(-1, 50));
         wxb wxbVar52 = new wxb(12, this.resourceProvider, context);
         this.M = wxbVar52;
         wxbVar52.setText(wi6.M0(2131748566, null));
         vc6Var.addView(this.M);
         if (z) {
         }
-        ha1Var.addView(this.K, n6f.c(f, -1));
+        ha1Var.addView(this.K, o6f.c(f, -1));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.I = frameLayout2;
         r1c.h(p0c.U6, getResourceProvider(), frameLayout2);
         new r46(ha1Var, false, new hn0((byte) 16));
-        ha1Var.addView(this.I, n6f.e(-1, -2, 80));
+        ha1Var.addView(this.I, o6f.e(-1, -2, 80));
         r1c.h(i2, null, this.y);
         r1c.h(i2, null, this.d);
         r1c.h(i2, null, this.x);

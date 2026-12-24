@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class p07 {
     public static final p07 g = new c07().a();
@@ -78,10 +78,10 @@ public final class p07 {
             long j4 = e07Var.b;
             long T = spc.T(bundle4.getLong(str2, j2));
             boolean z2 = true;
-            uaf.f(T >= 0);
+            vaf.f(T >= 0);
             d07Var.a = T;
             long T2 = spc.T(bundle4.getLong(e07.k, e07Var.c));
-            uaf.f(T2 == Long.MIN_VALUE || T2 >= 0);
+            vaf.f(T2 == Long.MIN_VALUE || T2 >= 0);
             d07Var.b = T2;
             d07Var.c = bundle4.getBoolean(e07.l, e07Var.e);
             d07Var.d = bundle4.getBoolean(e07.m, e07Var.f);
@@ -89,7 +89,7 @@ public final class p07 {
             d07Var.f = bundle4.getBoolean(e07.q, e07Var.h);
             long j5 = bundle4.getLong(e07.o, j4);
             if (j5 != j4) {
-                uaf.f(j5 >= 0);
+                vaf.f(j5 >= 0);
                 d07Var.a = j5;
             }
             long j6 = bundle4.getLong(e07.p, j3);
@@ -97,7 +97,7 @@ public final class p07 {
                 if (j6 != Long.MIN_VALUE && j6 < 0) {
                     z2 = false;
                 }
-                uaf.f(z2);
+                vaf.f(z2);
                 d07Var.b = j6;
             }
             f07Var = new f07(d07Var);

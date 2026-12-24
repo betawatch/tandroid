@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class j5f implements m08 {
-    public static final j5f a = new j5f();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class j5f {
+    public static hvc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (hvc) newInstance;
+        } catch (IllegalAccessException e) {
+            d0a.h("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            d0a.h("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            d0a.h("Cannot create an instance of ", cls, e3);
+            return null;
         }
-        throw null;
     }
 }

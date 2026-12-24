@@ -6,7 +6,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class nea extends i9 {
     public final /* synthetic */ oea c;
@@ -150,7 +150,7 @@ public final class nea extends i9 {
         });
         View l8Var = new l8(p0c.B8, weaVar.s, oeaVar.getContext());
         l8Var.setTag(R.id.fit_width_tag, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, n6f.o(-1, 8));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, o6f.o(-1, 8));
         String M0 = wi6.M0(z ? 2131743980 : 2131743923, null);
         n83 n83Var = weaVar.s;
         TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
@@ -160,6 +160,6 @@ public final class nea extends i9 {
         textView.setText(M0);
         textView.setTag(R.id.fit_width_tag, 1);
         textView.setMaxWidth(bm.M(200.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, n6f.o(-1, -2));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, o6f.o(-1, -2));
     }
 }

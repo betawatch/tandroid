@@ -5,7 +5,7 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class eld implements OnCompleteListener {
     public final t65 a;
@@ -28,8 +28,8 @@ public final class eld implements OnCompleteListener {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static mv2 a(ykd ykdVar, rh0 rh0Var, int i) {
-        z5f z5fVar = rh0Var.B;
-        mv2 mv2Var = z5fVar == null ? null : z5fVar.d;
+        a6f a6fVar = rh0Var.B;
+        mv2 mv2Var = a6fVar == null ? null : a6fVar.d;
         if (mv2Var != null && mv2Var.b) {
             int[] iArr = mv2Var.d;
             int i2 = 0;

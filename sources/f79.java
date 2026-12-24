@@ -2,23 +2,23 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class f79 implements e77 {
     public final v93 a;
     public final e78 b;
     public final b57 c;
-    public final klf d;
+    public final llf d;
     public final int e;
 
     public f79(v93 v93Var, td3 td3Var) {
         e78 e78Var = new e78(td3Var, (byte) 24);
         b57 b57Var = new b57();
-        klf klfVar = new klf((byte) 17);
+        llf llfVar = new llf((byte) 17);
         this.a = v93Var;
         this.b = e78Var;
         this.c = b57Var;
-        this.d = klfVar;
+        this.d = llfVar;
         this.e = TLObject.FLAG_20;
     }
 

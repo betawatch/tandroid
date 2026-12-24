@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
-public final class fef implements m08 {
-    public static final fef a = new fef();
-    public static final pe4 b = new pe4("errorCode", o40.o(m0c.p(m1e.class, new gzd(1))));
-    public static final pe4 c = new pe4("durationMs", o40.o(m0c.p(m1e.class, new gzd(2))));
-    public static final pe4 d = new pe4("subjectSegmenterOptions", o40.o(m0c.p(m1e.class, new gzd(3))));
+import java.util.concurrent.Executor;
 
-    @Override // k64
-    public final void a(Object obj, Object obj2) {
-        ouf oufVar = (ouf) obj;
-        n08 n08Var = (n08) obj2;
-        n08Var.a(b, oufVar.a);
-        n08Var.a(c, oufVar.b);
-        n08Var.a(d, oufVar.c);
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
+public abstract class fef {
+    public static p6e a(rqb rqbVar) {
+        m0e m0eVar = (m0e) eo7.c().a(m0e.class);
+        y5f y5fVar = (y5f) m0eVar.a.c(rqbVar);
+        Executor executor = (Executor) m0eVar.b.a.get();
+        uxf b = cyf.b();
+        p6e p6eVar = new p6e(y5fVar, executor);
+        qac qacVar = new qac((byte) 4);
+        qacVar.d = ynf.b;
+        awb awbVar = new awb((byte) 18, false);
+        awbVar.c = rqbVar.a();
+        awbVar.b = pof.b;
+        qacVar.e = new auf(awbVar);
+        m0c.c(1, new ne1(b, new oy(qacVar, 1), sof.O4, b.c(), (byte) 5));
+        return p6eVar;
     }
 }

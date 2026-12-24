@@ -1,95 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class v5f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nqf b;
+public final class v5f extends hid {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public /* synthetic */ v5f(nqf nqfVar, byte b) {
-        this.a = b;
-        this.b = nqfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ v5f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    private final void a() {
-        while (true) {
-            nqf nqfVar = this.b;
-            synchronized (nqfVar) {
-                if (nqfVar.a != 2) {
-                    return;
-                }
-                ArrayDeque arrayDeque = nqfVar.d;
-                if (arrayDeque.isEmpty()) {
-                    nqfVar.d();
-                    return;
-                }
-                guf gufVar = (guf) arrayDeque.poll();
-                SparseArray sparseArray = nqfVar.e;
-                int i = gufVar.a;
-                sparseArray.put(i, gufVar);
-                ((ScheduledExecutorService) nqfVar.f.c).schedule(new dx4((Object) nqfVar, (Object) gufVar, (byte) 22), 30L, TimeUnit.SECONDS);
-                if (Log.isLoggable("MessengerIpcClient", 3)) {
-                    Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(gufVar)));
-                }
-                kzf kzfVar = nqfVar.f;
-                Messenger messenger = nqfVar.b;
-                byte b = gufVar.c;
-                Message obtain = Message.obtain();
-                obtain.what = b;
-                obtain.arg1 = i;
-                obtain.replyTo = messenger;
-                Bundle bundle = new Bundle();
-                bundle.putBoolean("oneWay", gufVar.a());
-                bundle.putString("pkg", ((Context) kzfVar.b).getPackageName());
-                bundle.putBundle("data", gufVar.d);
-                obtain.setData(bundle);
-                try {
-                    zob zobVar = nqfVar.c;
-                    Messenger messenger2 = (Messenger) zobVar.b;
-                    if (messenger2 != null) {
-                        messenger2.send(obtain);
-                    } else {
-                        m6e m6eVar = (m6e) zobVar.c;
-                        if (m6eVar == null) {
-                            throw new IllegalStateException("Both messengers are null");
-                        }
-                        m6eVar.a.send(obtain);
-                    }
-                } catch (RemoteException e) {
-                    nqfVar.b(e.getMessage());
-                }
-            }
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // hid
+    public final void P(Status status, mw5 mw5Var) {
+        switch (this.b) {
             case 0:
-                nqf nqfVar = this.b;
-                synchronized (nqfVar) {
-                    if (nqfVar.a == 1) {
-                        nqfVar.b("Timed out while binding");
-                    }
-                }
-                return;
-            case 1:
-                a();
-                return;
+                break;
             default:
-                this.b.b("Service disconnected");
-                return;
+                status.getClass();
+                oef.a(status, mw5Var, this.c);
+                break;
         }
+    }
+
+    @Override // hid
+    public final void f(Status status, j84 j84Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                oef.a(status, j84Var, this.c);
+                break;
+        }
+    }
+
+    private final void T(Status status, j84 j84Var) {
+    }
+
+    private final void U(Status status, mw5 mw5Var) {
     }
 }

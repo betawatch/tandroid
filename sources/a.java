@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a implements Runnable {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final /* synthetic */ class a implements Runnable {
                     b1Var.u2.o(0.5f, 0.0f);
                     in5 in5Var4 = b1Var.u2;
                     in5Var4.d = 8000L;
-                    b1Var.b.addView(in5Var4, n6f.d(-1, 200.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+                    b1Var.b.addView(in5Var4, o6f.d(-1, 200.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
                     b1Var.u2.x();
                     b1Var.f1(true);
                     b1Var.j1.getViewTreeObserver().addOnPreDrawListener(new z(b1Var, b1Var.u2, b2));

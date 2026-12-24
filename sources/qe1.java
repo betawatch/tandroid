@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.Set;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qe1 implements xo {
     public final CastDevice a;
@@ -35,7 +35,7 @@ public final class qe1 implements xo {
             return false;
         }
         qe1 qe1Var = (qe1) obj;
-        if (o9f.a(this.a, qe1Var.a)) {
+        if (p9f.a(this.a, qe1Var.a)) {
             Bundle bundle = qe1Var.c;
             Bundle bundle2 = this.c;
             if (bundle2 != null && bundle != null) {
@@ -43,11 +43,11 @@ public final class qe1 implements xo {
                     Set<String> keySet = bundle2.keySet();
                     if (keySet.containsAll(bundle.keySet())) {
                         for (String str : keySet) {
-                            if (!o9f.a(bundle2.get(str), bundle.get(str))) {
+                            if (!p9f.a(bundle2.get(str), bundle.get(str))) {
                                 break;
                             }
                         }
-                        if (o9f.a(this.d, qe1Var.d)) {
+                        if (p9f.a(this.d, qe1Var.d)) {
                             return true;
                         }
                     }

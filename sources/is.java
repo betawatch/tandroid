@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class is implements ph9 {
     public final /* synthetic */ byte a;
@@ -45,11 +45,11 @@ public final /* synthetic */ class is implements ph9 {
                 ns nsVar = (ns) view;
                 k96 k96Var = (k96) osVar.f3.get(i);
                 if (!k96Var.e || znc.n()) {
-                    if (!m6f.a(k96Var)) {
+                    if (!n6f.a(k96Var)) {
                         ls lsVar = new ls(context);
                         lsVar.a = i;
                         osVar.g3.v0(lsVar);
-                        m6f.b(k96Var);
+                        n6f.b(k96Var);
                         int i2 = ns.h;
                         nsVar.b(true, true);
                         for (int i3 = 0; i3 < osVar.getChildCount(); i3++) {

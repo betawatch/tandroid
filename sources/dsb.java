@@ -5,7 +5,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class dsb extends ni3 {
     public AlertDialog B0;
@@ -24,7 +24,7 @@ public class dsb extends ni3 {
             return alertDialog2;
         }
         Context n = n();
-        raf.h(n);
+        saf.h(n);
         AlertDialog create = new AlertDialog.Builder(n).create();
         this.D0 = create;
         return create;

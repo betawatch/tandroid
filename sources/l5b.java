@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class l5b extends FrameLayout {
     public final r35 a;
@@ -28,14 +28,14 @@ public final class l5b extends FrameLayout {
     public l5b(Context context) {
         super(context);
         FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, n6f.d(-1, -1.0f, xw7.D1, 6.0f, 6.0f, 6.0f, 6.0f));
+        addView(frameLayout, o6f.d(-1, -1.0f, xw7.D1, 6.0f, 6.0f, 6.0f, 6.0f));
         frameLayout.setBackground(p0c.Z(bm.M(18.0f), p0c.p1(0.12f, -4530177)));
         frameLayout.setForeground(new b6b(bm.M(18.0f), 0));
         ImageView imageView = new ImageView(context);
         imageView.setImageResource(R.drawable.filled_add_album);
         imageView.setScaleX(1.25f);
         imageView.setScaleY(1.25f);
-        frameLayout.addView(imageView, n6f.e(24, 24, 17));
+        frameLayout.addView(imageView, o6f.e(24, 24, 17));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.b = frameLayout2;
         r35 r35Var = new r35(null, frameLayout2, false);
@@ -43,13 +43,13 @@ public final class l5b extends FrameLayout {
         frameLayout2.setBackground(r35Var);
         r35Var.t = bm.M(18.0f);
         r35Var.w = false;
-        frameLayout.addView(frameLayout2, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(frameLayout2, o6f.e(-1, -1, xw7.D1));
         frameLayout2.setAlpha(0.0f);
         frameLayout2.setScaleX(0.6f);
         frameLayout2.setScaleY(0.6f);
         mf0 mf0Var = new mf0(context);
         this.c = mf0Var;
-        frameLayout2.addView(mf0Var, n6f.e(52, 52, 17));
+        frameLayout2.addView(mf0Var, o6f.e(52, 52, 17));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
@@ -58,23 +58,23 @@ public final class l5b extends FrameLayout {
         textView.setTextSize(1, 10.0f);
         textView.setTextColor(-1);
         textView.setAlpha(0.0f);
-        addView(textView, n6f.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
+        addView(textView, o6f.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.e = frameLayout3;
         frameLayout3.setAlpha(0.0f);
-        addView(frameLayout3, n6f.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
+        addView(frameLayout3, o6f.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setImageResource(R.drawable.msg_close);
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        frameLayout3.addView(imageView2, n6f.e(12, 12, 17));
+        frameLayout3.addView(imageView2, o6f.e(12, 12, 17));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.h = radialProgressView;
         radialProgressView.setSize(bm.M(13.0f));
         radialProgressView.setStrokeWidth(2.0f);
         radialProgressView.setProgressColor(-1);
         radialProgressView.setVisibility(8);
-        frameLayout3.addView(radialProgressView, n6f.e(16, 16, 17));
+        frameLayout3.addView(radialProgressView, o6f.e(16, 16, 17));
         b(false, false);
     }
 

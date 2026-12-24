@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.widget.LinearLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wh3 extends sz0 {
     public final vh3 O1;
@@ -51,7 +51,7 @@ public final class wh3 extends sz0 {
         linearLayout.setOrientation(1);
         vh3 vh3Var = new vh3(getContext(), c81Var.a, vj2Var);
         this.O1 = vh3Var;
-        linearLayout.addView(vh3Var, n6f.t(-2, -2, 1, 0, 16, 0, 16));
+        linearLayout.addView(vh3Var, o6f.t(-2, -2, 1, 0, 16, 0, 16));
         int i3 = 0;
         dj2 dj2Var = null;
         while (i3 < i2) {
@@ -102,7 +102,7 @@ public final class wh3 extends sz0 {
                 dj2 dj2Var2 = new dj2(4, 21, null, parentActivity, false);
                 dj2Var2.setTag(Integer.valueOf(i3));
                 dj2Var2.setBackgroundDrawable(p0c.L0(false));
-                this.U1.addView(dj2Var2, n6f.o(-1, 50));
+                this.U1.addView(dj2Var2, o6f.o(-1, 50));
                 dj2Var2.e(str3, bm.j0(j, false, false), true, true, false);
                 if (dj2Var2.getTextView() != null) {
                     r1c.X(dj2Var2.getTextView(), p0c.d5, null);
@@ -170,7 +170,7 @@ public final class wh3 extends sz0 {
             mz0Var.setChildLayout(this.V1);
         } else {
             U0();
-            this.U1.addView(this.R1, n6f.r(-1, 72, 80));
+            this.U1.addView(this.R1, o6f.r(-1, 72, 80));
         }
         if (this.R1 != null) {
             this.R1.a(this.O1.a(), true);
@@ -192,7 +192,7 @@ public final class wh3 extends sz0 {
         this.j1.l(new zq2(this, (byte) 5));
         if (this.p1 != null) {
             U0();
-            oyaVar.addView(this.R1, n6f.e(-1, 72, 80));
+            oyaVar.addView(this.R1, o6f.e(-1, 72, 80));
         }
     }
 

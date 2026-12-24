@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class orb extends e implements tw7 {
     public final long a;
@@ -53,7 +53,7 @@ public final class orb extends e implements tw7 {
         r1c.h(p0c.U6, this.resourceProvider, oyaVar);
         pmc pmcVar = new pmc(this, new bbb(this, (byte) 4), new eea(this, (byte) 28), null);
         this.b = pmcVar;
-        oyaVar.addView(pmcVar, n6f.e(-1, -1, xw7.D1));
+        oyaVar.addView(pmcVar, o6f.e(-1, -1, xw7.D1));
         this.b.z1();
         this.fragmentView = oyaVar;
         return oyaVar;

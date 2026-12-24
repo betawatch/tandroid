@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class b1a implements Runnable {
     public final /* synthetic */ byte a;
@@ -141,7 +141,7 @@ public final /* synthetic */ class b1a implements Runnable {
                     Context context = a.b;
                     b94 b94Var = new b94(context, new ze3(new h2a(a.b), b2), new j10(context, b3));
                     Looper looper = k2aVar.a.getLooper();
-                    uaf.p(!b94Var.A);
+                    vaf.p(!b94Var.A);
                     looper.getClass();
                     b94Var.i = looper;
                     b94Var.b(we3Var);

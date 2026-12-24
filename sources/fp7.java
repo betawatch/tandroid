@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fp7 implements nn7 {
     public final long a;
@@ -41,7 +41,7 @@ public final class fp7 implements nn7 {
     }
 
     public final int hashCode() {
-        return l7f.b(this.e) + ((l7f.b(this.d) + ((l7f.b(this.c) + ((l7f.b(this.b) + ((l7f.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+        return m7f.b(this.e) + ((m7f.b(this.d) + ((m7f.b(this.c) + ((m7f.b(this.b) + ((m7f.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
     }
 
     public final String toString() {

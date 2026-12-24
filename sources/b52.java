@@ -35,7 +35,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class b52 extends i22 {
     public byte J;
@@ -196,7 +196,7 @@ public final class b52 extends i22 {
         addView(po4Var);
         o42 o42Var = new o42(this, context, po4Var, k0cVar);
         this.a0 = o42Var;
-        addView(o42Var, n6f.c(-1.0f, -1));
+        addView(o42Var, o6f.c(-1.0f, -1));
         o42Var.setVisibility(8);
         o42Var.setOnTouchListener(new amc((byte) 1));
         p42 p42Var = new p42(this, context, k0cVar, (byte) 0);
@@ -210,7 +210,7 @@ public final class b52 extends i22 {
         t42 t42Var2 = new t42(this, context);
         this.N = t42Var2;
         p42Var.setAdapter(t42Var2);
-        addView(p42Var, n6f.c(-1.0f, -1));
+        addView(p42Var, o6f.c(-1.0f, -1));
         p42Var.setVisibility(8);
         p42 p42Var2 = new p42(this, context, k0cVar, (byte) 1);
         this.K = p42Var2;
@@ -225,7 +225,7 @@ public final class b52 extends i22 {
         p42Var2.setLayoutManager(x32Var);
         p42Var2.setClipToPadding(false);
         p42Var2.setAdapter(this.M);
-        addView(p42Var2, n6f.c(-1.0f, -1));
+        addView(p42Var2, o6f.c(-1.0f, -1));
         this.P = new a52(this, context);
         p42Var2.setOnScrollListener(new y(this, (byte) 20));
         p42Var2.setOnItemClickListener(new ph9(this) { // from class: k42
@@ -308,7 +308,7 @@ public final class b52 extends i22 {
             }
         });
         r1c.h(p0c.b5, k0cVar, ol4Var);
-        addView(ol4Var, n6f.e(-1, 44, 48));
+        addView(ol4Var, o6f.e(-1, 44, 48));
         ol4Var.setTranslationY(-bm.M(44.0f));
         ol4Var.setVisibility(4);
         g0();

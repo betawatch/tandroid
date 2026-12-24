@@ -10,7 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gk2 implements t3a, hja, sh6, wh6 {
     public final r3a[] E;
@@ -35,21 +35,21 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
     public final fd3 e;
     public final t83 f;
     public final kq h;
-    public final klf n;
+    public final llf n;
     public final b57 r;
     public final t41 s;
     public final ArrayList w;
     public final List x;
     public final r3a y;
 
-    public gk2(int i, int[] iArr, is4[] is4VarArr, fd3 fd3Var, t83 t83Var, ue3 ue3Var, long j, qu3 qu3Var, nu3 nu3Var, klf klfVar, kq kqVar, boolean z, long j2, ok9 ok9Var) {
+    public gk2(int i, int[] iArr, is4[] is4VarArr, fd3 fd3Var, t83 t83Var, ue3 ue3Var, long j, qu3 qu3Var, nu3 nu3Var, llf llfVar, kq kqVar, boolean z, long j2, ok9 ok9Var) {
         this.a = i;
         this.b = iArr;
         this.c = is4VarArr;
         this.e = fd3Var;
         this.f = t83Var;
         this.h = kqVar;
-        this.n = klfVar;
+        this.n = llfVar;
         this.r = ok9Var != null ? new b57((Object) ok9Var, (byte) 5) : new b57("ChunkSampleStream");
         this.s = new t41((byte) 2);
         ArrayList arrayList = new ArrayList();
@@ -154,7 +154,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final th6 K(vh6 vh6Var, long j, long j2, IOException iOException, int i) {
-        klf klfVar;
+        llf llfVar;
         boolean z;
         boolean z2;
         ArrayList arrayList;
@@ -185,7 +185,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
         fd3 fd3Var = this.e;
         dd3[] dd3VarArr = fd3Var.h;
         yja yjaVar = fd3Var.b;
-        klf klfVar2 = this.n;
+        llf llfVar2 = this.n;
         if (z6) {
             sq8 sq8Var = fd3Var.g;
             if (sq8Var != null) {
@@ -206,7 +206,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
                     }
                     z2 = z5;
                     arrayList = arrayList2;
-                    klfVar = klfVar2;
+                    llfVar = llfVar2;
                     z = z6;
                     z3 = true;
                     z4 = true;
@@ -214,14 +214,14 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
                         if (z) {
                             th6Var = b57.y;
                             if (z2) {
-                                uaf.p(x(size) == bk2Var ? z3 : false);
+                                vaf.p(x(size) == bk2Var ? z3 : false);
                                 if (arrayList.isEmpty()) {
                                     this.J = this.K;
                                 }
                             }
                             if (th6Var == null) {
-                                klfVar.getClass();
-                                long w3 = klf.w3(qdVar);
+                                llfVar.getClass();
+                                long w3 = llf.w3(qdVar);
                                 th6Var = w3 != -9223372036854775807L ? new th6(0, w3) : b57.E;
                             }
                             th6 th6Var2 = th6Var;
@@ -229,7 +229,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
                             this.h.s(qh6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
                             if (!a) {
                                 this.G = null;
-                                klfVar.getClass();
+                                llfVar.getClass();
                                 this.f.f(this);
                             }
                             return th6Var2;
@@ -257,7 +257,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
                         fd3Var.m = true;
                         z2 = z5;
                         arrayList = arrayList2;
-                        klfVar = klfVar2;
+                        llfVar = llfVar2;
                         z = z6;
                         z3 = true;
                         z4 = true;
@@ -282,7 +282,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
             if (b0 == null || gi0Var.equals(b0)) {
                 aa4 aa4Var = fd3Var.i;
                 lv5 lv5Var = dd3Var2.b.b;
-                klfVar = klfVar2;
+                llfVar = llfVar2;
                 z = z6;
                 long elapsedRealtime = SystemClock.elapsedRealtime();
                 z2 = z5;
@@ -306,8 +306,8 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
                 }
                 nh6 nh6Var = new nh6(false, size2, size2 - hashSet2.size(), length, i2);
                 if (nh6Var.a(2) || nh6Var.a(1)) {
-                    klfVar.getClass();
-                    oh6 u3 = klf.u3(nh6Var, qdVar);
+                    llfVar.getClass();
+                    oh6 u3 = llf.u3(nh6Var, qdVar);
                     if (u3 != null) {
                         long j7 = u3.b;
                         byte b = u3.a;
@@ -362,7 +362,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
             }
             z2 = z5;
             arrayList = arrayList2;
-            klfVar = klfVar2;
+            llfVar = llfVar2;
             z = z6;
             z3 = true;
             z4 = true;
@@ -380,7 +380,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
         }
         z2 = z5;
         arrayList = arrayList2;
-        klfVar = klfVar2;
+        llfVar = llfVar2;
         z = z6;
         z3 = true;
         z4 = false;
@@ -698,9 +698,9 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
                 long j13 = T3;
                 long j14 = dd3Var.f;
                 long j15 = dd3Var.e;
-                klf klfVar = du6.z;
+                llf llfVar = du6.z;
                 if (z83Var == null) {
-                    du6VarArr[i] = klfVar;
+                    du6VarArr[i] = llfVar;
                 } else {
                     z83Var.getClass();
                     long I = z83Var.I(j15, T2) + j14;
@@ -714,7 +714,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
                     }
                     long j16 = j7;
                     if (j16 < I) {
-                        du6VarArr[i] = klfVar;
+                        du6VarArr[i] = llfVar;
                     } else {
                         du6VarArr[i] = new ed3(fd3Var.b(i), j16, b);
                     }
@@ -1029,7 +1029,7 @@ public final class gk2 implements t3a, hja, sh6, wh6 {
             z = false;
         }
         if (min < arrayList.size()) {
-            uaf.p(!b57Var.a0());
+            vaf.p(!b57Var.a0());
             int size = arrayList.size();
             while (true) {
                 if (min >= size) {

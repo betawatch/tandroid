@@ -18,7 +18,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tlgen.TLMethod_phone_createConferenceCall;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class y33 extends sz0 {
     public final FrameLayout O1;
@@ -44,12 +44,12 @@ public final class y33 extends sz0 {
         this.O1 = frameLayout;
         final byte b2 = 1;
         LinearLayout k = xu2.k(activity, 1);
-        frameLayout.addView(k, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(k, o6f.e(-1, -1, xw7.D1));
         ImageView imageView = new ImageView(activity);
         imageView.setImageResource(R.drawable.ic_close_white);
         imageView.setColorFilter(new PorterDuffColorFilter(-8090220, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, n6f.d(24, 24.0f, 53, 0.0f, 14.0f, 14.0f, 0.0f));
-        bdf.a(imageView);
+        frameLayout.addView(imageView, o6f.d(24, 24.0f, 53, 0.0f, 14.0f, 14.0f, 0.0f));
+        cdf.a(imageView);
         imageView.setOnClickListener(new View.OnClickListener(this) { // from class: x33
             public final /* synthetic */ y33 b;
 
@@ -84,18 +84,18 @@ public final class y33 extends sz0 {
         r1c.j(frameLayout2, I, M2, null, k0cVar);
         ImageView imageView2 = new ImageView(activity);
         imageView2.setImageResource(R.drawable.filled_calls_users);
-        frameLayout2.addView(imageView2, n6f.e(56, 56, 17));
-        k.addView(frameLayout2, n6f.t(80, 80, 1, 2, 21, 2, 13));
+        frameLayout2.addView(imageView2, o6f.e(56, 56, 17));
+        k.addView(frameLayout2, o6f.t(80, 80, 1, 2, 21, 2, 13));
         int i2 = p0c.A6;
-        ud6 a = sef.a(activity, 20.0f, i2, true, this.H0);
+        ud6 a = tef.a(activity, 20.0f, i2, true, this.H0);
         a.setText(wi6.M0(2131749155, null));
         a.setGravity(17);
-        k.addView(a, n6f.t(-1, -2, 1, 2, 0, 2, 4));
-        ud6 a2 = sef.a(activity, 14.0f, i2, false, this.H0);
+        k.addView(a, o6f.t(-1, -2, 1, 2, 0, 2, 4));
+        ud6 a2 = tef.a(activity, 14.0f, i2, false, this.H0);
         a2.setText(bm.W2(wi6.M0(2131749156, null)));
         a2.setGravity(17);
         a2.setMaxWidth(in5.a(a2.getText(), a2.getPaint()));
-        k.addView(a2, n6f.t(-1, -2, 1, 2, 0, 2, 23));
+        k.addView(a2, o6f.t(-1, -2, 1, 2, 0, 2, 23));
         jmc jmcVar = this.U1;
         if (jmcVar != null) {
             jmcVar.O(false);
@@ -110,7 +110,7 @@ public final class y33 extends sz0 {
         FrameLayout frameLayout3 = new FrameLayout(activity);
         LinearLayout k2 = xu2.k(activity, 0);
         k2.setPadding(bm.M(14.0f) + this.s0, bm.M(14.0f), bm.M(14.0f) + this.s0, bm.M(14.0f));
-        frameLayout3.addView(k2, n6f.e(-1, -2, 87));
+        frameLayout3.addView(k2, o6f.e(-1, -2, 87));
         l61 l61Var = new l61(this.H0, activity, true);
         this.P1 = l61Var;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -118,7 +118,7 @@ public final class y33 extends sz0 {
         spannableStringBuilder.setSpan(new gp2(R.drawable.profile_phone, 0), 0, 1, 33);
         spannableStringBuilder.append((CharSequence) wi6.M0(2131749153, null));
         l61Var.i(spannableStringBuilder, false, true);
-        k2.addView(l61Var, n6f.q(-1, 48, 1.0f, xw7.D1, 0, 0, 6, 0));
+        k2.addView(l61Var, o6f.q(-1, 48, 1.0f, xw7.D1, 0, 0, 6, 0));
         l61Var.setOnClickListener(new View.OnClickListener(this) { // from class: x33
             public final /* synthetic */ y33 b;
 
@@ -150,7 +150,7 @@ public final class y33 extends sz0 {
         spannableStringBuilder2.setSpan(new gp2(R.drawable.profile_video, 0), 0, 1, 33);
         spannableStringBuilder2.append((CharSequence) wi6.M0(2131749154, null));
         l61Var2.i(spannableStringBuilder2, false, true);
-        k2.addView(l61Var2, n6f.q(-1, 48, 1.0f, xw7.D1, 6, 0, 0, 0));
+        k2.addView(l61Var2, o6f.q(-1, 48, 1.0f, xw7.D1, 6, 0, 0, 0));
         final byte b3 = 2;
         l61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: x33
             public final /* synthetic */ y33 b;
@@ -176,7 +176,7 @@ public final class y33 extends sz0 {
                 }
             }
         });
-        this.b.addView(frameLayout3, n6f.e(-1, -2, 87));
+        this.b.addView(frameLayout3, o6f.e(-1, -2, 87));
         bi9 bi9Var = this.j1;
         int i3 = this.s0;
         bi9Var.setPadding(i3, 0, i3, bm.M(76.0f));

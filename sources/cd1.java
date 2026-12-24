@@ -36,7 +36,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cd1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -282,7 +282,7 @@ public final /* synthetic */ class cd1 implements View.OnClickListener {
                 i9.addView(jm5Var);
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
-                i9.addView(linearLayout, n6f.o(-1, -2));
+                i9.addView(linearLayout, o6f.o(-1, -2));
                 id9[] id9VarArr = new id9[2];
                 int i10 = 0;
                 while (i10 < i) {
@@ -297,7 +297,7 @@ public final /* synthetic */ class cd1 implements View.OnClickListener {
                     } else {
                         id9VarArr[i10].b(wi6.M0(2131752188, "ChatHistoryHidden"), wi6.M0(2131752186, "ChatHistoryHiddenInfo2"), false, eb2Var.L0);
                     }
-                    linearLayout.addView(id9VarArr[i10], n6f.o(-1, -2));
+                    linearLayout.addView(id9VarArr[i10], o6f.o(-1, -2));
                     id9VarArr[i10].setOnClickListener(new c0(eb2Var, id9VarArr, mndVar, (byte) 22));
                     i10++;
                     i = 2;
@@ -407,7 +407,7 @@ public final /* synthetic */ class cd1 implements View.OnClickListener {
                                 frameLayout = ((bnb) oyVar4.d).w0;
                                 break;
                         }
-                        frameLayout.addView(so2Var, n6f.c(-1.0f, -1));
+                        frameLayout.addView(so2Var, o6f.c(-1.0f, -1));
                         oy oyVar5 = dp2Var.n1;
                         Objects.requireNonNull(oyVar5);
                         so2Var.setColorListener(new dx(oyVar5, (byte) 7));

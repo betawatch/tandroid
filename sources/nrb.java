@@ -16,7 +16,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class nrb extends FrameLayout implements tw7, h0c {
     public boolean E;
@@ -114,8 +114,8 @@ public class nrb extends FrameLayout implements tw7, h0c {
             fe9 fe9Var = new fe9(this, (byte) 19);
             krbVar2.setOnItemClickListener(fe9Var);
             this.e.setOnTouchListener(new h8(this, fe9Var, (byte) 8));
-            this.d.addView(this.e, n6f.c(52.0f, -1));
-            addView(this.d, n6f.a(-1.0f, 66.66f, 80));
+            this.d.addView(this.e, o6f.c(52.0f, -1));
+            addView(this.d, o6f.a(-1.0f, 66.66f, 80));
             lrb lrbVar = this.c;
             if (lrbVar != null) {
                 lrbVar.d(new fn6(this, (byte) 18));

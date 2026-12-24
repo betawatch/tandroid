@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class xb9 extends e implements tw7 {
     public static de f;
@@ -71,18 +71,18 @@ public final class xb9 extends e implements tw7 {
         r1c.X(textView, i2, k0cVar);
         textView.setTextSize(1, 16.0f);
         textView.setText(wi6.M0((ac9Var == null && str == null) ? 2131752635 : 2131752649, null));
-        frameLayout.addView(textView, n6f.e(-1, -2, 83));
+        frameLayout.addView(textView, o6f.e(-1, -2, 83));
         TextView textView2 = new TextView(activity);
         r1c.X(textView2, p0c.k7, k0cVar);
         xu2.p(16.0f, 1, 2131752637, textView2, null);
         textView2.setAlpha(0.0f);
-        frameLayout.addView(textView2, n6f.e(-1, -2, 83));
+        frameLayout.addView(textView2, o6f.e(-1, -2, 83));
         Runnable[] runnableArr = {new j69(r15, r9)};
         pv0 pv0Var = new pv0((Object) runnableArr, (Object) new ValueAnimator[1], (Object) textView2, (Object) textView, (byte) 17);
         byte b = 4;
         m52Var.addTextChangedListener(new c00(textView2, runnableArr, z, (byte) 10));
-        k.addView(frameLayout, n6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        k.addView(m52Var, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        k.addView(frameLayout, o6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        k.addView(m52Var, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         ieVar.n(k);
         deVar.a = bm.M(292.0f);
         m52Var.setOnEditorActionListener(new ub9(m52Var, i, ac9Var, textView2, pv0Var, cqcVar, deVarArr, currentFocus));
@@ -203,7 +203,7 @@ public final class xb9 extends e implements tw7 {
                 }
             }
         }, false);
-        wa4Var.addView(this.a, n6f.c(-1.0f, -1));
+        wa4Var.addView(this.a, o6f.c(-1.0f, -1));
         this.fragmentView = wa4Var;
         return wa4Var;
     }

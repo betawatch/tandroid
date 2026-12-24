@@ -17,7 +17,7 @@ import org.telegram.tlgen.TLMethod_account_reportProfilePhoto;
 import org.telegram.tlgen.TLMethod_wallet_tonConnectCloseSession;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hh implements vpc {
     public final /* synthetic */ byte a = 0;
@@ -89,19 +89,19 @@ public final /* synthetic */ class hh implements vpc {
                         TLObject Z1 = n >= 0 ? pk7.u1(i2).Z1(Long.valueOf(n)) : pk7.u1(i2).M0(Long.valueOf(-n));
                         TLObject Z12 = j2 >= 0 ? pk7.u1(i2).Z1(Long.valueOf(j2)) : pk7.u1(i2).M0(Long.valueOf(-j2));
                         LinearLayout i3 = nu9.i(context2, 1);
-                        i3.addView(new n6b(context2, Z1, Z12), n6f.t(-1, -2, 48, 0, -4, 0, 0));
+                        i3.addView(new n6b(context2, Z1, Z12), o6f.t(-1, -2, 48, 0, -4, 0, 0));
                         TextView textView = new TextView(context2);
                         xw7.i(textView);
                         textView.setText(wi6.M0(2131750219, null));
                         int i4 = p0c.d5;
                         xu2.s(textView, i4, k0cVar, 1, 20.0f);
                         textView.setGravity(wi6.a0 ? 5 : 3);
-                        i3.addView(textView, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 24.0f, 19.0f, 24.0f, 2.0f));
+                        i3.addView(textView, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 48, 24.0f, 19.0f, 24.0f, 2.0f));
                         TextView textView2 = new TextView(context2);
                         r1c.X(textView2, i4, k0cVar);
                         textView2.setTextSize(1, 16.0f);
                         nu9.r(null, null, 2131750218, new Object[]{qi3.s(n), qi3.s(j2)}, textView2);
-                        i3.addView(textView2, n6f.t(-1, -2, 48, 24, 4, 24, 4));
+                        i3.addView(textView2, o6f.t(-1, -2, 48, 24, 4, 24, 4));
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context2);
                         alertDialog$Builder.n(i3);
                         alertDialog$Builder.j(wi6.M0(2131751727, null), new m0(h00Var, (byte) 23));

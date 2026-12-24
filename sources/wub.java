@@ -9,7 +9,7 @@ import android.widget.FrameLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wub extends FrameLayout {
     public final TableRow E;
@@ -72,9 +72,9 @@ public final class wub extends FrameLayout {
             f = 12.0f;
             i = 3;
         }
-        frameLayout.addView(mf0Var, n6f.d(24, 24.0f, i, f, 0.0f, z2 ? 12.0f : 0.0f, 0.0f));
+        frameLayout.addView(mf0Var, o6f.d(24, 24.0f, i, f, 0.0f, z2 ? 12.0f : 0.0f, 0.0f));
         boolean z3 = wi6.a0;
-        frameLayout.addView(b6, n6f.d(-2, -2.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 29.0f, 0.0f, z3 ? 29.0f : 0.0f, 0.0f));
+        frameLayout.addView(b6, o6f.d(-2, -2.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 29.0f, 0.0f, z3 ? 29.0f : 0.0f, 0.0f));
         TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(-2, -2, wi6.a0 ? 1.0f : 0.0f);
         layoutParams.gravity = 16;
         if (wi6.a0) {
@@ -96,9 +96,9 @@ public final class wub extends FrameLayout {
             f2 = 12.0f;
             i2 = 3;
         }
-        frameLayout2.addView(mf0Var2, n6f.d(24, 24.0f, i2, f2, 0.0f, z4 ? 12.0f : 0.0f, 0.0f));
+        frameLayout2.addView(mf0Var2, o6f.d(24, 24.0f, i2, f2, 0.0f, z4 ? 12.0f : 0.0f, 0.0f));
         boolean z5 = wi6.a0;
-        frameLayout2.addView(b7, n6f.d(-2, -2.0f, (z5 ? 5 : 3) | 16, z5 ? 0.0f : 29.0f, 0.0f, z5 ? 29.0f : 0.0f, 0.0f));
+        frameLayout2.addView(b7, o6f.d(-2, -2.0f, (z5 ? 5 : 3) | 16, z5 ? 0.0f : 29.0f, 0.0f, z5 ? 29.0f : 0.0f, 0.0f));
         TableRow.LayoutParams layoutParams2 = new TableRow.LayoutParams(-2, -2, wi6.a0 ? 1.0f : 0.0f);
         layoutParams2.gravity = 16;
         if (wi6.a0) {
@@ -147,7 +147,7 @@ public final class wub extends FrameLayout {
             z = true;
             uubVar.setColumnShrinkable(1, true);
         }
-        addView(uubVar, n6f.c(-2.0f, -1));
+        addView(uubVar, o6f.c(-2.0f, -1));
         uubVar.setOutlineProvider(new sj((byte) 18));
         uubVar.setClipToOutline(z);
         setPaddingRelative(bm.M(14.0f), bm.M(18.0f), bm.M(14.0f), 0);

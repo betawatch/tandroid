@@ -30,7 +30,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class MusicPlayerService extends Service implements tw7 {
     public static final boolean s;
@@ -50,7 +50,7 @@ public class MusicPlayerService extends Service implements tw7 {
     }
 
     public static int b(int i) {
-        return (Build.VERSION.SDK_INT >= 31 || !aif.b()) ? i : i & (-100663297);
+        return (Build.VERSION.SDK_INT >= 31 || !bif.b()) ? i : i & (-100663297);
     }
 
     public static float d(fc7 fc7Var, boolean z) {

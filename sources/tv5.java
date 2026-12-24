@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tv5 extends ev5 {
     public j08 a;
@@ -34,9 +34,9 @@ public final class tv5 extends ev5 {
             if (j08Var.c != 0) {
                 i2 = 0;
                 while (i2 != -1) {
-                    uaf.j(i2, j08Var.c);
+                    vaf.j(i2, j08Var.c);
                     Object obj2 = j08Var.a[i2];
-                    uaf.j(i2, j08Var.c);
+                    vaf.j(i2, j08Var.c);
                     j08Var2.e(j08Var.b[i2], obj2);
                     i2++;
                     if (i2 >= j08Var.c) {

@@ -13,7 +13,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class i98 extends FrameLayout {
     public static final /* synthetic */ int n = 0;
@@ -41,7 +41,7 @@ public final class i98 extends FrameLayout {
             textView.setAlpha(0.0f);
             textView.setPivotX(bm.M(25.0f));
             textView.setPivotY(bm.M(25.0f));
-            addView(textView, n6f.e(50, 50, 51));
+            addView(textView, o6f.e(50, 50, 51));
             ((ArrayList) this.b).add(textView);
             TextView textView2 = new TextView(context);
             textView2.setTextColor(-1);
@@ -52,7 +52,7 @@ public final class i98 extends FrameLayout {
             textView2.setText("•");
             textView2.setPivotX(bm.M(25.0f));
             textView2.setPivotY(bm.M(25.0f));
-            addView(textView2, n6f.e(50, 50, 51));
+            addView(textView2, o6f.e(50, 50, 51));
             ((ArrayList) this.c).add(textView2);
         }
     }
@@ -200,7 +200,7 @@ public final class i98 extends FrameLayout {
         ((ImageView) this.c).setVisibility(z ? 0 : 8);
         TextView textView = (TextView) this.d;
         boolean z2 = wi6.a0;
-        textView.setLayoutParams(n6f.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
+        textView.setLayoutParams(o6f.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -288,7 +288,7 @@ public final class i98 extends FrameLayout {
         textView.setGravity(wi6.a0 ? 5 : 3);
         r1c.X(textView, p0c.d5, k0cVar);
         boolean z = wi6.a0;
-        addView(textView, n6f.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         pe0 pe0Var = new pe0(false);
@@ -297,7 +297,7 @@ public final class i98 extends FrameLayout {
         pe0Var.a(-1);
         pe0Var.b(-1);
         pe0Var.k = 220.0f;
-        addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
         imageView.setOnClickListener(new wsa(this, (byte) 20));
     }
 }

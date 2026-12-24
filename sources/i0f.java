@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class i0f {
     public static hp4 a;
@@ -36,7 +36,7 @@ public abstract class i0f {
                 r1c.s(imageView, p0c.I9, null, PorterDuff.Mode.SRC_IN);
                 k9aVar.addView(imageView);
                 k9aVar.setVisibility(8);
-                hp4Var2.addView(k9aVar, n6f.c(56.0f, 56));
+                hp4Var2.addView(k9aVar, o6f.c(56.0f, 56));
                 LinearLayout linearLayout = new LinearLayout(launchActivity);
                 hp4Var2.x = linearLayout;
                 linearLayout.setOrientation(1);
@@ -47,14 +47,14 @@ public abstract class i0f {
                 textView.setText(wi6.M0(2131751602, null));
                 textView.setTypeface(bm.o());
                 textView.setPadding(bm.M(24.0f), bm.M(19.0f), bm.M(24.0f), bm.M(19.0f));
-                linearLayout.addView(textView, n6f.o(-1, -2));
+                linearLayout.addView(textView, o6f.o(-1, -2));
                 bi9 bi9Var = new bi9(launchActivity, null);
                 hp4Var2.E = bi9Var;
                 bi9Var.setLayoutManager(new cc6());
                 bi9Var.setAdapter(new o82(hp4Var2, launchActivity));
                 bi9Var.setOnItemClickListener(new wk4(hp4Var2, b));
-                linearLayout.addView(bi9Var, n6f.l(1.0f, -1, 0));
-                hp4Var2.addView(linearLayout, n6f.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
+                linearLayout.addView(bi9Var, o6f.l(1.0f, -1, 0));
+                hp4Var2.addView(linearLayout, o6f.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
                 hp4Var2.d();
                 hp4Var2.setFitsSystemWindows(true);
                 hp4Var2.setWillNotDraw(false);

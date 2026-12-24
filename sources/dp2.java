@@ -13,7 +13,7 @@ import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class dp2 extends ry0 {
     public static final /* synthetic */ int p1 = 0;
@@ -62,17 +62,17 @@ public final class dp2 extends ry0 {
         cj2Var.d = new cp2(this, context);
         vo2 vo2Var = new vo2(context, this.H0);
         vo2Var.setAdapter(new wo2(cj2Var, (byte) 0));
-        cj2Var.addView(vo2Var, n6f.l(1.0f, -1, 0));
-        cj2Var.addView(uo2Var, n6f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
+        cj2Var.addView(vo2Var, o6f.l(1.0f, -1, 0));
+        cj2Var.addView(uo2Var, o6f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(16);
-        linearLayout2.addView(imageView, n6f.o(28, 28));
-        linearLayout2.addView(vo2Var.n(8, false), n6f.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
-        linearLayout2.addView(imageView2, n6f.o(28, 28));
-        cj2Var.addView(linearLayout2, n6f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
+        linearLayout2.addView(imageView, o6f.o(28, 28));
+        linearLayout2.addView(vo2Var.n(8, false), o6f.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
+        linearLayout2.addView(imageView2, o6f.o(28, 28));
+        cj2Var.addView(linearLayout2, o6f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
         this.h1 = cj2Var;
-        linearLayout.addView(cj2Var, n6f.o(-1, 0));
+        linearLayout.addView(cj2Var, o6f.o(-1, 0));
         to2 to2Var = new to2(this, context, linearLayout);
         to2Var.addView(linearLayout);
         this.N = to2Var;

@@ -14,7 +14,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vm6 extends uya {
     public final /* synthetic */ cp6 E;
@@ -48,14 +48,14 @@ public final class vm6 extends uya {
         this.e = fd9Var;
         fd9Var.f(R.raw.tsv_setup_intro, xw7.E1, xw7.E1, null);
         fd9Var.setAutoRepeat(false);
-        frameLayout.addView(fd9Var, n6f.e(xw7.E1, xw7.E1, 1));
+        frameLayout.addView(fd9Var, o6f.e(xw7.E1, xw7.E1, 1));
         byte b = 8;
         if (!bm.Q1()) {
             Point point = bm.q;
             if (point.x <= point.y || bm.S1()) {
                 i = 0;
                 frameLayout.setVisibility(i);
-                addView(frameLayout, n6f.e(-1, -2, 1));
+                addView(frameLayout, o6f.e(-1, -2, 1));
                 TextView textView = new TextView(context);
                 this.d = textView;
                 textView.setTextSize(1, 18.0f);
@@ -63,14 +63,14 @@ public final class vm6 extends uya {
                 textView.setText(wi6.M0(2131742177, null));
                 textView.setGravity(17);
                 textView.setLineSpacing(bm.M(2.0f), 1.0f);
-                addView(textView, n6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+                addView(textView, o6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
                 TextView textView2 = new TextView(context);
                 this.b = textView2;
                 textView2.setTextSize(1, 14.0f);
                 textView2.setGravity(1);
                 textView2.setLineSpacing(bm.M(2.0f), 1.0f);
                 textView2.setText(wi6.M0(2131748393, null));
-                addView(textView2, n6f.t(-2, -2, 1, 12, 8, 12, 0));
+                addView(textView2, o6f.t(-2, -2, 1, 12, 8, 12, 0));
                 n48 n48Var = new n48(context, null);
                 this.y = n48Var;
                 n48Var.setText(wi6.M0(2131751072, null));
@@ -90,9 +90,9 @@ public final class vm6 extends uya {
                 editTextBoldCursor.setGravity(!wi6.a0 ? 5 : 3);
                 editTextBoldCursor.setOnFocusChangeListener(new yt0(this, b));
                 n48Var.e(editTextBoldCursor);
-                n48Var.addView(editTextBoldCursor, n6f.e(-1, -2, 48));
+                n48Var.addView(editTextBoldCursor, o6f.e(-1, -2, 48));
                 editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 14));
-                addView(n48Var, n6f.t(-1, -2, 1, 16, 32, 16, 0));
+                addView(n48Var, o6f.t(-1, -2, 1, 16, 32, 16, 0));
                 TextView textView3 = new TextView(context);
                 this.c = textView3;
                 nu9.q(textView3, 19, null, 2131750542);
@@ -100,15 +100,15 @@ public final class vm6 extends uya {
                 textView3.setLineSpacing(bm.M(2.0f), 1.0f);
                 textView3.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
                 FrameLayout frameLayout2 = new FrameLayout(context);
-                frameLayout2.addView(textView3, n6f.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
-                addView(frameLayout2, n6f.r(-1, -1, 80));
+                frameLayout2.addView(textView3, o6f.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
+                addView(frameLayout2, o6f.r(-1, -1, 80));
                 on9.b(textView3);
                 textView3.setOnClickListener(new sy5(this, context, (byte) 11));
             }
         }
         i = 8;
         frameLayout.setVisibility(i);
-        addView(frameLayout, n6f.e(-1, -2, 1));
+        addView(frameLayout, o6f.e(-1, -2, 1));
         TextView textView4 = new TextView(context);
         this.d = textView4;
         textView4.setTextSize(1, 18.0f);
@@ -116,14 +116,14 @@ public final class vm6 extends uya {
         textView4.setText(wi6.M0(2131742177, null));
         textView4.setGravity(17);
         textView4.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView4, n6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+        addView(textView4, o6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
         TextView textView22 = new TextView(context);
         this.b = textView22;
         textView22.setTextSize(1, 14.0f);
         textView22.setGravity(1);
         textView22.setLineSpacing(bm.M(2.0f), 1.0f);
         textView22.setText(wi6.M0(2131748393, null));
-        addView(textView22, n6f.t(-2, -2, 1, 12, 8, 12, 0));
+        addView(textView22, o6f.t(-2, -2, 1, 12, 8, 12, 0));
         n48 n48Var2 = new n48(context, null);
         this.y = n48Var2;
         n48Var2.setText(wi6.M0(2131751072, null));
@@ -143,9 +143,9 @@ public final class vm6 extends uya {
         editTextBoldCursor2.setGravity(!wi6.a0 ? 5 : 3);
         editTextBoldCursor2.setOnFocusChangeListener(new yt0(this, b));
         n48Var2.e(editTextBoldCursor2);
-        n48Var2.addView(editTextBoldCursor2, n6f.e(-1, -2, 48));
+        n48Var2.addView(editTextBoldCursor2, o6f.e(-1, -2, 48));
         editTextBoldCursor2.setOnEditorActionListener(new t6(this, (byte) 14));
-        addView(n48Var2, n6f.t(-1, -2, 1, 16, 32, 16, 0));
+        addView(n48Var2, o6f.t(-1, -2, 1, 16, 32, 16, 0));
         TextView textView32 = new TextView(context);
         this.c = textView32;
         nu9.q(textView32, 19, null, 2131750542);
@@ -153,8 +153,8 @@ public final class vm6 extends uya {
         textView32.setLineSpacing(bm.M(2.0f), 1.0f);
         textView32.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
         FrameLayout frameLayout22 = new FrameLayout(context);
-        frameLayout22.addView(textView32, n6f.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
-        addView(frameLayout22, n6f.r(-1, -1, 80));
+        frameLayout22.addView(textView32, o6f.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
+        addView(frameLayout22, o6f.r(-1, -1, 80));
         on9.b(textView32);
         textView32.setOnClickListener(new sy5(this, context, (byte) 11));
     }

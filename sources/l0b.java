@@ -27,7 +27,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class l0b extends FrameLayout {
     public float E;
@@ -161,7 +161,7 @@ public final class l0b extends FrameLayout {
         yi2Var.setDrawUnchecked(false);
         yi2Var.b(-1, -1, p0c.xi);
         yi2Var.setDrawBackgroundAsArc(-1);
-        addView(yi2Var, n6f.d(26, 26.0f, (wi6.a0 ? 3 : 5) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
+        addView(yi2Var, o6f.d(26, 26.0f, (wi6.a0 ? 3 : 5) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
         yi2Var.setImportantForAccessibility(2);
         View view2 = this.v0;
         if (view2 != null) {

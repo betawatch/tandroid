@@ -19,7 +19,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.DataAutoDownloadActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class u implements ph9 {
     public final /* synthetic */ byte a;
@@ -244,8 +244,8 @@ public final /* synthetic */ class u implements ph9 {
                     textView.setGravity(17);
                     textView.setTypeface(bm.o());
                     r1c.X(textView, p0c.Bi, null);
-                    frameLayout.addView(textView, n6f.e(-2, -2, 17));
-                    linearLayout.addView(frameLayout, n6f.d(-1, 48.0f, 0, 16.0f, -8.0f, 16.0f, 16.0f));
+                    frameLayout.addView(textView, o6f.e(-2, -2, 17));
+                    linearLayout.addView(frameLayout, o6f.d(-1, 48.0f, 0, 16.0f, -8.0f, 16.0f, 16.0f));
                     frameLayout.setOnClickListener(new t(xc0Var, zArr, (byte) 22));
                     kc0 kc0Var2 = xc0Var.R;
                     kc0Var2.N = linearLayout;
@@ -835,7 +835,7 @@ public final /* synthetic */ class u implements ph9 {
                                     in5Var2.l(kj4Var.getBaseSimpleGlass().c);
                                     in5Var2.u(wi6.M0(2131750731, null));
                                     in5Var2.r0 = new oh(in5Var2, b);
-                                    ((FrameLayout) kj4Var.fragmentView).addView(in5Var2, n6f.e(-1, xw7.f2, 55));
+                                    ((FrameLayout) kj4Var.fragmentView).addView(in5Var2, o6f.e(-1, xw7.f2, 55));
                                     in5Var2.z(kj4Var.c, true);
                                     break;
                                 }

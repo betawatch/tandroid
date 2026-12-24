@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gjc {
     public final byte[] a = new byte[10];
@@ -19,7 +19,7 @@ public final class gjc {
     }
 
     public final void b(wec wecVar, long j, int i, int i2, int i3, vec vecVar) {
-        uaf.o("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
+        vaf.o("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
         if (this.b) {
             int i4 = this.c;
             int i5 = i4 + 1;

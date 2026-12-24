@@ -22,7 +22,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class xfa extends sz0 implements tw7, k05 {
     public final boolean O1;
@@ -234,8 +234,8 @@ public class xfa extends sz0 implements tw7, k05 {
         this.d2 = fc7Var;
         byte b = 1;
         ub2Var.d0(fc7Var, true);
-        linearLayout.addView(ub2Var, n6f.t(-1, -1, xw7.D1, 0, O1 > j2 ? 0 : 8, 0, 8));
-        rfaVar.addView(linearLayout, n6f.e(-1, -1, xw7.D1));
+        linearLayout.addView(ub2Var, o6f.t(-1, -1, xw7.D1, 0, O1 > j2 ? 0 : 8, 0, 8));
+        rfaVar.addView(linearLayout, o6f.e(-1, -1, xw7.D1));
         sfa sfaVar = new sfa(this, context, (oya) this.b, wi6.M0(starGift != null ? 2131750032 : 2131750031, null), pk7.u1(i).n4.T1.f(), this.H0, qm0Var, i);
         this.k2 = sfaVar;
         nw3 nw3Var = sfaVar.b;
@@ -267,10 +267,10 @@ public class xfa extends sz0 implements tw7, k05 {
         linearLayout2.setBackground(new InsetDrawable((Drawable) colorDrawable, i8, 0, i8, 0));
         int i9 = this.s0;
         linearLayout2.setPadding(i9, 0, i9, 0);
-        this.b.addView(linearLayout2, n6f.e(-1, -2, 87));
+        this.b.addView(linearLayout2, o6f.e(-1, -2, 87));
         View view = new View(context);
         r1c.h(p0c.E5, this.H0, view);
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(n6f.z(-1.0f), n6f.z(1.0f / bm.p));
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(o6f.z(-1.0f), o6f.z(1.0f / bm.p));
         layoutParams.gravity = 55;
         linearLayout2.addView(view, layoutParams);
         float i10 = Utilities.i(starGift == null ? 0.0f : starGift.availability_remains / starGift.availability_total, 1.0f, 0.0f);
@@ -286,7 +286,7 @@ public class xfa extends sz0 implements tw7, k05 {
             if (starGift.auction) {
                 FrameLayout frameLayout2 = new FrameLayout(context);
                 this.g2 = frameLayout2;
-                frameLayout2.addView(frameLayout, n6f.k(10.0f, 14.0f, 10.0f, 14.0f, -1, 30));
+                frameLayout2.addView(frameLayout, o6f.k(10.0f, 14.0f, 10.0f, 14.0f, -1, 30));
                 r1c.h(i7, this.H0, frameLayout2);
                 TextView textView = new TextView(context);
                 textView.setTextSize(1, 13.0f);
@@ -297,7 +297,7 @@ public class xfa extends sz0 implements tw7, k05 {
                 if (starGift != null) {
                     textView.setText(wi6.H(',', "Gift2AvailabilityLeft", starGift.availability_remains));
                 }
-                TextView m = vu8.m(frameLayout, textView, n6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f), context);
+                TextView m = vu8.m(frameLayout, textView, o6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f), context);
                 m.setTextSize(1, 13.0f);
                 m.setGravity(21);
                 m.setTypeface(bm.o());
@@ -305,7 +305,7 @@ public class xfa extends sz0 implements tw7, k05 {
                 if (starGift != null) {
                     m.setText(wi6.H(',', "Gift2AvailabilitySold", starGift.availability_total - starGift.availability_remains));
                 }
-                frameLayout.addView(m, n6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
+                frameLayout.addView(m, o6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
                 View ufaVar = new ufa(context, starGift, i10);
                 int M3 = bm.M(6.0f);
                 int i13 = p0c.xi;
@@ -314,10 +314,10 @@ public class xfa extends sz0 implements tw7, k05 {
                 k0c k0cVar3 = this.H0;
                 ufaVar.setBackground(Z2);
                 r1c.j(ufaVar, Z2, M4, null, k0cVar3);
-                frameLayout.addView(ufaVar, n6f.e(-1, -1, xw7.D1));
+                frameLayout.addView(ufaVar, o6f.e(-1, -1, xw7.D1));
                 vfa vfaVar = new vfa(context, i10);
                 vfaVar.setWillNotDraw(false);
-                frameLayout.addView(vfaVar, n6f.e(-1, -1, xw7.D1));
+                frameLayout.addView(vfaVar, o6f.e(-1, -1, xw7.D1));
                 TextView textView2 = new TextView(context);
                 textView2.setTextSize(1, 13.0f);
                 textView2.setGravity(19);
@@ -326,7 +326,7 @@ public class xfa extends sz0 implements tw7, k05 {
                 if (starGift != null) {
                     textView2.setText(wi6.H(',', "Gift2AvailabilityLeft", starGift.availability_remains));
                 }
-                vfaVar.addView(textView2, n6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f));
+                vfaVar.addView(textView2, o6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f));
                 TextView textView3 = new TextView(context);
                 textView3.setTextSize(1, 13.0f);
                 textView3.setGravity(21);
@@ -335,12 +335,12 @@ public class xfa extends sz0 implements tw7, k05 {
                 if (starGift != null) {
                     textView3.setText(wi6.H(',', "Gift2AvailabilitySold", starGift.availability_total - starGift.availability_remains));
                 }
-                vfaVar.addView(textView3, n6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
+                vfaVar.addView(textView3, o6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
                 l61 l61Var = new l61(this.H0, context, true);
                 this.f2 = l61Var;
                 l61Var.f();
                 X0(false);
-                linearLayout2.addView(l61Var, n6f.t(-1, 48, xw7.D1, 10, 10, 10, 10));
+                linearLayout2.addView(l61Var, o6f.t(-1, 48, xw7.D1, 10, 10, 10, 10));
                 l61Var.setOnClickListener(new l00(this, j, context, runnable, starGift, (byte) 3));
                 ys ysVar = this.i1;
                 this.F1 = true;
@@ -445,7 +445,7 @@ public class xfa extends sz0 implements tw7, k05 {
             if (starGift.limited) {
                 i4 = 0;
                 frameLayout.setVisibility(i4);
-                linearLayout2.addView(frameLayout, n6f.k(10.0f, 10.0f, 10.0f, 0.0f, -1, 30));
+                linearLayout2.addView(frameLayout, o6f.k(10.0f, 10.0f, 10.0f, 0.0f, -1, 30));
                 this.g2 = null;
                 TextView textView4 = new TextView(context);
                 textView4.setTextSize(1, 13.0f);
@@ -455,14 +455,14 @@ public class xfa extends sz0 implements tw7, k05 {
                 r1c.X(textView4, i122, this.H0);
                 if (starGift != null) {
                 }
-                TextView m2 = vu8.m(frameLayout, textView4, n6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f), context);
+                TextView m2 = vu8.m(frameLayout, textView4, o6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f), context);
                 m2.setTextSize(1, 13.0f);
                 m2.setGravity(21);
                 m2.setTypeface(bm.o());
                 r1c.X(m2, i122, this.H0);
                 if (starGift != null) {
                 }
-                frameLayout.addView(m2, n6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
+                frameLayout.addView(m2, o6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
                 View ufaVar2 = new ufa(context, starGift, i10);
                 int M32 = bm.M(6.0f);
                 int i132 = p0c.xi;
@@ -471,10 +471,10 @@ public class xfa extends sz0 implements tw7, k05 {
                 k0c k0cVar32 = this.H0;
                 ufaVar2.setBackground(Z22);
                 r1c.j(ufaVar2, Z22, M42, null, k0cVar32);
-                frameLayout.addView(ufaVar2, n6f.e(-1, -1, xw7.D1));
+                frameLayout.addView(ufaVar2, o6f.e(-1, -1, xw7.D1));
                 vfa vfaVar2 = new vfa(context, i10);
                 vfaVar2.setWillNotDraw(false);
-                frameLayout.addView(vfaVar2, n6f.e(-1, -1, xw7.D1));
+                frameLayout.addView(vfaVar2, o6f.e(-1, -1, xw7.D1));
                 TextView textView22 = new TextView(context);
                 textView22.setTextSize(1, 13.0f);
                 textView22.setGravity(19);
@@ -482,7 +482,7 @@ public class xfa extends sz0 implements tw7, k05 {
                 textView22.setTextColor(-1);
                 if (starGift != null) {
                 }
-                vfaVar2.addView(textView22, n6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f));
+                vfaVar2.addView(textView22, o6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f));
                 TextView textView32 = new TextView(context);
                 textView32.setTextSize(1, 13.0f);
                 textView32.setGravity(21);
@@ -490,12 +490,12 @@ public class xfa extends sz0 implements tw7, k05 {
                 textView32.setTextColor(-1);
                 if (starGift != null) {
                 }
-                vfaVar2.addView(textView32, n6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
+                vfaVar2.addView(textView32, o6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
                 l61 l61Var2 = new l61(this.H0, context, true);
                 this.f2 = l61Var2;
                 l61Var2.f();
                 X0(false);
-                linearLayout2.addView(l61Var2, n6f.t(-1, 48, xw7.D1, 10, 10, 10, 10));
+                linearLayout2.addView(l61Var2, o6f.t(-1, 48, xw7.D1, 10, 10, 10, 10));
                 l61Var2.setOnClickListener(new l00(this, j, context, runnable, starGift, (byte) 3));
                 ys ysVar2 = this.i1;
                 this.F1 = true;
@@ -600,7 +600,7 @@ public class xfa extends sz0 implements tw7, k05 {
         }
         i4 = 8;
         frameLayout.setVisibility(i4);
-        linearLayout2.addView(frameLayout, n6f.k(10.0f, 10.0f, 10.0f, 0.0f, -1, 30));
+        linearLayout2.addView(frameLayout, o6f.k(10.0f, 10.0f, 10.0f, 0.0f, -1, 30));
         this.g2 = null;
         TextView textView42 = new TextView(context);
         textView42.setTextSize(1, 13.0f);
@@ -610,14 +610,14 @@ public class xfa extends sz0 implements tw7, k05 {
         r1c.X(textView42, i1222, this.H0);
         if (starGift != null) {
         }
-        TextView m22 = vu8.m(frameLayout, textView42, n6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f), context);
+        TextView m22 = vu8.m(frameLayout, textView42, o6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f), context);
         m22.setTextSize(1, 13.0f);
         m22.setGravity(21);
         m22.setTypeface(bm.o());
         r1c.X(m22, i1222, this.H0);
         if (starGift != null) {
         }
-        frameLayout.addView(m22, n6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
+        frameLayout.addView(m22, o6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
         View ufaVar22 = new ufa(context, starGift, i10);
         int M322 = bm.M(6.0f);
         int i1322 = p0c.xi;
@@ -626,10 +626,10 @@ public class xfa extends sz0 implements tw7, k05 {
         k0c k0cVar322 = this.H0;
         ufaVar22.setBackground(Z222);
         r1c.j(ufaVar22, Z222, M422, null, k0cVar322);
-        frameLayout.addView(ufaVar22, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(ufaVar22, o6f.e(-1, -1, xw7.D1));
         vfa vfaVar22 = new vfa(context, i10);
         vfaVar22.setWillNotDraw(false);
-        frameLayout.addView(vfaVar22, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(vfaVar22, o6f.e(-1, -1, xw7.D1));
         TextView textView222 = new TextView(context);
         textView222.setTextSize(1, 13.0f);
         textView222.setGravity(19);
@@ -637,7 +637,7 @@ public class xfa extends sz0 implements tw7, k05 {
         textView222.setTextColor(-1);
         if (starGift != null) {
         }
-        vfaVar22.addView(textView222, n6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f));
+        vfaVar22.addView(textView222, o6f.d(-1, -1.0f, 3, 11.0f, 0.0f, 11.0f, 0.0f));
         TextView textView322 = new TextView(context);
         textView322.setTextSize(1, 13.0f);
         textView322.setGravity(21);
@@ -645,12 +645,12 @@ public class xfa extends sz0 implements tw7, k05 {
         textView322.setTextColor(-1);
         if (starGift != null) {
         }
-        vfaVar22.addView(textView322, n6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
+        vfaVar22.addView(textView322, o6f.d(-1, -1.0f, 5, 11.0f, 0.0f, 11.0f, 0.0f));
         l61 l61Var22 = new l61(this.H0, context, true);
         this.f2 = l61Var22;
         l61Var22.f();
         X0(false);
-        linearLayout2.addView(l61Var22, n6f.t(-1, 48, xw7.D1, 10, 10, 10, 10));
+        linearLayout2.addView(l61Var22, o6f.t(-1, 48, xw7.D1, 10, 10, 10, 10));
         l61Var22.setOnClickListener(new l00(this, j, context, runnable, starGift, (byte) 3));
         ys ysVar22 = this.i1;
         this.F1 = true;

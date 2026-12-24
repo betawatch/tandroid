@@ -3,7 +3,7 @@
 import android.util.Log;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ala extends lsb implements ow4 {
     public jx5 a;
@@ -66,14 +66,14 @@ public final class ala extends lsb implements ow4 {
         cla claVar = this.n;
         j03 j03Var = j03.a;
         if (b2 == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             this.h = (byte) 1;
             int i = cla.g;
             a = claVar.a(this);
         } else {
             if (b2 != 1) {
                 if (b2 == 2) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     B = obj;
                     jx5Var = (jx5) B;
                     zkaVar = zka.a;
@@ -132,7 +132,7 @@ public final class ala extends lsb implements ow4 {
                 zkaVar = this.c;
                 claVar = this.b;
                 jx5 jx5Var2 = this.a;
-                icf.b(obj);
+                jcf.b(obj);
                 hmaVar = hmaVar2;
                 jx5Var = jx5Var2;
                 b = obj;
@@ -177,7 +177,7 @@ public final class ala extends lsb implements ow4 {
                 }
                 return emc.a;
             }
-            icf.b(obj);
+            jcf.b(obj);
             a = obj;
         }
         if (((Boolean) a).booleanValue()) {

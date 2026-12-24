@@ -9,7 +9,7 @@ import android.view.TextureView;
 import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class po8 extends FrameLayout {
     public final FrameLayout a;
@@ -36,12 +36,12 @@ public final class po8 extends FrameLayout {
         gy gyVar = new gy(context);
         this.c = gyVar;
         gyVar.setBackgroundColor(0);
-        frameLayout.addView(gyVar, n6f.e(-1, -1, 17));
+        frameLayout.addView(gyVar, o6f.e(-1, -1, 17));
         TextureView textureView = new TextureView(context);
         this.b = textureView;
         textureView.setOpaque(false);
-        gyVar.addView(textureView, n6f.c(-1.0f, -1));
-        addView(frameLayout, n6f.c(-2.0f, -2));
+        gyVar.addView(textureView, o6f.c(-1.0f, -1));
+        addView(frameLayout, o6f.c(-2.0f, -2));
         setWillNotDraw(false);
     }
 

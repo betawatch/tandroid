@@ -28,7 +28,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zd3 implements l6a, wo8, sh9, isc, af6, qq5, pd1, mq5, ll9, l18, xj4, n78, o22 {
     public Object a;
@@ -54,8 +54,8 @@ public final class zd3 implements l6a, wo8, sh9, isc, af6, qq5, pd1, mq5, ll9, l
     }
 
     public static ff6 B0(Looper looper, Object obj, String str) {
-        raf.i(obj, "Listener must not be null");
-        raf.i(looper, "Looper must not be null");
+        saf.i(obj, "Listener must not be null");
+        saf.i(looper, "Looper must not be null");
         return new ff6(looper, obj, str);
     }
 
@@ -438,7 +438,7 @@ public final class zd3 implements l6a, wo8, sh9, isc, af6, qq5, pd1, mq5, ll9, l
             R.writeInt(0);
             mzdVar.V(R, 2);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -452,7 +452,7 @@ public final class zd3 implements l6a, wo8, sh9, isc, af6, qq5, pd1, mq5, ll9, l
             R.writeInt(0);
             mzdVar.V(R, 3);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -466,7 +466,7 @@ public final class zd3 implements l6a, wo8, sh9, isc, af6, qq5, pd1, mq5, ll9, l
             R.writeInt(0);
             mzdVar.V(R, 1);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 

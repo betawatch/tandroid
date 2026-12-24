@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class hu6 extends nu6 implements eu6 {
     public final Context a1;
@@ -287,8 +287,8 @@ public class hu6 extends nu6 implements eu6 {
                 mediaFormat.setInteger("channel-count", i5);
                 int i6 = is4Var.P;
                 mediaFormat.setInteger("sample-rate", i6);
-                z7f.b(mediaFormat, is4Var.w);
-                z7f.a(mediaFormat, "max-input-size", i4);
+                a8f.b(mediaFormat, is4Var.w);
+                a8f.a(mediaFormat, "max-input-size", i4);
                 mediaFormat.setInteger("priority", 0);
                 if (f != -1.0f) {
                     if (i3 == 23) {
@@ -301,8 +301,8 @@ public class hu6 extends nu6 implements eu6 {
                 if ("audio/ac4".equals(str)) {
                     Pair b = bn2.b(is4Var);
                     if (b != null) {
-                        z7f.a(mediaFormat, "profile", ((Integer) b.first).intValue());
-                        z7f.a(mediaFormat, "level", ((Integer) b.second).intValue());
+                        a8f.a(mediaFormat, "profile", ((Integer) b.first).intValue());
+                        a8f.a(mediaFormat, "level", ((Integer) b.second).intValue());
                     }
                     if (i3 <= 28) {
                         mediaFormat.setInteger("ac4-is-sync", 1);
@@ -391,8 +391,8 @@ public class hu6 extends nu6 implements eu6 {
         mediaFormat2.setInteger("channel-count", i52);
         int i62 = is4Var.P;
         mediaFormat2.setInteger("sample-rate", i62);
-        z7f.b(mediaFormat2, is4Var.w);
-        z7f.a(mediaFormat2, "max-input-size", i42);
+        a8f.b(mediaFormat2, is4Var.w);
+        a8f.a(mediaFormat2, "max-input-size", i42);
         mediaFormat2.setInteger("priority", 0);
         if (f != -1.0f) {
         }
@@ -661,7 +661,7 @@ public class hu6 extends nu6 implements eu6 {
             boolean z = this.g1;
             int i3 = is4Var.N;
             if (z && i3 == 6 && i < 6) {
-                uaf.c(i, "Invalid initialCapacity: %s", i >= 0);
+                vaf.c(i, "Invalid initialCapacity: %s", i >= 0);
                 int[] iArr = new int[i];
                 int i4 = 0;
                 int i5 = 0;
@@ -717,12 +717,12 @@ public class hu6 extends nu6 implements eu6 {
                         nl9Var2.getClass();
                         byte b = nl9Var2.a;
                         zc3 zc3Var = (zc3) g50Var;
-                        uaf.p(i8 >= 29);
+                        vaf.p(i8 >= 29);
                         zc3Var.i = b;
                     }
                 }
                 zc3 zc3Var2 = (zc3) g50Var;
-                uaf.p(i8 >= 29);
+                vaf.p(i8 >= 29);
                 zc3Var2.i = (byte) 0;
             }
             yja yjaVar = new yja(is4Var);
@@ -823,7 +823,7 @@ public class hu6 extends nu6 implements eu6 {
         g50 g50Var = this.c1;
         if (z3) {
             zc3 zc3Var = (zc3) g50Var;
-            uaf.p(zc3Var.S);
+            vaf.p(zc3Var.S);
             if (!zc3Var.Y) {
                 zc3Var.Y = true;
                 zc3Var.v();

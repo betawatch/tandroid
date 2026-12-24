@@ -16,7 +16,7 @@ import java.util.Collection;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class Utilities {
     public static final Pattern a = Pattern.compile("[\\-0-9]+");
@@ -39,14 +39,14 @@ public class Utilities {
         b = secureRandom;
         long nextLong = secureRandom.nextLong();
         cid cidVar = new cid(0L);
-        long a2 = y8f.a(nextLong);
+        long a2 = z8f.a(nextLong);
         cidVar.a = a2;
-        long a3 = y8f.a(a2);
+        long a3 = z8f.a(a2);
         cidVar.b = a3;
         if (cidVar.a == 0 && a3 == 0) {
-            long a4 = y8f.a(3735928559L);
+            long a4 = z8f.a(3735928559L);
             cidVar.a = a4;
-            cidVar.b = y8f.a(a4);
+            cidVar.b = z8f.a(a4);
         }
         c = cidVar;
         d = new wr3("stageQueue");

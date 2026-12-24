@@ -24,7 +24,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hu implements Runnable {
     public final /* synthetic */ byte a;
@@ -142,8 +142,8 @@ public final /* synthetic */ class hu implements Runnable {
                             dj2Var.setOnClickListener(new le(dj2Var, (byte) 1));
                             LinearLayout linearLayout = new LinearLayout(context);
                             linearLayout.setOrientation(1);
-                            linearLayout.addView(m52Var, n6f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
-                            linearLayout.addView(dj2Var, n6f.t(-1, -2, 83, 8, 0, 8, 0));
+                            linearLayout.addView(m52Var, o6f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
+                            linearLayout.addView(dj2Var, o6f.t(-1, -2, 83, 8, 0, 8, 0));
                             deVar.H = (byte) 6;
                             alertDialog$Builder.n(linearLayout);
                             deVar.a = bm.M(292.0f);
@@ -192,7 +192,7 @@ public final /* synthetic */ class hu implements Runnable {
                 dk.I(l92Var.d.k1.getParentActivity(), j, new cq6(l92Var, b2), l92Var.c);
                 break;
             case 9:
-                bm.g3(new jc2((vu0) obj, phf.b(phf.c(j)), (byte) 12));
+                bm.g3(new jc2((vu0) obj, qhf.b(qhf.c(j)), (byte) 12));
                 break;
             case 10:
                 gr2 gr2Var = (gr2) obj;

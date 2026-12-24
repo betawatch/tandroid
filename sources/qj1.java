@@ -2,7 +2,7 @@
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qj1 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -58,7 +58,7 @@ public final class qj1 extends lsb implements ow4 {
                 boolean z = this.b;
                 emc emcVar = emc.a;
                 if (!z) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     i03 i03Var = (i03) this.c;
                     kq4 kq4Var = (kq4) obj3;
                     sj1 sj1Var = (sj1) obj2;
@@ -84,14 +84,14 @@ public final class qj1 extends lsb implements ow4 {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 return emcVar;
             default:
                 eb3 eb3Var = (eb3) obj3;
                 boolean z2 = this.b;
                 if (!z2) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     i03 i03Var2 = (i03) this.c;
                     es2 a2 = uce.a();
                     ua7 ua7Var = new ua7((ow4) obj2, a2, eb3Var.h.P(), i03Var2.c());
@@ -115,7 +115,7 @@ public final class qj1 extends lsb implements ow4 {
                     cub.b("Check failed.");
                 } else {
                     if (z2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");

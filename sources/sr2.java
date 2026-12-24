@@ -3,7 +3,7 @@
 import java.util.AbstractMap;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class sr2 implements Iterator {
     public final /* synthetic */ byte a = 0;
@@ -111,7 +111,7 @@ public abstract class sr2 implements Iterator {
                     vg.b();
                     break;
                 } else {
-                    uaf.o("no calls to next() since the last call to remove()", this.d >= 0);
+                    vaf.o("no calls to next() since the last call to remove()", this.d >= 0);
                     this.b += 32;
                     int i = this.d;
                     Object obj = ur2.w;

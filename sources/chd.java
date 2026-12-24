@@ -4,9 +4,9 @@ import android.view.View;
 import android.view.Window;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public class chd extends whf {
+public class chd extends xhf {
     public final Window a;
     public final wh8 b;
 
@@ -15,7 +15,7 @@ public class chd extends whf {
         this.b = wh8Var;
     }
 
-    @Override // whf
+    @Override // xhf
     public final void a() {
         for (int i = 1; i <= 512; i <<= 1) {
             if ((519 & i) != 0) {
@@ -30,12 +30,12 @@ public class chd extends whf {
         }
     }
 
-    @Override // whf
+    @Override // xhf
     public final boolean c() {
         return (this.a.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0;
     }
 
-    @Override // whf
+    @Override // xhf
     public final void e(boolean z) {
         if (!z) {
             i(TLObject.FLAG_13);
@@ -47,14 +47,14 @@ public class chd extends whf {
         h(TLObject.FLAG_13);
     }
 
-    @Override // whf
+    @Override // xhf
     public final void f() {
         this.a.getDecorView().setTag(356039078, 2);
         i(2048);
         h(TLObject.FLAG_12);
     }
 
-    @Override // whf
+    @Override // xhf
     public final void g() {
         for (int i = 1; i <= 512; i <<= 1) {
             if ((519 & i) != 0) {

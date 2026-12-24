@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pa3 implements kq4 {
     public final /* synthetic */ byte a;
@@ -37,7 +37,7 @@ public final class pa3 implements kq4 {
                         Object obj3 = oa3Var.a;
                         i = oa3Var.b;
                         if (i != 0) {
-                            icf.b(obj3);
+                            jcf.b(obj3);
                             kq4 kq4Var = (kq4) obj2;
                             acb acbVar = (acb) obj;
                             if (acbVar instanceof zf9) {
@@ -54,7 +54,7 @@ public final class pa3 implements kq4 {
                             cub.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
                         } else {
                             if (i == 1) {
-                                icf.b(obj3);
+                                jcf.b(obj3);
                                 return emcVar;
                             }
                             cub.b("call to 'resume' before 'invoke' with coroutine");

@@ -16,7 +16,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class qw9 extends sp9 implements h0c, pyb {
     public boolean E;
@@ -61,7 +61,7 @@ public final class qw9 extends sp9 implements h0c, pyb {
         lt9Var.setClipChildren(false);
         lt9Var.setClipToPadding(false);
         lt9Var.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
-        addView(lt9Var, n6f.d(-1, -2.0f, 51, 0.0f, 6.0f, 0.0f, 0.0f));
+        addView(lt9Var, o6f.d(-1, -2.0f, 51, 0.0f, 6.0f, 0.0f, 0.0f));
         sw9 sw9Var = new sw9(context, k0cVar);
         this.w = sw9Var;
         pw9 pw9Var = new pw9(this, context);
@@ -436,7 +436,7 @@ public final class qw9 extends sp9 implements h0c, pyb {
         int i5;
         int i6 = i3 - i;
         int i7 = this.c;
-        int d = lcf.d(this.a);
+        int d = mcf.d(this.a);
         if (!this.E) {
             d = i7;
             i7 = d;
@@ -462,7 +462,7 @@ public final class qw9 extends sp9 implements h0c, pyb {
         int i4;
         int size = View.MeasureSpec.getSize(i);
         int i5 = 0;
-        int max = Math.max(0, (size - this.c) - lcf.d(this.a));
+        int max = Math.max(0, (size - this.c) - mcf.d(this.a));
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, max - (bm.M(16.0f) << 1)), TLObject.FLAG_30);
         wq9 wq9Var = this.r;
         wq9Var.measure(makeMeasureSpec, 0);

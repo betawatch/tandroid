@@ -15,7 +15,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class sn5 extends cu6 {
     public static final AtomicInteger d0 = new AtomicInteger();
@@ -162,7 +162,7 @@ public final class sn5 extends cu6 {
     }
 
     public final int g(int i) {
-        uaf.p(!this.c0);
+        vaf.p(!this.c0);
         gk9 gk9Var = this.Z;
         if (i >= gk9Var.d) {
             return 0;
@@ -309,11 +309,11 @@ public final class sn5 extends cu6 {
                     w5c w5cVar2 = (w5c) w41Var3.d;
                     za4 za4Var = (za4) w41Var3.b;
                     za4 a = za4Var.a();
-                    uaf.p(!((a instanceof jjc) || (a instanceof nv4)));
+                    vaf.p(!((a instanceof jjc) || (a instanceof nv4)));
                     boolean z3 = za4Var.a() == za4Var;
                     Class<?> cls = za4Var.getClass();
                     if (!z3) {
-                        cub.b(ydf.a("Can't recreate wrapped extractors. Outer type: %s", cls));
+                        cub.b(zdf.a("Can't recreate wrapped extractors. Outer type: %s", cls));
                         return sd3Var;
                     }
                     if (za4Var instanceof eed) {

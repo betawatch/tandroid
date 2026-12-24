@@ -32,7 +32,7 @@ import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.Components.ShutterButton;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class kd extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -55,7 +55,7 @@ public final class kd extends FrameLayout {
         n1c M2 = r1c.M(i);
         imageView.setBackground(Z);
         r1c.j(imageView, Z, M2, null, null);
-        addView(imageView, n6f.d(54, 44.0f, 49, 0.0f, 22.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(54, 44.0f, 49, 0.0f, 22.0f, 0.0f, 0.0f));
         j1b j1bVar = new j1b(context);
         j1bVar.setTypeface(bm.o());
         j1bVar.setTextSize(1, 20.0f);
@@ -68,20 +68,20 @@ public final class kd extends FrameLayout {
             b = 26;
         }
         j1bVar.s = b;
-        addView(j1bVar, n6f.d(-2, -2.0f, 49, 20.0f, 84.0f, 20.0f, 0.0f));
+        addView(j1bVar, o6f.d(-2, -2.0f, 49, 20.0f, 84.0f, 20.0f, 0.0f));
         TextView textView = new TextView(context);
         textView.setText(yi4Var.Q1.isEmpty() ? wi6.M0(2131750595, null) : wi6.M0(2131750596, null));
         textView.setLines(2);
         textView.setGravity(1);
         textView.setTextSize(1, 14.0f);
         r1c.X(textView, i2, null);
-        addView(textView, n6f.d(-2, -2.0f, 49, 30.0f, 117.0f, 30.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 49, 30.0f, 117.0f, 30.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(R.drawable.msg_close);
         r1c.s(imageView2, p0c.w6, null, PorterDuff.Mode.MULTIPLY);
         imageView2.setOnClickListener(new th3(this, (byte) 13));
-        addView(imageView2, n6f.d(48, 48.0f, 53, 0.0f, -4.0f, 2.0f, 0.0f));
+        addView(imageView2, o6f.d(48, 48.0f, 53, 0.0f, -4.0f, 2.0f, 0.0f));
     }
 
     public final nf2 a() {
@@ -551,7 +551,7 @@ public final class kd extends FrameLayout {
                 md0 md0Var = (md0) this.b;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = md0Var.d;
                 actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft4, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M3, TLObject.FLAG_31));
-                int b = t7f.b((paddingTop2 - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight()) - bm.M(48.0f), min2, min);
+                int b = u7f.b((paddingTop2 - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight()) - bm.M(48.0f), min2, min);
                 ed0 ed0Var = md0Var.c;
                 ed0Var.measure(View.MeasureSpec.makeMeasureSpec(b, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(b, TLObject.FLAG_30));
                 int E = vu8.E(48.0f, (paddingTop2 - b) - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight(), 2);
@@ -948,7 +948,7 @@ public final class kd extends FrameLayout {
         this.a = (byte) 9;
         j02 j02Var = new j02(context);
         this.b = j02Var;
-        addView(j02Var, n6f.g());
+        addView(j02Var, o6f.g());
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -961,7 +961,7 @@ public final class kd extends FrameLayout {
             nf2[] nf2VarArr = (nf2[]) this.b;
             if (i < nf2VarArr.length) {
                 nf2VarArr[i] = new nf2(context, k0cVar);
-                addView(((nf2[]) this.b)[i], n6f.e(-1, -1, xw7.D1));
+                addView(((nf2[]) this.b)[i], o6f.e(-1, -1, xw7.D1));
                 i++;
             } else {
                 nf2VarArr[0].setVisibility(0);
@@ -982,7 +982,7 @@ public final class kd extends FrameLayout {
         setBackground(Z);
         r1c.j(this, Z, K, null, n83Var);
         LinearLayout i2 = nu9.i(context, 1);
-        addView(i2, n6f.d(-1, -2.0f, 17, 6.0f, 0.0f, 6.0f, 0.0f));
+        addView(i2, o6f.d(-1, -2.0f, 17, 6.0f, 0.0f, 6.0f, 0.0f));
         jo joVar = new jo(context, false, true, true);
         this.b = joVar;
         joVar.b(0.6f, 450L, a73.h);
@@ -992,12 +992,12 @@ public final class kd extends FrameLayout {
         joVar.setGravity(17);
         joVar.setTypeface(bm.o());
         joVar.setAllowCancel(true);
-        i2.addView(joVar, n6f.k(0.0f, 0.0f, 0.0f, 1.66f, -1, 20));
+        i2.addView(joVar, o6f.k(0.0f, 0.0f, 0.0f, 1.66f, -1, 20));
         TextView textView = new TextView(context);
         textView.setTextSize(1, 11.0f);
         r1c.X(textView, i, n83Var);
         textView.setGravity(17);
-        i2.addView(textView, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        i2.addView(textView, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         textView.setText(str);
     }
 

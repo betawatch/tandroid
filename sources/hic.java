@@ -2,7 +2,7 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hic {
     public final cc0 a;
@@ -22,7 +22,7 @@ public final class hic {
     public final void a(ya0 ya0Var, jic jicVar) {
         xfc xfcVar = this.d;
         if (xfcVar == null) {
-            hed.f("Null transformer");
+            hed.e("Null transformer");
             return;
         }
         iic iicVar = this.e;

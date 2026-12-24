@@ -22,7 +22,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ms8 extends FrameLayout implements lrb, nb4 {
     public final i02 E;
@@ -66,7 +66,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
         if (onClickListener != null) {
             int i3 = i == 1 ? 92 : 58;
             boolean z = wi6.a0;
-            addView(b00Var, n6f.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? i3 : 54.0f, 0.0f, !z ? i3 : 54.0f, 0.0f));
+            addView(b00Var, o6f.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? i3 : 54.0f, 0.0f, !z ? i3 : 54.0f, 0.0f));
             ImageView imageView = new ImageView(context);
             this.h = imageView;
             imageView.setFocusable(false);
@@ -76,7 +76,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             int i4 = p0c.g6;
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
             r1c.s(imageView, i4, k0cVar, mode);
-            addView(imageView, n6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 48, 6.0f, 2.0f, 6.0f, 0.0f));
+            addView(imageView, o6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 48, 6.0f, 2.0f, 6.0f, 0.0f));
             ImageView imageView2 = new ImageView(context);
             this.f = imageView2;
             imageView2.setFocusable(false);
@@ -91,14 +91,14 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             r1c.s(imageView2, i4, k0cVar, mode);
             imageView2.setContentDescription(wi6.M0(2131751554, null));
             boolean z2 = wi6.a0;
-            addView(imageView2, n6f.d(48, 50.0f, (z2 ? 3 : 5) | 48, z2 ? 3.0f : 0.0f, 0.0f, z2 ? 0.0f : 3.0f, 0.0f));
+            addView(imageView2, o6f.d(48, 50.0f, (z2 ? 3 : 5) | 48, z2 ? 3.0f : 0.0f, 0.0f, z2 ? 0.0f : 3.0f, 0.0f));
             xxa xxaVar = new xxa(context);
             this.n = xxaVar;
             xxaVar.setTextSize(13);
             this.n.setGravity((wi6.a0 ? 3 : 5) | 48);
             View view = this.n;
             boolean z3 = wi6.a0;
-            addView(view, n6f.d(48, 24.0f, (z3 ? 3 : 5) | 48, z3 ? 20.0f : 0.0f, 43.0f, z3 ? 0.0f : 20.0f, 0.0f));
+            addView(view, o6f.d(48, 24.0f, (z3 ? 3 : 5) | 48, z3 ? 20.0f : 0.0f, 43.0f, z3 ? 0.0f : 20.0f, 0.0f));
             yi2 yi2Var = new yi2(21, k0cVar, context);
             this.r = yi2Var;
             yi2Var.b(-1, i4, p0c.e7);
@@ -107,7 +107,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             yi2Var.a(true, false);
             yi2Var.setAlpha(0.0f);
             yi2Var.setDrawBackgroundAsArc(8);
-            addView(yi2Var, n6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 48, 6.0f, 2.0f, 6.0f, 0.0f));
+            addView(yi2Var, o6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 48, 6.0f, 2.0f, 6.0f, 0.0f));
             yi2Var.setOnClickListener(new View.OnClickListener(this) { // from class: ls8
                 public final /* synthetic */ ms8 b;
 
@@ -135,7 +135,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
         } else {
             int i6 = i == 1 ? 70 : 19;
             boolean z4 = wi6.a0;
-            addView(b00Var, n6f.d(-1, -2.0f, (z4 ? 5 : 3) | 16, z4 ? i6 : 19.0f, 0.0f, z4 ? 19.0f : i6, 0.0f));
+            addView(b00Var, o6f.d(-1, -2.0f, (z4 ? 5 : 3) | 16, z4 ? i6 : 19.0f, 0.0f, z4 ? 19.0f : i6, 0.0f));
         }
         if (i == 1) {
             i02 i02Var = new i02(context);
@@ -154,7 +154,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
                 f = 0.0f;
                 i2 = 5;
             }
-            addView(i02Var, n6f.d(48, 48.0f, i2, f, 0.0f, z5 ? 0.0f : i7, 0.0f));
+            addView(i02Var, o6f.d(48, 48.0f, i2, f, 0.0f, z5 ? 0.0f : i7, 0.0f));
             int i8 = p0c.Ei;
             tx9 d02 = p0c.d0(p0c.u0(i8, k0cVar), 1, -1);
             n1c M3 = r1c.M(i8);
@@ -205,14 +205,14 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
         int i = p0c.Ei;
         k0c k0cVar = this.c;
         r1c.R(lr8Var2, p0c.d0(p0c.u0(i, k0cVar), 1, -1), null, r1c.M(i), k0cVar);
-        bdf.a(this.e);
+        cdf.a(this.e);
         lr8 lr8Var3 = this.e;
         boolean z = wi6.a0;
-        addView(lr8Var3, n6f.d(48, 50.0f, (z ? 3 : 5) | 48, z ? 4.0f : 0.0f, 0.0f, z ? 0.0f : 4.0f, 0.0f));
+        addView(lr8Var3, o6f.d(48, 50.0f, (z ? 3 : 5) | 48, z ? 4.0f : 0.0f, 0.0f, z ? 0.0f : 4.0f, 0.0f));
         i02 i02Var = this.E;
         if (i02Var != null) {
             boolean z2 = wi6.a0;
-            i02Var.setLayoutParams(n6f.d(48, 48.0f, (z2 ? 3 : 5) | 48, z2 ? 44.0f : 0.0f, 1.0f, z2 ? 0.0f : 44.0f, 0.0f));
+            i02Var.setLayoutParams(o6f.d(48, 48.0f, (z2 ? 3 : 5) | 48, z2 ? 44.0f : 0.0f, 1.0f, z2 ? 0.0f : 44.0f, 0.0f));
         }
         b00 b00Var = this.d;
         if (b00Var != null) {
@@ -224,7 +224,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
             if (!z3) {
                 f = i2;
             }
-            b00Var.setLayoutParams(n6f.d(-1, -2.0f, i3, f2, 0.0f, f, 0.0f));
+            b00Var.setLayoutParams(o6f.d(-1, -2.0f, i3, f2, 0.0f, f, 0.0f));
         }
         return this.e;
     }
@@ -246,7 +246,7 @@ public class ms8 extends FrameLayout implements lrb, nb4 {
         this.n.setGravity((wi6.a0 ? 3 : 5) | 48);
         xxa xxaVar2 = this.n;
         boolean z = wi6.a0;
-        addView(xxaVar2, n6f.d(48, 24.0f, (z ? 3 : 5) | 48, z ? 20.0f : 0.0f, 17.0f, z ? 0.0f : 20.0f, 0.0f));
+        addView(xxaVar2, o6f.d(48, 24.0f, (z ? 3 : 5) | 48, z ? 20.0f : 0.0f, 17.0f, z ? 0.0f : 20.0f, 0.0f));
     }
 
     public boolean f() {

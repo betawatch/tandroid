@@ -20,7 +20,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class wz1 extends zw3 {
     public kc1 f2;
@@ -230,7 +230,7 @@ public abstract class wz1 extends zw3 {
             } else {
                 wx3.b(editorInfo, new String[]{"image/gif", "image/*", "image/jpg", "image/png", "image/webp"});
             }
-            return j4f.a(onCreateInputConnection, editorInfo, new bf1((Object) this, (byte) 13));
+            return k4f.a(onCreateInputConnection, editorInfo, new bf1((Object) this, (byte) 13));
         } catch (Throwable th) {
             zf4.g(th, true);
             return onCreateInputConnection;

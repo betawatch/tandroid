@@ -10,7 +10,7 @@ import android.os.Build;
 import android.util.DisplayMetrics;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class i59 extends FrameLayout {
     public final Paint a;
@@ -118,9 +118,9 @@ public class i59 extends FrameLayout {
                         trim = trim.split("@bottom", 2)[0].trim();
                     }
                     try {
-                        yb8[] c = caf.c(trim);
+                        yb8[] c = daf.c(trim);
                         Path path = new Path();
-                        caf.f(c, path);
+                        daf.f(c, path);
                         Matrix matrix = new Matrix();
                         if (endsWith) {
                             matrix.postScale(f2, f2);
@@ -176,7 +176,7 @@ public class i59 extends FrameLayout {
 
     public void setHideProgress(float f) {
         setPullProgress(f);
-        setBlurIntensity(Math.min((t7f.a(f, 0.2f, 0.7f) - 0.2f) / 0.5f, 0.75f));
+        setBlurIntensity(Math.min((u7f.a(f, 0.2f, 0.7f) - 0.2f) / 0.5f, 0.75f));
         setGooeyEnabled(f > 0.0f && f < 1.0f);
         setVisibility(f >= 1.0f ? 8 : 0);
     }

@@ -4,7 +4,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class avd extends twd {
     public final /* synthetic */ byte r;
@@ -58,7 +58,7 @@ public final class avd extends twd {
                     jSONObject3.put("requestId", l2);
                     jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
                     jSONObject3.put("playbackRate", d);
-                    raf.i(esdVar2.f, "mediaStatus should not be null");
+                    saf.i(esdVar2.f, "mediaStatus should not be null");
                     jSONObject3.put("mediaSessionId", esdVar2.f.b);
                 } catch (JSONException unused2) {
                 }

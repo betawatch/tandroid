@@ -10,7 +10,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_translateText;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ahc extends sz0 {
     public ImageView O1;
@@ -63,7 +63,7 @@ public final class ahc extends sz0 {
         c8Var.d(p0c.u0(i, this.H0), p0c.u0(i2, this.H0));
         c8Var.setSelectorColor(p0c.p1(0.12f, p0c.u0(i, this.H0)));
         c8Var.setOnClickListener(new q(g16Var, z, runnable, (byte) 1));
-        linearLayout.addView(c8Var, n6f.o(-1, -2));
+        linearLayout.addView(c8Var, o6f.o(-1, -2));
     }
 
     public final void V0() {

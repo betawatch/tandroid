@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class rl5 extends e implements tw7 {
     public boolean E;
@@ -143,7 +143,7 @@ public final class rl5 extends e implements tw7 {
         b6 b6Var = new b6(context, (byte) 17);
         this.e = b6Var;
         b6Var.setClipChildren(false);
-        frameLayout.addView(this.e, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(this.e, o6f.e(-1, -1, xw7.D1));
         bm.z3(this.e, 0, Z(), 0, 0);
         am5.a(this.currentAccount).b(3).a();
         Bundle bundle = new Bundle();
@@ -153,7 +153,7 @@ public final class rl5 extends e implements tw7 {
         ls1 ls1Var = new ls1(context, getParentLayout(), bundle, (byte) 1);
         ls1Var.h = false;
         this.f = ls1Var;
-        this.e.addView(ls1Var, n6f.e(-1, -1, xw7.D1));
+        this.e.addView(ls1Var, o6f.e(-1, -1, xw7.D1));
         ol5 ol5Var = new ol5(this, context, new cua(null), this, new nl5(), this.resourceProvider);
         this.n = ol5Var;
         if (ol5Var.getSearchOptionsItem() != null) {
@@ -174,7 +174,7 @@ public final class rl5 extends e implements tw7 {
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.h = frameLayout2;
         frameLayout2.setClipChildren(false);
-        this.h.addView(this.n, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 49.0f));
+        this.h.addView(this.n, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 0.0f, 49.0f));
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.s = frameLayout3;
         r1c.h(i, getResourceProvider(), frameLayout3);
@@ -184,12 +184,12 @@ public final class rl5 extends e implements tw7 {
         this.w.setTextSize(1, 15.0f);
         r1c.X(this.w, p0c.kf, getResourceProvider());
         this.w.setText(wi6.G(mhbVar.J, "FoundStories", new Object[0]));
-        this.s.addView(this.w, n6f.d(-1, -2.0f, 19, 18.0f, 0.0f, 18.0f, 0.0f));
+        this.s.addView(this.w, o6f.d(-1, -2.0f, 19, 18.0f, 0.0f, 18.0f, 0.0f));
         View view = new View(context);
         r1c.h(p0c.X6, this.resourceProvider, view);
-        this.s.addView(view, n6f.a(-1.0f, 1.0f / bm.p, 55));
-        this.h.addView(this.s, n6f.e(-1, 49, 87));
-        this.e.addView(this.h, n6f.e(-1, -1, xw7.D1));
+        this.s.addView(view, o6f.a(-1.0f, 1.0f / bm.p, 55));
+        this.h.addView(this.s, o6f.e(-1, 49, 87));
+        this.e.addView(this.h, o6f.e(-1, -1, xw7.D1));
         sk7 sk7Var = new sk7(context, this.resourceProvider);
         this.r = sk7Var;
         int themedColor = getThemedColor(i);
@@ -203,7 +203,7 @@ public final class rl5 extends e implements tw7 {
         this.r.setOnClickListener(new uf5(this, (byte) 12));
         b0(this.r.a(mhbVar), false);
         this.r.b(am5.a(this.currentAccount).d.m, this.b, this.c);
-        frameLayout.addView(this.r, n6f.e(-1, 48, 55));
+        frameLayout.addView(this.r, o6f.e(-1, 48, 55));
         bm.z3(this.r, 0, Z(), 0, 0);
         oh0 baseSimpleGlass = getBaseSimpleGlass();
         baseSimpleGlass.k(frameLayout, this.simpleActionBar, getResourceProvider());

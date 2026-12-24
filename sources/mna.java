@@ -13,7 +13,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mna extends FrameLayout {
     public final TextView a;
@@ -45,7 +45,7 @@ public final class mna extends FrameLayout {
             i = 3;
             f = 71.0f;
         }
-        addView(textView, n6f.d(-2, -2.0f, i, f, 10.0f, z ? 71.0f : 16.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i, f, 10.0f, z ? 71.0f : 16.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.t6, null);
@@ -60,12 +60,12 @@ public final class mna extends FrameLayout {
             i2 = 3;
             f2 = 71.0f;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i2, f2, 33.0f, z2 ? 71.0f : 16.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i2, f2, 33.0f, z2 ? 71.0f : 16.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(imageView, p0c.g6, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, n6f.d(48, 48.0f, wi6.a0 ? 5 : 3, 10.0f, 8.0f, 10.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, wi6.a0 ? 5 : 3, 10.0f, 8.0f, 10.0f, 0.0f));
     }
 
     public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {

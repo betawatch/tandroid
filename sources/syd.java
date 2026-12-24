@@ -2,7 +2,7 @@
 
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class syd {
     public byte a;
@@ -14,7 +14,7 @@ public final /* synthetic */ class syd {
         this.b = obj;
     }
 
-    public final String a(jqf jqfVar) {
+    public final String a(kqf kqfVar) {
         r1e r1eVar = (r1e) this.b;
         byte b = this.a;
         try {
@@ -24,7 +24,7 @@ public final /* synthetic */ class syd {
             ftd ftdVar = r1eVar.E;
             String packageName = r1eVar.C.getPackageName();
             String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
-            b1e b1eVar = new b1e(jqfVar);
+            b1e b1eVar = new b1e(kqfVar);
             jsd jsdVar = (jsd) ftdVar;
             Parcel X = jsdVar.X();
             X.writeString(packageName);
@@ -42,7 +42,7 @@ public final /* synthetic */ class syd {
         } catch (Exception e) {
             r1eVar.E(95, 28, w2e.p);
             d0e.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            jqfVar.a(0);
+            kqfVar.a(0);
             return "billingOverrideService.getBillingOverride";
         }
     }

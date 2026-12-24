@@ -13,7 +13,7 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class o32 extends FrameLayout {
     public static final uxa c0 = new uxa(new i32((byte) 2), new i32((byte) 3));
@@ -310,7 +310,7 @@ public abstract class o32 extends FrameLayout {
         if (this.s) {
             this.f = f;
             if (z) {
-                this.r = t7f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+                this.r = u7f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
             }
             c();
             return;
@@ -330,7 +330,7 @@ public abstract class o32 extends FrameLayout {
                 float f7 = f2;
                 float f8 = f6 == 0.0f ? 1.0f : (f4 - f7) / f6;
                 if (z) {
-                    o32Var.r = t7f.a(o32Var.r - (Math.max(0.0f, f6) * f8), (-o32Var.f) + o32Var.e, (o32Var.getHeight() - o32Var.f) + o32Var.e);
+                    o32Var.r = u7f.a(o32Var.r - (Math.max(0.0f, f6) * f8), (-o32Var.f) + o32Var.e, (o32Var.getHeight() - o32Var.f) + o32Var.e);
                 }
                 l1b l1bVar5 = o32Var.H;
                 if (l1bVar5 != null) {

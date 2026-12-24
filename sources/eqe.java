@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class eqe implements m08 {
     public static final eqe a = new eqe();
@@ -21,21 +21,21 @@ public final class eqe implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        dcf dcfVar = (dcf) obj;
+        ecf ecfVar = (ecf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, dcfVar.a);
-        n08Var.a(c, dcfVar.b);
+        n08Var.a(b, ecfVar.a);
+        n08Var.a(c, ecfVar.b);
         n08Var.a(d, null);
-        n08Var.a(e, dcfVar.c);
-        n08Var.a(f, dcfVar.d);
+        n08Var.a(e, ecfVar.c);
+        n08Var.a(f, ecfVar.d);
         n08Var.a(g, null);
         n08Var.a(h, null);
-        n08Var.a(i, dcfVar.e);
-        n08Var.a(j, dcfVar.f);
-        n08Var.a(k, dcfVar.g);
-        n08Var.a(l, dcfVar.h);
-        n08Var.a(m, dcfVar.i);
-        n08Var.a(n, dcfVar.j);
-        n08Var.a(o, dcfVar.k);
+        n08Var.a(i, ecfVar.e);
+        n08Var.a(j, ecfVar.f);
+        n08Var.a(k, ecfVar.g);
+        n08Var.a(l, ecfVar.h);
+        n08Var.a(m, ecfVar.i);
+        n08Var.a(n, ecfVar.j);
+        n08Var.a(o, ecfVar.k);
     }
 }

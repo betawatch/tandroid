@@ -5,7 +5,7 @@ import android.view.ViewPropertyAnimator;
 import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class aj4 extends jm5 {
     public final /* synthetic */ kj4 E;
@@ -33,7 +33,7 @@ public final class aj4 extends jm5 {
         textView.setGravity(5);
         int i2 = (wi6.a0 ? 3 : 5) | 48;
         float f = this.b;
-        addView(textView, n6f.d(-1, -1.0f, i2, f, 16.66f, f, this.c));
+        addView(textView, o6f.d(-1, -1.0f, i2, f, 16.66f, f, this.c));
         textView.setAlpha(0.0f);
         zi4 zi4Var = new zi4(this, getContext());
         this.s = zi4Var;
@@ -44,7 +44,7 @@ public final class aj4 extends jm5 {
         zi4Var.setPadding(bm.M(4.66f), 0, bm.M(4.66f), 0);
         int i3 = wi6.a0 ? 3 : 5;
         float f2 = this.b;
-        addView(zi4Var, n6f.d(-1, -1.0f, i3 | 48, f2, 16.66f, f2, this.c));
+        addView(zi4Var, o6f.d(-1, -1.0f, i3 | 48, f2, 16.66f, f2, this.c));
     }
 
     public final void d(int i, boolean z) {

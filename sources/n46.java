@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class n46 extends FrameLayout implements h0c {
     public final xxa a;
@@ -27,13 +27,13 @@ public final class n46 extends FrameLayout implements h0c {
         xxaVar.setEllipsizeByGradient(true);
         xxaVar.setRightPadding(bm.M(68.0f));
         r1c.W(xxaVar, p0c.d5, null);
-        addView(xxaVar, n6f.d(0, -2.0f, 19, 19.0f, 0.0f, 19.0f, 0.0f));
+        addView(xxaVar, o6f.d(0, -2.0f, 19, 19.0f, 0.0f, 19.0f, 0.0f));
         sd0 sd0Var = new sd0(context, false);
         this.b = sd0Var;
         sd0Var.a.a = true;
         sd0Var.setStyle(11);
         sd0Var.setAvatarsTextSize(bm.M(22.0f));
-        addView(sd0Var, n6f.d(56, -1.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+        addView(sd0Var, o6f.d(56, -1.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
         setBackground(p0c.W(p0c.v0(null, i, false), 0, 4));
     }
 

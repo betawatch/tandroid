@@ -24,7 +24,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class k59 implements l59, ja9, atc, bk, ku5, w79, ltc, v79, jta, im0, sh6, f5c, p9a, s55, h9, zg8, pk9, OnSuccessListener, u9 {
     public final /* synthetic */ byte a;
@@ -365,7 +365,7 @@ public final class k59 implements l59, ja9, atc, bk, ku5, w79, ltc, v79, jta, im
                     byte b = 0;
                     if (uri2 != null) {
                         String uri3 = uri2.toString();
-                        uri = (uri3 == null || xgf.a(uri3)[0] == -1) ? xgf.d(uri.toString(), uri2.toString()) : uri2;
+                        uri = (uri3 == null || ygf.a(uri3)[0] == -1) ? ygf.d(uri.toString(), uri2.toString()) : uri2;
                     }
                     debVar2.d = uri;
                     long j3 = bebVar.b;

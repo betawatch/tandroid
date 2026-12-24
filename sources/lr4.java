@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class lr4 extends FrameLayout implements h0c {
     public final boolean a;
@@ -104,7 +104,7 @@ public final class lr4 extends FrameLayout implements h0c {
         paint3.setShader(linearGradient2);
         paint3.setXfermode(new PorterDuffXfermode(mode));
         this.c = kr4Var;
-        addView(kr4Var, n6f.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
+        addView(kr4Var, o6f.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
         an anVar = new an(context);
         this.d = anVar;
         int i3 = p0c.A6;
@@ -119,7 +119,7 @@ public final class lr4 extends FrameLayout implements h0c {
         anVar.setText(mr4Var.F0());
         anVar.setCacheType(z2 ? 26 : 0);
         anVar.setEmojiColor(p0c.u0(p0c.xi, mr4Var.H0));
-        addView(anVar, n6f.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
+        addView(anVar, o6f.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
         an anVar2 = new an(context);
         this.e = anVar2;
         r1c.X(anVar2, i3, null);
@@ -127,7 +127,7 @@ public final class lr4 extends FrameLayout implements h0c {
         anVar2.setLines(2);
         anVar2.setGravity(17);
         anVar2.setLineSpacing(0.0f, 1.15f);
-        addView(anVar2, n6f.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
+        addView(anVar2, o6f.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
         a();
     }
 

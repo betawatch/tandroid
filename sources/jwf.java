@@ -3,7 +3,7 @@
 import android.content.Context;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jwf {
     public static final asd b = asd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
@@ -23,7 +23,7 @@ public final class jwf {
         cq6.V(new no7(this, (byte) 8));
         cq6.Q();
         Objects.requireNonNull(puaVar);
-        cq6.V(new kgf(puaVar, (byte) 3));
+        cq6.V(new lgf(puaVar, (byte) 3));
         asd asdVar = b;
         if (asdVar.containsKey("common")) {
             xv3.d(context, (String) asdVar.get("common"), false);

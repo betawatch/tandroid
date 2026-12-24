@@ -16,7 +16,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class it2 implements bad {
     public final Object a;
@@ -44,13 +44,13 @@ public abstract class it2 implements bad {
     }
 
     public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
-        raf.k(((AtomicInteger) this.b).get() > 0);
+        saf.k(((AtomicInteger) this.b).get() > 0);
         if (cancellationToken.isCancellationRequested()) {
             return Tasks.forCanceled();
         }
         final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        ((sl4) this.a).K(new Runnable() { // from class: xlf
+        ((sl4) this.a).K(new Runnable() { // from class: ylf
             @Override // java.lang.Runnable
             public final void run() {
                 Callable callable2 = callable;
@@ -91,7 +91,7 @@ public abstract class it2 implements bad {
                     }
                 }
             }
-        }, new Executor() { // from class: fjf
+        }, new Executor() { // from class: gjf
             @Override // java.util.concurrent.Executor
             public final void execute(Runnable runnable) {
                 try {
@@ -165,7 +165,7 @@ public abstract class it2 implements bad {
     }
 
     public final void g(Executor executor) {
-        raf.k(((AtomicInteger) this.b).get() > 0);
+        saf.k(((AtomicInteger) this.b).get() > 0);
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
         ((sl4) this.a).K(new y4e(this, taskCompletionSource, (byte) 19), executor);
         taskCompletionSource.getTask();

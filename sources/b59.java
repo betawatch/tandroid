@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class b59 extends FrameLayout implements tw7 {
     public static final HashMap a0 = new HashMap();
@@ -110,7 +110,7 @@ public abstract class b59 extends FrameLayout implements tw7 {
         this.h = bs0Var;
         bs0Var.setAllowDisallowInterceptTouch(true);
         bs0Var.setAdapter(new k49(mraVar, i, k0cVar));
-        addView(bs0Var, n6f.e(-1, -1, xw7.D1));
+        addView(bs0Var, o6f.e(-1, -1, xw7.D1));
         nwc n = bs0Var.n(10, true);
         this.n = n;
         n.i(p0c.pi, p0c.A6, p0c.ni, p0c.qi, p0c.m8);
@@ -119,20 +119,20 @@ public abstract class b59 extends FrameLayout implements tw7 {
         n.r = 12;
         n.setPreTabClick(new h49(mraVar));
         n.setOnTabLongClick(new yg(mraVar, eVar, i, context, k0cVar));
-        addView(n, n6f.e(-1, 42, 48));
+        addView(n, o6f.e(-1, 42, 48));
         y19 y19Var = new y19(context);
         this.y = y19Var;
         qm0 c = sm0Var.c(y19Var, new jm0(p0c.X5, k0cVar), false);
         c.r(bm.M(8.0f));
         c.s(bm.M(22.0f));
         y19Var.setBackground(c);
-        bdf.b(y19Var, 0.02f, 1.2f);
+        cdf.b(y19Var, 0.02f, 1.2f);
         FrameLayout frameLayout = new FrameLayout(context);
         this.r = frameLayout;
-        FrameLayout.LayoutParams e = n6f.e(-1, 60, 87);
+        FrameLayout.LayoutParams e = o6f.e(-1, 60, 87);
         e.bottomMargin += bm.n;
         addView(frameLayout, e);
-        frameLayout.addView(y19Var, n6f.e(-2, 60, 1));
+        frameLayout.addView(y19Var, o6f.e(-2, 60, 1));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.I = frameLayout2;
         LinearLayout linearLayout = new LinearLayout(context);
@@ -151,14 +151,14 @@ public abstract class b59 extends FrameLayout implements tw7 {
         yi2Var.setDrawUnchecked(true);
         yi2Var.a(false, false);
         yi2Var.setDrawBackgroundAsArc(10);
-        linearLayout.addView(yi2Var, n6f.t(26, 26, 16, 0, 0, 0, 0));
+        linearLayout.addView(yi2Var, o6f.t(26, 26, 16, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.G = textView;
         r1c.X(textView, p0c.d5, k0cVar);
         xu2.p(14.0f, 1, 2131750169, textView, null);
-        linearLayout.addView(textView, n6f.t(-2, -2, 16, 9, 0, 0, 0));
-        y19Var.addView(linearLayout, n6f.d(-2, 38.0f, 17, 0.0f, 6.0f, 0.0f, 6.0f));
-        bdf.b(linearLayout, 0.025f, 1.5f);
+        linearLayout.addView(textView, o6f.t(-2, -2, 16, 9, 0, 0, 0));
+        y19Var.addView(linearLayout, o6f.d(-2, 38.0f, 17, 0.0f, 6.0f, 0.0f, 6.0f));
+        cdf.b(linearLayout, 0.025f, 1.5f);
         linearLayout.setOnClickListener(new ue((Object) mraVar, (Object) eVar, i, (byte) 13));
         Boolean bool = D.h;
         if (bool != null) {
@@ -185,12 +185,12 @@ public abstract class b59 extends FrameLayout implements tw7 {
                 l61Var.setRoundRadius(bm.M(19.0f));
                 l61Var.i(spannableStringBuilder, false, true);
                 l61Var.setStateListAnimator(null);
-                y19Var.addView(l61Var, n6f.e(-2, -1, 17));
+                y19Var.addView(l61Var, o6f.e(-2, -1, 17));
                 y19Var.setOnClickListener(new i49(mraVar, z, i, (byte) 0));
                 l61Var.setVisibility(!d() ? 8 : 0);
                 linearLayout.setVisibility(d() ? (byte) 0 : (byte) 8);
                 this.E = (byte) 60;
-                addView(frameLayout2, n6f.e(-1, xw7.d3, 87));
+                addView(frameLayout2, o6f.e(-1, xw7.d3, 87));
                 p();
                 r();
             }
@@ -211,12 +211,12 @@ public abstract class b59 extends FrameLayout implements tw7 {
         l61Var2.setRoundRadius(bm.M(19.0f));
         l61Var2.i(spannableStringBuilder3, false, true);
         l61Var2.setStateListAnimator(null);
-        y19Var.addView(l61Var2, n6f.e(-2, -1, 17));
+        y19Var.addView(l61Var2, o6f.e(-2, -1, 17));
         y19Var.setOnClickListener(new i49(mraVar, z, i, (byte) 0));
         l61Var2.setVisibility(!d() ? 8 : 0);
         linearLayout.setVisibility(d() ? (byte) 0 : (byte) 8);
         this.E = (byte) 60;
-        addView(frameLayout2, n6f.e(-1, xw7.d3, 87));
+        addView(frameLayout2, o6f.e(-1, xw7.d3, 87));
         p();
         r();
     }
@@ -719,7 +719,7 @@ public abstract class b59 extends FrameLayout implements tw7 {
         } else {
             f = 0.0f;
         }
-        nwcVar.setAlpha(t7f.a(f, 0.0f, 1.0f) * l);
+        nwcVar.setAlpha(u7f.a(f, 0.0f, 1.0f) * l);
     }
 
     public void setButtonOffset(int i) {

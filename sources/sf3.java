@@ -17,7 +17,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class sf3 extends LinearLayout implements h0c {
     public int E;
@@ -46,7 +46,7 @@ public final class sf3 extends LinearLayout implements h0c {
         this.n = i;
         setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, n6f.c(-2.0f, -1));
+        addView(frameLayout, o6f.c(-2.0f, -1));
         tg2 tg2Var = new tg2(eVar.getCurrentAccount(), 0L, null, (i == 0 || i == -1) ? 0 : 1);
         this.c = tg2Var;
         f1c f1cVar = new f1c(getContext(), k0cVar, (byte) 5);
@@ -66,11 +66,11 @@ public final class sf3 extends LinearLayout implements h0c {
         po4Var.setViewType(14);
         po4Var.setVisibility(0);
         if (i == 0 || i == -1) {
-            frameLayout.addView(po4Var, n6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(f1cVar, n6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(po4Var, o6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(f1cVar, o6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
         } else {
-            frameLayout.addView(po4Var, n6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(f1cVar, n6f.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(po4Var, o6f.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(f1cVar, o6f.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
         }
         f1cVar.setEmptyView(po4Var);
         f1cVar.X1 = true;
@@ -88,11 +88,11 @@ public final class sf3 extends LinearLayout implements h0c {
             n1c M = r1c.M(i2);
             gxbVar.setBackground(d0);
             r1c.j(gxbVar, d0, null, M, null);
-            addView(gxbVar, n6f.c(-2.0f, -1));
+            addView(gxbVar, o6f.c(-2.0f, -1));
             gxb gxbVar2 = new gxb(context);
             this.f = gxbVar2;
             gxbVar2.o(R.drawable.msg_colors, wi6.M0(2131745075, null), false);
-            addView(gxbVar2, n6f.c(-2.0f, -1));
+            addView(gxbVar2, o6f.c(-2.0f, -1));
             gxbVar.setOnClickListener(new qf3(this, eVar, r9));
             cd9Var.h = true;
             gxbVar2.setOnClickListener(new u81(eVar, (byte) 28));

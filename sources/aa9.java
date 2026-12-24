@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class aa9 extends FrameLayout {
     public final TextView a;
@@ -25,7 +25,7 @@ public final class aa9 extends FrameLayout {
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(16);
-        addView(textView, n6f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextColor(-1);
@@ -39,6 +39,6 @@ public final class aa9 extends FrameLayout {
         gradientDrawable.setCornerRadius(bm.M(13.0f));
         textView2.setBackground(gradientDrawable);
         textView2.setOnClickListener(new aw8(this, (byte) 10));
-        addView(textView2, n6f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+        addView(textView2, o6f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class df8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -55,7 +55,7 @@ public final /* synthetic */ class df8 implements View.OnClickListener {
                             in5Var.r0 = new cf8(vg8Var, (byte) 9);
                             vg8Var.g0 = in5Var;
                             in5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                            cg8Var.addView(vg8Var.g0, n6f.d(-1, 60.0f, 55, 0.0f, 52.0f, 0.0f, 0.0f));
+                            cg8Var.addView(vg8Var.g0, o6f.d(-1, 60.0f, 55, 0.0f, 52.0f, 0.0f, 0.0f));
                         }
                         TLRPC.User Z1 = pk7.u1(vg8Var.d2).Z1(Long.valueOf(vg8Var.c1));
                         if (Z1 != null) {
@@ -210,19 +210,19 @@ public final /* synthetic */ class df8 implements View.OnClickListener {
                 mf0 mf0Var = new mf0(vg8Var.getContext());
                 mf0Var.getImageReceiver().L(1);
                 uz6.e0(vg8Var.d2).g2(mf0Var, "tg_superplaceholders_android_2", "😎", "150_150");
-                linearLayout.addView(mf0Var, n6f.t(xw7.f2, xw7.f2, 1, 0, 16, 0, 16));
+                linearLayout.addView(mf0Var, o6f.t(xw7.f2, xw7.f2, 1, 0, 16, 0, 16));
                 TextView textView = new TextView(vg8Var.getContext());
                 textView.setTypeface(bm.o());
                 textView.setGravity(17);
                 r1c.X(textView, p0c.d5, n83Var);
                 xu2.p(20.0f, 1, 2131743984, textView, null);
-                linearLayout.addView(textView, n6f.t(-1, -2, 1, 12, 0, 12, 0));
+                linearLayout.addView(textView, o6f.t(-1, -2, 1, 12, 0, 12, 0));
                 TextView textView2 = new TextView(vg8Var.getContext());
                 textView2.setGravity(17);
                 r1c.X(textView2, p0c.l5, n83Var);
                 textView2.setTextSize(1, 14.0f);
                 textView2.setText(bm.W2(wi6.M0(2131743983, null)));
-                linearLayout.addView(textView2, n6f.t(-1, -2, 1, 32, 9, 32, 19));
+                linearLayout.addView(textView2, o6f.t(-1, -2, 1, 32, 9, 32, 19));
                 l61 l61Var = new l61(n83Var, vg8Var.getContext(), true);
                 l61Var.i(wi6.M0(2131743987, null), false, true);
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("l");
@@ -230,7 +230,7 @@ public final /* synthetic */ class df8 implements View.OnClickListener {
                 gp2Var.n = 1;
                 spannableStringBuilder.setSpan(gp2Var, 0, 1, 33);
                 l61Var.g(new SpannableStringBuilder().append((CharSequence) spannableStringBuilder).append((CharSequence) wi6.M0(2131747364, null)), false);
-                linearLayout.addView(l61Var, n6f.r(-1, 48, 1));
+                linearLayout.addView(l61Var, o6f.r(-1, 48, 1));
                 l61Var.setOnClickListener(new sy5(vg8Var, ry0Var, (byte) 20));
                 ry0Var.N = linearLayout;
                 ((hob) vg8Var.r1).h(ry0Var);

@@ -57,7 +57,7 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class fh1 extends e implements tw7 {
     public static int R0 = 10;
@@ -739,12 +739,12 @@ public final class fh1 extends e implements tw7 {
             this.f0 = gyVar;
             gyVar.setBackgroundColor(0);
             if (z) {
-                this.e0.addView(this.f0, n6f.c(-1.0f, -1));
+                this.e0.addView(this.f0, o6f.c(-1.0f, -1));
             }
             TextureView textureView = new TextureView(getParentActivity());
             this.g0 = textureView;
             textureView.setOpaque(false);
-            this.f0.addView(this.g0, n6f.c(-1.0f, -1));
+            this.f0.addView(this.g0, o6f.c(-1.0f, -1));
         }
         if (this.e0.getParent() == null) {
             dh1 dh1Var = this.Y;
@@ -1233,7 +1233,7 @@ public final class fh1 extends e implements tw7 {
         int i2 = 0;
         while (i2 < size) {
             if (arrayList4.get(i2) == null) {
-                actionBarPopupWindow$ActionBarPopupWindowLayout.a(new l8(getParentActivity(), getResourceProvider()), n6f.o(-1, 8));
+                actionBarPopupWindow$ActionBarPopupWindowLayout.a(new l8(getParentActivity(), getResourceProvider()), o6f.o(-1, 8));
             } else {
                 c8 c8Var = new c8(0, getResourceProvider(), getParentActivity(), i2 == 0, i2 == size + (-1));
                 c8Var.setMinimumWidth(bm.M(200.0f));
@@ -1249,7 +1249,7 @@ public final class fh1 extends e implements tw7 {
             arrayList4 = arrayList;
         }
         rg1 rg1Var = new rg1(this, this.Y.getContext(), (byte) 0);
-        rg1Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, n6f.u(-2.0f, -2.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        rg1Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, o6f.u(-2.0f, -2.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         rg1Var.setPopupWindowLayout(actionBarPopupWindow$ActionBarPopupWindowLayout);
         sg1 sg1Var = new sg1(this, rg1Var);
         this.H0 = sg1Var;
@@ -1894,7 +1894,7 @@ public final class fh1 extends e implements tw7 {
         }
         z92Var.m0 = true;
         this.J.setOccupyStatusBar(!bm.S1());
-        this.actionBar.addView(this.J, 0, n6f.d(-2, -1.0f, 51, 54.0f, 0.0f, 52.0f, 0.0f));
+        this.actionBar.addView(this.J, 0, o6f.d(-2, -1.0f, 51, 54.0f, 0.0f, 52.0f, 0.0f));
         t7 a = this.actionBar.w().a(0, R.drawable.outline_header_search);
         a.N();
         a.I = new y20(this, b2);
@@ -1919,7 +1919,7 @@ public final class fh1 extends e implements tw7 {
         FrameLayout frameLayout = new FrameLayout(context);
         this.I = frameLayout;
         frameLayout.setVisibility(4);
-        this.Y.addView(this.I, n6f.e(-1, -2, 17));
+        this.Y.addView(this.I, o6f.e(-1, -2, 17));
         this.I.setOnTouchListener(new s8((byte) 22));
         LinearLayout linearLayout = new LinearLayout(context);
         this.K = linearLayout;
@@ -1931,7 +1931,7 @@ public final class fh1 extends e implements tw7 {
         this.L.setImageResource(R.drawable.large_log_actions);
         this.L.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         this.L.setVisibility(8);
-        this.K.addView(this.L, n6f.t(54, 54, 17, 16, 20, 16, -4));
+        this.K.addView(this.L, o6f.t(54, 54, 17, 16, 20, 16, -4));
         this.M = new ac(context, (byte) 14);
         this.K.setBackground(p0c.f0(bm.M(12.0f), this.M, this.Y, null));
         this.M.setTextSize(1, 14.0f);
@@ -1940,8 +1940,8 @@ public final class fh1 extends e implements tw7 {
         int i2 = p0c.Tc;
         r1c.X(acVar, i2, null);
         this.M.setPadding(bm.M(8.0f), bm.M(5.0f), bm.M(8.0f), bm.M(5.0f));
-        this.K.addView(this.M, n6f.t(-2, -2, 17, 0, 0, 0, 0));
-        this.I.addView(this.K, n6f.d(-2, -2.0f, 17, 20.0f, 0.0f, 20.0f, 0.0f));
+        this.K.addView(this.M, o6f.t(-2, -2, 17, 0, 0, 0, 0));
+        this.I.addView(this.K, o6f.d(-2, -2.0f, 17, 20.0f, 0.0f, 20.0f, 0.0f));
         cv cvVar = new cv((byte) 5, context, (Object) this);
         this.w = cvVar;
         cvVar.setOnItemClickListener(new cq6(this, (byte) 12));
@@ -1971,7 +1971,7 @@ public final class fh1 extends e implements tw7 {
         this.E = q37Var;
         q37Var.h = new lg1(this);
         q37Var.i = this.M0;
-        this.Y.addView(this.w, n6f.c(-1.0f, -1));
+        this.Y.addView(this.w, o6f.c(-1.0f, -1));
         this.w.setOnScrollListener(new y(this));
         this.glassEngine.b(this.w);
         int i5 = this.i0;
@@ -1986,26 +1986,26 @@ public final class fh1 extends e implements tw7 {
         this.X.setFadeHeightTop(bm.M(60.0f));
         this.X.setFadeZoneBottom(bm.M(7.0f) + bm.M(44.0f) + bm.M(9.0f) + bm.n);
         this.X.setFadeHeightBottom(bm.M(60.0f));
-        this.Y.addView(this.X, n6f.c(-1.0f, -1));
+        this.Y.addView(this.X, o6f.c(-1.0f, -1));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.n = frameLayout2;
         frameLayout2.setVisibility(4);
-        this.Y.addView(this.n, n6f.e(-1, -1, 51));
+        this.Y.addView(this.n, o6f.e(-1, -1, 51));
         View view = new View(context);
         this.r = view;
         view.setBackground(p0c.f0(bm.M(18.0f), this.r, this.Y, null));
-        this.n.addView(this.r, n6f.e(36, 36, 17));
+        this.n.addView(this.r, o6f.e(36, 36, 17));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.s = radialProgressView;
         radialProgressView.setSize(bm.M(28.0f));
         this.s.setProgressColor(p0c.v0(null, i2, false));
-        this.n.addView(this.s, n6f.e(32, 32, 17));
+        this.n.addView(this.s, o6f.e(32, 32, 17));
         im1 im1Var = new im1(context);
         this.N = im1Var;
         im1Var.setAlpha(0.0f);
         final byte b3 = 2;
         this.N.setImportantForAccessibility(2);
-        this.Y.addView(this.N, n6f.d(-2, -2.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        this.Y.addView(this.N, o6f.d(-2, -2.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
         this.Y.addView(this.actionBar);
         k0c k0cVar = this.resourceProvider;
         gw1 gw1Var = new gw1(context, k0cVar, v7e.b(k0cVar), sm0Var);
@@ -2018,7 +2018,7 @@ public final class fh1 extends e implements tw7 {
         c.q(gw1Var2.r);
         vu8.s(c, bm.M(22.0f), 6.0f);
         gw1Var2.w = c;
-        this.Y.addView(this.H, n6f.d(-1, 56.0f, 80, 54.0f, 0.0f, 0.0f, 3.0f));
+        this.Y.addView(this.H, o6f.d(-1, 56.0f, 80, 54.0f, 0.0f, 0.0f, 3.0f));
         TextView textView = new TextView(context);
         this.G = textView;
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: pg1
@@ -2070,7 +2070,7 @@ public final class fh1 extends e implements tw7 {
         r1c.X(this.G, p0c.mf, null);
         this.G.setText(wi6.M0(2131745573, null));
         this.G.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
-        this.H.getContainer().addView(this.G, n6f.e(-2, -2, 17));
+        this.H.getContainer().addView(this.G, o6f.e(-2, -2, 17));
         this.H.f.add(this.G);
         this.H.d(false);
         this.H.b[4] = new View.OnClickListener(this) { // from class: pg1
@@ -2125,13 +2125,13 @@ public final class fh1 extends e implements tw7 {
         this.b0.setFocusableInTouchMode(true);
         this.b0.setClickable(true);
         this.b0.setPadding(0, bm.M(3.0f), 0, 0);
-        this.Y.addView(this.b0, n6f.e(-1, 51, 80));
+        this.Y.addView(this.b0, o6f.e(-1, 51, 80));
         ImageView imageView2 = new ImageView(context);
         this.c0 = imageView2;
         imageView2.setScaleType(scaleType);
         this.c0.setImageResource(R.drawable.msg_calendar);
         r1c.s(this.c0, p0c.jf, null, PorterDuff.Mode.MULTIPLY);
-        this.b0.addView(this.c0, n6f.e(48, 48, 53));
+        this.b0.addView(this.c0, o6f.e(48, 48, 53));
         this.c0.setOnClickListener(new View.OnClickListener(this) { // from class: pg1
             public final /* synthetic */ fh1 b;
 
@@ -2181,7 +2181,7 @@ public final class fh1 extends e implements tw7 {
         r1c.W(xxaVar, p0c.kf, null);
         this.d0.setTextSize(15);
         this.d0.setTypeface(bm.o());
-        this.b0.addView(this.d0, n6f.d(-1, -2.0f, 19, 108.0f, 0.0f, 0.0f, 0.0f));
+        this.b0.addView(this.d0, o6f.d(-1, -2.0f, 19, 108.0f, 0.0f, 0.0f, 0.0f));
         this.F.D(true);
         if (this.t0 && this.p0.isEmpty()) {
             bm.X3(this.n, true, 0.3f, true, true);
@@ -2196,7 +2196,7 @@ public final class fh1 extends e implements tw7 {
         UndoView undoView = new UndoView(context);
         this.x = undoView;
         undoView.setAdditionalTranslationY(bm.M(51.0f));
-        this.Y.addView(this.x, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        this.Y.addView(this.x, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         g1();
         return this.fragmentView;
     }

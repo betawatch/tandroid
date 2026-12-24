@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ol4 extends bi9 implements h0c {
     public static final ml4[] k3 = {new ml4(R.drawable.search_media_filled, 2131744991, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new ml4(R.drawable.search_links_filled, 2131744994, new TLRPC.TL_inputMessagesFilterUrl(), 2), new ml4(R.drawable.search_files_filled, 2131744998, new TLRPC.TL_inputMessagesFilterDocument(), 1), new ml4(R.drawable.search_music_filled, 2131744989, new TLRPC.TL_inputMessagesFilterMusic(), 3), new ml4(R.drawable.search_voice_filled, 2131744986, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ys3 implements h46 {
     public static final ys3 a = new ys3();
@@ -16,7 +16,7 @@ public final class ys3 implements h46 {
             fl1Var.c(String.valueOf(doubleValue));
         }
         if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
-            throw new w36("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) c5f.b(-1, fl1Var.toString())));
+            throw new w36("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) d5f.b(-1, fl1Var.toString())));
         }
     }
 

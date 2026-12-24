@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class y4f implements m08 {
-    public static final y4f a = new y4f();
-
-    static {
-        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+public abstract class y4f {
+    public static final void a(a03 a03Var) {
+        f26 f26Var = (f26) a03Var.get(nm5.c);
+        if (f26Var != null && !f26Var.isActive()) {
+            throw f26Var.getCancellationException();
+        }
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final f26 b(a03 a03Var) {
+        f26 f26Var = (f26) a03Var.get(nm5.c);
+        if (f26Var != null) {
+            return f26Var;
         }
-        throw null;
+        ad5.i(a03Var, "Current context doesn't contain Job in it: ");
+        return null;
+    }
+
+    public static final hs3 c(f26 f26Var, boolean z, j26 j26Var) {
+        return f26Var instanceof t26 ? ((t26) f26Var).z(z, j26Var) : f26Var.invokeOnCompletion(j26Var.k(), z, new i26(1, j26Var, j26.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

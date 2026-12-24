@@ -9,7 +9,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yi1 extends FrameLayout implements h0c {
     public final td8 a;
@@ -33,7 +33,7 @@ public final class yi1 extends FrameLayout implements h0c {
         this.a = td8Var;
         td8Var.setProgressToGradient(1.0f);
         td8Var.G = true;
-        addView(td8Var, n6f.e(-1, -1, xw7.D1));
+        addView(td8Var, o6f.e(-1, -1, xw7.D1));
         Context context2 = getContext();
         i = ((e) fj1Var).currentAccount;
         long j = fj1Var.a;
@@ -41,7 +41,7 @@ public final class yi1 extends FrameLayout implements h0c {
         xi1 xi1Var = new xi1(this, context2, i, j, k0cVar2);
         this.b = xi1Var;
         boolean z = fj1Var.d;
-        addView(xi1Var, n6f.d(-1, z ? 230.0f : 190.0f, 80, 0.0f, 0.0f, 0.0f, z ? 24.0f : 0.0f));
+        addView(xi1Var, o6f.d(-1, z ? 230.0f : 190.0f, 80, 0.0f, 0.0f, 0.0f, z ? 24.0f : 0.0f));
         if (fj1Var instanceof bj5) {
             xxa xxaVar = new xxa(getContext());
             this.c = xxaVar;
@@ -52,7 +52,7 @@ public final class yi1 extends FrameLayout implements h0c {
             xxaVar.l(wi6.M0(2131752526, null), false);
             xxaVar.setAlpha(0.0f);
             a();
-            addView(xxaVar, n6f.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
+            addView(xxaVar, o6f.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
             LinearLayout linearLayout = new LinearLayout(activity);
             this.f = linearLayout;
             linearLayout.setOrientation(0);
@@ -71,8 +71,8 @@ public final class yi1 extends FrameLayout implements h0c {
             textView.setText(bm.W2(wi6.G(tL_premium_boostsStatus != null ? tL_premium_boostsStatus.boosts : 0, "BoostingGroupBoostCount", new Object[0])));
             textView2.setText(wi6.M0(2131753340, null));
             linearLayout.addView(textView);
-            linearLayout.addView(textView2, n6f.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
-            addView(linearLayout, n6f.e(-1, -2, 80));
+            linearLayout.addView(textView2, o6f.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+            addView(linearLayout, o6f.e(-1, -2, 80));
         }
     }
 

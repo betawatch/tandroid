@@ -28,7 +28,7 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpSender;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vh implements vd, al9, qh9, Continuation, ax2, NativeLifecycleLock.NativePointerCallable, bkc {
     public final /* synthetic */ byte a;
@@ -238,7 +238,7 @@ public final /* synthetic */ class vh implements vd, al9, qh9, Continuation, ax2
 
     @Override // com.google.android.gms.tasks.Continuation
     public final Object then(Task task) {
-        return (maf.a() && ((Integer) task.getResult()).intValue() == 402) ? a57.b((Context) this.c, (Intent) this.d, this.b).continueWith(new tc((byte) 1), new xu3((byte) 20)) : task;
+        return (naf.a() && ((Integer) task.getResult()).intValue() == 402) ? a57.b((Context) this.c, (Intent) this.d, this.b).continueWith(new tc((byte) 1), new xu3((byte) 20)) : task;
     }
 
     @Override // vd

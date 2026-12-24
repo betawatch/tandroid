@@ -6,7 +6,7 @@ import android.view.SurfaceHolder;
 import java.util.IdentityHashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class br8 implements qq8 {
     public final qq8 a;
@@ -220,15 +220,15 @@ public final class br8 implements qq8 {
         boolean m0 = m0(16);
         boolean m02 = m0(17);
         int l0 = m02 ? l0() : 0;
-        uaf.p(l0 >= 0);
+        vaf.p(l0 >= 0);
         int A = m02 ? A() : 0;
-        uaf.p(A >= 0);
+        vaf.p(A >= 0);
         if (m02) {
             y4c y0 = y0();
             if (!y0.p()) {
-                uaf.p(l0 < y0.o());
+                vaf.p(l0 < y0.o());
                 x4c m = y0.m(l0, new x4c(), 0L);
-                uaf.p(A == spc.i(A, m.m, m.n));
+                vaf.p(A == spc.i(A, m.m, m.n));
             }
         }
         p07 u = m0 ? u() : null;
@@ -336,7 +336,7 @@ public final class br8 implements qq8 {
     }
 
     public final void V0() {
-        uaf.p(Looper.myLooper() == this.a.B0());
+        vaf.p(Looper.myLooper() == this.a.B0());
     }
 
     @Override // qq8

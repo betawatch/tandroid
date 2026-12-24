@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wma extends LinearLayout implements h0c {
     public final k0c a;
@@ -62,18 +62,18 @@ public final class wma extends LinearLayout implements h0c {
         r1c.s(imageView, p0c.g6, k0cVar, PorterDuff.Mode.SRC_IN);
         if (!wi6.a0) {
             xxaVar.setGravity(19);
-            addView(mf0Var, n6f.t(28, 28, 19, 18, 0, 18, 0));
-            addView(xxaVar, n6f.q(0, -1, 1.0f, xw7.D1, 0, 0, 18, 0));
-            addView(textView, n6f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-            addView(imageView, n6f.q(24, 24, 0.0f, 21, 0, 0, 12, 0));
+            addView(mf0Var, o6f.t(28, 28, 19, 18, 0, 18, 0));
+            addView(xxaVar, o6f.q(0, -1, 1.0f, xw7.D1, 0, 0, 18, 0));
+            addView(textView, o6f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
+            addView(imageView, o6f.q(24, 24, 0.0f, 21, 0, 0, 12, 0));
             return;
         }
         xxaVar.setGravity(21);
         imageView.setScaleX(-1.0f);
-        addView(imageView, n6f.q(24, 24, 0.0f, 19, 12, 0, 0, 0));
-        addView(textView, n6f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-        addView(xxaVar, n6f.q(0, -1, 1.0f, xw7.D1, 18, 0, 0, 0));
-        addView(mf0Var, n6f.t(28, 28, 21, 18, 0, 18, 0));
+        addView(imageView, o6f.q(24, 24, 0.0f, 19, 12, 0, 0, 0));
+        addView(textView, o6f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
+        addView(xxaVar, o6f.q(0, -1, 1.0f, xw7.D1, 18, 0, 0, 0));
+        addView(mf0Var, o6f.t(28, 28, 21, 18, 0, 18, 0));
     }
 
     @Override // h0c

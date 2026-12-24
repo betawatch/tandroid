@@ -16,7 +16,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.ToggleButton;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class f0d extends FrameLayout {
     public int E;
@@ -74,7 +74,7 @@ public class f0d extends FrameLayout {
             textView.setTextSize(1, 11.0f);
             textView.setTextColor(-1);
             textView.setImportantForAccessibility(2);
-            this.f.addView(textView, n6f.d(-1, -2.0f, 0, 0.0f, f + 6.0f, 0.0f, 0.0f));
+            this.f.addView(textView, o6f.d(-1, -2.0f, 0, 0.0f, f + 6.0f, 0.0f, 0.0f));
             this.h[i] = textView;
         }
         this.h[1].setVisibility(8);

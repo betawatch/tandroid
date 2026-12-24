@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class qb8 {
     public static void a(final int i, final dqc dqcVar, final sv0 sv0Var, final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, final pb8 pb8Var, final xpc xpcVar, final boolean z, final boolean z2, final b64 b64Var) {
@@ -156,10 +156,10 @@ public abstract class qb8 {
                                     textView.setTextSize(1, 16.0f);
                                     textView.setGravity((wi6.a0 ? 5 : 3) | 48);
                                     textView.setText(bm.W2(wi6.M0(2131742238, null)));
-                                    linearLayout.addView(textView, n6f.o(-1, -2));
+                                    linearLayout.addView(textView, o6f.o(-1, -2));
                                     LinearLayout linearLayout2 = new LinearLayout(activity3);
                                     linearLayout2.setOrientation(0);
-                                    linearLayout.addView(linearLayout2, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                                    linearLayout.addView(linearLayout2, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                                     ImageView imageView = new ImageView(activity3);
                                     imageView.setImageResource(R.drawable.list_circle);
                                     imageView.setPadding(wi6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), wi6.a0 ? 0 : bm.M(11.0f), 0);
@@ -171,14 +171,14 @@ public abstract class qb8 {
                                     textView2.setGravity((wi6.a0 ? 5 : 3) | 48);
                                     textView2.setText(bm.W2(wi6.M0(2131751256, null)));
                                     if (wi6.a0) {
-                                        linearLayout2.addView(textView2, n6f.o(-1, -2));
-                                        linearLayout2.addView(imageView, n6f.r(-2, -2, 5));
+                                        linearLayout2.addView(textView2, o6f.o(-1, -2));
+                                        linearLayout2.addView(imageView, o6f.r(-2, -2, 5));
                                     } else {
-                                        linearLayout2.addView(imageView, n6f.o(-2, -2));
-                                        linearLayout2.addView(textView2, n6f.o(-1, -2));
+                                        linearLayout2.addView(imageView, o6f.o(-2, -2));
+                                        linearLayout2.addView(textView2, o6f.o(-1, -2));
                                     }
                                     LinearLayout k = xu2.k(activity3, 0);
-                                    linearLayout.addView(k, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                                    linearLayout.addView(k, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                                     ImageView imageView2 = new ImageView(activity3);
                                     imageView2.setImageResource(R.drawable.list_circle);
                                     imageView2.setPadding(wi6.a0 ? bm.M(11.0f) : 0, bm.M(9.0f), wi6.a0 ? 0 : bm.M(11.0f), 0);
@@ -189,11 +189,11 @@ public abstract class qb8 {
                                     textView3.setGravity((wi6.a0 ? 5 : 3) | 48);
                                     textView3.setText(bm.W2(wi6.M0(2131751255, null)));
                                     if (wi6.a0) {
-                                        k.addView(textView3, n6f.o(-1, -2));
-                                        k.addView(imageView2, n6f.r(-2, -2, 5));
+                                        k.addView(textView3, o6f.o(-1, -2));
+                                        k.addView(imageView2, o6f.r(-2, -2, 5));
                                     } else {
-                                        k.addView(imageView2, n6f.o(-2, -2));
-                                        k.addView(textView3, n6f.o(-1, -2));
+                                        k.addView(imageView2, o6f.o(-2, -2));
+                                        k.addView(textView3, o6f.o(-1, -2));
                                     }
                                     boolean equals2 = "PASSWORD_MISSING".equals(tL_error.text);
                                     e eVar3 = eVar2;
@@ -205,7 +205,7 @@ public abstract class qb8 {
                                         r1c.X(textView4, i5, null);
                                         textView4.setTextSize(1, 16.0f);
                                         nu9.q(textView4, (wi6.a0 ? 5 : 3) | 48, null, 2131751254);
-                                        linearLayout.addView(textView4, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                                        linearLayout.addView(textView4, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
                                         alertDialog$Builder.g(wi6.M0(2131747424, null), null);
                                     }
                                     pb8 pb8Var5 = pb8Var3;

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ya0 {
     public final Integer a;
@@ -11,7 +11,7 @@ public final class ya0 {
     public ya0(Integer num, Object obj, fx8 fx8Var, sb0 sb0Var) {
         this.a = num;
         if (obj == null) {
-            hed.f("Null payload");
+            hed.e("Null payload");
             throw null;
         }
         this.b = obj;

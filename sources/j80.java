@@ -21,7 +21,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class j80 implements dw6, cx4, f47 {
     public long a;
@@ -197,7 +197,7 @@ public final class j80 implements dw6, cx4, f47 {
                     l8 l8Var = new l8(context, k0cVar);
                     r1c.h(p0c.B8, k0cVar, l8Var);
                     l8Var.setTag(R.id.fit_width_tag, 1);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, n6f.o(-1, 8));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, o6f.o(-1, 8));
                     ud6 ud6Var = new ud6(context, null);
                     this.e = ud6Var;
                     ud6Var.setTag(R.id.fit_width_tag, 1);
@@ -207,7 +207,7 @@ public final class j80 implements dw6, cx4, f47 {
                     ud6Var.setMovementMethod(LinkMovementMethod.getInstance());
                     r1c.G(ud6Var, p0c.D6, null);
                     ud6Var.setText(wi6.M0(2131753834, null));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(ud6Var, n6f.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(ud6Var, o6f.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
                     return;
                 }
                 return;

@@ -4,7 +4,7 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wl9 implements e73 {
     public final ArrayList a;
@@ -36,7 +36,7 @@ public final class wl9 implements e73 {
                 return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
             }
         }
-        long j4 = ((f73) s4f.b(arrayList)).d;
+        long j4 = ((f73) t4f.b(arrayList)).d;
         if (j4 == -9223372036854775807L || j >= j4) {
             return Long.MIN_VALUE;
         }
@@ -52,7 +52,7 @@ public final class wl9 implements e73 {
         boolean z;
         int size;
         long j2 = f73Var.b;
-        uaf.f(j2 != -9223372036854775807L);
+        vaf.f(j2 != -9223372036854775807L);
         if (j2 <= j) {
             long j3 = f73Var.d;
             if (j3 == -9223372036854775807L || j < j3) {
@@ -117,7 +117,7 @@ public final class wl9 implements e73 {
                 return (j3 == -9223372036854775807L || j3 > j) ? f73Var.b : j3;
             }
         }
-        f73 f73Var2 = (f73) s4f.b(arrayList);
+        f73 f73Var2 = (f73) t4f.b(arrayList);
         long j4 = f73Var2.d;
         return (j4 == -9223372036854775807L || j < j4) ? f73Var2.b : j4;
     }

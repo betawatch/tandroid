@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class ei0 implements yq8 {
     public boolean E;
@@ -62,7 +62,7 @@ public abstract class ei0 implements yq8 {
     public abstract void B(long j, long j2);
 
     public final void C(is4[] is4VarArr, t3a t3aVar, long j, long j2, f77 f77Var) {
-        uaf.p(!this.E);
+        vaf.p(!this.E);
         this.r = t3aVar;
         this.H = f77Var;
         J();

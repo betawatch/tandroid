@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.widget.Button;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class w69 extends Button {
     public final RectF a;
@@ -22,7 +22,7 @@ public final class w69 extends Button {
         setTextSize(1, 14.0f);
         setTypeface(bm.o());
         setOutlineProvider(null);
-        fhf.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
+        ghf.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
         int M = bm.M(60.0f);
         setMinWidth(M);
         setMinimumWidth(M);

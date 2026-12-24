@@ -31,7 +31,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class r extends zx5 {
     public static final /* synthetic */ int N0 = 0;
@@ -125,7 +125,7 @@ public final class r extends zx5 {
         no4Var.o = 0.5f;
         no4Var.n = no4.f(0.5f);
         no4Var.g();
-        addView(no4Var.b, n6f.e(-1, -1, xw7.D1));
+        addView(no4Var.b, o6f.e(-1, -1, xw7.D1));
         sx5 sx5Var = new sx5(this, context);
         this.w = sx5Var;
         gz9 gz9Var = new gz9(context);
@@ -141,30 +141,30 @@ public final class r extends zx5 {
         rx5Var.setOutlineProvider(new sj(b3));
         rx5Var.setClipToOutline(true);
         this.E = rx5Var;
-        frameLayout.addView(rx5Var, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(rx5Var, o6f.e(-1, -1, xw7.D1));
         Paint paint = new Paint(1);
         paint.setColor(671088640);
         qx5 qx5Var = new qx5(this, context, paint);
         this.F = qx5Var;
         qx5Var.setOutlineProvider(new sj((byte) 5));
         qx5Var.setClipToOutline(true);
-        frameLayout.addView(qx5Var, n6f.e(-1, -1, xw7.D1));
-        gz9Var.addView(frameLayout, n6f.d(-1, -1.0f, xw7.D1, 14.0f, 14.0f, 14.0f, 14.0f));
-        sx5Var.addView(gz9Var, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(qx5Var, o6f.e(-1, -1, xw7.D1));
+        gz9Var.addView(frameLayout, o6f.d(-1, -1.0f, xw7.D1, 14.0f, 14.0f, 14.0f, 14.0f));
+        sx5Var.addView(gz9Var, o6f.e(-1, -1, xw7.D1));
         int i = bm.v;
         addView(sx5Var, new FrameLayout.LayoutParams(i, i, 17));
-        addView(no4Var.c, n6f.e(-1, -1, xw7.D1));
+        addView(no4Var.c, o6f.e(-1, -1, xw7.D1));
         LinearLayout linearLayout = new LinearLayout(context);
         this.G = linearLayout;
         linearLayout.setOrientation(0);
         linearLayout.setPadding(bm.M(6.0f), bm.M(6.0f), bm.M(6.0f), bm.M(6.0f));
-        addView(linearLayout, n6f.d(-2, 56.0f, 83, 1.0f, 0.0f, 0.0f, 0.0f));
+        addView(linearLayout, o6f.d(-2, 56.0f, 83, 1.0f, 0.0f, 0.0f, 0.0f));
         lo4 lo4Var = new lo4(context);
         this.H = lo4Var;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         lo4Var.setScaleType(scaleType);
         lo4Var.setContentDescription(wi6.M0(2131754747, null));
-        linearLayout.addView(lo4Var, n6f.o(44, 44));
+        linearLayout.addView(lo4Var, o6f.o(44, 44));
         lo4Var.setOnClickListener(new View.OnClickListener(this) { // from class: px5
             public final /* synthetic */ r b;
 
@@ -246,7 +246,7 @@ public final class r extends zx5 {
         lo4 lo4Var2 = new lo4(context);
         this.I = lo4Var2;
         lo4Var2.setScaleType(scaleType);
-        linearLayout.addView(lo4Var2, n6f.o(44, 44));
+        linearLayout.addView(lo4Var2, o6f.o(44, 44));
         lo4Var2.setOnClickListener(new View.OnClickListener(this) { // from class: px5
             public final /* synthetic */ r b;
 
@@ -345,7 +345,7 @@ public final class r extends zx5 {
         imageView.setScaleType(scaleType);
         imageView.setImageResource(R.drawable.video_mute);
         imageView.setAlpha(0.0f);
-        addView(imageView, n6f.e(48, 48, 17));
+        addView(imageView, o6f.e(48, 48, 17));
         rx5Var.setOnTouchListener(new c7(this, b3));
         super.setVisibility(4);
     }

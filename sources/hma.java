@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hma {
     public final ina a;
@@ -62,18 +62,18 @@ public final class hma {
                 i = gmaVar.c;
                 j03 j03Var = j03.a;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     gmaVar.c = 1;
                 } else {
                     if (i != 1) {
                         if (i == 2) {
-                            icf.b(obj);
+                            jcf.b(obj);
                             return emc.a;
                         }
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 gmaVar.c = 2;
             }

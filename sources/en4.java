@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class en4 implements v79, u9, sq5, jpa, di8, n78, p9a, ml2, ytc, aw3, x03, ll9, pj8, v5a, l18, atc, no8, ku5 {
     public final /* synthetic */ byte a;
@@ -438,7 +438,7 @@ public final class en4 implements v79, u9, sq5, jpa, di8, n78, p9a, ml2, ytc, aw
 
     public final b75 E() {
         r66 r66Var = (r66) this.b;
-        raf.j("no included points", !Double.isNaN(r66Var.d));
+        saf.j("no included points", !Double.isNaN(r66Var.d));
         LatLngBounds latLngBounds = new LatLngBounds(new LatLng(r66Var.b, r66Var.d), new LatLng(r66Var.c, r66Var.e));
         b75 b75Var = new b75();
         b75Var.a = latLngBounds;
@@ -1644,7 +1644,7 @@ public final class en4 implements v79, u9, sq5, jpa, di8, n78, p9a, ml2, ytc, aw
         vf6 vf6Var = tf6Var.E;
         int round = Math.round(f * 100.0f);
         if (round != nf6.c()) {
-            nf6.g = t7f.b(round, 0, 100);
+            nf6.g = u7f.b(round, 0, 100);
             nf6.k();
             nf6.d(false);
             vf6Var.d0();

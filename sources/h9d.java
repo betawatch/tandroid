@@ -24,7 +24,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class h9d extends FrameLayout {
     public final Rect E;
@@ -82,7 +82,7 @@ public final class h9d extends FrameLayout {
         sb.append(".");
         textView.setText(sb.toString());
         r1c.X(textView, p0c.u6, k0cVar);
-        addView(textView, n6f.d(22, -2.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
+        addView(textView, o6f.d(22, -2.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
         setClipChildren(false);
         EditText editText = new EditText(context);
         this.a = editText;
@@ -99,10 +99,10 @@ public final class h9d extends FrameLayout {
         editText.setHint("");
         editText.setOnFocusChangeListener(new yt0(this, (byte) 21));
         editText.addTextChangedListener(new t8d(this, b3));
-        addView(editText, n6f.d(-1, -1.0f, 16, 30.0f, 0.0f, z ? 64.0f : 8.0f, 0.0f));
+        addView(editText, o6f.d(-1, -1.0f, 16, 30.0f, 0.0f, z ? 64.0f : 8.0f, 0.0f));
         editText.setOnEditorActionListener(new hpc(this, b));
         FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, n6f.e(-2, -2, 21));
+        addView(frameLayout, o6f.e(-2, -2, 21));
         if (z) {
             TextView textView2 = new TextView(context);
             this.c = textView2;
@@ -155,7 +155,7 @@ public final class h9d extends FrameLayout {
                     }
                 }
             });
-            frameLayout.addView(textView2, n6f.e(-2, -2, 17));
+            frameLayout.addView(textView2, o6f.e(-2, -2, 17));
         } else {
             this.c = null;
         }
@@ -209,7 +209,7 @@ public final class h9d extends FrameLayout {
                 }
             }
         });
-        frameLayout.addView(imageView, n6f.e(28, 28, 17));
+        frameLayout.addView(imageView, o6f.e(28, 28, 17));
         e();
         d();
     }
@@ -356,7 +356,7 @@ public final class h9d extends FrameLayout {
             imageView.setScaleType(ImageView.ScaleType.FIT_XY);
             this.y.setColorFilter(new PorterDuffColorFilter(-872415232, PorterDuff.Mode.SRC_IN));
             this.y.setImageResource(R.drawable.wallet_tooltip_arrow);
-            linearLayout.addView(this.y, n6f.t(18, 9, 1, 0, 0, 0, 0));
+            linearLayout.addView(this.y, o6f.t(18, 9, 1, 0, 0, 0, 0));
             LinearLayout linearLayout2 = new LinearLayout(context);
             this.x = linearLayout2;
             linearLayout2.setOrientation(0);
@@ -381,10 +381,10 @@ public final class h9d extends FrameLayout {
                 textView.setVisibility(8);
                 textView.setOnClickListener(new g9d(this, i, b));
                 textViewArr[i] = textView;
-                this.x.addView(textView, n6f.t(-2, -2, 16, i == 0 ? 0 : 12, 0, 0, 0));
+                this.x.addView(textView, o6f.t(-2, -2, 16, i == 0 ? 0 : 12, 0, 0, 0));
                 i++;
             }
-            linearLayout.addView(this.x, n6f.o(-2, -2));
+            linearLayout.addView(this.x, o6f.o(-2, -2));
             this.s.setContentView(linearLayout);
             this.s.setWidth(-2);
             this.s.setHeight(-2);

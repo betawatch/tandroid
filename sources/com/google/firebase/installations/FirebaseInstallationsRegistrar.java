@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class FirebaseInstallationsRegistrar implements ComponentRegistrar {
     private static final String LIBRARY_NAME = "fire-installations";
@@ -31,6 +31,6 @@ public class FirebaseInstallationsRegistrar implements ComponentRegistrar {
         ns2 b4 = os2.b(nm5.class);
         b4.e = true;
         b4.f = new ms2(nm5Var, (byte) 1);
-        return Arrays.asList(b3, b4.b(), z6f.a(LIBRARY_NAME, "19.1.2"));
+        return Arrays.asList(b3, b4.b(), a7f.a(LIBRARY_NAME, "19.1.2"));
     }
 }

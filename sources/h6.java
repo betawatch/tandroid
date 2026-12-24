@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class h6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -107,7 +107,7 @@ public final class h6 implements View.OnClickListener {
                 jo joVar2 = vg2Var.P1;
                 int i4 = p0c.xi;
                 r1c.U(joVar2, i4, vg2Var.H0);
-                vg2Var.O1.addView(vg2Var.P1, n6f.e(-1, -2, 17));
+                vg2Var.O1.addView(vg2Var.P1, o6f.e(-1, -2, 17));
                 k9a k9aVar = vg2Var.O1;
                 int M = bm.M(0.0f);
                 int i5 = p0c.X5;
@@ -115,7 +115,7 @@ public final class h6 implements View.OnClickListener {
                 int p = fp2.p(p0c.u0(i4, vg2Var.H0), 76);
                 r1c.R(k9aVar, p0c.h0(M, M, M, M, u0, p, p), r1c.M(i5), r1c.g(i4, 76), vg2Var.H0);
                 vg2Var.O1.setOnClickListener(new gg2(vg2Var, b));
-                vg2Var.N1.y2.addView(vg2Var.O1, n6f.e(-1, -2, 80));
+                vg2Var.N1.y2.addView(vg2Var.O1, o6f.e(-1, -2, 80));
                 break;
             case 5:
                 boolean[] zArr = new boolean[1];
@@ -127,19 +127,19 @@ public final class h6 implements View.OnClickListener {
                 linearLayout.setPadding(bm.M(21.0f), 0, bm.M(21.0f), 0);
                 ImageView imageView = new ImageView(n54Var.getContext());
                 imageView.setImageResource(R.drawable.smiles_info);
-                linearLayout.addView(imageView, n6f.t(-2, -2, 49, 0, 15, 0, 0));
+                linearLayout.addView(imageView, o6f.t(-2, -2, 49, 0, 15, 0, 0));
                 TextView textView = new TextView(n54Var.getContext());
                 ho4.u(15.0f, 2131751120, 1, textView, null);
                 r1c.X(textView, p0c.h5, n54Var.a2);
                 textView.setGravity(wi6.a0 ? 5 : 3);
                 textView.setTypeface(bm.o());
-                linearLayout.addView(textView, n6f.t(-2, -2, 51, 0, 24, 0, 0));
+                linearLayout.addView(textView, o6f.t(-2, -2, 51, 0, 24, 0, 0));
                 TextView textView2 = new TextView(n54Var.getContext());
                 textView2.setText(bm.W2(wi6.M0(2131751119, null)));
                 textView2.setTextSize(1, 15.0f);
                 r1c.X(textView2, p0c.d5, n54Var.a2);
                 textView2.setGravity(wi6.a0 ? 5 : 3);
-                linearLayout.addView(textView2, n6f.t(-2, -2, 51, 0, 11, 0, 0));
+                linearLayout.addView(textView2, o6f.t(-2, -2, 51, 0, 11, 0, 0));
                 TextView textView3 = new TextView(n54Var.getContext());
                 Object obj = n44Var.x;
                 if (obj == null) {
@@ -149,7 +149,7 @@ public final class h6 implements View.OnClickListener {
                 textView3.setTextSize(1, 15.0f);
                 r1c.X(textView3, p0c.e5, n54Var.a2);
                 textView3.setGravity(wi6.a0 ? 5 : 3);
-                linearLayout.addView(textView3, n6f.t(-2, -2, 51, 0, 18, 0, 16));
+                linearLayout.addView(textView3, o6f.t(-2, -2, 51, 0, 18, 0, 16));
                 textView3.setOnClickListener(new k44(this, zArr, mndVar));
                 ((ry0) mndVar.b).N = linearLayout;
                 mndVar.i1();
@@ -227,7 +227,7 @@ public final class h6 implements View.OnClickListener {
                         break;
                     }
                 } else {
-                    hed.f("route must not be null");
+                    hed.e("route must not be null");
                     break;
                 }
                 break;
@@ -242,7 +242,7 @@ public final class h6 implements View.OnClickListener {
                     s37 s37Var2 = d37Var.v;
                     u37Var2.getClass();
                     if (s37Var2 == null) {
-                        hed.f("route must not be null");
+                        hed.e("route must not be null");
                         break;
                     } else {
                         u37.b();
@@ -264,7 +264,7 @@ public final class h6 implements View.OnClickListener {
                     s37 s37Var3 = d37Var.v;
                     u37Var3.getClass();
                     if (s37Var3 == null) {
-                        hed.f("route must not be null");
+                        hed.e("route must not be null");
                         break;
                     } else {
                         u37.b();

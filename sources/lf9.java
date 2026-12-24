@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class lf9 extends FrameLayout {
     public final om a;
@@ -23,7 +23,7 @@ public final class lf9 extends FrameLayout {
         textView.setTextSize(1, 16.0f);
         r1c.X(textView, p0c.A6, mf9Var.getResourceProvider());
         textView.setText(wi6.M0(2131751306, null));
-        addView(textView, n6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
         this.a = new om(bm.M(24.0f), this);
     }
 

@@ -3,7 +3,7 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xxb extends us5 {
     public final String b;
@@ -11,7 +11,7 @@ public final class xxb extends us5 {
 
     public xxb(String str, String str2, gk9 gk9Var) {
         super(str);
-        uaf.f(!gk9Var.isEmpty());
+        vaf.f(!gk9Var.isEmpty());
         this.b = str2;
         lv5 q = lv5.q(gk9Var);
         this.c = q;
@@ -280,7 +280,7 @@ public final class xxb extends us5 {
                     v07Var.t = Integer.valueOf(Integer.parseInt((String) lv5Var.get(0)));
                     break;
                 case '\f':
-                    Integer f = o4f.f((String) lv5Var.get(0));
+                    Integer f = p4f.f((String) lv5Var.get(0));
                     if (f != null) {
                         String a = vs5.a(f.intValue());
                         if (a != null) {

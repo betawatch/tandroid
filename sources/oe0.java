@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class oe0 {
     public static void a(zv1 zv1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
@@ -281,7 +281,7 @@ public abstract class oe0 {
                         if (chat2.forum) {
                             M = bm.M(8.0f);
                             mf0Var.setRoundRadius(M);
-                            frameLayout.addView(mf0Var, n6f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
+                            frameLayout.addView(mf0Var, o6f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
                             TextView textView = new TextView(parentActivity);
                             AtomicReference atomicReference2 = atomicReference;
                             boolean z12 = z;
@@ -290,7 +290,7 @@ public abstract class oe0 {
                             textView.setTextSize(z12 ? 1 : 0, f);
                             r1c.X(textView, p0c.y8, k0cVar);
                             textView.setEllipsize(TextUtils.TruncateAt.END);
-                            frameLayout.addView(textView, n6f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
+                            frameLayout.addView(textView, o6f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
                             ad0 ad0Var = new ad0((k0c) null);
                             ad0Var.p = 0.8f;
                             if (tL_forumTopic2 != null) {
@@ -306,7 +306,7 @@ public abstract class oe0 {
                             boolean z13 = z4;
                             atomicReference = atomicReference2;
                             frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, tr5Var4, tL_forumTopic, eVar));
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, n6f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, o6f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
                             if (!z5) {
                             }
                             size3 = i10;
@@ -321,7 +321,7 @@ public abstract class oe0 {
                     } else if (user3 == null) {
                         f = 16.0f;
                         mf0Var.setRoundRadius(0);
-                        frameLayout.addView(mf0Var, n6f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
+                        frameLayout.addView(mf0Var, o6f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
                         TextView textView2 = new TextView(parentActivity);
                         AtomicReference atomicReference22 = atomicReference;
                         boolean z122 = z;
@@ -330,7 +330,7 @@ public abstract class oe0 {
                         textView2.setTextSize(z122 ? 1 : 0, f);
                         r1c.X(textView2, p0c.y8, k0cVar);
                         textView2.setEllipsize(TextUtils.TruncateAt.END);
-                        frameLayout.addView(textView2, n6f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
+                        frameLayout.addView(textView2, o6f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
                         ad0 ad0Var2 = new ad0((k0c) null);
                         ad0Var2.p = 0.8f;
                         if (tL_forumTopic2 != null) {
@@ -416,12 +416,12 @@ public abstract class oe0 {
                                 boolean z132 = z4;
                                 atomicReference = atomicReference22;
                                 frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, tr5Var42, tL_forumTopic, eVar));
-                                actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, n6f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                                actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, o6f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
                                 if (!z5) {
                                     FrameLayout frameLayout2 = new FrameLayout(parentActivity);
                                     r1c.h(p0c.B8, k0cVar, frameLayout2);
                                     frameLayout2.setTag(R.id.fit_width_tag, Integer.valueOf(z132 ? 1 : 0));
-                                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout2, n6f.o(-1, 8));
+                                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout2, o6f.o(-1, 8));
                                 }
                                 size3 = i10;
                                 i9 = i112 + 1;
@@ -444,7 +444,7 @@ public abstract class oe0 {
                         boolean z1322 = z4;
                         atomicReference = atomicReference22;
                         frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, tr5Var422, tL_forumTopic, eVar));
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, n6f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, o6f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
                         if (!z5) {
                         }
                         size3 = i10;
@@ -460,7 +460,7 @@ public abstract class oe0 {
                     }
                     M = bm.M(f);
                     mf0Var.setRoundRadius(M);
-                    frameLayout.addView(mf0Var, n6f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
+                    frameLayout.addView(mf0Var, o6f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
                     TextView textView22 = new TextView(parentActivity);
                     AtomicReference atomicReference222 = atomicReference;
                     boolean z1222 = z;
@@ -469,7 +469,7 @@ public abstract class oe0 {
                     textView22.setTextSize(z1222 ? 1 : 0, f);
                     r1c.X(textView22, p0c.y8, k0cVar);
                     textView22.setEllipsize(TextUtils.TruncateAt.END);
-                    frameLayout.addView(textView22, n6f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
+                    frameLayout.addView(textView22, o6f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
                     ad0 ad0Var22 = new ad0((k0c) null);
                     ad0Var22.p = 0.8f;
                     if (tL_forumTopic2 != null) {
@@ -485,7 +485,7 @@ public abstract class oe0 {
                     boolean z13222 = z4;
                     atomicReference = atomicReference222;
                     frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, tr5Var4222, tL_forumTopic, eVar));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, n6f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, o6f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
                     if (!z5) {
                     }
                     size3 = i10;

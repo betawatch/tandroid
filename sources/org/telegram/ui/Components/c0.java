@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class c0 extends ai9 {
     public Context c;
@@ -36,7 +36,7 @@ public final class c0 extends ai9 {
             t1c t1cVar = (t1c) ((ArrayList) this.d.get(i - 1)).get(0);
             int c = t1cVar.e == p0c.ye ? 0 : t1cVar.c();
             nxb nxbVar = (nxb) cj9Var.a;
-            nxbVar.a.setText(xef.c(t1cVar.e));
+            nxbVar.a.setText(yef.c(t1cVar.e));
             nxbVar.b = c;
             nxbVar.setWillNotDraw(c == 0);
             nxbVar.invalidate();

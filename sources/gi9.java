@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class gi9 {
     public final hi9 a = new hi9();
@@ -117,14 +117,14 @@ public abstract class gi9 {
         acVar.setTag(Integer.valueOf(i2));
         acVar.setMaxLines(2);
         acVar.setEllipsize(TextUtils.TruncateAt.END);
-        jq0Var.addView(acVar, n6f.q(-1, -2, 1.0f, 16, 0, 0, bm.M(8.0f), 0));
+        jq0Var.addView(acVar, o6f.q(-1, -2, 1.0f, 16, 0, 0, bm.M(8.0f), 0));
         TextView textView = new TextView(context);
         jq0Var.a = textView;
         textView.setTextSize(1, 14.0f);
         int i3 = p0c.s6;
         r1c.X(textView, i3, null);
         textView.setTag(Integer.valueOf(i3));
-        jq0Var.addView(textView, n6f.p(-2, -2, 0.0f, 16));
+        jq0Var.addView(textView, o6f.p(-2, -2, 0.0f, 16));
         jq0Var.setLayoutParams(new oi9(-1, -2));
         return new lh9(jq0Var);
     }

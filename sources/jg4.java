@@ -7,7 +7,7 @@ import java.io.FileNotFoundException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class jg4 implements dm2 {
     public final File a;
@@ -87,7 +87,7 @@ public class jg4 implements dm2 {
                 r1 = ig4Var.e;
                 j03 j03Var = j03.a;
                 if (r1 != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     if (jg4Var.c.get()) {
                         cub.b("This scope has already been closed.");
                         return null;
@@ -125,7 +125,7 @@ public class jg4 implements dm2 {
                     }
                     Closeable closeable = (Closeable) ig4Var.a;
                     try {
-                        icf.b(obj);
+                        jcf.b(obj);
                         nae.a(closeable, null);
                         return obj;
                     } catch (Throwable th3) {
@@ -139,7 +139,7 @@ public class jg4 implements dm2 {
                 fileInputStream = ig4Var.b;
                 r1 = (jg4) ig4Var.a;
                 try {
-                    icf.b(obj);
+                    jcf.b(obj);
                 } catch (Throwable th5) {
                     th = th5;
                     try {

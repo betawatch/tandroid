@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
     public int E;
@@ -112,7 +112,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
         cvVar.z1();
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setLayoutManager(new cc6(1, false));
-        frameLayout.addView(this.b, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.b, o6f.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setSectionsDrawBackground(true);
         this.b.setOnItemClickListener(new g92((Object) this, (Object) context, (byte) 18));
@@ -264,7 +264,7 @@ public class DataSettingsActivity extends org.telegram.ui.ActionBar.e {
                 presentFragment(new SaveToGallerySettingsActivity(j47.j(i7, TeXSymbolParser.TYPE_ATTR)));
                 return;
             } else {
-                ycf.a(i7).b();
+                zcf.a(i7).b();
                 bm.Z3(this.b);
                 return;
             }

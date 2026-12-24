@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class c52 extends i22 {
     public final n54 J;
@@ -39,7 +39,7 @@ public final class c52 extends i22 {
             imageView.setVisibility(8);
         }
         n54Var.R2 = true;
-        addView(n54Var, n6f.c(-1.0f, -1));
+        addView(n54Var, o6f.c(-1.0f, -1));
         HorizontalScrollView w = n54Var.w(z2 ? 1 : 0);
         this.M = w;
         bi9 v = n54Var.v(z2 ? 1 : 0);

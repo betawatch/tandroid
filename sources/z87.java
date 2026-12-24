@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class z87 extends LinearLayout implements h0c {
     public ShapeDrawable a;
@@ -29,21 +29,21 @@ public final class z87 extends LinearLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.c = mf0Var;
         mf0Var.setRoundRadius(bm.M(28.0f));
-        addView(mf0Var, n6f.t(28, 28, 19, 12, 0, 12, 0));
+        addView(mf0Var, o6f.t(28, 28, 19, 12, 0, 12, 0));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.t(-1, -2, 55, 0, 4, 12, 4));
+        addView(linearLayout, o6f.t(-1, -2, 55, 0, 4, 12, 4));
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 15.0f);
         int i = p0c.A6;
         r1c.X(textView, i, k0cVar);
-        linearLayout.addView(textView, n6f.o(-1, -2));
+        linearLayout.addView(textView, o6f.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.f = textView2;
         textView2.setTextSize(1, 13.0f);
         r1c.Y(textView2, z ? r1c.K(0.5f, i) : r1c.M(p0c.t6), k0cVar);
-        linearLayout.addView(textView2, n6f.o(-1, -2));
+        linearLayout.addView(textView2, o6f.o(-1, -2));
     }
 
     public final void a(int i, String str, TLRPC.Chat chat) {

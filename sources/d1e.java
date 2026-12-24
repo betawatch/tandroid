@@ -9,7 +9,7 @@ import java.util.ListIterator;
 import java.util.RandomAccess;
 import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class d1e extends oid implements List, RandomAccess, j$.util.List {
     public static final izd n = new izd(u4e.w, 0);
@@ -26,7 +26,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
         int length = objArr2.length;
         for (int i = 0; i < length; i++) {
             if (objArr2[i] == null) {
-                hed.f(nu9.k(i, "at index "));
+                hed.e(nu9.k(i, "at index "));
                 return null;
             }
         }
@@ -40,7 +40,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
         if (i >= 0 && i <= size) {
             return isEmpty() ? n : new izd(this, i);
         }
-        xu3.e(ujf.c(i, size, "index"));
+        xu3.e(vjf.c(i, size, "index"));
         return null;
     }
 
@@ -70,7 +70,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
             if (size == list.size()) {
                 if (list instanceof RandomAccess) {
                     for (int i = 0; i < size; i++) {
-                        if (qjf.a(get(i), list.get(i))) {
+                        if (rjf.a(get(i), list.get(i))) {
                         }
                     }
                     return true;
@@ -79,7 +79,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
                 Iterator it = list.iterator();
                 while (true) {
                     if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !qjf.a(listIterator.next(), it.next())) {
+                        if (!it.hasNext() || !rjf.a(listIterator.next(), it.next())) {
                             break;
                         }
                     } else if (!it.hasNext()) {
@@ -179,7 +179,7 @@ public abstract class d1e extends oid implements List, RandomAccess, j$.util.Lis
     @Override // java.util.List
     /* renamed from: z, reason: merged with bridge method [inline-methods] */
     public d1e subList(int i, int i2) {
-        ujf.b(i, i2, size());
+        vjf.b(i, i2, size());
         int i3 = i2 - i;
         return i3 == size() ? this : i3 == 0 ? u4e.w : new w0e(this, i, i3);
     }

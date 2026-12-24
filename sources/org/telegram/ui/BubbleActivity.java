@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class BubbleActivity extends di0 implements pr5 {
     public static BubbleActivity b0;
@@ -146,15 +146,15 @@ public class BubbleActivity extends di0 implements pr5 {
         this.U = gu3Var;
         setContentView(gu3Var, new ViewGroup.LayoutParams(-1, -1));
         RelativeLayout relativeLayout = new RelativeLayout(this);
-        this.U.addView(relativeLayout, n6f.c(-1.0f, -1));
-        relativeLayout.addView(this.T.getView(), n6f.w(-1, -1));
+        this.U.addView(relativeLayout, o6f.c(-1.0f, -1));
+        relativeLayout.addView(this.T.getView(), o6f.w(-1, -1));
         this.U.setParentActionBarLayout(this.T);
         this.T.setDrawerLayoutContainer(this.U);
         this.T.setFragmentStack(this.R);
         this.T.setDelegate(this);
         n98 n98Var = new n98(this);
         this.S = n98Var;
-        this.U.addView(n98Var, n6f.c(-1.0f, -1));
+        this.U.addView(n98Var, o6f.c(-1.0f, -1));
         xw7.e().k(xw7.s4, this);
         this.T.Y();
         z(getIntent(), false, bundle != null, false, znc.t0);

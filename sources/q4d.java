@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class q4d extends FrameLayout {
     public final TextView a;
@@ -31,20 +31,20 @@ public final class q4d extends FrameLayout {
     public q4d(Context context, String str) {
         super(context);
         ActivityManager activityManager;
-        addView(new i4d(context, str), n6f.e(-1, -1, 17));
+        addView(new i4d(context, str), o6f.e(-1, -1, 17));
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
         frameLayout.setBackground(p0c.Z(bm.M(20.0f), -1));
         frameLayout.setCameraDistance(bm.M(8000.0f));
-        addView(frameLayout, n6f.d(xw7.p3, 244.0f, 49, 0.0f, 22.0f, 0.0f, 0.0f));
+        addView(frameLayout, o6f.d(xw7.p3, 244.0f, 49, 0.0f, 22.0f, 0.0f, 0.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.d = frameLayout2;
-        frameLayout.addView(frameLayout2, n6f.c(-1.0f, -1));
+        frameLayout.addView(frameLayout2, o6f.c(-1.0f, -1));
         FrameLayout frameLayout3 = new FrameLayout(context);
-        frameLayout2.addView(frameLayout3, n6f.d(xw7.t2, 164.0f, 49, 0.0f, 24.0f, 0.0f, 0.0f));
+        frameLayout2.addView(frameLayout3, o6f.d(xw7.t2, 164.0f, 49, 0.0f, 24.0f, 0.0f, 0.0f));
         final byte b = 0;
         s99 c = t99.c("ton://transfer/".concat(str), 768, o74.d, 1.0f, new ColorDrawable(0));
-        frameLayout3.addView(new es1(context, c), n6f.c(-1.0f, -1));
+        frameLayout3.addView(new es1(context, c), o6f.c(-1.0f, -1));
         float f = c == null ? 0.0f : c.k / c.b;
         if (f > 0.0f) {
             if (hqa.o() == 0 || nf6.f() || (activityManager = (ActivityManager) context.getSystemService("activity")) == null || activityManager.getDeviceConfigurationInfo().reqGlEsVersion < 196608) {
@@ -52,10 +52,10 @@ public final class q4d extends FrameLayout {
                 imageView.setScaleType(ImageView.ScaleType.FIT_XY);
                 imageView.setImageResource(R.drawable.mini_gram_72);
                 int round = Math.round(f * 164.0f);
-                frameLayout3.addView(imageView, n6f.e(round, round, 17));
+                frameLayout3.addView(imageView, o6f.e(round, round, 17));
             } else {
                 int round2 = Math.round(f * 164.0f * 1.35f);
-                frameLayout3.addView(new j7d(context), n6f.e(round2, round2, 17));
+                frameLayout3.addView(new j7d(context), o6f.e(round2, round2, 17));
             }
         }
         TextView textView = new TextView(context);
@@ -73,13 +73,13 @@ public final class q4d extends FrameLayout {
         e.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
         e.setBounds(0, 0, bm.M(14.0f), bm.M(14.0f));
         textView.setCompoundDrawables(e, null, null, null);
-        bdf.a(textView);
-        frameLayout2.addView(textView, n6f.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
+        cdf.a(textView);
+        frameLayout2.addView(textView, o6f.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
         FrameLayout frameLayout4 = new FrameLayout(context);
         this.e = frameLayout4;
         frameLayout4.setVisibility(4);
         frameLayout4.setRotationY(180.0f);
-        frameLayout.addView(frameLayout4, n6f.c(-1.0f, -1));
+        frameLayout.addView(frameLayout4, o6f.c(-1.0f, -1));
         TextView textView2 = new TextView(context);
         String replace = str.replace(" ", "");
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -106,7 +106,7 @@ public final class q4d extends FrameLayout {
         textView2.setIncludeFontPadding(false);
         textView2.setMaxLines(4);
         textView2.setLineSpacing(0.0f, 1.0f);
-        TextView m = vu8.m(this.e, textView2, n6f.d(-1, 112.0f, 55, 8.0f, 32.0f, 8.0f, 0.0f), context);
+        TextView m = vu8.m(this.e, textView2, o6f.d(-1, 112.0f, 55, 8.0f, 32.0f, 8.0f, 0.0f), context);
         m.setText(wi6.M0(2131742672, null));
         m.setTextColor(-15556886);
         m.setTextSize(1, 14.0f);
@@ -117,7 +117,7 @@ public final class q4d extends FrameLayout {
         mutate.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
         mutate.setBounds(0, 0, bm.M(16.0f), bm.M(16.0f));
         m.setCompoundDrawables(mutate, null, null, null);
-        TextView m2 = vu8.m(this.e, m, n6f.d(-2, 28.0f, 49, 0.0f, 149.0f, 0.0f, 0.0f), context);
+        TextView m2 = vu8.m(this.e, m, o6f.d(-2, 28.0f, 49, 0.0f, 149.0f, 0.0f, 0.0f), context);
         this.b = m2;
         m2.setText(wi6.M0(2131742463, null));
         m2.setTextColor(-15556886);
@@ -127,8 +127,8 @@ public final class q4d extends FrameLayout {
         m2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
         int M2 = bm.M(18.0f);
         m2.setBackground(p0c.h0(M2, M2, M2, M2, -984578, -1903620, -1903620));
-        bdf.a(m2);
-        this.e.addView(m2, n6f.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
+        cdf.a(m2);
+        this.e.addView(m2, o6f.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
         View.OnClickListener onClickListener = new View.OnClickListener(this) { // from class: p4d
             public final /* synthetic */ q4d b;
 

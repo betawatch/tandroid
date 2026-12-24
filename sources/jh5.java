@@ -33,7 +33,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jh5 extends FrameLayout implements oi5 {
     public vh7 A0;
@@ -175,18 +175,18 @@ public final class jh5 extends FrameLayout implements oi5 {
         xxaVar.setBuildFullLayout(true);
         FrameLayout frameLayout = new FrameLayout(ki5Var.getContext());
         this.K = frameLayout;
-        frameLayout.addView(xxaVar, n6f.d(-1, -2.0f, 19, 32.0f, 0.0f, 8.0f, 0.0f));
-        addView(frameLayout, n6f.c(32.0f, -1));
+        frameLayout.addView(xxaVar, o6f.d(-1, -2.0f, 19, 32.0f, 0.0f, 8.0f, 0.0f));
+        addView(frameLayout, o6f.c(32.0f, -1));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.M(2.0f));
         paint.setColor(p0c.v0(null, p0c.Zg, false));
         frameLayout.setClipChildren(false);
         fd9 fd9Var = new fd9(ki5Var.getContext());
         this.U = fd9Var;
-        addView(fd9Var, n6f.d(24, 24.0f, 0, 4.0f, 6.0f, 4.0f, 0.0f));
+        addView(fd9Var, o6f.d(24, 24.0f, 0, 4.0f, 6.0f, 4.0f, 0.0f));
         ImageView imageView = new ImageView(ki5Var.getContext());
         this.V = imageView;
-        addView(imageView, n6f.d(24, 24.0f, 0, 4.0f, 6.0f, 4.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, 0, 4.0f, 6.0f, 4.0f, 0.0f));
         imageView.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         imageView.setImageDrawable(ki5Var.getContext().getDrawable(R.drawable.voicechat_screencast));
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
@@ -203,7 +203,7 @@ public final class jh5 extends FrameLayout implements oi5 {
         jy0Var.setBackground(h0);
         jy0Var.setGravity(17);
         jy0Var.setOnClickListener(new uf5(this, (byte) 1));
-        addView(jy0Var, n6f.e(-2, 38, 51));
+        addView(jy0Var, o6f.e(-2, 38, 51));
     }
 
     public static jh5 c(ArrayList arrayList, de5 de5Var, qg5 qg5Var, og5 og5Var, qg5 qg5Var2, af2 af2Var, ze2 ze2Var, jg5 jg5Var) {
@@ -702,7 +702,7 @@ public final class jh5 extends FrameLayout implements oi5 {
                     this.A0 = null;
                 }
                 if (getParent() == null) {
-                    ki5Var.addView(this, n6f.e(46, 46, 51));
+                    ki5Var.addView(this, o6f.e(46, 46, 51));
                     ki5Var.I.add(this);
                     long F12 = fc7.F1(this.x.a.peer);
                     LongSparseIntArray longSparseIntArray = ki5Var.x;

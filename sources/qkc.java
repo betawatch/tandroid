@@ -17,9 +17,9 @@ import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class qkc extends ogf {
+public final class qkc extends pgf {
     public static final Class a;
     public static final Constructor b;
     public static final Method c;
@@ -67,7 +67,7 @@ public final class qkc extends ogf {
         }
     }
 
-    @Override // ogf
+    @Override // pgf
     public final Typeface a(Context context, as4 as4Var, Resources resources, int i) {
         Object obj;
         int i2;
@@ -80,10 +80,10 @@ public final class qkc extends ogf {
         if (obj != null) {
             for (bs4 bs4Var : as4Var.a) {
                 int i3 = bs4Var.f;
-                File c2 = pgf.c(context);
+                File c2 = qgf.c(context);
                 if (c2 != null) {
                     try {
-                        if (pgf.a(c2, resources, i3)) {
+                        if (qgf.a(c2, resources, i3)) {
                             try {
                                 FileInputStream fileInputStream = new FileInputStream(c2);
                                 try {
@@ -110,7 +110,7 @@ public final class qkc extends ogf {
         return null;
     }
 
-    @Override // ogf
+    @Override // pgf
     public final Typeface b(Context context, es4[] es4VarArr, int i) {
         Object obj;
         try {
@@ -128,7 +128,7 @@ public final class qkc extends ogf {
                     Uri uri = es4Var.a;
                     ByteBuffer byteBuffer = (ByteBuffer) nxaVar.get(uri);
                     if (byteBuffer == null) {
-                        byteBuffer = pgf.d(context, uri);
+                        byteBuffer = qgf.d(context, uri);
                         nxaVar.put(uri, byteBuffer);
                     }
                     if (byteBuffer == null || !f(obj, byteBuffer, es4Var.b, es4Var.c, es4Var.d)) {

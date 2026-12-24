@@ -14,7 +14,7 @@ import java.util.Collections;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class a9d extends e {
     public final String[] a;
@@ -97,7 +97,7 @@ public final class a9d extends e {
         this.e.setVerticalScrollBarEnabled(false);
         this.e.setClipToPadding(false);
         this.e.setPadding(0, bm.M(96.0f), 0, 0);
-        oyaVar.addView(this.e, n6f.c(-1.0f, -1));
+        oyaVar.addView(this.e, o6f.c(-1.0f, -1));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setPadding(bm.M(36.0f), 0, bm.M(36.0f), bm.M(24.0f));
@@ -167,30 +167,30 @@ public final class a9d extends e {
                 }
             }
         });
-        oyaVar.addView(this.f, n6f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        oyaVar.addView(this.f, o6f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         mf0Var.setAspectFit(true);
         mf0Var.getImageReceiver().d = bm.u0();
         uz6.e0(bm.u0()).g2(mf0Var, "RestrictedEmoji", "👨\u200d🏫", "100_100");
         mf0Var.getImageReceiver().M(1);
-        linearLayout.addView(mf0Var, n6f.t(100, 100, 1, 0, 0, 0, 12));
+        linearLayout.addView(mf0Var, o6f.t(100, 100, 1, 0, 0, 0, 12));
         TextView textView = new TextView(context);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
         textView.setGravity(1);
         vu8.y(textView, i, this.resourceProvider, null, 2131742393);
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 1, 32, 0, 32, 10), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 1, 32, 0, 32, 10), context);
         j.setTextSize(1, 14.0f);
         j.setGravity(1);
         r1c.X(j, p0c.t6, this.resourceProvider);
         int[] iArr = this.b;
         nu9.r(null, null, 2131742392, new Object[]{Integer.valueOf(iArr[0] + 1), Integer.valueOf(iArr[1] + 1), Integer.valueOf(iArr[2] + 1)}, j);
-        linearLayout.addView(j, n6f.t(-1, -2, 1, 32, 0, 32, 8));
+        linearLayout.addView(j, o6f.t(-1, -2, 1, 32, 0, 32, 8));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
         linearLayout2.setGravity(1);
         linearLayout2.setClipChildren(false);
-        linearLayout.addView(linearLayout2, n6f.t(-1, -2, 1, 0, 16, 0, 0));
+        linearLayout.addView(linearLayout2, o6f.t(-1, -2, 1, 0, 16, 0, 0));
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = this.d;
         int size = arrayList2.size();
@@ -209,11 +209,11 @@ public final class a9d extends e {
             }
             h9dVar.setOnTextChangedListener(new j6d(this, (byte) 5));
             h9dVar.setOnNextListener(new h6c(this, i4, h9dVar, (byte) 8));
-            linearLayout2.addView(h9dVar, n6f.t(-1, 50, 1, 0, i4 == 0 ? 0 : 12, 0, 0));
+            linearLayout2.addView(h9dVar, o6f.t(-1, 50, 1, 0, i4 == 0 ? 0 : 12, 0, 0));
             arrayList2.add(h9dVar);
             i4++;
         }
-        linearLayout.addView(new View(context), n6f.l(1.0f, -1, 0));
+        linearLayout.addView(new View(context), o6f.l(1.0f, -1, 0));
         l61 l61Var = new l61(this.resourceProvider, context, true);
         this.h = l61Var;
         l61Var.f();
@@ -272,7 +272,7 @@ public final class a9d extends e {
                 }
             }
         });
-        linearLayout.addView(this.h, n6f.t(-1, 48, 1, 0, 24, 0, 0));
+        linearLayout.addView(this.h, o6f.t(-1, 48, 1, 0, 24, 0, 0));
         Z();
         return this.fragmentView;
     }

@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class c71 implements Parcelable {
-    public static final Parcelable.Creator<c71> CREATOR = new ejf(15);
+    public static final Parcelable.Creator<c71> CREATOR = new fjf(15);
     public final ek a;
 
     public c71(ek ekVar) {

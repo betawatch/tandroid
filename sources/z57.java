@@ -26,7 +26,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class z57 extends n47 {
     public static final int B;
@@ -459,7 +459,7 @@ public final class z57 extends n47 {
             }
             i2 = i;
         }
-        mq8 a = e8f.a(this.A, br8Var.q());
+        mq8 a = f8f.a(this.A, br8Var.q());
         long j4 = 128;
         int i7 = 0;
         while (i7 < a.a.a.size()) {
@@ -659,7 +659,7 @@ public final class z57 extends n47 {
             }
             lka lkaVar2 = c.a;
             if (lkaVar2 != null) {
-                uaf.p(lkaVar2.a == 40010);
+                vaf.p(lkaVar2.a == 40010);
                 obj.getClass();
                 h0(null, 40010, new m57(this, (td9) obj), ((q47) a57Var.b).c());
                 return;

@@ -24,7 +24,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cp7 extends Drawable {
     public static final WeakHashMap o0 = new WeakHashMap();
@@ -504,7 +504,7 @@ public final class cp7 extends Drawable {
                         p9dVar.g = f4;
                         matrix6.setScale(max2, max2);
                         matrix6.postTranslate(f3, f4);
-                        p9dVar.m = t7f.a((i8 * (-this.s)) / 25500.0f, 0.0f, 1.0f);
+                        p9dVar.m = u7f.a((i8 * (-this.s)) / 25500.0f, 0.0f, 1.0f);
                         o(i2, p9dVar.i ? 3 : 1).D0(canvas, p9dVar);
                     }
                     if (this.O != null && !this.Q && l() != this.P) {

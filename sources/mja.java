@@ -5,7 +5,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mja implements Executor {
     public static final Logger f = Logger.getLogger(mja.class.getName());
@@ -16,13 +16,13 @@ public final class mja implements Executor {
     public final dx4 e = new dx4(this);
 
     public mja(Executor executor) {
-        raf.h(executor);
+        saf.h(executor);
         this.a = executor;
     }
 
     @Override // java.util.concurrent.Executor
     public final void execute(Runnable runnable) {
-        raf.h(runnable);
+        saf.h(runnable);
         synchronized (this.b) {
             int i = this.c;
             if (i == 4 || i == 3) {

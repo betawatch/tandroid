@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class rd9 extends FrameLayout {
     public final fd9 a;
@@ -28,8 +28,8 @@ public final class rd9 extends FrameLayout {
         fd9Var.f(R.raw.star_stroke, 37, 37, null);
         fd9Var2.f(R.raw.star_fill, 37, 37, null);
         fd9Var2.setAlpha(0.0f);
-        addView(fd9Var, n6f.c(37.0f, 37));
-        addView(fd9Var2, n6f.c(37.0f, 37));
+        addView(fd9Var, o6f.c(37.0f, 37));
+        addView(fd9Var2, o6f.c(37.0f, 37));
         tx9 g0 = p0c.g0(bm.M(37.0f), 0, fp2.p(-1, 76));
         this.c = g0;
         g0.setCallback(this);
@@ -96,7 +96,7 @@ public final class rd9 extends FrameLayout {
                     qp0Var.getLocationOnScreen(iArr2);
                     int i6 = iArr2[0];
                     int i7 = iArr2[1];
-                    qp0Var.addView(fd9Var7, n6f.c(133.0f, xw7.Q1));
+                    qp0Var.addView(fd9Var7, o6f.c(133.0f, xw7.Q1));
                     float f = M / 2.0f;
                     fd9Var7.setTranslationX((width - i6) - f);
                     fd9Var7.setTranslationY((height - i7) - f);

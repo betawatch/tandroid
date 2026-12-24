@@ -44,17 +44,17 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class cq6 implements l18, qr, ce6, vb1, p9a, i97, qh9, yva, xx5, fj9, bk, gf9, SuccessContinuation, hca, sh6, p08, v79, qj4 {
     public static cq6 d;
     public final /* synthetic */ byte a;
     public final Object b;
     public static final Object c = new Object();
-    public static final s6f e = new s6f(1);
+    public static final t6f e = new t6f(1);
 
     public cq6(byte b) {
-        fdf fdfVar;
+        gdf gdfVar;
         this.a = b;
         switch (b) {
             case 2:
@@ -70,15 +70,15 @@ public class cq6 implements l18, qr, ce6, vb1, p9a, i97, qh9, yva, xx5, fj9, bk,
                 break;
             default:
                 try {
-                    fdfVar = (fdf) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+                    gdfVar = (gdf) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
                 } catch (Exception unused) {
-                    fdfVar = e;
+                    gdfVar = e;
                 }
-                fdf[] fdfVarArr = {s6f.b, fdfVar};
-                xbf xbfVar = new xbf();
-                xbfVar.a = fdfVarArr;
-                Charset charset = i7f.a;
-                this.b = xbfVar;
+                gdf[] gdfVarArr = {t6f.b, gdfVar};
+                ybf ybfVar = new ybf();
+                ybfVar.a = gdfVarArr;
+                Charset charset = j7f.a;
+                this.b = ybfVar;
                 break;
         }
     }
@@ -192,7 +192,7 @@ public class cq6 implements l18, qr, ce6, vb1, p9a, i97, qh9, yva, xx5, fj9, bk,
         }
         nh6 nh6Var = new nh6(false, size, i2, 1, 0);
         y83Var.n.getClass();
-        oh6 u3 = klf.u3(nh6Var, qdVar);
+        oh6 u3 = llf.u3(nh6Var, qdVar);
         if (u3 != null && u3.a == 1) {
             Uri uri = r88Var.b.a;
             synchronized (y83Var.u) {
@@ -219,7 +219,7 @@ public class cq6 implements l18, qr, ce6, vb1, p9a, i97, qh9, yva, xx5, fj9, bk,
             }
         }
         y83Var.n.getClass();
-        long w3 = klf.w3(qdVar);
+        long w3 = llf.w3(qdVar);
         th6 th6Var = w3 == -9223372036854775807L ? b57.E : new th6(0, w3);
         boolean a = th6Var.a();
         y83Var.r.t(qh6Var, r88Var.c, iOException, !a);

@@ -3,7 +3,7 @@
 import android.os.RemoteException;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tv6 implements oq8 {
     public final /* synthetic */ byte a = 1;
@@ -75,7 +75,7 @@ public final class tv6 implements oq8 {
                                 bfcVar = bfcVar2;
                                 if (hlaVar.a.b >= y4cVar.o()) {
                                     z = false;
-                                    uaf.p(z);
+                                    vaf.p(z);
                                     a.s = new xq8(a94Var, i2, hlaVar, pq8Var, pq8Var2, i, bq8Var, i3, z2, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z3, z4, i7, i8, i9, z5, z6, x07Var2, j2, j3, j4, dfcVar, bfcVar);
                                     a.c.a(true, true);
                                     z57 z57Var = (z57) a.h.l.e;
@@ -95,7 +95,7 @@ public final class tv6 implements oq8 {
                             rtd.d("MediaSessionImpl", "Exception in using media1 API", e);
                         }
                         z = true;
-                        uaf.p(z);
+                        vaf.p(z);
                         a.s = new xq8(a94Var, i2, hlaVar, pq8Var, pq8Var2, i, bq8Var, i3, z2, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z3, z4, i7, i8, i9, z5, z6, x07Var2, j2, j3, j4, dfcVar, bfcVar);
                         a.c.a(true, true);
                     }
@@ -147,7 +147,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var2, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -204,7 +204,7 @@ public final class tv6 implements oq8 {
                     long j3 = xq8Var.E;
                     dfc dfcVar = xq8Var.F;
                     bfc bfcVar = xq8Var.G;
-                    uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                    vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                     a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                     a.c.a(true, true);
                     try {
@@ -273,12 +273,12 @@ public final class tv6 implements oq8 {
                                 bfcVar = bfcVar2;
                                 if (hlaVar.a.b >= y4cVar2.o()) {
                                     z = false;
-                                    uaf.p(z);
+                                    vaf.p(z);
                                     a.s = new xq8(a94Var, i2, hlaVar, pq8Var, pq8Var2, i3, bq8Var, i4, z2, bucVar, y4cVar2, i5, x07Var, f, f2, z00Var, i6, d73Var, ph3Var, i7, z3, z4, i8, i9, i10, z5, z6, x07Var2, j, j2, j3, dfcVar, bfcVar);
                                 }
                             }
                             z = true;
-                            uaf.p(z);
+                            vaf.p(z);
                             a.s = new xq8(a94Var, i2, hlaVar, pq8Var, pq8Var2, i3, bq8Var, i4, z2, bucVar, y4cVar2, i5, x07Var, f, f2, z00Var, i6, d73Var, ph3Var, i7, z3, z4, i8, i9, i10, z5, z6, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         }
                         a.s = a.s.c(y4cVar, R0, i);
@@ -343,7 +343,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -414,7 +414,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -536,7 +536,7 @@ public final class tv6 implements oq8 {
                         long j4 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z2, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z3, z4, i7, i8, i9, z, z5, x07Var2, j2, j3, j4, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -601,7 +601,7 @@ public final class tv6 implements oq8 {
                     long j3 = xq8Var.E;
                     dfc dfcVar = xq8Var.F;
                     bfc bfcVar = xq8Var.G;
-                    uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                    vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                     a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                     a.c.a(true, true);
                     try {
@@ -696,7 +696,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i2, hlaVar, pq8Var, pq8Var2, i3, bq8Var, i4, z, bucVar, y4cVar, i5, x07Var, f, f2, z00Var, i, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -754,7 +754,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i2, hlaVar, pq8Var, pq8Var2, i3, bq8Var, i, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -822,7 +822,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -904,7 +904,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z2, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z3, z4, i7, i8, i9, z5, z, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -1015,7 +1015,7 @@ public final class tv6 implements oq8 {
                     if (f != 0.0f) {
                         f2 = f;
                     }
-                    uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                    vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                     a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                     a.c.a(true, true);
                     try {
@@ -1072,7 +1072,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -1134,7 +1134,7 @@ public final class tv6 implements oq8 {
                         if (i == 3 && z3 && i9 == 0) {
                             z5 = true;
                         }
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(U, i2, hlaVar, pq8Var, pq8Var2, i3, bq8Var, i4, z, bucVar, y4cVar, i5, x07Var, f, f2, z00Var, i6, d73Var, ph3Var, i7, z2, z3, i8, i9, i, z5, z4, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -1197,7 +1197,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         try {
@@ -1255,7 +1255,7 @@ public final class tv6 implements oq8 {
                         long j3 = xq8Var.E;
                         dfc dfcVar = xq8Var.F;
                         bfc bfcVar = xq8Var.G;
-                        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+                        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
                         a.s = new xq8(a94Var, i, hlaVar, pq8Var, pq8Var2, i2, bq8Var, i3, z, bucVar, y4cVar, i4, x07Var, f, f2, z00Var, i5, d73Var, ph3Var, i6, z2, z3, i7, i8, i9, z4, z5, x07Var2, j, j2, j3, dfcVar, bfcVar);
                         a.c.a(true, true);
                         break;

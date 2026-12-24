@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class cce {
     public static Object a(int i) {
@@ -53,7 +53,7 @@ public abstract class cce {
             while (true) {
                 int i6 = d - 1;
                 int i7 = iArr[i6];
-                if ((i7 & i3) != i4 || !n9f.a(obj, objArr[i6]) || (objArr2 != null && !n9f.a(obj2, objArr2[i6]))) {
+                if ((i7 & i3) != i4 || !o9f.a(obj, objArr[i6]) || (objArr2 != null && !o9f.a(obj2, objArr2[i6]))) {
                     int i8 = i7 & i;
                     if (i8 == 0) {
                         break;

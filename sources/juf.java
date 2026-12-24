@@ -9,7 +9,7 @@ import android.os.Bundle;
 import com.android.billingclient.api.Purchase;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class juf extends BroadcastReceiver {
     public boolean a;
@@ -199,20 +199,20 @@ public final class juf extends BroadcastReceiver {
                     zobVar3.getClass();
                     try {
                         p0f p0fVar = (p0f) c.g();
-                        h6f h6fVar = (h6f) c.n().g();
-                        h6fVar.b();
-                        h7f.n((h7f) h6fVar.b, z);
+                        i6f i6fVar = (i6f) c.n().g();
+                        i6fVar.b();
+                        i7f.n((i7f) i6fVar.b, z);
                         p0fVar.b();
-                        h1f.p((h1f) p0fVar.b, (h7f) h6fVar.a());
+                        h1f.p((h1f) p0fVar.b, (i7f) i6fVar.a());
                         h1f h1fVar = (h1f) p0fVar.a();
-                        n4f n4fVar = (n4f) zobVar3.b;
+                        o4f o4fVar = (o4f) zobVar3.b;
                         if (j2 != j) {
-                            c4f c4fVar = (c4f) n4fVar.g();
-                            c4fVar.b();
-                            n4f.r((n4f) c4fVar.b, j2);
-                            n4fVar = (n4f) c4fVar.a();
+                            d4f d4fVar = (d4f) o4fVar.g();
+                            d4fVar.b();
+                            o4f.r((o4f) d4fVar.b, j2);
+                            o4fVar = (o4f) d4fVar.a();
                         }
-                        zobVar3.L(h1fVar, n4fVar);
+                        zobVar3.L(h1fVar, o4fVar);
                     } catch (Throwable th) {
                         d0e.i("BillingLogger", "Unable to log.", th);
                     }

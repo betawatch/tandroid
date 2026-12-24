@@ -8,7 +8,7 @@ import android.os.PowerManager;
 import android.util.Log;
 import java.util.Calendar;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xp extends yp {
     public final /* synthetic */ byte c = 0;
@@ -61,7 +61,7 @@ public final class xp extends yp {
                 } else {
                     Context context = (Context) on9Var.b;
                     Location location3 = null;
-                    if (daf.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
+                    if (eaf.b(context, "android.permission.ACCESS_COARSE_LOCATION") == 0) {
                         try {
                         } catch (Exception e) {
                             Log.d("TwilightManager", "Failed to get last known location", e);
@@ -75,7 +75,7 @@ public final class xp extends yp {
                     } else {
                         location = null;
                     }
-                    if (daf.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
+                    if (eaf.b(context, "android.permission.ACCESS_FINE_LOCATION") == 0) {
                         try {
                             if (locationManager.isProviderEnabled("gps")) {
                                 location3 = locationManager.getLastKnownLocation("gps");

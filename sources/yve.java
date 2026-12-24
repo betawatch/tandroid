@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class yve implements m08 {
     public static final yve a = new yve();
@@ -12,10 +12,10 @@ public final class yve implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        dgf dgfVar = (dgf) obj;
+        egf egfVar = (egf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, dgfVar.a);
-        n08Var.a(c, dgfVar.b);
+        n08Var.a(b, egfVar.a);
+        n08Var.a(c, egfVar.b);
         n08Var.a(d, null);
         n08Var.a(e, null);
         n08Var.a(f, null);

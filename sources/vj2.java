@@ -58,7 +58,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class vj2 implements gla, re2, ft9, v93, v81, xw3, ko5 {
     public static volatile vj2 d;
@@ -90,7 +90,7 @@ public class vj2 implements gla, re2, ft9, v93, v81, xw3, ko5 {
                 se1 c = se1.c(a.b);
                 i32 i32Var = new i32((byte) 12);
                 c.getClass();
-                raf.e("Must be called from the main thread.");
+                saf.e("Must be called from the main thread.");
                 fla flaVar = c.c;
                 flaVar.getClass();
                 try {
@@ -887,14 +887,14 @@ public class vj2 implements gla, re2, ft9, v93, v81, xw3, ko5 {
 
     @Override // ko5
     public final q88 e(go5 go5Var, co5 co5Var) {
-        ((kif) this.b).getClass();
+        ((lif) this.b).getClass();
         return new a57(new jo5(go5Var, co5Var), (List) this.c, false, (byte) 27);
     }
 
     public final void e0(we1 we1Var) {
         b57 b57Var = (b57) this.b;
         if (we1Var != null) {
-            raf.e("Must be called from the main thread.");
+            saf.e("Must be called from the main thread.");
             sk9 sk9Var = we1Var.j;
             String a = we1Var.a();
             if (TextUtils.isEmpty(a) || sk9Var == null) {
@@ -903,7 +903,7 @@ public class vj2 implements gla, re2, ft9, v93, v81, xw3, ko5 {
             uj2 uj2Var = (uj2) b57Var.d;
             if (uj2Var == null || !TextUtils.equals(uj2Var.c.a(), a)) {
                 b57Var.q0(new uj2(we1Var, (fla) this.c, sk9Var));
-                raf.e("Must be called from the main thread.");
+                saf.e("Must be called from the main thread.");
                 CastDevice castDevice = we1Var.k;
                 String str = castDevice != null ? castDevice.d : null;
                 PhotoViewer s0 = PhotoViewer.s0();
@@ -1023,7 +1023,7 @@ public class vj2 implements gla, re2, ft9, v93, v81, xw3, ko5 {
 
     @Override // ko5
     public final q88 q() {
-        return new a57(((kif) this.b).q(), (List) this.c, false, (byte) 27);
+        return new a57(((lif) this.b).q(), (List) this.c, false, (byte) 27);
     }
 
     @Override // ft9

@@ -11,7 +11,7 @@ import org.telegram.tlgen.TLMethod_account_updateBusinessAwayMessage;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class me0 extends e implements tw7 {
     public int E;
@@ -202,7 +202,7 @@ public final class me0 extends e implements tw7 {
         this.b.setSectionsDrawBackground(true);
         pmc pmcVar2 = this.b;
         pmcVar2.g3.r = false;
-        frameLayout.addView(pmcVar2, n6f.c(-1.0f, -1));
+        frameLayout.addView(pmcVar2, o6f.c(-1.0f, -1));
         d0();
         this.fragmentView = frameLayout;
         return frameLayout;

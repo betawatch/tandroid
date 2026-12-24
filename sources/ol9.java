@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ol9 {
     public final ei0 a;
@@ -21,7 +21,7 @@ public final class ol9 {
     public static void b(ei0 ei0Var) {
         byte b = ei0Var.n;
         if (b == 2) {
-            uaf.p(b == 2);
+            vaf.p(b == 2);
             ei0Var.n = (byte) 1;
             ei0Var.x();
         }
@@ -35,13 +35,13 @@ public final class ol9 {
         ei0Var.E = true;
         if (ei0Var instanceof lyb) {
             lyb lybVar = (lyb) ei0Var;
-            uaf.p(lybVar.E);
+            vaf.p(lybVar.E);
             lybVar.c0 = j;
         }
     }
 
     public final void a(ei0 ei0Var, xe3 xe3Var) {
-        uaf.p(this.a == ei0Var || this.c == ei0Var);
+        vaf.p(this.a == ei0Var || this.c == ei0Var);
         if (k(ei0Var)) {
             if (ei0Var == ((ei0) xe3Var.e)) {
                 xe3Var.f = null;
@@ -49,7 +49,7 @@ public final class ol9 {
                 xe3Var.a = true;
             }
             b(ei0Var);
-            uaf.p(ei0Var.n == 1);
+            vaf.p(ei0Var.n == 1);
             ei0Var.c.k();
             ei0Var.n = (byte) 0;
             ei0Var.r = null;
@@ -149,7 +149,7 @@ public final class ol9 {
         if (z) {
             if (this.e) {
                 ei0 ei0Var = this.a;
-                uaf.p(ei0Var.n == 0);
+                vaf.p(ei0Var.n == 0);
                 ei0Var.c.k();
                 ei0Var.v();
                 this.e = false;
@@ -160,7 +160,7 @@ public final class ol9 {
         if (this.f) {
             ei0 ei0Var2 = this.c;
             ei0Var2.getClass();
-            uaf.p(ei0Var2.n == 0);
+            vaf.p(ei0Var2.n == 0);
             ei0Var2.c.k();
             ei0Var2.v();
             this.f = false;
@@ -225,7 +225,7 @@ public final class ol9 {
         ei0 ei0Var = this.a;
         byte b2 = ei0Var.n;
         if (b2 == 1 && this.d != 5) {
-            uaf.p(b2 == 1);
+            vaf.p(b2 == 1);
             ei0Var.n = (byte) 2;
             ei0Var.w();
             return;
@@ -234,7 +234,7 @@ public final class ol9 {
         if (ei0Var2 == null || (b = ei0Var2.n) != 1 || this.d == 4) {
             return;
         }
-        uaf.p(b == 1);
+        vaf.p(b == 1);
         ei0Var2.n = (byte) 2;
         ei0Var2.w();
     }

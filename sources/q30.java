@@ -20,7 +20,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class q30 extends FrameLayout implements mt3, h0c {
     public final int E;
@@ -65,7 +65,7 @@ public final class q30 extends FrameLayout implements mt3, h0c {
         n1c M = r1c.M(i3);
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, M, k0cVar);
-        addView(imageView, n6f.d(42, 42.0f, (wi6.a0 ? 3 : 5) | 16, 5.0f, 0.0f, 5.0f, 0.0f));
+        addView(imageView, o6f.d(42, 42.0f, (wi6.a0 ? 3 : 5) | 16, 5.0f, 0.0f, 5.0f, 0.0f));
         imageView.setOnClickListener(new f20(b));
         RadialProgress2 radialProgress2 = new RadialProgress2(this, k0cVar);
         this.I = radialProgress2;

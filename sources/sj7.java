@@ -24,7 +24,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sj7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -443,7 +443,7 @@ public final /* synthetic */ class sj7 implements Runnable {
                                                 try {
                                                 } catch (Throwable th) {
                                                     th = th;
-                                                    pcf.c(file2);
+                                                    qcf.c(file2);
                                                     throw th;
                                                 }
                                             } catch (Throwable th2) {
@@ -453,7 +453,7 @@ public final /* synthetic */ class sj7 implements Runnable {
                                     }
                                 }
                                 c0aVar.u(file, i6, 0L, Math.min(j2, h), z14, z15 ? 1 : 2);
-                                pcf.c(file);
+                                qcf.c(file);
                                 c0aVar = c0aVar;
                             } catch (Throwable th3) {
                                 th = th3;

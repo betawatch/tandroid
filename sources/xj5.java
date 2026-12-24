@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class xj5 extends FrameLayout implements h0c {
     public int E;
@@ -71,7 +71,7 @@ public final class xj5 extends FrameLayout implements h0c {
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(24.0f));
         boolean z3 = wi6.a0;
-        addView(mf0Var, n6f.d(46, 46.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : i2 + 13, 6.0f, z3 ? i2 + 13 : 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : i2 + 13, 6.0f, z3 ? i2 + 13 : 0.0f, 0.0f));
         og0 og0Var = new og0(context, (byte) 2);
         this.b = og0Var;
         xw7.i(og0Var);
@@ -80,13 +80,13 @@ public final class xj5 extends FrameLayout implements h0c {
         og0Var.setTextSize(16);
         og0Var.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z4 = wi6.a0;
-        addView(og0Var, n6f.d(-1, 20.0f, (z4 ? 5 : 3) | 48, (z4 ? 28 : 72) + i2, 10.0f, (z4 ? 72 : 28) + i2, 0.0f));
+        addView(og0Var, o6f.d(-1, 20.0f, (z4 ? 5 : 3) | 48, (z4 ? 28 : 72) + i2, 10.0f, (z4 ? 72 : 28) + i2, 0.0f));
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
         xxaVar.setTextSize(14);
         xxaVar.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z5 = wi6.a0;
-        addView(xxaVar, n6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, (z5 ? 28 : 72) + i2, 32.0f, (z5 ? 72 : 28) + i2, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, (z5 ? 28 : 72) + i2, 32.0f, (z5 ? 72 : 28) + i2, 0.0f));
         if (i == 1) {
             yi2 yi2Var = new yi2(21, k0cVar, context);
             this.d = yi2Var;
@@ -94,7 +94,7 @@ public final class xj5 extends FrameLayout implements h0c {
             yi2Var.setDrawUnchecked(false);
             yi2Var.setDrawBackgroundAsArc(3);
             boolean z6 = wi6.a0;
-            addView(yi2Var, n6f.d(24, 24.0f, (z6 ? 5 : 3) | 48, z6 ? 0.0f : i2 + 40, 33.0f, z6 ? i2 + 39 : 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, (z6 ? 5 : 3) | 48, z6 ? 0.0f : i2 + 40, 33.0f, z6 ? i2 + 39 : 0.0f, 0.0f));
         } else if (i == 2) {
             Paint paint = new Paint(1);
             this.K = paint;

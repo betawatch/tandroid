@@ -8,7 +8,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class by4 extends jh9 {
     public final /* synthetic */ hy4 c;
@@ -171,7 +171,7 @@ public final class by4 extends jh9 {
             textView.setTextColor(-1);
             textView.setTypeface(bm.o());
             textView.setText(hy4Var.getTitle());
-            b6Var.addView(textView, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, z ? 32.0f : 0.0f, 0.0f));
+            b6Var.addView(textView, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, z ? 32.0f : 0.0f, 0.0f));
             hy4Var.l0 = b6Var;
             dy4Var = b6Var;
         } else {

@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class q66 extends c4 {
     public static final Parcelable.Creator<q66> CREATOR = new zyf((byte) 2);
@@ -27,7 +27,7 @@ public final class q66 extends c4 {
             return false;
         }
         q66 q66Var = (q66) obj;
-        return this.a == q66Var.a && this.b == q66Var.b && this.c == q66Var.c && o9f.a(this.d, q66Var.d) && o9f.a(this.e, q66Var.e);
+        return this.a == q66Var.a && this.b == q66Var.b && this.c == q66Var.c && p9f.a(this.d, q66Var.d) && p9f.a(this.e, q66Var.e);
     }
 
     public final int hashCode() {
@@ -77,15 +77,15 @@ public final class q66 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 8);
         parcel.writeLong(this.a);
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b);
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.c ? 1 : 0);
-        ucf.l(parcel, 4, this.d);
-        ucf.k(parcel, 5, this.e, i);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 4, this.d);
+        vcf.k(parcel, 5, this.e, i);
+        vcf.s(parcel, r);
     }
 }

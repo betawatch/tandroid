@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import java.net.URL;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class cf1 {
     public int a;
@@ -18,7 +18,7 @@ public final class cf1 {
 
     public final void a(vl0 vl0Var, gh9 gh9Var) {
         int i;
-        int b = lcf.b(vl0Var);
+        int b = mcf.b(vl0Var);
         long j = vl0Var != null ? vl0Var.a : Long.MIN_VALUE;
         boolean z = j == this.b && this.a >= 0;
         this.b = j;

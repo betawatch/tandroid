@@ -14,7 +14,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class Tasks {
     private Tasks() {
@@ -30,8 +30,8 @@ public final class Tasks {
             cub.b("Must not be called on GoogleApiHandler thread.");
             return null;
         }
-        raf.i(task, "Task must not be null");
-        raf.i(timeUnit, "TimeUnit must not be null");
+        saf.i(task, "Task must not be null");
+        saf.i(timeUnit, "TimeUnit must not be null");
         if (task.isComplete()) {
             return (TResult) zza(task);
         }
@@ -45,8 +45,8 @@ public final class Tasks {
 
     @Deprecated
     public static <TResult> Task<TResult> call(Executor executor, Callable<TResult> callable) {
-        raf.i(executor, "Executor must not be null");
-        raf.i(callable, "Callback must not be null");
+        saf.i(executor, "Executor must not be null");
+        saf.i(callable, "Callback must not be null");
         zzw zzwVar = new zzw();
         executor.execute(new zzx(zzwVar, callable));
         return zzwVar;
@@ -77,7 +77,7 @@ public final class Tasks {
         Iterator<? extends Task<?>> it = collection.iterator();
         while (it.hasNext()) {
             if (it.next() == null) {
-                hed.f("null tasks are not accepted");
+                hed.e("null tasks are not accepted");
                 return null;
             }
         }
@@ -99,9 +99,9 @@ public final class Tasks {
     }
 
     public static <T> Task<T> withTimeout(Task<T> task, long j, TimeUnit timeUnit) {
-        raf.i(task, "Task must not be null");
-        raf.a("Timeout must be positive", j > 0);
-        raf.i(timeUnit, "TimeUnit must not be null");
+        saf.i(task, "Task must not be null");
+        saf.a("Timeout must be positive", j > 0);
+        saf.i(timeUnit, "TimeUnit must not be null");
         final zzb zzbVar = new zzb();
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(zzbVar);
         final vnd vndVar = new vnd(Looper.getMainLooper());
@@ -204,7 +204,7 @@ public final class Tasks {
                 cub.b("Must not be called on GoogleApiHandler thread.");
                 return null;
             }
-            raf.i(task, "Task must not be null");
+            saf.i(task, "Task must not be null");
             if (task.isComplete()) {
                 return (TResult) zza(task);
             }

@@ -8,7 +8,7 @@ import android.os.Process;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class az8 {
     public static final az8 a = new az8();
@@ -49,7 +49,7 @@ public final class az8 {
             xk5 xk5Var = new xk5();
             String str2 = runningAppProcessInfo.processName;
             if (str2 == null) {
-                hed.f("Null processName");
+                hed.e("Null processName");
                 return null;
             }
             xk5Var.e = str2;

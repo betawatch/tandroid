@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class uf6 extends FrameLayout {
     public final /* synthetic */ vf6 E;
@@ -43,7 +43,7 @@ public final class uf6 extends FrameLayout {
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         r1c.s(imageView, i, null, mode);
         imageView.setVisibility(8);
-        addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
         ac acVar = new ac(context, (byte) 23);
         this.c = acVar;
         acVar.setLines(1);
@@ -71,15 +71,15 @@ public final class uf6 extends FrameLayout {
         linearLayout.setOrientation(0);
         linearLayout.setGravity(wi6.a0 ? 5 : 3);
         if (wi6.a0) {
-            linearLayout.addView(imageView2, n6f.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(joVar, n6f.q(-2, -2, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(acVar, n6f.p(-2, -2, 1.0f, 16));
+            linearLayout.addView(imageView2, o6f.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
+            linearLayout.addView(joVar, o6f.q(-2, -2, 0.0f, 16, 0, 0, 6, 0));
+            linearLayout.addView(acVar, o6f.p(-2, -2, 1.0f, 16));
         } else {
-            linearLayout.addView(acVar, n6f.p(-2, -2, 1.0f, 16));
-            linearLayout.addView(joVar, n6f.q(-2, -2, 0.0f, 16, 6, 0, 0, 0));
-            linearLayout.addView(imageView2, n6f.q(16, 16, 0.0f, 16, 2, 0, 0, 0));
+            linearLayout.addView(acVar, o6f.p(-2, -2, 1.0f, 16));
+            linearLayout.addView(joVar, o6f.q(-2, -2, 0.0f, 16, 6, 0, 0, 0));
+            linearLayout.addView(imageView2, o6f.q(16, 16, 0.0f, 16, 2, 0, 0, 0));
         }
-        addView(linearLayout, n6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 16, 64.0f, 0.0f, 8.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 16, 64.0f, 0.0f, 8.0f, 0.0f));
         Switch r3 = new Switch(context, null);
         this.f = r3;
         r3.setVisibility(8);
@@ -88,7 +88,7 @@ public final class uf6 extends FrameLayout {
         int i5 = p0c.X5;
         r3.d(i3, i4, i5, i5);
         r3.setImportantForAccessibility(2);
-        addView(r3, n6f.d(37, 50.0f, (wi6.a0 ? 3 : 5) | 16, 19.0f, 0.0f, 19.0f, 0.0f));
+        addView(r3, o6f.d(37, 50.0f, (wi6.a0 ? 3 : 5) | 16, 19.0f, 0.0f, 19.0f, 0.0f));
         yi2 yi2Var = new yi2(21, null, context);
         this.h = yi2Var;
         yi2Var.b(p0c.b7, p0c.d7, p0c.e7);
@@ -98,7 +98,7 @@ public final class uf6 extends FrameLayout {
         yi2Var.setVisibility(8);
         yi2Var.setImportantForAccessibility(2);
         boolean z = wi6.a0;
-        addView(yi2Var, n6f.d(21, 21.0f, (z ? 5 : 3) | 16, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
+        addView(yi2Var, o6f.d(21, 21.0f, (z ? 5 : 3) | 16, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
         setFocusable(true);
     }
 

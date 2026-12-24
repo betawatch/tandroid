@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class bb7 extends TLObject {
     public final TLRPC.Message a;
@@ -85,7 +85,7 @@ public final class bb7 extends TLObject {
         }
         if ((this.b & 32) != 0) {
             int readInt322 = inputSerializedData.readInt32(z);
-            message.translatedPoll = (xhc) TLObject.TLdeserialize(xhc.class, 613759672 != readInt322 ? null : new xhc(), inputSerializedData, readInt322, z);
+            message.translatedPoll = (yhc) TLObject.TLdeserialize(yhc.class, 613759672 != readInt322 ? null : new yhc(), inputSerializedData, readInt322, z);
         }
         if ((this.b & 64) != 0) {
             message.errorAllowedPriceStars = inputSerializedData.readInt64(z);

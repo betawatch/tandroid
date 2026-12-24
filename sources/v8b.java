@@ -6,7 +6,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class v8b {
     public final e a;
@@ -117,7 +117,7 @@ public final class v8b {
                 }
             }
         };
-        z31Var.addView(z8bVar, n6f.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        z31Var.addView(z8bVar, o6f.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
         z31Var.e.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(30.0f), bm.M(8.0f));
         v31Var.setButton(z31Var);
         b41 b3 = j41.b0(eVar).b(v31Var, -1);

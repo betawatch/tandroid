@@ -1,18 +1,18 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes2.dex */
 public abstract class zbf {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
-        }
+    public abstract void a();
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void d(View view) {
     }
 }

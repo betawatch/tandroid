@@ -10,7 +10,7 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class Status extends c4 implements cp9, ReflectedParcelable {
     public final int a;
@@ -39,7 +39,7 @@ public final class Status extends c4 implements cp9, ReflectedParcelable {
         PendingIntent pendingIntent = this.c;
         if (pendingIntent != null) {
             Bundle bundle = Build.VERSION.SDK_INT >= 34 ? ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(1).toBundle() : null;
-            raf.h(pendingIntent);
+            saf.h(pendingIntent);
             activity.startIntentSenderForResult(pendingIntent.getIntentSender(), i, null, 0, 0, 0, bundle);
         }
     }
@@ -49,7 +49,7 @@ public final class Status extends c4 implements cp9, ReflectedParcelable {
             return false;
         }
         Status status = (Status) obj;
-        return this.a == status.a && o9f.a(this.b, status.b) && o9f.a(this.c, status.c) && o9f.a(this.d, status.d);
+        return this.a == status.a && p9f.a(this.b, status.b) && p9f.a(this.c, status.c) && p9f.a(this.d, status.d);
     }
 
     public final int hashCode() {
@@ -69,13 +69,13 @@ public final class Status extends c4 implements cp9, ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r2 = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r2 = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        ucf.l(parcel, 2, this.b);
-        ucf.k(parcel, 3, this.c, i);
-        ucf.k(parcel, 4, this.d, i);
-        ucf.s(parcel, r2);
+        vcf.l(parcel, 2, this.b);
+        vcf.k(parcel, 3, this.c, i);
+        vcf.k(parcel, 4, this.d, i);
+        vcf.s(parcel, r2);
     }
 
     @Override // cp9

@@ -9,7 +9,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class yp2 extends FrameLayout implements h0c {
     public final mf0 a;
@@ -23,19 +23,19 @@ public final class yp2 extends FrameLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(20.0f));
-        addView(mf0Var, n6f.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTypeface(bm.o());
         textView.setTextSize(1, 20.0f);
         textView.setGravity(17);
-        addView(textView, n6f.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(17);
         textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView2, n6f.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
         updateColors();
     }
 

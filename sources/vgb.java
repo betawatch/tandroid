@@ -16,7 +16,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class vgb {
     public static final ReentrantLock c = new ReentrantLock();
@@ -29,7 +29,7 @@ public final class vgb {
     }
 
     public static vgb a(Context context) {
-        raf.h(context);
+        saf.h(context);
         ReentrantLock reentrantLock = c;
         reentrantLock.lock();
         try {
@@ -61,8 +61,8 @@ public final class vgb {
     }
 
     public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
-        raf.h(googleSignInAccount);
-        raf.h(googleSignInOptions);
+        saf.h(googleSignInAccount);
+        saf.h(googleSignInOptions);
         String str = googleSignInAccount.n;
         d("defaultGoogleSignInAccount", str);
         String f = f("googleSignInAccount", str);

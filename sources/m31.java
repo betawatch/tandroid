@@ -3,7 +3,7 @@
 import org.telegram.messenger.support.SparseLongArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class m31 extends i31 implements tw7 {
     public final j31 d;
@@ -16,8 +16,8 @@ public final class m31 extends i31 implements tw7 {
         super(eVar.getContext(), eVar.getResourceProvider());
         this.f = eVar;
         this.h = i;
-        this.b.setLayoutParams(n6f.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(n6f.h(56.0f, 48.0f, 8388659));
+        this.b.setLayoutParams(o6f.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
+        this.a.setLayoutParams(o6f.h(56.0f, 48.0f, 8388659));
         j31 j31Var = new j31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
         this.d = j31Var;
         j31Var.setPadding(bm.M(4.0f), bm.M(24.0f), bm.M(4.0f), bm.M(0.0f));
@@ -28,7 +28,7 @@ public final class m31 extends i31 implements tw7 {
         this.d.setVisibility(0);
         this.d.setBubbleOffset(-bm.M(80.0f));
         this.d.setHint(wi6.M0(2131745465, null));
-        addView(this.d, n6f.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
+        addView(this.d, o6f.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
         this.d.m(null, null, true);
     }
 

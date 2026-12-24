@@ -11,7 +11,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ew1 extends FrameLayout implements h0c {
     private Path a;
@@ -34,13 +34,13 @@ public final class ew1 extends FrameLayout implements h0c {
         textView.setAlpha(0.0f);
         textView.setGravity(17);
         textView.setTypeface(bm.o());
-        addView(textView, n6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         radialProgressView.setSize(bm.M(18.0f));
         radialProgressView.setAlpha(0.0f);
         radialProgressView.setScaleX(0.0f);
         radialProgressView.setScaleY(0.0f);
-        addView(radialProgressView, n6f.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        addView(radialProgressView, o6f.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
         View view = new View(context);
         this.h = view;
         int i = p0c.zi;
@@ -48,7 +48,7 @@ public final class ew1 extends FrameLayout implements h0c {
         n1c M = r1c.M(i);
         view.setBackground(d0);
         r1c.j(view, d0, null, M, null);
-        addView(view, n6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(view, o6f.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         setWillNotDraw(false);
     }
 

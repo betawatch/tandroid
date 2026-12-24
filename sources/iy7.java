@@ -12,7 +12,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class iy7 extends FrameLayout {
     public final TextView a;
@@ -43,7 +43,7 @@ public class iy7 extends FrameLayout {
             this.d = imageView;
             imageView.setFocusable(false);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(imageView, n6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
+            addView(imageView, o6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
         TextView textView = new TextView(context);
         this.a = textView;
@@ -66,7 +66,7 @@ public class iy7 extends FrameLayout {
         } else {
             f2 = 80.0f;
         }
-        addView(textView, n6f.d(-1, -2.0f, i3, f, f7, f2, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, i3, f, f7, f2, 0.0f));
         jo joVar = new jo(context, false, false, false);
         this.b = joVar;
         joVar.b(0.55f, 320L, a73.h);
@@ -89,7 +89,7 @@ public class iy7 extends FrameLayout {
         } else {
             f4 = 80.0f;
         }
-        addView(joVar, n6f.d(-1, -2.0f, i6, f3, f8, f4, 0.0f));
+        addView(joVar, o6f.d(-1, -2.0f, i6, f3, f8, f4, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         r1c.X(textView2, i5, k0cVar);
@@ -114,14 +114,14 @@ public class iy7 extends FrameLayout {
         } else {
             f6 = 80.0f;
         }
-        addView(textView2, n6f.d(-2, -2.0f, i7, f5, f9, f6, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, i7, f5, f9, f6, 0.0f));
         hy7 hy7Var = new hy7(this, context, k0cVar);
         this.e = hy7Var;
         int i8 = p0c.G6;
         int i9 = p0c.H6;
         int i10 = p0c.X5;
         hy7Var.d(i8, i9, i10, i10);
-        addView(hy7Var, n6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(hy7Var, o6f.d(37, 40.0f, (wi6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
         hy7Var.setFocusable(false);
     }
 

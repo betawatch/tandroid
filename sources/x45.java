@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class x45 {
     public static o55 H;
@@ -154,7 +154,7 @@ public final class x45 {
                 ArrayList arrayList2 = pvcVar2.a;
                 if (!arrayList2.contains(p45Var)) {
                     arrayList2.add(p45Var);
-                    if (view.isAttachedToWindow() && (a = ghf.a(view, pvcVar2)) != null) {
+                    if (view.isAttachedToWindow() && (a = hhf.a(view, pvcVar2)) != null) {
                         ((oj9) a.a.b).add(p45Var);
                     }
                 }

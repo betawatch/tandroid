@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class db3 extends lsb implements ow4 {
     public kj9 a;
@@ -49,7 +49,7 @@ public final class db3 extends lsb implements ow4 {
         kj9 kj9Var2 = this.d;
         j03 j03Var = j03.a;
         if (b == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             nh4 nh4Var2 = (nh4) this.c;
             ky5 c = eb3Var.c();
             this.c = nh4Var2;
@@ -68,7 +68,7 @@ public final class db3 extends lsb implements ow4 {
                 cub.b("call to 'resume' before 'invoke' with coroutine");
                 return null;
             }
-            icf.b(obj);
+            jcf.b(obj);
             if (this.h) {
                 eb3Var.h.W(new a93(obj2 != null ? obj2.hashCode() : 0, kj9Var2.a, obj2));
             }
@@ -76,7 +76,7 @@ public final class db3 extends lsb implements ow4 {
         }
         kj9Var = this.a;
         nh4Var = (nh4) this.c;
-        icf.b(obj);
+        jcf.b(obj);
         kj9Var.a = ((Number) obj).intValue();
         this.c = null;
         this.a = null;

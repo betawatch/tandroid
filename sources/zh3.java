@@ -15,7 +15,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zh3 implements cqc {
     public final /* synthetic */ byte a;
@@ -285,7 +285,7 @@ public final /* synthetic */ class zh3 implements cqc {
                                     vvbVar.g(wi6.M0(2131750477, null), vi0Var.c.startsWith("+") ? mh8.g().f(vi0Var.c) : vi0Var.c, null, null);
                                 }
                                 FrameLayout frameLayout = new FrameLayout(context);
-                                frameLayout.addView(vvbVar, n6f.d(-1, -2.0f, 55, 24.0f, 4.0f, 24.0f, 4.0f));
+                                frameLayout.addView(vvbVar, o6f.d(-1, -2.0f, 55, 24.0f, 4.0f, 24.0f, 4.0f));
                                 boolean[] zArr = new boolean[1];
                                 k0cVar2 = ((e) cp6Var).resourceProvider;
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar2, context);

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class die implements m08 {
     public static final die a = new die();
@@ -9,10 +9,10 @@ public final class die implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        g5f g5fVar = (g5f) obj;
+        h5f h5fVar = (h5f) obj;
         n08 n08Var = (n08) obj2;
-        g5fVar.getClass();
+        h5fVar.getClass();
         n08Var.a(b, null);
-        n08Var.a(c, g5fVar.a);
+        n08Var.a(c, h5fVar.a);
     }
 }

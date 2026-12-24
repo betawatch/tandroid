@@ -18,7 +18,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.locks.ReentrantLock;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class omd implements dld {
     public final Context a;
@@ -70,7 +70,7 @@ public final class omd implements dld {
     @Override // dld
     public final th0 b(th0 th0Var) {
         vkd vkdVar = (vkd) this.f.get(th0Var.o);
-        raf.i(vkdVar, "GoogleApiClient is not configured to use the API required for this call.");
+        saf.i(vkdVar, "GoogleApiClient is not configured to use the API required for this call.");
         if (vkdVar != this.e) {
             vkd vkdVar2 = this.d;
             vkdVar2.getClass();
@@ -209,7 +209,7 @@ public final class omd implements dld {
             if (kv2Var4 != null && (kv2Var2 = this.m) != null && kv2Var2.d()) {
                 vkdVar2.d();
                 kv2 kv2Var5 = this.l;
-                raf.h(kv2Var5);
+                saf.h(kv2Var5);
                 k(kv2Var5);
                 return;
             }
@@ -245,7 +245,7 @@ public final class omd implements dld {
                 this.p = (byte) 0;
             } else {
                 qkd qkdVar = this.b;
-                raf.h(qkdVar);
+                saf.h(qkdVar);
                 qkdVar.o(this.k);
             }
         }

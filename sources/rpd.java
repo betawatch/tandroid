@@ -4,7 +4,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rpd extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final class rpd extends AbstractSet {
                     if (s != -1) {
                         Object[] objArr = ur2Var.e;
                         objArr.getClass();
-                        if (ukf.a(objArr[s], entry.getValue())) {
+                        if (vkf.a(objArr[s], entry.getValue())) {
                             return true;
                         }
                     }
@@ -92,7 +92,7 @@ public final class rpd extends AbstractSet {
                             objArr.getClass();
                             Object[] objArr2 = ur2Var.e;
                             objArr2.getClass();
-                            int a = uif.a(key, value, q, obj2, iArr, objArr, objArr2);
+                            int a = vif.a(key, value, q, obj2, iArr, objArr, objArr2);
                             if (a != -1) {
                                 ur2Var.o(a, q);
                                 ur2Var.h--;

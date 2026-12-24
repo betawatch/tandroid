@@ -11,7 +11,7 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 @Deprecated
 /* loaded from: classes.dex */
 public class GoogleSignInAccount extends c4 implements ReflectedParcelable {
@@ -64,7 +64,7 @@ public class GoogleSignInAccount extends c4 implements ReflectedParcelable {
         String optString6 = jSONObject.has("givenName") ? jSONObject.optString("givenName") : null;
         String optString7 = jSONObject.has("familyName") ? jSONObject.optString("familyName") : null;
         String string = jSONObject.getString("obfuscatedIdentifier");
-        raf.f(string);
+        saf.f(string);
         GoogleSignInAccount googleSignInAccount = new GoogleSignInAccount(optString2, optString3, optString4, optString5, parse, null, parseLong, string, new ArrayList(hashSet), optString6, optString7);
         googleSignInAccount.f = jSONObject.has("serverAuthCode") ? jSONObject.optString("serverAuthCode") : null;
         return googleSignInAccount;
@@ -100,19 +100,19 @@ public class GoogleSignInAccount extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.l(parcel, 5, this.d);
-        ucf.k(parcel, 6, this.e, i);
-        ucf.l(parcel, 7, this.f);
-        ucf.q(parcel, 8, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.l(parcel, 4, this.c);
+        vcf.l(parcel, 5, this.d);
+        vcf.k(parcel, 6, this.e, i);
+        vcf.l(parcel, 7, this.f);
+        vcf.q(parcel, 8, 8);
         parcel.writeLong(this.h);
-        ucf.l(parcel, 9, this.n);
-        ucf.p(parcel, 10, this.r);
-        ucf.l(parcel, 11, this.s);
-        ucf.l(parcel, 12, this.w);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 9, this.n);
+        vcf.p(parcel, 10, this.r);
+        vcf.l(parcel, 11, this.s);
+        vcf.l(parcel, 12, this.w);
+        vcf.s(parcel, r);
     }
 }

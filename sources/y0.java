@@ -35,7 +35,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y0 implements cqc {
     public final /* synthetic */ byte a;
@@ -218,11 +218,11 @@ public final /* synthetic */ class y0 implements cqc {
                                     linearLayout.setOrientation(1);
                                     jm5 jm5Var = new jm5(oVar.M, (k0c) null);
                                     jm5Var.setText(wi6.M0(2131750560, null));
-                                    linearLayout.addView(jm5Var, n6f.t(-2, -2, 51, 3, 1, 3, 0));
-                                    linearLayout.addView(new yx(oVar, oVar.M), n6f.t(-1, -2, 51, 3, 0, 3, 0));
+                                    linearLayout.addView(jm5Var, o6f.t(-2, -2, 51, 3, 1, 3, 0));
+                                    linearLayout.addView(new yx(oVar, oVar.M), o6f.t(-1, -2, 51, 3, 0, 3, 0));
                                     jm5 jm5Var2 = new jm5(oVar.M, (k0c) null);
                                     jm5Var2.setText(wi6.M0(2131750555, null));
-                                    linearLayout.addView(jm5Var2, n6f.t(-2, -2, 51, 3, 4, 3, 2));
+                                    linearLayout.addView(jm5Var2, o6f.t(-2, -2, 51, 3, 4, 3, 2));
                                     int i6 = 0;
                                     while (i6 < b3) {
                                         Activity activity2 = oVar.M;
@@ -237,14 +237,14 @@ public final /* synthetic */ class y0 implements cqc {
                                         radioButton.setSize(bm.M(20.0f));
                                         r1c.O(radioButton, p0c.x5, p0c.y5, null);
                                         boolean z4 = wi6.a0;
-                                        kdVar.addView(radioButton, n6f.d(22, 22.0f, (z4 ? 5 : 3) | 48, z4 ? 0 : 22, 13.0f, z4 ? 22 : 0, 0.0f));
+                                        kdVar.addView(radioButton, o6f.d(22, 22.0f, (z4 ? 5 : 3) | 48, z4 ? 0 : 22, 13.0f, z4 ? 22 : 0, 0.0f));
                                         TextView textView = new TextView(activity2);
                                         r1c.X(textView, p0c.A6, null);
                                         vu8.x(textView, 1, 16.0f, 1, 1);
                                         textView.setSingleLine(true);
                                         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
                                         boolean z5 = wi6.a0;
-                                        kdVar.addView(textView, n6f.d(-1, -1.0f, (z5 ? 5 : 3) | 48, z5 ? 17 : 62, 0.0f, z5 ? 62 : 17, 0.0f));
+                                        kdVar.addView(textView, o6f.d(-1, -1.0f, (z5 ? 5 : 3) | 48, z5 ? 17 : 62, 0.0f, z5 ? 62 : 17, 0.0f));
                                         kdVarArr[i6] = kdVar;
                                         if (i6 == 0) {
                                             String M0 = wi6.M0(2131751556, null);
@@ -263,7 +263,7 @@ public final /* synthetic */ class y0 implements cqc {
                                         ((RadioButton) kdVarArr[i6].b).a(i6 == oVar.a, false);
                                         kdVarArr[i6].setTag(Integer.valueOf(i6));
                                         kdVarArr[i6].setOnClickListener(new vt(oVar, b5));
-                                        linearLayout.addView(kdVarArr[i6], n6f.o(-1, 50));
+                                        linearLayout.addView(kdVarArr[i6], o6f.o(-1, 50));
                                         i6++;
                                         b3 = 2;
                                     }

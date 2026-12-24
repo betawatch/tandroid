@@ -8,7 +8,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class tl5 extends FrameLayout {
     public final int a;
@@ -37,13 +37,13 @@ public final class tl5 extends FrameLayout {
         r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.large_hashtags);
-        frameLayout.addView(imageView, n6f.e(56, 56, 49));
+        frameLayout.addView(imageView, o6f.e(56, 56, 49));
         TextView textView = new TextView(activity);
         r1c.X(textView, i2, k0cVar);
         textView.setText(wi6.M0(2131749025, null));
         textView.setGravity(17);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
-        addView(frameLayout, n6f.e(xw7.n3, -2, 17));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
+        addView(frameLayout, o6f.e(xw7.n3, -2, 17));
         pmcVar.setEmptyView(frameLayout);
     }
 

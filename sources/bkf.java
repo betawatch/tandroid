@@ -1,18 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class bkf extends IllegalArgumentException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public bkf(int i, int i2) {
-        super(r0.toString());
-        StringBuilder sb = new StringBuilder(54);
-        sb.append("Unpaired surrogate at index ");
-        sb.append(i);
-        sb.append(" of ");
-        sb.append(i2);
+public abstract class bkf {
+    public static void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hed.e("null key in entry: null=".concat(String.valueOf(obj2)));
+        } else {
+            if (obj2 != null) {
+                return;
+            }
+            hed.e(ho4.x("null value in entry: ", obj.toString(), "=null"));
+        }
     }
 }

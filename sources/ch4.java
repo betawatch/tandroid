@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ch4 implements dm2 {
     public final File a;
@@ -56,7 +56,7 @@ public final class ch4 implements dm2 {
                 Object obj = ah4Var.d;
                 i = ah4Var.f;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     if (this.e.get()) {
                         cub.b("StorageConnection has already been disposed.");
                         return null;
@@ -101,7 +101,7 @@ public final class ch4 implements dm2 {
                     jg4Var = ah4Var.b;
                     ch4Var = ah4Var.a;
                     try {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } catch (Throwable th4) {
                         e = z;
                         this = ch4Var;
@@ -180,7 +180,7 @@ public final class ch4 implements dm2 {
                                 i = bh4Var.h;
                                 j03Var = j03.a;
                                 if (i != 0) {
-                                    icf.b(obj);
+                                    jcf.b(obj);
                                     if (this.e.get()) {
                                         cub.b("StorageConnection has already been disposed.");
                                         return null;
@@ -215,7 +215,7 @@ public final class ch4 implements dm2 {
                                     mr7Var = (mr7) bh4Var.b;
                                     ch4Var = bh4Var.a;
                                     try {
-                                        icf.b(obj);
+                                        jcf.b(obj);
                                         try {
                                             nh4Var2.close();
                                             th = null;
@@ -246,7 +246,7 @@ public final class ch4 implements dm2 {
                                 mr7 mr7Var2 = (mr7) bh4Var.c;
                                 ow4 ow4Var2 = (ow4) bh4Var.b;
                                 ch4 ch4Var2 = bh4Var.a;
-                                icf.b(obj);
+                                jcf.b(obj);
                                 mr7Var = mr7Var2;
                                 this = ch4Var2;
                                 ow4Var = ow4Var2;

@@ -2,20 +2,20 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class mhc implements vpc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ aic b;
+    public final /* synthetic */ bic b;
     public final /* synthetic */ zpc c;
     public final /* synthetic */ boolean d;
     public final /* synthetic */ int e;
     public final /* synthetic */ String f;
     public final /* synthetic */ long g;
 
-    public /* synthetic */ mhc(aic aicVar, zpc zpcVar, boolean z, int i, String str, long j, byte b) {
+    public /* synthetic */ mhc(bic bicVar, zpc zpcVar, boolean z, int i, String str, long j, byte b) {
         this.a = b;
-        this.b = aicVar;
+        this.b = bicVar;
         this.c = zpcVar;
         this.d = z;
         this.e = i;
@@ -31,13 +31,13 @@ public final /* synthetic */ class mhc implements vpc {
         int i = this.e;
         boolean z = this.d;
         zpc zpcVar = this.c;
-        aic aicVar = this.b;
+        bic bicVar = this.b;
         switch (b) {
             case 0:
                 String str2 = (String) obj;
                 Boolean bool = (Boolean) obj2;
                 if (str2 == null) {
-                    aicVar.L(j, false);
+                    bicVar.L(j, false);
                     xw7.e().k(xw7.X4, 1, wi6.M0(bool.booleanValue() ? 2131743424 : 2131743423, null));
                     break;
                 } else {
@@ -50,7 +50,7 @@ public final /* synthetic */ class mhc implements vpc {
                 String str3 = (String) obj;
                 Boolean bool2 = (Boolean) obj2;
                 if (str3 == null) {
-                    aicVar.L(j, false);
+                    bicVar.L(j, false);
                     xw7.e().k(xw7.X4, 1, wi6.M0(bool2.booleanValue() ? 2131743424 : 2131743423, null));
                     break;
                 } else {

@@ -9,7 +9,7 @@ import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class bwc extends e {
     public final SparseArray a;
@@ -179,7 +179,7 @@ public abstract class bwc extends e {
         }
         awcVar.setPosition(i2);
         this.c.setAdapter(new io0((byte) 10, context, this));
-        this.b.addView(this.c, n6f.c(-1.0f, -1));
+        this.b.addView(this.c, o6f.c(-1.0f, -1));
         bm6 bm6Var = this.b;
         this.fragmentView = bm6Var;
         ztb ztbVar = new ztb(this, (byte) 22);

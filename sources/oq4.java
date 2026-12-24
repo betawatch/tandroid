@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class oq4 implements jq4 {
     public final /* synthetic */ d65 a;
@@ -62,7 +62,7 @@ public final class oq4 implements jq4 {
                     i = nq4Var.b;
                     j03Var = j03.a;
                     if (i != 0) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         d65 d65Var = this.a;
                         nq4Var.d = this;
                         nq4Var.e = kq4Var;
@@ -71,7 +71,7 @@ public final class oq4 implements jq4 {
                         if (i != 1) {
                             if (i == 2) {
                                 Throwable th = (Throwable) nq4Var.d;
-                                icf.b(obj);
+                                jcf.b(obj);
                                 throw th;
                             }
                             if (i != 3) {
@@ -80,7 +80,7 @@ public final class oq4 implements jq4 {
                             }
                             z2aVar2 = (z2a) nq4Var.d;
                             try {
-                                icf.b(obj);
+                                jcf.b(obj);
                                 z2aVar2.releaseIntercepted();
                                 return emc.a;
                             } catch (Throwable th2) {
@@ -91,7 +91,7 @@ public final class oq4 implements jq4 {
                         }
                         kq4Var = nq4Var.e;
                         this = (oq4) nq4Var.d;
-                        icf.b(obj);
+                        jcf.b(obj);
                     }
                     z2aVar = new z2a(kq4Var, nq4Var.getContext());
                     na3Var = this.b;

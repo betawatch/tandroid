@@ -7,7 +7,7 @@ import java.util.List;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class h95 {
     public final String a;
@@ -65,19 +65,19 @@ public final class h95 {
         if (tL_payments_starGiftOnchainOfferTxInitState != null) {
             byte[] bArr2 = tL_payments_starGiftOnchainOfferTxInitState.code;
             byte[] bArr3 = tL_payments_starGiftOnchainOfferTxInitState.data;
-            hs6 b = (bArr2 == null || bArr2.length <= 0) ? null : dff.b(bArr2);
+            hs6 b = (bArr2 == null || bArr2.length <= 0) ? null : eff.b(bArr2);
             if (bArr3 != null && bArr3.length > 0) {
-                hs6Var = dff.b(bArr3);
+                hs6Var = eff.b(bArr3);
             }
             ArrayList arrayList = new ArrayList();
             v9c v9cVar = new v9c();
             arrayList.add(v9cVar);
             ArrayList arrayList2 = new ArrayList();
             if (b != null) {
-                arrayList2.add(Integer.valueOf(dff.a(arrayList, b)));
+                arrayList2.add(Integer.valueOf(eff.a(arrayList, b)));
             }
             if (hs6Var != null) {
-                arrayList2.add(Integer.valueOf(dff.a(arrayList, hs6Var)));
+                arrayList2.add(Integer.valueOf(eff.a(arrayList, hs6Var)));
             }
             v9cVar.c = new byte[]{(byte) ((((b != null ? 4 : 0) | (hs6Var != null ? 2 : 0)) << 3) | 4)};
             v9cVar.d = new int[arrayList2.size()];
@@ -112,14 +112,14 @@ public final class h95 {
             }
             int max = Math.max(1, i5);
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            dff.d(byteArrayOutputStream, -1242653582, 4);
+            eff.d(byteArrayOutputStream, -1242653582, 4);
             byteArrayOutputStream.write(i2 | 64);
             byteArrayOutputStream.write(max);
-            dff.d(byteArrayOutputStream, arrayList.size(), i2);
-            dff.d(byteArrayOutputStream, 1, i2);
-            dff.d(byteArrayOutputStream, 0, i2);
-            dff.d(byteArrayOutputStream, i3, max);
-            dff.d(byteArrayOutputStream, 0, i2);
+            eff.d(byteArrayOutputStream, arrayList.size(), i2);
+            eff.d(byteArrayOutputStream, 1, i2);
+            eff.d(byteArrayOutputStream, 0, i2);
+            eff.d(byteArrayOutputStream, i3, max);
+            eff.d(byteArrayOutputStream, 0, i2);
             int size3 = arrayList.size();
             int i6 = 0;
             while (i6 < size3) {
@@ -131,11 +131,11 @@ public final class h95 {
                 byte[] bArr4 = v9cVar3.c;
                 byteArrayOutputStream.write(bArr4, 0, bArr4.length);
                 for (int i7 : v9cVar3.d) {
-                    dff.d(byteArrayOutputStream, i7, i2);
+                    eff.d(byteArrayOutputStream, i7, i2);
                 }
             }
             byte[] byteArray = byteArrayOutputStream.toByteArray();
-            if (dff.a == null) {
+            if (eff.a == null) {
                 int[] iArr2 = new int[256];
                 for (int i8 = 0; i8 < 256; i8++) {
                     int i9 = i8;
@@ -148,11 +148,11 @@ public final class h95 {
                     }
                     iArr2[i8] = i9;
                 }
-                dff.a = iArr2;
+                eff.a = iArr2;
             }
             int i12 = -1;
             for (byte b2 : byteArray) {
-                i12 = (i12 >>> 8) ^ dff.a[(b2 ^ i12) & xw7.d4];
+                i12 = (i12 >>> 8) ^ eff.a[(b2 ^ i12) & xw7.d4];
             }
             int i13 = ~i12;
             byte[] bArr5 = new byte[byteArray.length + 4];

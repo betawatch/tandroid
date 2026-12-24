@@ -16,7 +16,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ay8 extends ai9 {
     public final Context c;
@@ -746,7 +746,7 @@ public final class ay8 extends ai9 {
                         mf0Var.n(e, "50_50", null, znc.h(i2).f());
                     }
                 }
-                privacyControlActivity.y0.addView(privacyControlActivity.x0, n6f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+                privacyControlActivity.y0.addView(privacyControlActivity.x0, o6f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
                 privacyControlActivity.y0.k(wi6.M0(2131745881, null), false);
                 privacyControlActivity.y0.getImageView().setVisibility(0);
                 privacyControlActivity.y0.setBackgroundDrawable(p0c.L0(false));
@@ -774,7 +774,7 @@ public final class ay8 extends ai9 {
                 spannableStringBuilder.setSpan(gp2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                 l61Var.i(spannableStringBuilder, false, true);
                 l61Var.setOnClickListener(new aw8(this, (byte) 4));
-                frameLayout.addView(l61Var, n6f.d(-1, 48.0f, xw7.D1, 18.0f, 0.0f, 18.0f, 16.0f));
+                frameLayout.addView(l61Var, o6f.d(-1, 48.0f, xw7.D1, 18.0f, 0.0f, 18.0f, 16.0f));
                 view = frameLayout;
                 break;
         }

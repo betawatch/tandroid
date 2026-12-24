@@ -13,7 +13,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rd1 {
     public final Object a;
@@ -173,7 +173,7 @@ public final class rd1 {
         this.f = runnable;
     }
 
-    public rd1(Context context, jna jnaVar, kif kifVar, hm8 hm8Var, cq6 cq6Var, kf3 kf3Var, f93 f93Var) {
+    public rd1(Context context, jna jnaVar, lif lifVar, hm8 hm8Var, cq6 cq6Var, kf3 kf3Var, f93 f93Var) {
         AtomicReference atomicReference = new AtomicReference();
         this.g = atomicReference;
         this.h = new AtomicReference(new TaskCompletionSource());
@@ -183,6 +183,6 @@ public final class rd1 {
         this.e = cq6Var;
         this.a = kf3Var;
         this.f = f93Var;
-        atomicReference.set(qof.o0(kifVar));
+        atomicReference.set(rof.o0(lifVar));
     }
 }

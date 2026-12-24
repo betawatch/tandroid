@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class j7d extends FrameLayout {
     public final ImageView a;
@@ -34,10 +34,10 @@ public final class j7d extends FrameLayout {
         imageView.setImageResource(R.drawable.mini_gram_72);
         imageView.setScaleX(0.7407407f);
         imageView.setScaleY(0.7407407f);
-        addView(imageView, n6f.c(-1.0f, -1));
+        addView(imageView, o6f.c(-1.0f, -1));
         w2d w2dVar = new w2d(this, context, new j6d(this, (byte) 1));
         this.b = w2dVar;
-        addView(w2dVar, n6f.c(-1.0f, -1));
+        addView(w2dVar, o6f.c(-1.0f, -1));
     }
 
     public final void a(float f) {

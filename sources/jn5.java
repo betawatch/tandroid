@@ -19,7 +19,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class jn5 extends FrameLayout {
     public final ac a;
@@ -65,7 +65,7 @@ public class jn5 extends FrameLayout {
             acVar.setBackground(Z);
             r1c.j(acVar, Z, M2, null, k0cVar);
             acVar.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-            addView(acVar, n6f.d(-2, 30.0f, 51, 0.0f, z ? 6.0f : 0.0f, 0.0f, z ? 0.0f : 6.0f));
+            addView(acVar, o6f.d(-2, 30.0f, 51, 0.0f, z ? 6.0f : 0.0f, 0.0f, z ? 0.0f : 6.0f));
         } else {
             acVar.setGravity(51);
             int M3 = bm.M(10.0f);
@@ -75,7 +75,7 @@ public class jn5 extends FrameLayout {
             acVar.setBackground(Z2);
             r1c.j(acVar, Z2, M4, null, k0cVar);
             acVar.setPadding(bm.M(i == 0 ? 54.0f : 12.0f), bm.M(9.0f), bm.M(12.0f), bm.M(10.0f));
-            addView(acVar, n6f.d(-2, -2.0f, 51, 0.0f, z ? 6.0f : 0.0f, 0.0f, z ? 0.0f : 6.0f));
+            addView(acVar, o6f.d(-2, -2.0f, 51, 0.0f, z ? 6.0f : 0.0f, 0.0f, z ? 0.0f : 6.0f));
         }
         if (i == 0) {
             acVar.setText(wi6.M0(2131753748, null));
@@ -83,13 +83,13 @@ public class jn5 extends FrameLayout {
             imageView.setImageResource(R.drawable.tooltip_sound);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             r1c.s(imageView, i3, k0cVar, PorterDuff.Mode.MULTIPLY);
-            addView(imageView, n6f.d(38, 34.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
+            addView(imageView, o6f.d(38, 34.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
         }
         ImageView imageView2 = new ImageView(context);
         this.b = imageView2;
         imageView2.setImageResource(z ? R.drawable.tooltip_arrow_up : R.drawable.tooltip_arrow);
         r1c.s(imageView2, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView2, n6f.d(14, 6.0f, (z ? 48 : 80) | 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView2, o6f.d(14, 6.0f, (z ? 48 : 80) | 3, 0.0f, 0.0f, 0.0f, 0.0f));
     }
 
     public final void a() {

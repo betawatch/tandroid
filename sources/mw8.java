@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mw8 extends yv8 {
     public static mw8 J2;
@@ -31,7 +31,7 @@ public final class mw8 extends yv8 {
             l61Var.setEnabled(true);
             l61Var.i(wi6.M0(2131749394, null), false, true);
             r1c.h(p0c.b5, p8Var2.c, p8Var2.b);
-            this.b.addView(this.H2, n6f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.b.addView(this.H2, o6f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         }
         F();
     }

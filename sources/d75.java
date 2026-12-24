@@ -9,7 +9,7 @@ import com.google.android.gms.maps.model.CameraPosition;
 import com.google.android.gms.maps.model.LatLng;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class d75 {
     public xq4 a;
@@ -22,7 +22,7 @@ public final class d75 {
         bt6 bt6Var = (bt6) gm3Var.b;
         xq4Var.getClass();
         try {
-            raf.i(bt6Var, "MarkerOptions must not be null.");
+            saf.i(bt6Var, "MarkerOptions must not be null.");
             epe epeVar = (epe) xq4Var.b;
             Parcel R = epeVar.R();
             xzd.b(R, bt6Var);
@@ -41,7 +41,7 @@ public final class d75 {
             this.b.put(at6Var, c75Var);
             return c75Var;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }
@@ -51,14 +51,14 @@ public final class d75 {
         dl0 dl0Var = ((a75) pq5Var).a;
         xq4Var.getClass();
         try {
-            raf.i(dl0Var, "CameraUpdate must not be null.");
+            saf.i(dl0Var, "CameraUpdate must not be null.");
             epe epeVar = (epe) xq4Var.b;
             xr5 xr5Var = dl0Var.a;
             Parcel R = epeVar.R();
             xzd.c(R, xr5Var);
             epeVar.V(R, 5);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -67,7 +67,7 @@ public final class d75 {
         dl0 dl0Var = ((a75) pq5Var).a;
         xq4Var.getClass();
         try {
-            raf.i(dl0Var, "CameraUpdate must not be null.");
+            saf.i(dl0Var, "CameraUpdate must not be null.");
             epe epeVar = (epe) xq4Var.b;
             xr5 xr5Var = dl0Var.a;
             Parcel R = epeVar.R();
@@ -76,7 +76,7 @@ public final class d75 {
             xzd.c(R, null);
             epeVar.V(R, 7);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -98,7 +98,7 @@ public final class d75 {
             r15Var.a = f;
             return r15Var;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }
@@ -113,7 +113,7 @@ public final class d75 {
             Q.recycle();
             return readFloat;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return 0.0f;
         }
     }
@@ -128,7 +128,7 @@ public final class d75 {
             Q.recycle();
             return readFloat;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return 0.0f;
         }
     }
@@ -157,7 +157,7 @@ public final class d75 {
             zd3Var.a = k59Var;
             return zd3Var;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }
@@ -167,14 +167,14 @@ public final class d75 {
         dl0 dl0Var = ((a75) pq5Var).a;
         xq4Var.getClass();
         try {
-            raf.i(dl0Var, "CameraUpdate must not be null.");
+            saf.i(dl0Var, "CameraUpdate must not be null.");
             epe epeVar = (epe) xq4Var.b;
             xr5 xr5Var = dl0Var.a;
             Parcel R = epeVar.R();
             xzd.c(R, xr5Var);
             epeVar.V(R, 4);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -190,7 +190,7 @@ public final class d75 {
             Q.readInt();
             Q.recycle();
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -218,7 +218,7 @@ public final class d75 {
             R.writeInt(z ? 1 : 0);
             epeVar.V(R, 22);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -233,7 +233,7 @@ public final class d75 {
             xzd.c(R, wndVar);
             epeVar.V(R, 96);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -248,7 +248,7 @@ public final class d75 {
             xzd.c(R, wndVar);
             epeVar.V(R, 30);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -264,7 +264,7 @@ public final class d75 {
             R.writeInt(i4);
             epeVar.V(R, 39);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 }

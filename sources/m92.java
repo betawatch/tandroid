@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class m92 extends i22 {
     public final a64 J;
@@ -25,7 +25,7 @@ public final class m92 extends i22 {
         a64Var.setText(wi6.M0(2131747777, null));
         a64Var.setOnTouchListener(null);
         a64Var.setTextSize(16);
-        addView(a64Var, n6f.c(-2.0f, -1));
+        addView(a64Var, o6f.c(-2.0f, -1));
         a64Var.a(R.raw.media_forbidden, xw7.f2, xw7.f2);
         TLRPC.Chat g0 = this.d.g0();
         byte b = 4;
@@ -50,7 +50,7 @@ public final class m92 extends i22 {
         bi9Var.setAdapter(jsVar);
         bi9Var.setPadding(0, 0, 0, bm.M(48.0f));
         bi9Var.setOnScrollListener(new y(this, (byte) 24));
-        addView(bi9Var, n6f.c(-1.0f, -1));
+        addView(bi9Var, o6f.c(-1.0f, -1));
         a(bi9Var);
     }
 

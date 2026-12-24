@@ -14,7 +14,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class aba extends FrameLayout implements h0c {
     public ShapeDrawable E;
@@ -60,7 +60,7 @@ public final class aba extends FrameLayout implements h0c {
         float M3 = bm.M(18.0f);
         sj sjVar = svc.a;
         frameLayout.setOutlineProvider(new qvc(0, M3));
-        addView(frameLayout, n6f.d(-1, 36.0f, 55, 8.0f, 12.0f, 8.0f, 8.0f));
+        addView(frameLayout, o6f.d(-1, 36.0f, 55, 8.0f, 12.0f, 8.0f, 8.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -127,10 +127,10 @@ public final class aba extends FrameLayout implements h0c {
         });
         imageView.setClickable(false);
         imageView.setImportantForAccessibility(2);
-        frameLayout.addView(imageView, n6f.e(36, 36, 51));
+        frameLayout.addView(imageView, o6f.e(36, 36, 51));
         zl3 zl3Var = new zl3(this, context, z);
         this.d = zl3Var;
-        frameLayout.addView(zl3Var, n6f.d(-1, -1.0f, xw7.D1, 36.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(zl3Var, o6f.d(-1, -1.0f, xw7.D1, 36.0f, 0.0f, 0.0f, 0.0f));
         b00 b00Var = new b00(this, context, k0cVar, (byte) 3);
         this.h = b00Var;
         b00Var.addTextChangedListener(new fn6(this, (byte) 12));
@@ -149,7 +149,7 @@ public final class aba extends FrameLayout implements h0c {
         b00Var.setSingleLine(true);
         b00Var.setLines(1);
         b00Var.setTranslationY(bm.M(-1.0f));
-        zl3Var.addView(b00Var, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 32.0f, 0.0f));
+        zl3Var.addView(b00Var, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 32.0f, 0.0f));
         if (z) {
             View view = new View(context);
             this.e = view;
@@ -157,7 +157,7 @@ public final class aba extends FrameLayout implements h0c {
             r1c.x(this, e, i, k0cVar, PorterDuff.Mode.MULTIPLY);
             view.setBackground(e);
             view.setAlpha(0.0f);
-            zl3Var.addView(view, n6f.e(18, -1, 3));
+            zl3Var.addView(view, o6f.e(18, -1, 3));
         }
         setOnClickListener(new View.OnClickListener(this) { // from class: uba
             public final /* synthetic */ aba b;
@@ -278,7 +278,7 @@ public final class aba extends FrameLayout implements h0c {
                 }
             }
         });
-        frameLayout.addView(imageView2, n6f.e(36, 36, 53));
+        frameLayout.addView(imageView2, o6f.e(36, 36, 53));
         if (op5.d) {
             return;
         }
@@ -380,7 +380,7 @@ public final class aba extends FrameLayout implements h0c {
                         }
                     }
                 });
-                this.a.addView(this.n, n6f.d(-1, -1.0f, xw7.D1, 36.0f, 0.0f, 0.0f, 0.0f));
+                this.a.addView(this.n, o6f.d(-1, -1.0f, xw7.D1, 36.0f, 0.0f, 0.0f, 0.0f));
             }
             i2 = 1;
             xba xbaVar3 = new xba(this, getContext(), i2, jcaVar.a1);
@@ -457,7 +457,7 @@ public final class aba extends FrameLayout implements h0c {
                     }
                 }
             });
-            this.a.addView(this.n, n6f.d(-1, -1.0f, xw7.D1, 36.0f, 0.0f, 0.0f, 0.0f));
+            this.a.addView(this.n, o6f.d(-1, -1.0f, xw7.D1, 36.0f, 0.0f, 0.0f, 0.0f));
         }
     }
 

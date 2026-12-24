@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ccb implements jq4, bx4, kq4 {
     public static final /* synthetic */ long e = cy.a.objectFieldOffset(ccb.class.getDeclaredField("_state$volatile"));
@@ -166,7 +166,7 @@ public final class ccb implements jq4, bx4, kq4 {
                     j03 j03Var = j03.a;
                     r2 = bcbVar.n;
                     if (r2 != 0) {
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         synchronized (this) {
                             dcb[] dcbVarArr = this.a;
                             if (dcbVarArr == null) {
@@ -200,7 +200,7 @@ public final class ccb implements jq4, bx4, kq4 {
                         kq4Var = bcbVar.b;
                         this = bcbVar.a;
                         try {
-                            icf.b(obj2);
+                            jcf.b(obj2);
                             r2 = r2;
                         } catch (Throwable th) {
                             ?? r8 = this;
@@ -214,7 +214,7 @@ public final class ccb implements jq4, bx4, kq4 {
                         dcb dcbVar2 = bcbVar.c;
                         kq4Var2 = bcbVar.b;
                         ccbVar = bcbVar.a;
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         r2 = dcbVar2;
                         AtomicReference atomicReference2 = r2.a;
                         kf3 kf3Var = lwd.a;
@@ -234,7 +234,7 @@ public final class ccb implements jq4, bx4, kq4 {
                         r2 = bcbVar.c;
                         kq4Var2 = bcbVar.b;
                         ccbVar = bcbVar.a;
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         if (ccbVar != null) {
                             Object objectVolatile = cy.a.getObjectVolatile(ccbVar, e);
                             if (f26Var != null && !f26Var.isActive()) {
@@ -265,7 +265,7 @@ public final class ccb implements jq4, bx4, kq4 {
                                     bcbVar.e = obj;
                                     bcbVar.n = 3;
                                     emc emcVar = emc.a;
-                                    gc1 gc1Var = new gc1(1, l4f.a(bcbVar));
+                                    gc1 gc1Var = new gc1(1, m4f.a(bcbVar));
                                     gc1Var.s();
                                     AtomicReference atomicReference3 = r2.a;
                                     while (true) {

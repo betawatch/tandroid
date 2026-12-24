@@ -25,7 +25,7 @@ import org.telegram.tlgen.TLMethod_bots_getProfileWidgetQueryAnswer;
 import org.telegram.tlgen.TLMethod_messages_getBotWidgetQueryAnswer;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class zed {
     public static boolean i;
@@ -39,7 +39,7 @@ public abstract class zed {
     public static final ArrayList g = new ArrayList();
     public static final ArrayList h = new ArrayList();
     public static final HashMap k = new HashMap();
-    public static final kif l = new kif(29);
+    public static final lif l = new lif(29);
 
     public static void A(wed wedVar) {
         ffd ffdVar = wedVar.v;

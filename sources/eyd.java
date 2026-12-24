@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class eyd extends jyd {
     public final transient int c;
@@ -15,7 +15,7 @@ public final class eyd extends jyd {
 
     @Override // java.util.List
     public final Object get(int i) {
-        ojf.a(i, this.d);
+        pjf.a(i, this.d);
         return this.e.get(i + this.c);
     }
 
@@ -42,7 +42,7 @@ public final class eyd extends jyd {
     @Override // jyd, java.util.List
     /* renamed from: n, reason: merged with bridge method [inline-methods] */
     public final jyd subList(int i, int i2) {
-        ojf.c(i, i2, this.d);
+        pjf.c(i, i2, this.d);
         int i3 = this.c;
         return this.e.subList(i + i3, i2 + i3);
     }

@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ct6 {
     public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
@@ -23,7 +23,7 @@ public final class ct6 {
     public boolean c;
     public boolean d;
 
-    public ct6(qof qofVar, bm2 bm2Var) {
+    public ct6(rof rofVar, bm2 bm2Var) {
     }
 
     public static Map a(x6c x6cVar) {
@@ -126,7 +126,7 @@ public final class ct6 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:99:0x015c, code lost:
     
-        r12 = qof.y0(r6);
+        r12 = rof.y0(r6);
      */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r17v0, types: [java.lang.Appendable] */
@@ -186,7 +186,7 @@ public final class ct6 {
                             this.d = false;
                         }
                         if (set3.contains(str3) || x6cVar.l) {
-                            String y02 = qof.y0(fp5Var2);
+                            String y02 = rof.y0(fp5Var2);
                             if (y02 != null && y02.length() > 0) {
                                 try {
                                     appendable.append(y02);
@@ -232,7 +232,7 @@ public final class ct6 {
                         ep5 ep5Var2 = new ep5(str3, length7, a, ep5Var);
                         boolean z = set3.contains(str3) || x6cVar.l;
                         if (z) {
-                            String y03 = qof.y0(ep5Var2);
+                            String y03 = rof.y0(ep5Var2);
                             if (y03 != null && y03.length() > 0) {
                                 try {
                                     appendable.append(y03);
@@ -272,7 +272,7 @@ public final class ct6 {
                         }
                         if (fp5Var != null) {
                             CharSequence charSequence5 = (CharSequence) appendable;
-                            if (fp5Var.b == charSequence5.length() && (y0 = qof.y0(fp5Var)) != null) {
+                            if (fp5Var.b == charSequence5.length() && (y0 = rof.y0(fp5Var)) != null) {
                                 try {
                                     appendable.append(y0);
                                 } catch (IOException e4) {

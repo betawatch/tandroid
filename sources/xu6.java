@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.PriorityQueue;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class xu6 extends nu6 {
     public static final int[] V1 = {1920, 1600, 1440, 1280, 960, 854, 640, 540, 480};
@@ -1479,10 +1479,10 @@ public class xu6 extends nu6 {
                                     ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
                                     asReadOnlyBuffer.flip();
                                     if (byteBuffer2.hasRemaining()) {
-                                        a57Var.a0(s9f.b(byteBuffer2));
+                                        a57Var.a0(t9f.b(byteBuffer2));
                                         byteBuffer2.position(byteBuffer2.limit());
                                     }
-                                    ArrayList b = s9f.b(asReadOnlyBuffer);
+                                    ArrayList b = t9f.b(asReadOnlyBuffer);
                                     a57Var.a0(b);
                                     int size = b.size() - 1;
                                     int i = 0;
@@ -1743,7 +1743,7 @@ public class xu6 extends nu6 {
         if (V0(ku6Var)) {
             return null;
         }
-        uaf.p(W0(ku6Var));
+        vaf.p(W0(ku6Var));
         qp8 qp8Var2 = this.w1;
         if (qp8Var2 != null && qp8Var2.a != ku6Var.f) {
             if (qp8Var2 != null) {
@@ -1764,7 +1764,7 @@ public class xu6 extends nu6 {
             int i = qp8.d;
         } else if (!qp8.b(context)) {
             z = false;
-            uaf.p(z);
+            vaf.p(z);
             pp8Var = new pp8("ExoPlayer:PlaceholderSurface");
             int i2 = !z2 ? qp8.d : 0;
             pp8Var.start();
@@ -1798,7 +1798,7 @@ public class xu6 extends nu6 {
             return qp8Var3;
         }
         z = true;
-        uaf.p(z);
+        vaf.p(z);
         pp8Var = new pp8("ExoPlayer:PlaceholderSurface");
         if (!z2) {
         }
@@ -2254,27 +2254,27 @@ public class xu6 extends nu6 {
         mediaFormat.setString("mime", str);
         mediaFormat.setInteger("width", i6);
         mediaFormat.setInteger("height", i);
-        z7f.b(mediaFormat, is4Var.w);
+        a8f.b(mediaFormat, is4Var.w);
         if (f2 != -1.0f) {
             mediaFormat.setFloat("frame-rate", f2);
         }
-        z7f.a(mediaFormat, "rotation-degrees", is4Var.G);
+        a8f.a(mediaFormat, "rotation-degrees", is4Var.G);
         if (lo2Var != null) {
             lo2 lo2Var3 = lo2Var;
-            z7f.a(mediaFormat, "color-transfer", lo2Var3.c);
-            z7f.a(mediaFormat, "color-standard", lo2Var3.a);
-            z7f.a(mediaFormat, "color-range", lo2Var3.b);
+            a8f.a(mediaFormat, "color-transfer", lo2Var3.c);
+            a8f.a(mediaFormat, "color-standard", lo2Var3.a);
+            a8f.a(mediaFormat, "color-range", lo2Var3.b);
             byte[] bArr = lo2Var3.d;
             if (bArr != null) {
                 mediaFormat.setByteBuffer("hdr-static-info", ByteBuffer.wrap(bArr));
             }
         }
         if ("video/dolby-vision".equals(is4Var.t) && (b = bn2.b(is4Var)) != null) {
-            z7f.a(mediaFormat, "profile", ((Integer) b.first).intValue());
+            a8f.a(mediaFormat, "profile", ((Integer) b.first).intValue());
         }
         mediaFormat.setInteger("max-width", ae0Var.a);
         mediaFormat.setInteger("max-height", ae0Var.b);
-        z7f.a(mediaFormat, "max-input-size", ae0Var.c);
+        a8f.a(mediaFormat, "max-input-size", ae0Var.c);
         mediaFormat.setInteger("priority", 0);
         if (f != -1.0f) {
             mediaFormat.setFloat("operating-rate", f);
@@ -2889,7 +2889,7 @@ public class xu6 extends nu6 {
         nl9Var.getClass();
         boolean z3 = nl9Var.b;
         byte b = 0;
-        uaf.p((z3 && this.P1 == 0) ? false : true);
+        vaf.p((z3 && this.P1 == 0) ? false : true);
         if (this.O1 != z3) {
             this.O1 = z3;
             t0();
@@ -2911,7 +2911,7 @@ public class xu6 extends nu6 {
                 itb itbVar = this.h;
                 itbVar.getClass();
                 sp3Var.g = itbVar;
-                uaf.p(!sp3Var.b);
+                vaf.p(!sp3Var.b);
                 if (((iq8) sp3Var.f) == null) {
                     sp3Var.f = new iq8();
                 }

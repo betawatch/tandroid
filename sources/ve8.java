@@ -53,7 +53,7 @@ import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
 import org.webrtc.RtpSender;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ve8 implements NativeLifecycleLock.NativeCallable, cn7, im3, bl9, a62, vd, u2a, bkc, lob, ku5, y0d, vm7, l11, OnSuccessListener {
     public final /* synthetic */ byte a;
@@ -183,7 +183,7 @@ public final /* synthetic */ class ve8 implements NativeLifecycleLock.NativeCall
                     za0Var.h = new HashMap();
                     String string = cursor2.getString(i6);
                     if (string == null) {
-                        hed.f("Null transportName");
+                        hed.e("Null transportName");
                         return null;
                     }
                     za0Var.a = string;
@@ -288,7 +288,7 @@ public final /* synthetic */ class ve8 implements NativeLifecycleLock.NativeCall
                         } else if (i14 == i) {
                             kl6Var3 = kl6.n;
                         } else {
-                            f7f.a(Integer.valueOf(i14), "SQLiteEventStore", "%n is not valid. No matched LogEventDropped-Reason found. Treated it as REASON_UNKNOWN");
+                            g7f.a(Integer.valueOf(i14), "SQLiteEventStore", "%n is not valid. No matched LogEventDropped-Reason found. Treated it as REASON_UNKNOWN");
                         }
                     }
                     kl6Var = kl6Var3;
@@ -468,10 +468,10 @@ public final /* synthetic */ class ve8 implements NativeLifecycleLock.NativeCall
             wad wadVar = new wad(context);
             g.N = wadVar;
             LinearLayout i3 = nu9.i(context, 1);
-            wadVar.addView(i3, n6f.e(-1, -1, xw7.D1));
-            TextView b = sef.b(context, 20.0f, p0c.d5, true, resourceProvider);
+            wadVar.addView(i3, o6f.e(-1, -1, xw7.D1));
+            TextView b = tef.b(context, 20.0f, p0c.d5, true, resourceProvider);
             nu9.q(b, 17, null, 2131742321);
-            i3.addView(b, n6f.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
+            i3.addView(b, o6f.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
             LinearLayout linearLayout = new LinearLayout(context);
             linearLayout.setOrientation(0);
             while (i < arrayList.size()) {
@@ -485,13 +485,13 @@ public final /* synthetic */ class ve8 implements NativeLifecycleLock.NativeCall
                 n1c K = r1c.K(0.15f, i4);
                 imageView.setBackground(I);
                 r1c.j(imageView, I, K, null, resourceProvider);
-                linearLayout.addView(imageView, n6f.k(i == 0 ? 0.0f : 5.0f, 0.0f, 0.0f, 0.0f, 80, 80));
+                linearLayout.addView(imageView, o6f.k(i == 0 ? 0.0f : 5.0f, 0.0f, 0.0f, 0.0f, 80, 80));
                 i++;
             }
-            i3.addView(linearLayout, n6f.t(-2, -2, 49, 32, 12, 32, 12));
+            i3.addView(linearLayout, o6f.t(-2, -2, 49, 32, 12, 32, 12));
             l61 i5 = m0c.i(24, resourceProvider, context, true);
             i5.setText(wi6.M0(2131742320, null));
-            i3.addView(i5, n6f.t(-1, 48, 7, 12, 12, 12, 8));
+            i3.addView(i5, o6f.t(-1, 48, 7, 12, 12, 12, 8));
             int i6 = p0c.U6;
             g.q0(i6);
             g.H(i6);

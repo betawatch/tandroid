@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hm0 extends Drawable {
     public final gm0 b;
@@ -75,8 +75,8 @@ public final class hm0 extends Drawable {
             double d2 = d / ((1.0d - d) * 6.0d);
             double d3 = 1.0d + d2;
             double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
-            int b = t7f.b((int) (d2 * sqrt * 255.0d), 0, xw7.d4);
-            int b2 = t7f.b((int) (sqrt * 255.0d), 0, xw7.d4);
+            int b = u7f.b((int) (d2 * sqrt * 255.0d), 0, xw7.d4);
+            int b2 = u7f.b((int) (sqrt * 255.0d), 0, xw7.d4);
             if (b2 > 0 && this.c != null) {
                 Paint paint = this.a;
                 paint.setAlpha(b2);

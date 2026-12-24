@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class vkb extends sz0 implements tw7 {
     public ea4 O1;
@@ -64,8 +64,8 @@ public final class vkb extends sz0 implements tw7 {
         n1c K2 = r1c.K(0.15f, i);
         textView.setBackground(h0);
         r1c.j(textView, h0, K, K2, rr5Var);
-        bdf.b(textView, 0.1f, 1.5f);
-        bx3Var.addView(textView, n6f.d(-2, 26.0f, 21, 0.0f, 4.0f, 24.0f, 3.0f));
+        cdf.b(textView, 0.1f, 1.5f);
+        bx3Var.addView(textView, o6f.d(-2, 26.0f, 21, 0.0f, 4.0f, 24.0f, 3.0f));
         ijb ijbVar = new ijb((Object) this, (Object) textView, (byte) 3);
         textView.setOnClickListener(new b09(this, ijbVar, (byte) 28));
         ijbVar.run();
@@ -80,7 +80,7 @@ public final class vkb extends sz0 implements tw7 {
         l61Var.i(wi6.M0(2131744123, null), false, true);
         l61Var.setOnClickListener(new qkb(this, (byte) 1));
         l61Var.setEnabled(W0(bx3Var.getText().toString()));
-        frameLayout.addView(l61Var, n6f.d(-1, 48.0f, xw7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
+        frameLayout.addView(l61Var, o6f.d(-1, 48.0f, xw7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
         this.q1 = 0.2f;
         this.E1 = true;
         this.O0 = true;

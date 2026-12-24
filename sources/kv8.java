@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class kv8 extends LinearLayout {
     public int a;
@@ -53,7 +53,7 @@ public final class kv8 extends LinearLayout {
         textView.setGravity(1);
         int i2 = p0c.d5;
         xu2.s(textView, i2, lv8Var.H0, 1, 20.0f);
-        addView(textView, n6f.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
         ud6 ud6Var = new ud6(context, null);
         this.c = ud6Var;
         ud6Var.setGravity(1);
@@ -62,7 +62,7 @@ public final class kv8 extends LinearLayout {
         if (!lv8Var.u1) {
             ud6Var.setLines(2);
         }
-        addView(ud6Var, n6f.t(-1, -2, 1, 21, 10, 21, 16));
+        addView(ud6Var, o6f.t(-1, -2, 1, 21, 10, 21, 16));
         setImportantForAccessibility(2);
         setClipChildren(false);
     }

@@ -14,7 +14,7 @@ import org.telegram.tlgen.TLMethod_payments_createOnrampSession;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class n3d implements vpc {
     public final /* synthetic */ byte a = 0;
@@ -133,8 +133,8 @@ public final /* synthetic */ class n3d implements vpc {
                         textView.setVisibility(8);
                         dj2Var.setOnClickListener(new sub(dj2Var, textView, (byte) 21));
                         LinearLayout k = xu2.k(parentActivity, 1);
-                        k.addView(dj2Var, n6f.t(-1, -2, 83, 8, 0, 8, 0));
-                        k.addView(textView, n6f.k(16.0f, 8.0f, 16.0f, 16.0f, -1, -2));
+                        k.addView(dj2Var, o6f.t(-1, -2, 83, 8, 0, 8, 0));
+                        k.addView(textView, o6f.k(16.0f, 8.0f, 16.0f, 16.0f, -1, -2));
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, h7dVar.getResourceProvider(), parentActivity);
                         String M0 = wi6.M0(2131742602, null);
                         de deVar = alertDialog$Builder.a;

@@ -5,7 +5,7 @@ import j$.util.concurrent.ConcurrentHashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class we3 {
     public static final gk9 q;
@@ -29,7 +29,7 @@ public final class we3 {
     static {
         jv5 jv5Var = lv5.b;
         Object[] objArr = {"file", "content", "data", "android.resource", "rawresource", "asset"};
-        i9f.a(6, objArr);
+        j9f.a(6, objArr);
         q = lv5.o(6, objArr);
     }
 
@@ -64,7 +64,7 @@ public final class we3 {
     }
 
     public static void a(int i, int i2, String str, String str2) {
-        uaf.i(i >= i2, "%s cannot be less than %s", str, str2);
+        vaf.i(i >= i2, "%s cannot be less than %s", str, str2);
     }
 
     public final int b(vq8 vq8Var) {

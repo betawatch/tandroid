@@ -12,7 +12,7 @@ import org.telegram.tlgen.TLMethod_channels_updatePaidMessagesPrice;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vt8 extends e {
     public final long a;
@@ -107,7 +107,7 @@ public final class vt8 extends e {
         pmc pmcVar = new pmc(context, this.currentAccount, this.classGuid, false, new ys8(this, b), new ut8(this, b), null, this.resourceProvider);
         this.d = pmcVar;
         pmcVar.z1();
-        frameLayout2.addView(this.d, n6f.e(-1, -1, 51));
+        frameLayout2.addView(this.d, o6f.e(-1, -1, 51));
         return this.fragmentView;
     }
 

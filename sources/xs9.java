@@ -3,9 +3,9 @@
 import android.view.KeyEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
-public final class xs9 extends tef {
+public final class xs9 extends uef {
     public final /* synthetic */ ft9 a;
     public final /* synthetic */ ht9 b;
 
@@ -14,7 +14,7 @@ public final class xs9 extends tef {
         this.a = ft9Var;
     }
 
-    @Override // tef
+    @Override // uef
     public final void a(boolean z) {
         this.a.r();
         ht9 ht9Var = this.b;

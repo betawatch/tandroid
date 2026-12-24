@@ -32,7 +32,7 @@ import org.telegram.ui.Components.r;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class nu1 extends oya {
     public int U;
@@ -1726,7 +1726,7 @@ public final class nu1 extends oya {
                                         if (sr1Var3 != null) {
                                             sr1Var3.i0.c(false);
                                         }
-                                        if (this.m0 || (s7f.a(this.j0, this.k0, motionEvent.getX(), motionEvent.getY()) < bm.M(6.0f) && SystemClock.elapsedRealtime() - this.l0 <= ViewConfiguration.getTapTimeout())) {
+                                        if (this.m0 || (t7f.a(this.j0, this.k0, motionEvent.getX(), motionEvent.getY()) < bm.M(6.0f) && SystemClock.elapsedRealtime() - this.l0 <= ViewConfiguration.getTapTimeout())) {
                                             if (this.m0) {
                                                 tr5Var2 = ((e) zv1Var).parentLayout;
                                                 zv1Var.removeSelfFromStack(false);

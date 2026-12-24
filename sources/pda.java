@@ -27,7 +27,7 @@ import org.telegram.tlgen.TLMethod_contacts_search;
 import org.telegram.tlgen.TLMethod_help_getCountriesList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pda extends sz0 {
     public final l61 O1;
@@ -93,10 +93,10 @@ public final class pda extends sz0 {
         f1();
         ViewGroup viewGroup2 = this.b;
         int i2 = this.s0;
-        viewGroup2.addView(sdaVar, n6f.f(-2.0f, -1, 55, i2, 0, i2, 0));
+        viewGroup2.addView(sdaVar, o6f.f(-2.0f, -1, 55, i2, 0, i2, 0));
         ViewGroup viewGroup3 = this.b;
         int i3 = this.s0;
-        viewGroup3.addView(odaVar, n6f.f(-2.0f, -1, 55, i3, 0, i3, 0));
+        viewGroup3.addView(odaVar, o6f.f(-2.0f, -1, 55, i3, 0, i3, 0));
         is0 is0Var = new is0(getContext(), this.H0, (bi9) null);
         is0Var.setClickable(true);
         is0Var.setOrientation(1);
@@ -105,10 +105,10 @@ public final class pda extends sz0 {
         l61 l61Var = new l61(this.H0, getContext(), true);
         this.O1 = l61Var;
         l61Var.setOnClickListener(new lda(this, (byte) 1));
-        is0Var.addView(l61Var, n6f.r(-1, 48, 87));
+        is0Var.addView(l61Var, o6f.r(-1, 48, 87));
         ViewGroup viewGroup4 = this.b;
         int i4 = this.s0;
-        viewGroup4.addView(is0Var, n6f.f(-2.0f, -1, 87, i4, 0, i4, 0));
+        viewGroup4.addView(is0Var, o6f.f(-2.0f, -1, 87, i4, 0, i4, 0));
         jda jdaVar = this.f2;
         bi9 bi9Var = this.j1;
         jdaVar.n = arrayList;

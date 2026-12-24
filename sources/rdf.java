@@ -1,18 +1,16 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
 public abstract class rdf {
-    public static ArrayList a(s1c s1cVar, int... iArr) {
-        ArrayList arrayList = new ArrayList(iArr.length);
-        for (int i : iArr) {
-            arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, s1cVar, i));
-        }
-        return arrayList;
+    public final pn7 a(rn7 rn7Var) {
+        ByteBuffer byteBuffer = rn7Var.c;
+        byteBuffer.getClass();
+        vaf.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
+        return b(rn7Var, byteBuffer);
     }
+
+    public abstract pn7 b(rn7 rn7Var, ByteBuffer byteBuffer);
 }

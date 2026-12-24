@@ -41,7 +41,7 @@ import org.telegram.ui.PopupNotificationActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ga5 implements Runnable {
     public final /* synthetic */ byte a;
@@ -826,7 +826,7 @@ public final /* synthetic */ class ga5 implements Runnable {
                 if (i30 == -1) {
                     Parcelable.Creator<cc8> creator = cc8.CREATOR;
                     byte[] byteArrayExtra = intent2.getByteArrayExtra("com.google.android.gms.wallet.PaymentData");
-                    cc8 cc8Var = (cc8) (byteArrayExtra != null ? xcf.a(byteArrayExtra, creator) : null);
+                    cc8 cc8Var = (cc8) (byteArrayExtra != null ? ycf.a(byteArrayExtra, creator) : null);
                     if (cc8Var == null || (str = cc8Var.h) == null) {
                         return;
                     }
@@ -836,7 +836,7 @@ public final /* synthetic */ class ga5 implements Runnable {
                         jSONObject2.getString(TeXSymbolParser.TYPE_ATTR);
                         String string = jSONObject2.getString("token");
                         if (pVar.L0 == null && pVar.N0 == null) {
-                            on9 a = cff.a(string);
+                            on9 a = dff.a(string);
                             pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) a.c, (String) a.b);
                             je1 je1Var = (je1) a.d;
                             pVar.y0 = je1Var.c() + " *" + je1Var.d();

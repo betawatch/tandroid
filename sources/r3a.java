@@ -5,7 +5,7 @@ import j$.util.Objects;
 import java.io.EOFException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class r3a implements wec {
     public boolean C;
@@ -222,7 +222,7 @@ public class r3a implements wec {
         }
         yz0 yz0Var3 = n3aVar.d;
         int i = n3aVar.b;
-        uaf.p(((hk) yz0Var3.c) == null);
+        vaf.p(((hk) yz0Var3.c) == null);
         yz0Var3.a = 0L;
         yz0Var3.b = i;
         yz0 yz0Var4 = n3aVar.d;
@@ -385,12 +385,12 @@ public class r3a implements wec {
         if (i >= 0) {
             if (this.s + i <= this.p) {
                 z = true;
-                uaf.f(z);
+                vaf.f(z);
                 this.s += i;
             }
         }
         z = false;
-        uaf.f(z);
+        vaf.f(z);
         this.s += i;
     }
 
@@ -580,7 +580,7 @@ public class r3a implements wec {
         int i3 = this.p;
         if (i3 > 0) {
             int w = w(i3 - 1);
-            uaf.f(this.k[w] + ((long) this.l[w]) <= j2);
+            vaf.f(this.k[w] + ((long) this.l[w]) <= j2);
         }
         this.z = (536870912 & i) != 0;
         this.w = Math.max(this.w, j);
@@ -604,12 +604,12 @@ public class r3a implements wec {
         p3a p3aVar = new p3a(is4Var, e);
         SparseArray sparseArray2 = (SparseArray) kqVar.c;
         if (kqVar.b == -1) {
-            uaf.p(sparseArray2.size() == 0);
+            vaf.p(sparseArray2.size() == 0);
             kqVar.b = 0;
         }
         if (sparseArray2.size() > 0) {
             int keyAt = sparseArray2.keyAt(sparseArray2.size() - 1);
-            uaf.f(z >= keyAt);
+            vaf.f(z >= keyAt);
             if (keyAt == z) {
                 ((d0a) kqVar.d).accept(sparseArray2.valueAt(sparseArray2.size() - 1));
             }
@@ -766,14 +766,14 @@ public class r3a implements wec {
         if (this.p == 0) {
             return;
         }
-        uaf.f(j > t());
+        vaf.f(j > t());
         o(this.q + i(j));
     }
 
     public final long n(int i) {
         int z = z() - i;
         boolean z2 = false;
-        uaf.f(z >= 0 && z <= this.p - this.s);
+        vaf.f(z >= 0 && z <= this.p - this.s);
         int i2 = this.p - z;
         this.p = i2;
         this.w = Math.max(this.v, u(i2));
@@ -808,7 +808,7 @@ public class r3a implements wec {
         n3a n3aVar = this.a;
         long n = n(i);
         int i2 = n3aVar.b;
-        uaf.f(n <= n3aVar.g);
+        vaf.f(n <= n3aVar.g);
         n3aVar.g = n;
         if (n != 0) {
             yz0 yz0Var2 = n3aVar.d;

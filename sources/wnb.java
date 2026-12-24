@@ -15,7 +15,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class wnb extends oya {
     public final gm3 U;
@@ -330,7 +330,7 @@ public final class wnb extends oya {
             i6 = 0;
         }
         int i7 = xnbVar.T;
-        int b = t7f.b((measuredWidth - i7) / 2, xnbVar.Z, (measuredWidth - xnbVar.b0) - i7);
+        int b = u7f.b((measuredWidth - i7) / 2, xnbVar.Z, (measuredWidth - xnbVar.b0) - i7);
         int i8 = xnbVar.T + b;
         if (xnbVar.W) {
             i5 = xnbVar.U;

@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gq8 implements auc {
     public lv5 a;
@@ -35,7 +35,7 @@ public final class gq8 implements auc {
 
     @Override // auc
     public final Surface b() {
-        uaf.p(false);
+        vaf.p(false);
         throw null;
     }
 
@@ -80,7 +80,7 @@ public final class gq8 implements auc {
 
     @Override // auc
     public final void h(is4 is4Var, long j, int i, List list) {
-        uaf.p(false);
+        vaf.p(false);
         this.a = lv5.q(list);
         this.b = is4Var;
         hs4 a = is4Var.a();
@@ -120,7 +120,7 @@ public final class gq8 implements auc {
     @Override // auc
     public final boolean m(long j, uu6 uu6Var) {
         int i;
-        uaf.p(false);
+        vaf.p(false);
         long j2 = j + this.c;
         kq8 kq8Var = this.f;
         nsc nscVar = kq8Var.i;
@@ -150,7 +150,7 @@ public final class gq8 implements auc {
     public final boolean n(is4 is4Var) {
         kq8 kq8Var = this.f;
         boolean z = true;
-        uaf.p(kq8Var.n == 0);
+        vaf.p(kq8Var.n == 0);
         lo2 lo2Var = is4Var.L;
         if (lo2Var == null || !lo2Var.d()) {
             lo2Var = lo2.h;

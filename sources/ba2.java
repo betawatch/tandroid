@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ba2 extends LinearLayout {
     public final k0c a;
@@ -45,7 +45,7 @@ public final class ba2 extends LinearLayout {
             textView.setGravity(1);
             textView.setMaxWidth(bm.M(210.0f));
             arrayList.add(textView);
-            addView(textView, n6f.r(-2, -2, 49));
+            addView(textView, o6f.r(-2, -2, 49));
         } else if (i == 1) {
             TextView textView2 = new TextView(activity);
             this.b = textView2;
@@ -54,13 +54,13 @@ public final class ba2 extends LinearLayout {
             textView2.setGravity(1);
             textView2.setMaxWidth(bm.M(210.0f));
             arrayList.add(textView2);
-            addView(textView2, n6f.r(-2, -2, 49));
+            addView(textView2, o6f.r(-2, -2, 49));
         } else {
             fd9 fd9Var = new fd9(activity);
             fd9Var.setAutoRepeat(true);
             fd9Var.f(R.raw.utyan_saved_messages, xw7.E1, xw7.E1, null);
             fd9Var.d();
-            addView(fd9Var, n6f.t(-2, -2, 49, 0, 2, 0, 0));
+            addView(fd9Var, o6f.t(-2, -2, 49, 0, 2, 0, 0));
         }
         TextView textView3 = new TextView(activity);
         if (i == 0) {
@@ -75,11 +75,11 @@ public final class ba2 extends LinearLayout {
                 arrayList.add(textView3);
                 float f = 260.0f;
                 textView3.setMaxWidth(bm.M(260.0f));
-                addView(textView3, n6f.t(-2, -2, (i == 2 ? wi6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
+                addView(textView3, o6f.t(-2, -2, (i == 2 ? wi6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
                 i3 = 0;
                 while (i3 < 4) {
                     LinearLayout k = xu2.k(activity, 0);
-                    addView(k, n6f.t(-2, -2, wi6.a0 ? 5 : 3, 0, 8, 0, 0));
+                    addView(k, o6f.t(-2, -2, wi6.a0 ? 5 : 3, 0, 8, 0, 0));
                     ImageView imageView = new ImageView(activity);
                     float f2 = f;
                     int i4 = p0c.Tc;
@@ -132,23 +132,23 @@ public final class ba2 extends LinearLayout {
                         textView4.setText(wi6.M0(2131749120, null));
                     }
                     if (wi6.a0) {
-                        k.addView(textView4, n6f.o(-2, -2));
+                        k.addView(textView4, o6f.o(-2, -2));
                         if (i == 0) {
-                            k.addView(imageView, n6f.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
+                            k.addView(imageView, o6f.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
                         } else if (i == 2) {
-                            k.addView(imageView, n6f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
+                            k.addView(imageView, o6f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
                         } else {
-                            k.addView(imageView, n6f.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
+                            k.addView(imageView, o6f.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
                         }
                     } else {
                         if (i == 0) {
-                            k.addView(imageView, n6f.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
+                            k.addView(imageView, o6f.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
                         } else if (i == 2) {
-                            k.addView(imageView, n6f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                            k.addView(imageView, o6f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
                         } else {
-                            k.addView(imageView, n6f.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
+                            k.addView(imageView, o6f.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
                         }
-                        k.addView(textView4, n6f.o(-2, -2));
+                        k.addView(textView4, o6f.o(-2, -2));
                     }
                     i3++;
                     f = f2;
@@ -161,7 +161,7 @@ public final class ba2 extends LinearLayout {
         arrayList.add(textView3);
         float f3 = 260.0f;
         textView3.setMaxWidth(bm.M(260.0f));
-        addView(textView3, n6f.t(-2, -2, (i == 2 ? wi6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
+        addView(textView3, o6f.t(-2, -2, (i == 2 ? wi6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
         i3 = 0;
         while (i3 < 4) {
         }

@@ -19,7 +19,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class vpb {
     public static final xpb a = new xpb();
@@ -155,7 +155,7 @@ public abstract class vpb {
             g(i, str2, str3);
             throw null;
         }
-        on9Var = cff.a(str2);
+        on9Var = dff.a(str2);
         if (bool.booleanValue()) {
         }
         return on9Var;
@@ -265,12 +265,12 @@ public abstract class vpb {
         String str3;
         try {
             JSONObject jSONObject = new JSONObject(str).getJSONObject("error");
-            bef.a(jSONObject.optString("charge"));
-            bef.a(jSONObject.optString("code"));
-            bef.a(jSONObject.optString("decline_code"));
-            str3 = bef.a(jSONObject.optString("message"));
-            bef.a(jSONObject.optString("param"));
-            bef.a(jSONObject.optString(TeXSymbolParser.TYPE_ATTR));
+            cef.a(jSONObject.optString("charge"));
+            cef.a(jSONObject.optString("code"));
+            cef.a(jSONObject.optString("decline_code"));
+            str3 = cef.a(jSONObject.optString("message"));
+            cef.a(jSONObject.optString("param"));
+            cef.a(jSONObject.optString(TeXSymbolParser.TYPE_ATTR));
         } catch (JSONException unused) {
             str3 = "An improperly formatted error response was found.";
         }

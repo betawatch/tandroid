@@ -10,7 +10,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class y08 extends e {
     public static final double[][][] h = {new double[][]{new double[]{48.8584d, 2.2945d}, new double[]{41.8902d, 12.4922d}, new double[]{41.0082d, 28.9784d}, new double[]{30.0444d, 31.2357d}, new double[]{-23.5505d, -46.6333d}, new double[]{-33.8568d, 151.2153d}, new double[]{18.922d, 72.8347d}, new double[]{19.4326d, -99.1332d}}, new double[][]{new double[]{40.4168d, -3.7038d}, new double[]{52.2297d, 21.0122d}, new double[]{37.5665d, 126.978d}, new double[]{13.7563d, 100.5018d}, new double[]{-34.6037d, -58.3816d}, new double[]{6.5244d, 3.3792d}, new double[]{43.6532d, -79.3832d}, new double[]{35.6892d, 51.389d}}, new double[][]{new double[]{59.3293d, 18.0686d}, new double[]{50.0755d, 14.4378d}, new double[]{1.3521d, 103.8198d}, new double[]{-1.2921d, 36.8219d}, new double[]{4.711d, -74.0721d}, new double[]{34.0522d, -118.2437d}, new double[]{31.2304d, 121.4737d}, new double[]{33.8938d, 35.5018d}}};
@@ -114,12 +114,12 @@ public final class y08 extends e {
                 this.a = e18Var;
                 e18Var.setListener(new rq6(this, (byte) 25));
                 this.a.e(20.0d, 0.0d, 1.2f);
-                frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+                frameLayout.addView(this.a, o6f.c(-1.0f, -1));
                 ImageView imageView = new ImageView(context);
                 this.b = imageView;
                 imageView.setVisibility(8);
                 this.b.setOnClickListener(new f20((byte) 10));
-                frameLayout.addView(this.b, n6f.d(xw7.z4, 195.0f, 81, 0.0f, 0.0f, 0.0f, 24.0f));
+                frameLayout.addView(this.b, o6f.d(xw7.z4, 195.0f, 81, 0.0f, 0.0f, 0.0f, 24.0f));
                 this.fragmentView = frameLayout;
                 Utilities.e.b(new w08(this, (byte) 1));
                 bm.h3(this.f, 500L);

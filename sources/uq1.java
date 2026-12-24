@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tlgen.TLMethod_channels_getMessageAuthor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class uq1 extends va7 {
     public final /* synthetic */ zv1 f;
@@ -23,7 +23,7 @@ public final class uq1 extends va7 {
         po4Var.e(p0c.A8, p0c.c6, -1);
         po4Var.setViewType(13);
         po4Var.setIsSingleCell(false);
-        addView(po4Var, n6f.c(-1.0f, -2));
+        addView(po4Var, o6f.c(-1.0f, -2));
         ud6 ud6Var = new ud6(context, null);
         this.b = ud6Var;
         ud6Var.setTextSize(1, 14.0f);
@@ -34,7 +34,7 @@ public final class uq1 extends va7 {
         ud6Var.setSingleLine();
         ud6Var.setLines(1);
         ud6Var.setMaxLines(1);
-        addView(ud6Var, n6f.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
+        addView(ud6Var, o6f.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
         TLMethod_channels_getMessageAuthor tLMethod_channels_getMessageAuthor = new TLMethod_channels_getMessageAuthor();
         tLMethod_channels_getMessageAuthor.channel = pk7.u1(i).h1(-fc7.E0(fc7Var.k));
         tLMethod_channels_getMessageAuthor.id = fc7Var.i1();

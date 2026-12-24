@@ -44,7 +44,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class eb2 extends e implements uu5, tw7 {
     public TLRPC.TL_chatAdminRights A0;
@@ -347,7 +347,7 @@ public class eb2 extends e implements uu5, tw7 {
         this.y = h9aVar;
         h9aVar.setFillViewport(true);
         this.y.setDrawBackground(true);
-        nz0Var.addView(this.y, n6f.c(-1.0f, -1));
+        nz0Var.addView(this.y, o6f.c(-1.0f, -1));
         this.y.addView(u1Var, new FrameLayout.LayoutParams(-1, -2));
         u1Var.setOrientation(1);
         this.simpleActionBar.setTitle(wi6.L0(2131752378));
@@ -357,9 +357,9 @@ public class eb2 extends e implements uu5, tw7 {
         LinearLayout linearLayout2 = this.d;
         int i9 = p0c.X5;
         r1c.h(i9, null, linearLayout2);
-        u1Var.addView(this.d, n6f.o(-1, -2));
+        u1Var.addView(this.d, o6f.o(-1, -2));
         FrameLayout frameLayout2 = new FrameLayout(context);
-        this.d.addView(frameLayout2, n6f.o(-1, -2));
+        this.d.addView(frameLayout2, o6f.o(-1, -2));
         byte b3 = 3;
         vc0 vc0Var = new vc0(b3, context, this);
         this.e = vc0Var;
@@ -367,13 +367,13 @@ public class eb2 extends e implements uu5, tw7 {
         if (this.E0 != null || bf2.d(this.y0)) {
             vc0 vc0Var2 = this.e;
             boolean z4 = wi6.a0;
-            frameLayout2.addView(vc0Var2, n6f.d(64, 64.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 16.0f, 12.0f, z4 ? 16.0f : 0.0f, 8.0f));
+            frameLayout2.addView(vc0Var2, o6f.d(64, 64.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 16.0f, 12.0f, z4 ? 16.0f : 0.0f, 8.0f));
             Paint paint = new Paint(1);
             paint.setColor(1426063360);
             k91 k91Var = new k91(this, context, paint, b3);
             this.f = k91Var;
             boolean z5 = wi6.a0;
-            frameLayout2.addView(k91Var, n6f.d(64, 64.0f, (z5 ? 5 : 3) | 48, z5 ? 0.0f : 16.0f, 12.0f, z5 ? 16.0f : 0.0f, 8.0f));
+            frameLayout2.addView(k91Var, o6f.d(64, 64.0f, (z5 ? 5 : 3) | 48, z5 ? 0.0f : 16.0f, 12.0f, z5 ? 16.0f : 0.0f, 8.0f));
             RadialProgressView radialProgressView = new RadialProgressView(context);
             this.n = radialProgressView;
             radialProgressView.setSize(bm.M(30.0f));
@@ -381,7 +381,7 @@ public class eb2 extends e implements uu5, tw7 {
             this.n.setNoProgress(false);
             RadialProgressView radialProgressView2 = this.n;
             boolean z6 = wi6.a0;
-            frameLayout2.addView(radialProgressView2, n6f.d(64, 64.0f, (z6 ? 5 : 3) | 48, z6 ? 0.0f : 16.0f, 12.0f, z6 ? 16.0f : 0.0f, 8.0f));
+            frameLayout2.addView(radialProgressView2, o6f.d(64, 64.0f, (z6 ? 5 : 3) | 48, z6 ? 0.0f : 16.0f, 12.0f, z6 ? 16.0f : 0.0f, 8.0f));
             t0(false, false);
             this.d.setOnClickListener(new View.OnClickListener(this) { // from class: ra2
                 public final /* synthetic */ eb2 b;
@@ -616,7 +616,7 @@ public class eb2 extends e implements uu5, tw7 {
         } else {
             vc0 vc0Var3 = this.e;
             boolean z7 = wi6.a0;
-            frameLayout2.addView(vc0Var3, n6f.d(64, 64.0f, (z7 ? 5 : 3) | 48, z7 ? 0.0f : 16.0f, 12.0f, z7 ? 16.0f : 0.0f, 12.0f));
+            frameLayout2.addView(vc0Var3, o6f.d(64, 64.0f, (z7 ? 5 : 3) | 48, z7 ? 0.0f : 16.0f, 12.0f, z7 ? 16.0f : 0.0f, 12.0f));
         }
         nx3 nx3Var2 = new nx3(context, nz0Var, this);
         this.w = nx3Var2;
@@ -642,11 +642,11 @@ public class eb2 extends e implements uu5, tw7 {
         this.w.setFilters(inputFilterArr);
         nx3 nx3Var5 = this.w;
         boolean z8 = wi6.a0;
-        frameLayout2.addView(nx3Var5, n6f.d(-1, -2.0f, 16, z8 ? 5.0f : 96.0f, 0.0f, z8 ? 96.0f : 5.0f, 0.0f));
+        frameLayout2.addView(nx3Var5, o6f.d(-1, -2.0f, 16, z8 ? 5.0f : 96.0f, 0.0f, z8 ? 96.0f : 5.0f, 0.0f));
         LinearLayout linearLayout3 = new LinearLayout(context);
         this.E = linearLayout3;
         linearLayout3.setOrientation(1);
-        u1Var.addView(this.E, n6f.o(-1, -2));
+        u1Var.addView(this.E, o6f.o(-1, -2));
         final byte b4 = 12;
         if (this.E0 != null || bf2.d(this.y0)) {
             bb2 bb2Var = new bb2(context);
@@ -883,7 +883,7 @@ public class eb2 extends e implements uu5, tw7 {
                     }
                 }
             });
-            this.E.addView(this.d0, n6f.o(-1, -2));
+            this.E.addView(this.d0, o6f.o(-1, -2));
         }
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.F = editTextBoldCursor;
@@ -910,26 +910,26 @@ public class eb2 extends e implements uu5, tw7 {
         LinearLayout linearLayout4 = this.E;
         EditTextBoldCursor editTextBoldCursor4 = this.F;
         if (isEnabled) {
-            linearLayout4.addView(editTextBoldCursor4, n6f.k(23.0f, 15.0f, 23.0f, 9.0f, -1, -2));
+            linearLayout4.addView(editTextBoldCursor4, o6f.k(23.0f, 15.0f, 23.0f, 9.0f, -1, -2));
         } else {
-            linearLayout4.addView(editTextBoldCursor4, n6f.k(23.0f, 12.0f, 23.0f, 6.0f, -1, -2));
+            linearLayout4.addView(editTextBoldCursor4, o6f.k(23.0f, 12.0f, 23.0f, 6.0f, -1, -2));
         }
         this.F.setOnEditorActionListener(new t6(this, (byte) 7));
         this.F.addTextChangedListener(new cb2());
         aoa aoaVar = new aoa(context);
         this.H = aoaVar;
-        u1Var.addView(aoaVar, n6f.o(-1, -2));
+        u1Var.addView(aoaVar, o6f.o(-1, -2));
         LinearLayout linearLayout5 = new LinearLayout(context);
         this.G = linearLayout5;
         linearLayout5.setOrientation(1);
-        u1Var.addView(this.G, n6f.o(-1, -2));
+        u1Var.addView(this.G, o6f.o(-1, -2));
         TLRPC.Chat chat2 = this.y0;
         if (chat2 != null) {
             if (chat2.megagroup && ((chatFull2 = this.z0) == null || chatFull2.can_set_location)) {
                 gxb gxbVar7 = new gxb(context);
                 this.I = gxbVar7;
                 r1c.Q(gxbVar7, p0c.L0(true), r1c.M(i9), r1c.M(p0c.c6));
-                this.G.addView(this.I, n6f.o(-1, -2));
+                this.G.addView(this.I, o6f.o(-1, -2));
                 final byte b5 = 16;
                 this.I.setOnClickListener(new View.OnClickListener(this) { // from class: ra2
                     public final /* synthetic */ eb2 b;
@@ -1169,7 +1169,7 @@ public class eb2 extends e implements uu5, tw7 {
                     gxb gxbVar8 = new gxb(context);
                     this.J = gxbVar8;
                     r1c.Q(gxbVar8, p0c.L0(true), r1c.M(i9), r1c.M(p0c.c6));
-                    this.G.addView(this.J, n6f.o(-1, -2));
+                    this.G.addView(this.J, o6f.o(-1, -2));
                     final byte b6 = 17;
                     this.J.setOnClickListener(new View.OnClickListener(this) { // from class: ra2
                         public final /* synthetic */ eb2 b;
@@ -1407,7 +1407,7 @@ public class eb2 extends e implements uu5, tw7 {
                 this.K = gxbVar9;
                 r1c.Q(gxbVar9, p0c.L0(true), r1c.M(i9), r1c.M(p0c.c6));
                 this.K.o(R.drawable.msg_link2, wi6.L0(2131752404), true);
-                this.G.addView(this.K, n6f.o(-1, -2));
+                this.G.addView(this.K, o6f.o(-1, -2));
                 final byte b7 = 18;
                 this.K.setOnClickListener(new View.OnClickListener(this) { // from class: ra2
                     public final /* synthetic */ eb2 b;
@@ -1644,7 +1644,7 @@ public class eb2 extends e implements uu5, tw7 {
                 gxb gxbVar10 = new gxb(context);
                 this.L = gxbVar10;
                 r1c.Q(gxbVar10, p0c.L0(true), r1c.M(i9), r1c.M(p0c.c6));
-                this.G.addView(this.L, n6f.o(-1, -2));
+                this.G.addView(this.L, o6f.o(-1, -2));
                 final byte b8 = 19;
                 this.L.setOnClickListener(new View.OnClickListener(this) { // from class: ra2
                     public final /* synthetic */ eb2 b;
@@ -1883,7 +1883,7 @@ public class eb2 extends e implements uu5, tw7 {
                 r1c.Q(gxbVar11, p0c.L0(true), r1c.M(i9), r1c.M(p0c.c6));
                 this.M.s(wi6.L0(2131746688), "", R.drawable.msg_markunread, true);
                 i8 = -1;
-                this.G.addView(this.M, n6f.o(-1, -2));
+                this.G.addView(this.M, o6f.o(-1, -2));
                 final byte b9 = 20;
                 this.M.setOnClickListener(new View.OnClickListener(this) { // from class: ra2
                     public final /* synthetic */ eb2 b;
@@ -2123,7 +2123,7 @@ public class eb2 extends e implements uu5, tw7 {
                 sd8 sd8Var = new sd8(this.currentAccount, -this.y0.id, getResourceProvider(), context);
                 this.N = sd8Var;
                 r1c.Q(sd8Var, p0c.L0(true), r1c.M(i), r1c.M(p0c.c6));
-                this.G.addView(this.N, n6f.o(i8, -2));
+                this.G.addView(this.N, o6f.o(i8, -2));
                 final byte b10 = 21;
                 this.N.setOnClickListener(new View.OnClickListener(this) { // from class: ra2
                     public final /* synthetic */ eb2 b;
@@ -2395,7 +2395,7 @@ public class eb2 extends e implements uu5, tw7 {
                         }
                     }
                 });
-                this.G.addView(this.O, n6f.o(-1, -2));
+                this.G.addView(this.O, o6f.o(-1, -2));
                 frameLayout = frameLayout2;
                 eb2Var = this;
                 this.O.setOnClickListener(new xg(this, new boolean[]{false}, j4, (byte) 2));
@@ -2404,7 +2404,7 @@ public class eb2 extends e implements uu5, tw7 {
                 gxb gxbVar13 = new gxb(context3);
                 eb2Var.P = gxbVar13;
                 r1c.Q(gxbVar13, p0c.L0(true), r1c.M(i), r1c.M(p0c.c6));
-                eb2Var.G.addView(eb2Var.P, n6f.o(-1, -2));
+                eb2Var.G.addView(eb2Var.P, o6f.o(-1, -2));
                 eb2Var.P.setOnClickListener(new cd1((Object) eb2Var, (Object) context3, (byte) 15));
             }
             if (bf2.n0(eb2Var.y0) && bf2.N(eb2Var.y0) && !bf2.Y(eb2Var.y0)) {
@@ -2437,7 +2437,7 @@ public class eb2 extends e implements uu5, tw7 {
                 sd8 sd8Var2 = new sd8(eb2Var.currentAccount, -eb2Var.y0.id, eb2Var.getResourceProvider(), context3);
                 eb2Var.N = sd8Var2;
                 r1c.Q(sd8Var2, p0c.L0(true), r1c.M(i), r1c.M(p0c.c6));
-                eb2Var.G.addView(eb2Var.N, n6f.o(-1, -2));
+                eb2Var.G.addView(eb2Var.N, o6f.o(-1, -2));
                 final byte b13 = 22;
                 eb2Var.N.setOnClickListener(new View.OnClickListener(eb2Var) { // from class: ra2
                     public final /* synthetic */ eb2 b;
@@ -2679,7 +2679,7 @@ public class eb2 extends e implements uu5, tw7 {
                 r1c.Q(gxbVar14, p0c.L0(true), r1c.M(i), r1c.M(p0c.c6));
                 eb2Var.S.n(R.drawable.msg_topics, wi6.L0(2131752238), eb2Var.G0);
                 eb2Var.S.getCheckBox().setIcon(eb2Var.H0 ? 0 : R.drawable.permission_locked);
-                eb2Var.G.addView(eb2Var.S, n6f.c(-2.0f, -1));
+                eb2Var.G.addView(eb2Var.S, o6f.c(-2.0f, -1));
                 eb2Var.S.setOnClickListener(new cd1((Object) eb2Var, (Object) frameLayout, (byte) 16));
             }
             eb2Var.u0();
@@ -2705,12 +2705,12 @@ public class eb2 extends e implements uu5, tw7 {
             }
             i2 = -2;
             i3 = -1;
-            u1Var.addView(eb2Var.R, n6f.o(-1, -2));
+            u1Var.addView(eb2Var.R, o6f.o(-1, -2));
         }
         LinearLayout linearLayout6 = new LinearLayout(context2);
         eb2Var.T = linearLayout6;
         linearLayout6.setOrientation(1);
-        u1Var.addView(eb2Var.T, n6f.o(i3, i2));
+        u1Var.addView(eb2Var.T, o6f.o(i3, i2));
         final byte b14 = 8;
         if (eb2Var.y0 != null) {
             gxb gxbVar15 = new gxb(context2);
@@ -5078,45 +5078,45 @@ public class eb2 extends e implements uu5, tw7 {
                             }
                         });
                     }
-                    eb2Var.T.addView(eb2Var.Q, n6f.o(-1, -2));
+                    eb2Var.T.addView(eb2Var.Q, o6f.o(-1, -2));
                     gxbVar = eb2Var.g0;
                     if (gxbVar != null) {
-                        eb2Var.T.addView(gxbVar, n6f.o(-1, -2));
+                        eb2Var.T.addView(gxbVar, o6f.o(-1, -2));
                     }
                     if (!eb2Var.K0 && !eb2Var.y0.gigagroup) {
-                        eb2Var.T.addView(eb2Var.Z, n6f.o(-1, -2));
+                        eb2Var.T.addView(eb2Var.Z, o6f.o(-1, -2));
                     }
                     if (!eb2Var.K0) {
-                        eb2Var.T.addView(eb2Var.X, n6f.o(-1, -2));
+                        eb2Var.T.addView(eb2Var.X, o6f.o(-1, -2));
                     }
-                    eb2Var.T.addView(eb2Var.Y, n6f.o(-1, -2));
-                    eb2Var.T.addView(eb2Var.V, n6f.o(-1, -2));
+                    eb2Var.T.addView(eb2Var.Y, o6f.o(-1, -2));
+                    eb2Var.T.addView(eb2Var.V, o6f.o(-1, -2));
                     gxbVar2 = eb2Var.W;
                     if (gxbVar2 != null && (chatFull = eb2Var.z0) != null && chatFull.requests_pending > 0) {
-                        eb2Var.T.addView(gxbVar2, n6f.o(-1, -2));
+                        eb2Var.T.addView(gxbVar2, o6f.o(-1, -2));
                     }
                     if (eb2Var.K0) {
-                        eb2Var.T.addView(eb2Var.X, n6f.o(-1, -2));
+                        eb2Var.T.addView(eb2Var.X, o6f.o(-1, -2));
                     }
                     if (!eb2Var.K0 || eb2Var.y0.gigagroup) {
                         i6 = -2;
                         i7 = -1;
-                        eb2Var.T.addView(eb2Var.Z, n6f.o(-1, -2));
+                        eb2Var.T.addView(eb2Var.Z, o6f.o(-1, -2));
                     } else {
                         i6 = -2;
                         i7 = -1;
                     }
                     gxbVar3 = eb2Var.c0;
                     if (gxbVar3 != null) {
-                        eb2Var.T.addView(gxbVar3, n6f.o(i7, i6));
+                        eb2Var.T.addView(gxbVar3, o6f.o(i7, i6));
                     }
                     gxbVar4 = eb2Var.a0;
                     if (gxbVar4 != null) {
-                        eb2Var.T.addView(gxbVar4, n6f.o(i7, i6));
+                        eb2Var.T.addView(gxbVar4, o6f.o(i7, i6));
                     }
                     gxbVar5 = eb2Var.b0;
                     if (gxbVar5 != null) {
-                        eb2Var.T.addView(gxbVar5, n6f.o(i7, i6));
+                        eb2Var.T.addView(gxbVar5, o6f.o(i7, i6));
                     }
                     if (eb2Var.b0 != null && eb2Var.getMessagesController().n4.R2.f() && bf2.V(eb2Var.y0)) {
                         eb2Var.b0.setVisibility(0);
@@ -6776,20 +6776,20 @@ public class eb2 extends e implements uu5, tw7 {
             });
             if (bf2.R(eb2Var.y0)) {
             }
-            eb2Var.T.addView(eb2Var.Q, n6f.o(-1, -2));
+            eb2Var.T.addView(eb2Var.Q, o6f.o(-1, -2));
             gxbVar = eb2Var.g0;
             if (gxbVar != null) {
             }
             if (!eb2Var.K0) {
-                eb2Var.T.addView(eb2Var.Z, n6f.o(-1, -2));
+                eb2Var.T.addView(eb2Var.Z, o6f.o(-1, -2));
             }
             if (!eb2Var.K0) {
             }
-            eb2Var.T.addView(eb2Var.Y, n6f.o(-1, -2));
-            eb2Var.T.addView(eb2Var.V, n6f.o(-1, -2));
+            eb2Var.T.addView(eb2Var.Y, o6f.o(-1, -2));
+            eb2Var.T.addView(eb2Var.V, o6f.o(-1, -2));
             gxbVar2 = eb2Var.W;
             if (gxbVar2 != null) {
-                eb2Var.T.addView(gxbVar2, n6f.o(-1, -2));
+                eb2Var.T.addView(gxbVar2, o6f.o(-1, -2));
             }
             if (eb2Var.K0) {
             }
@@ -6797,7 +6797,7 @@ public class eb2 extends e implements uu5, tw7 {
             }
             i6 = -2;
             i7 = -1;
-            eb2Var.T.addView(eb2Var.Z, n6f.o(-1, -2));
+            eb2Var.T.addView(eb2Var.Z, o6f.o(-1, -2));
             gxbVar3 = eb2Var.c0;
             if (gxbVar3 != null) {
             }
@@ -6821,7 +6821,7 @@ public class eb2 extends e implements uu5, tw7 {
             int i13 = p0c.c6;
             r1c.Q(gxbVar28, L02, null, r1c.M(i13));
             eb2Var.m0.setPrioritizeTitleOverValue(true);
-            eb2Var.T.addView(eb2Var.m0, n6f.o(-1, -2));
+            eb2Var.T.addView(eb2Var.m0, o6f.o(-1, -2));
             eb2Var.m0.setOnClickListener(new View.OnClickListener(eb2Var) { // from class: ra2
                 public final /* synthetic */ eb2 b;
 
@@ -7057,7 +7057,7 @@ public class eb2 extends e implements uu5, tw7 {
             eb2Var.p0 = gxbVar29;
             r1c.Q(gxbVar29, p0c.L0(false), null, r1c.M(i13));
             eb2Var.p0.s(b0(wi6.L0(2131754331)), "", R.drawable.msg_shareout, true);
-            eb2Var.T.addView(eb2Var.p0, n6f.o(-1, -2));
+            eb2Var.T.addView(eb2Var.p0, o6f.o(-1, -2));
             final byte b24 = 9;
             eb2Var.p0.setOnClickListener(new View.OnClickListener(eb2Var) { // from class: ra2
                 public final /* synthetic */ eb2 b;
@@ -7309,7 +7309,7 @@ public class eb2 extends e implements uu5, tw7 {
             eb2Var.q0 = gxbVar31;
             r1c.Q(gxbVar31, p0c.L0(false), null, r1c.M(i13));
             eb2Var.q0.o(R.drawable.msg_log, wi6.L0(2131753079), true);
-            eb2Var.T.addView(eb2Var.q0, n6f.o(-1, -2));
+            eb2Var.T.addView(eb2Var.q0, o6f.o(-1, -2));
             final byte b25 = 10;
             eb2Var.q0.setOnClickListener(new View.OnClickListener(eb2Var) { // from class: ra2
                 public final /* synthetic */ eb2 b;
@@ -7545,7 +7545,7 @@ public class eb2 extends e implements uu5, tw7 {
             eb2Var.r0 = gxbVar32;
             r1c.Q(gxbVar32, p0c.L0(false), null, r1c.M(i13));
             eb2Var.r0.o(R.drawable.msg_media, wi6.L0(2131753080), true);
-            eb2Var.T.addView(eb2Var.r0, n6f.o(-1, -2));
+            eb2Var.T.addView(eb2Var.r0, o6f.o(-1, -2));
             final byte b26 = 11;
             eb2Var.r0.setOnClickListener(new View.OnClickListener(eb2Var) { // from class: ra2
                 public final /* synthetic */ eb2 b;
@@ -7781,7 +7781,7 @@ public class eb2 extends e implements uu5, tw7 {
             eb2Var.s0 = gxbVar33;
             r1c.Q(gxbVar33, p0c.L0(false), null, r1c.M(i13));
             eb2Var.s0.o(R.drawable.msg_bot, wi6.L0(2131753088), true);
-            eb2Var.T.addView(eb2Var.s0, n6f.o(-1, -2));
+            eb2Var.T.addView(eb2Var.s0, o6f.o(-1, -2));
             final byte b27 = 13;
             eb2Var.s0.setOnClickListener(new View.OnClickListener(eb2Var) { // from class: ra2
                 public final /* synthetic */ eb2 b;
@@ -8021,7 +8021,7 @@ public class eb2 extends e implements uu5, tw7 {
                 eb2Var.T.setVisibility(8);
                 eb2Var.H.setVisibility(8);
             }
-            u1Var.addView(new aoa(context2), n6f.o(-1, -2));
+            u1Var.addView(new aoa(context2), o6f.o(-1, -2));
         } else if (eb2Var.E0 != null) {
             eb2Var.t0 = new wxb(12, eb2Var.resourceProvider, context2);
             String L03 = wi6.L0(2131753030);
@@ -8031,7 +8031,7 @@ public class eb2 extends e implements uu5, tw7 {
                 valueOf.setSpan(new db2((byte) 0), indexOf, indexOf + 10, 33);
             }
             eb2Var.t0.setText(valueOf);
-            u1Var.addView(eb2Var.t0, n6f.o(-1, -2));
+            u1Var.addView(eb2Var.t0, o6f.o(-1, -2));
             gxb gxbVar34 = new gxb(context2);
             eb2Var.v0 = gxbVar34;
             tx9 L04 = p0c.L0(true);
@@ -8042,7 +8042,7 @@ public class eb2 extends e implements uu5, tw7 {
             gxb gxbVar35 = eb2Var.v0;
             int i15 = p0c.k6;
             gxbVar35.g(i15, i15);
-            u1Var.addView(eb2Var.v0, n6f.o(-1, -2));
+            u1Var.addView(eb2Var.v0, o6f.o(-1, -2));
             eb2Var.v0.setOnClickListener(new View.OnClickListener(eb2Var) { // from class: ra2
                 public final /* synthetic */ eb2 b;
 
@@ -8276,7 +8276,7 @@ public class eb2 extends e implements uu5, tw7 {
             wxb wxbVar2 = new wxb(12, eb2Var.resourceProvider, context2);
             eb2Var.u0 = wxbVar2;
             wxbVar2.setFixedSize(12);
-            u1Var.addView(eb2Var.u0, n6f.o(-1, -2));
+            u1Var.addView(eb2Var.u0, o6f.o(-1, -2));
             gxb gxbVar36 = eb2Var.v0;
             TLRPC.UserFull userFull2 = eb2Var.F0;
             gxbVar36.setVisibility((userFull2 == null || (botInfo2 = userFull2.bot_info) == null || botInfo2.verifier_settings == null) ? 8 : 0);
@@ -8288,15 +8288,15 @@ public class eb2 extends e implements uu5, tw7 {
                 LinearLayout linearLayout7 = new LinearLayout(context2);
                 eb2Var.U = linearLayout7;
                 linearLayout7.setOrientation(1);
-                u1Var.addView(eb2Var.U, n6f.o(-1, -2));
+                u1Var.addView(eb2Var.U, o6f.o(-1, -2));
                 jm5 jm5Var = new jm5(context2);
                 jm5Var.setText(wi6.L0(2131753099));
-                eb2Var.U.addView(jm5Var, n6f.o(-1, -2));
+                eb2Var.U.addView(jm5Var, o6f.o(-1, -2));
                 gxb gxbVar37 = new gxb(context2);
                 eb2Var.n0 = gxbVar37;
                 r1c.Q(gxbVar37, p0c.L0(false), null, r1c.M(i14));
                 eb2Var.n0.setPrioritizeTitleOverValue(true);
-                eb2Var.U.addView(eb2Var.n0, n6f.o(-1, -2));
+                eb2Var.U.addView(eb2Var.n0, o6f.o(-1, -2));
                 final pu0 g = pu0.g(eb2Var.currentAccount);
                 final byte b29 = 0;
                 eb2Var.n0.setOnClickListener(new View.OnClickListener(eb2Var) { // from class: ta2
@@ -8365,7 +8365,7 @@ public class eb2 extends e implements uu5, tw7 {
                 r1c.Q(gxbVar38, p0c.L0(false), null, r1c.M(i4));
                 final byte b30 = 1;
                 eb2Var.o0.setPrioritizeTitleOverValue(true);
-                eb2Var.U.addView(eb2Var.o0, n6f.o(-1, -2));
+                eb2Var.U.addView(eb2Var.o0, o6f.o(-1, -2));
                 eb2Var.o0.setOnClickListener(new View.OnClickListener(eb2Var) { // from class: ta2
                     public final /* synthetic */ eb2 b;
 
@@ -8416,7 +8416,7 @@ public class eb2 extends e implements uu5, tw7 {
                 wxb wxbVar4 = new wxb(12, eb2Var.getResourceProvider(), context2);
                 wxbVar4.setFixedSize(12);
                 wxbVar4.setTag(R.id.fit_width_tag, 1);
-                u1Var.addView(wxbVar4, n6f.o(-1, 12));
+                u1Var.addView(wxbVar4, o6f.o(-1, 12));
                 eb2Var.U.setVisibility((eb2Var.o0.getVisibility() == 0 || eb2Var.n0.getVisibility() == 0) ? 0 : 8);
             }
         }
@@ -8471,7 +8471,7 @@ public class eb2 extends e implements uu5, tw7 {
                         }
                     }
                 });
-                u1Var.addView(eb2Var.i0, n6f.o(-1, -2));
+                u1Var.addView(eb2Var.i0, o6f.o(-1, -2));
                 gxb gxbVar40 = new gxb(context2);
                 eb2Var.k0 = gxbVar40;
                 gxbVar40.o(R.drawable.outline_community_remove_24, wi6.L0(z10 ? 2131751840 : eb2Var.K0 ? 2131751839 : 2131751838), false);
@@ -8488,12 +8488,12 @@ public class eb2 extends e implements uu5, tw7 {
                         dk.s0(eb2Var3, M0, wi6.M0(z10 ? 2131751873 : eb2Var3.K0 ? 2131751872 : 2131751870, null), wi6.M0(2131745913, null), true, new e40(eb2Var3, j5, j6, (byte) 2));
                     }
                 });
-                u1Var.addView(eb2Var2.k0, n6f.o(-1, -2));
+                u1Var.addView(eb2Var2.k0, o6f.o(-1, -2));
                 wxb wxbVar5 = new wxb(12, eb2Var2.getResourceProvider(), context2);
                 eb2Var2.l0 = wxbVar5;
                 wxbVar5.setFixedSize(14);
                 eb2Var2.l0.setTag(R.id.fit_width_tag, 1);
-                u1Var.addView(eb2Var2.l0, n6f.o(-1, 14));
+                u1Var.addView(eb2Var2.l0, o6f.o(-1, 14));
             } else {
                 eb2Var2 = eb2Var;
                 gxb gxbVar42 = new gxb(context2);
@@ -8533,15 +8533,15 @@ public class eb2 extends e implements uu5, tw7 {
                 wxb wxbVar6 = new wxb(12, eb2Var2.resourceProvider, context2);
                 eb2Var2.j0 = wxbVar6;
                 wxbVar6.setText(wi6.L0(z10 ? 2131751936 : eb2Var2.K0 ? 2131751934 : 2131751931));
-                u1Var.addView(eb2Var2.h0, n6f.o(-1, -2));
-                u1Var.addView(eb2Var2.j0, n6f.o(-1, -2));
+                u1Var.addView(eb2Var2.h0, o6f.o(-1, -2));
+                u1Var.addView(eb2Var2.j0, o6f.o(-1, -2));
             }
         }
         TLRPC.Chat chat7 = eb2Var2.y0;
         if (chat7 != null && chat7.creator) {
             FrameLayout frameLayout3 = new FrameLayout(context2);
             eb2Var2.e0 = frameLayout3;
-            u1Var.addView(frameLayout3, n6f.o(-1, -2));
+            u1Var.addView(frameLayout3, o6f.o(-1, -2));
             fzb fzbVar = new fzb(context2);
             eb2Var2.f0 = fzbVar;
             r1c.X(fzbVar.getTextView(), p0c.j7, null);
@@ -8557,7 +8557,7 @@ public class eb2 extends e implements uu5, tw7 {
                     fzbVar2.b(wi6.L0(2131751528), false);
                 }
             }
-            eb2Var2.e0.addView(eb2Var2.f0, n6f.c(-2.0f, -1));
+            eb2Var2.e0.addView(eb2Var2.f0, o6f.c(-2.0f, -1));
             final byte b33 = 15;
             eb2Var2.f0.setOnClickListener(new View.OnClickListener(eb2Var2) { // from class: ra2
                 public final /* synthetic */ eb2 b;
@@ -8789,11 +8789,11 @@ public class eb2 extends e implements uu5, tw7 {
                     }
                 }
             });
-            u1Var.addView(new aoa(context2), n6f.o(-1, -2));
+            u1Var.addView(new aoa(context2), o6f.o(-1, -2));
         }
         UndoView undoView = new UndoView(context2);
         eb2Var2.c = undoView;
-        nz0Var.addView(undoView, n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        nz0Var.addView(undoView, o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         nx3 nx3Var6 = eb2Var2.w;
         TLRPC.User user4 = eb2Var2.E0;
         nx3Var6.setText(sy3.l(user4 != null ? yx2.p(user4) : eb2Var2.y0.title, eb2Var2.w.getEditText().getPaint().getFontMetricsInt(), true));
@@ -10121,7 +10121,7 @@ public class eb2 extends e implements uu5, tw7 {
                 if (gxbVar24 != null) {
                     if (gxbVar24.getParent() == null) {
                         i = 0;
-                        this.T.addView(this.W, this.T.indexOfChild(this.V) + 1, n6f.o(-1, -2));
+                        this.T.addView(this.W, this.T.indexOfChild(this.V) + 1, o6f.o(-1, -2));
                     } else {
                         i = 0;
                     }

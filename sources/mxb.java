@@ -11,7 +11,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mxb extends FrameLayout {
     public static Paint d;
@@ -32,7 +32,7 @@ public final class mxb extends FrameLayout {
         vu8.x(textView, 1, 16.0f, 1, 1);
         textView.setSingleLine(true);
         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
-        addView(textView, n6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
     public final void a(ArrayList arrayList, boolean z) {

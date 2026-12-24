@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class f01 {
     public static final byte[] a;
@@ -778,7 +778,7 @@ public abstract class f01 {
                                     byte[] copyOf = Arrays.copyOf(bArr3, bArr3.length + i71);
                                     m88Var.N(i12 + 8);
                                     m88Var.k(bArr3.length, i71, copyOf);
-                                    list2 = u9f.a(copyOf);
+                                    list2 = v9f.a(copyOf);
                                 } else if (m3 == 1684425825) {
                                     byte[] bArr4 = new byte[i15 - 8];
                                     bArr4[0] = 102;
@@ -1088,13 +1088,13 @@ public abstract class f01 {
         hs4Var5.d = str;
         if (yz0Var2 != null) {
             yz0 yz0Var3 = yz0Var2;
-            hs4Var5.i = o4f.d(yz0Var3.a);
-            hs4Var5.j = o4f.d(yz0Var3.b);
+            hs4Var5.i = p4f.d(yz0Var3.a);
+            hs4Var5.j = p4f.d(yz0Var3.b);
         } else {
             wz0 wz0Var2 = wz0Var;
             if (wz0Var2 != null) {
-                hs4Var5.i = o4f.d(wz0Var2.a);
-                hs4Var5.j = o4f.d(wz0Var2.b);
+                hs4Var5.i = p4f.d(wz0Var2.a);
+                hs4Var5.j = p4f.d(wz0Var2.b);
             }
         }
         a01Var.d = new is4(hs4Var5);
@@ -1959,9 +1959,9 @@ public abstract class f01 {
                                                                 m88Var2.N(i40 + 12);
                                                                 m88Var2.k(0, i92, bArr8);
                                                                 byte[] bArr9 = bn2.a;
-                                                                uaf.c(i92, "Invalid APV CSD length: %s", i92 >= 17);
+                                                                vaf.c(i92, "Invalid APV CSD length: %s", i92 >= 17);
                                                                 byte b5 = bArr8[0];
-                                                                uaf.c(b5, "Invalid APV CSD version: %s", b5 == 1);
+                                                                vaf.c(b5, "Invalid APV CSD version: %s", b5 == 1);
                                                                 int i93 = bArr8[5] & 255;
                                                                 int i94 = bArr8[6] & 255;
                                                                 int i95 = bArr8[7] & 255;
@@ -2124,13 +2124,13 @@ public abstract class f01 {
                         hs4Var.K = new lo2(i35, i111, i109, byteBuffer != null ? byteBuffer.array() : null, i110, i112);
                         wz0 wz0Var2 = wz0Var;
                         if (wz0Var2 != null) {
-                            hs4Var.i = o4f.d(wz0Var2.a);
-                            hs4Var.j = o4f.d(wz0Var2.b);
+                            hs4Var.i = p4f.d(wz0Var2.a);
+                            hs4Var.j = p4f.d(wz0Var2.b);
                         } else {
                             yz0 yz0Var2 = yz0Var;
                             if (yz0Var2 != null) {
-                                hs4Var.i = o4f.d(yz0Var2.a);
-                                hs4Var.j = o4f.d(yz0Var2.b);
+                                hs4Var.i = p4f.d(yz0Var2.a);
+                                hs4Var.j = p4f.d(yz0Var2.b);
                             }
                         }
                         a01Var.d = new is4(hs4Var);
@@ -2220,12 +2220,12 @@ public abstract class f01 {
                                 } else {
                                     int i115 = d01Var3.e;
                                     int i116 = d01Var3.f;
-                                    uaf.p(bArr11.length == 64);
+                                    vaf.p(bArr11.length == 64);
                                     ArrayList arrayList = new ArrayList(16);
                                     int i117 = 0;
                                     while (i117 < bArr11.length - 3) {
                                         byte[] bArr12 = bArr11;
-                                        int c2 = o4f.c(bArr11[i117], bArr11[i117 + 1], bArr11[i117 + 2], bArr12[i117 + 3]);
+                                        int c2 = p4f.c(bArr11[i117], bArr11[i117 + 1], bArr11[i117 + 2], bArr12[i117 + 3]);
                                         int i118 = (c2 >> 16) & xw7.d4;
                                         int i119 = ((c2 >> 8) & xw7.d4) - 128;
                                         int i120 = (c2 & xw7.d4) - 128;
@@ -2641,9 +2641,9 @@ public abstract class f01 {
                                             int E = m88Var7.E();
                                             mp7Var2 = mp7Var4;
                                             i9 = i8;
-                                            uaf.c(E, "Invalid initialCapacity: %s", E >= 0);
+                                            vaf.c(E, "Invalid initialCapacity: %s", E >= 0);
                                             long[] jArr10 = new long[E];
-                                            uaf.c(E, "Invalid initialCapacity: %s", E >= 0);
+                                            vaf.c(E, "Invalid initialCapacity: %s", E >= 0);
                                             long[] jArr11 = new long[E];
                                             j9 = b0;
                                             int i35 = 0;
@@ -3164,7 +3164,7 @@ public abstract class f01 {
                                 nv5Var3 = oecVar2.i;
                                 RoundingMode roundingMode = RoundingMode.DOWN;
                                 long b04 = spc.b0(j10, 1000000L, j28, roundingMode);
-                                int[] e4 = o4f.e(arrayList4);
+                                int[] e4 = p4f.e(arrayList4);
                                 if (nv5Var3 != null) {
                                     if (!z3) {
                                         spc.a0(jArr4, j28);
@@ -3376,7 +3376,7 @@ public abstract class f01 {
                                                 a13.g = is4Var7;
                                                 oecVar2 = new oec(a13);
                                             }
-                                            xecVar = new xec(oecVar2, jArr7, iArr6, i94, jArr22, iArr7, o4f.e(arrayList5), z9, b011, jArr7.length);
+                                            xecVar = new xec(oecVar2, jArr7, iArr6, i94, jArr22, iArr7, p4f.e(arrayList5), z9, b011, jArr7.length);
                                         }
                                     }
                                 }
@@ -3411,7 +3411,7 @@ public abstract class f01 {
                         nv5Var3 = oecVar2.i;
                         RoundingMode roundingMode3 = RoundingMode.DOWN;
                         long b042 = spc.b0(j10, 1000000L, j282, roundingMode3);
-                        int[] e42 = o4f.e(arrayList4);
+                        int[] e42 = p4f.e(arrayList4);
                         if (nv5Var3 != null) {
                         }
                         arrayList6 = arrayList3;
@@ -3528,7 +3528,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:136:0x0228, code lost:
     
-        r8 = n8f.e(r10, r1, "TDRC");
+        r8 = o8f.e(r10, r1, "TDRC");
      */
     /* JADX WARN: Code restructure failed: missing block: B:138:0x0233, code lost:
     
@@ -3536,7 +3536,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:139:0x0235, code lost:
     
-        r8 = n8f.e(r10, r1, "TPE1");
+        r8 = o8f.e(r10, r1, "TPE1");
      */
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0044, code lost:
     
@@ -3552,7 +3552,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:142:0x0242, code lost:
     
-        r8 = n8f.e(r10, r1, "TSSE");
+        r8 = o8f.e(r10, r1, "TSSE");
      */
     /* JADX WARN: Code restructure failed: missing block: B:144:0x024d, code lost:
     
@@ -3560,7 +3560,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:145:0x024f, code lost:
     
-        r8 = n8f.e(r10, r1, "TALB");
+        r8 = o8f.e(r10, r1, "TALB");
      */
     /* JADX WARN: Code restructure failed: missing block: B:147:0x0259, code lost:
     
@@ -3568,7 +3568,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:148:0x025b, code lost:
     
-        r8 = n8f.e(r10, r1, "USLT");
+        r8 = o8f.e(r10, r1, "USLT");
      */
     /* JADX WARN: Code restructure failed: missing block: B:14:0x0050, code lost:
     
@@ -3580,7 +3580,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:151:0x0267, code lost:
     
-        r8 = n8f.e(r10, r1, "TCON");
+        r8 = o8f.e(r10, r1, "TCON");
      */
     /* JADX WARN: Code restructure failed: missing block: B:153:0x026f, code lost:
     
@@ -3588,7 +3588,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:154:0x0271, code lost:
     
-        r8 = n8f.e(r10, r1, "TIT1");
+        r8 = o8f.e(r10, r1, "TIT1");
      */
     /* JADX WARN: Code restructure failed: missing block: B:156:0x027b, code lost:
     
@@ -3596,7 +3596,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:157:0x027d, code lost:
     
-        r8 = n8f.e(r10, r1, "MVNM");
+        r8 = o8f.e(r10, r1, "MVNM");
      */
     /* JADX WARN: Code restructure failed: missing block: B:159:0x0287, code lost:
     
@@ -3608,7 +3608,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:160:0x0289, code lost:
     
-        r0 = n8f.d(r10, "MVIN", r1, true, false);
+        r0 = o8f.d(r10, "MVIN", r1, true, false);
      */
     /* JADX WARN: Code restructure failed: missing block: B:161:0x0291, code lost:
     
@@ -3617,11 +3617,11 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:162:0x02a6, code lost:
     
-        r8 = n8f.e(r10, r1, "TCOM");
+        r8 = o8f.e(r10, r1, "TCOM");
      */
     /* JADX WARN: Code restructure failed: missing block: B:163:0x02ad, code lost:
     
-        r8 = n8f.e(r10, r1, "TIT2");
+        r8 = o8f.e(r10, r1, "TIT2");
      */
     /* JADX WARN: Code restructure failed: missing block: B:165:0x02c1, code lost:
     
@@ -3705,7 +3705,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:37:0x0098, code lost:
     
-        r3 = vs5.a(n8f.c(r1) - r11);
+        r3 = vs5.a(o8f.c(r1) - r11);
      */
     /* JADX WARN: Code restructure failed: missing block: B:38:0x00a1, code lost:
     
@@ -3733,7 +3733,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:45:0x00b9, code lost:
     
-        r8 = n8f.b(r10, r1, "TPOS");
+        r8 = o8f.b(r10, r1, "TPOS");
      */
     /* JADX WARN: Code restructure failed: missing block: B:47:0x00c4, code lost:
     
@@ -3741,7 +3741,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:48:0x00c6, code lost:
     
-        r8 = n8f.b(r10, r1, "TRCK");
+        r8 = o8f.b(r10, r1, "TRCK");
      */
     /* JADX WARN: Code restructure failed: missing block: B:50:0x00d1, code lost:
     
@@ -3749,7 +3749,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:51:0x00d3, code lost:
     
-        r8 = n8f.d(r10, "TBPM", r1, r11, false);
+        r8 = o8f.d(r10, "TBPM", r1, r11, false);
      */
     /* JADX WARN: Code restructure failed: missing block: B:53:0x00df, code lost:
     
@@ -3757,7 +3757,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:54:0x00e1, code lost:
     
-        r8 = n8f.d(r10, "TCMP", r1, r11, r11);
+        r8 = o8f.d(r10, "TCMP", r1, r11, r11);
      */
     /* JADX WARN: Code restructure failed: missing block: B:56:0x00ec, code lost:
     
@@ -3769,7 +3769,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:58:0x00f3, code lost:
     
-        r8 = n8f.a(r1);
+        r8 = o8f.a(r1);
      */
     /* JADX WARN: Code restructure failed: missing block: B:60:0x00fd, code lost:
     
@@ -3777,7 +3777,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:61:0x00ff, code lost:
     
-        r8 = n8f.e(r10, r1, "TPE2");
+        r8 = o8f.e(r10, r1, "TPE2");
      */
     /* JADX WARN: Code restructure failed: missing block: B:63:0x010a, code lost:
     
@@ -3785,7 +3785,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:64:0x010c, code lost:
     
-        r8 = n8f.e(r10, r1, "TSOT");
+        r8 = o8f.e(r10, r1, "TSOT");
      */
     /* JADX WARN: Code restructure failed: missing block: B:66:0x0117, code lost:
     
@@ -3793,7 +3793,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:67:0x0119, code lost:
     
-        r8 = n8f.e(r10, r1, "TSOA");
+        r8 = o8f.e(r10, r1, "TSOA");
      */
     /* JADX WARN: Code restructure failed: missing block: B:69:0x0124, code lost:
     
@@ -3801,7 +3801,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:70:0x0126, code lost:
     
-        r8 = n8f.e(r10, r1, "TSOP");
+        r8 = o8f.e(r10, r1, "TSOP");
      */
     /* JADX WARN: Code restructure failed: missing block: B:72:0x0131, code lost:
     
@@ -3809,7 +3809,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:73:0x0133, code lost:
     
-        r8 = n8f.e(r10, r1, "TSO2");
+        r8 = o8f.e(r10, r1, "TSO2");
      */
     /* JADX WARN: Code restructure failed: missing block: B:75:0x013e, code lost:
     
@@ -3817,7 +3817,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:76:0x0140, code lost:
     
-        r8 = n8f.e(r10, r1, "TSOC");
+        r8 = o8f.e(r10, r1, "TSOC");
      */
     /* JADX WARN: Code restructure failed: missing block: B:78:0x014b, code lost:
     
@@ -3825,7 +3825,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:79:0x014d, code lost:
     
-        r8 = n8f.d(r10, "ITUNESADVISORY", r1, false, false);
+        r8 = o8f.d(r10, "ITUNESADVISORY", r1, false, false);
      */
     /* JADX WARN: Code restructure failed: missing block: B:81:0x0159, code lost:
     
@@ -3833,7 +3833,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:82:0x015b, code lost:
     
-        r8 = n8f.d(r10, "ITUNESGAPLESS", r1, false, r11);
+        r8 = o8f.d(r10, "ITUNESGAPLESS", r1, false, r11);
      */
     /* JADX WARN: Code restructure failed: missing block: B:84:0x0167, code lost:
     
@@ -3841,7 +3841,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:85:0x0169, code lost:
     
-        r8 = n8f.e(r10, r1, "TVSHOWSORT");
+        r8 = o8f.e(r10, r1, "TVSHOWSORT");
      */
     /* JADX WARN: Code restructure failed: missing block: B:87:0x0174, code lost:
     
@@ -3849,7 +3849,7 @@ public abstract class f01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:88:0x0176, code lost:
     
-        r8 = n8f.e(r10, r1, "TVSHOW");
+        r8 = o8f.e(r10, r1, "TVSHOW");
      */
     /* JADX WARN: Code restructure failed: missing block: B:90:0x0181, code lost:
     

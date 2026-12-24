@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mk9 extends vv5 {
     public static final mk9 n;
@@ -21,10 +21,10 @@ public final class mk9 extends vv5 {
         while (true) {
             int i2 = j08Var.c;
             if (i >= i2) {
-                this.f = o4f.d(j);
+                this.f = p4f.d(j);
                 return;
             } else {
-                uaf.j(i, i2);
+                vaf.j(i, i2);
                 j += j08Var.b[i];
                 i++;
             }

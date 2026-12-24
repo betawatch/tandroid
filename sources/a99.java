@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class a99 extends c4 {
     public static final Parcelable.Creator<a99> CREATOR = new ynd((byte) 29);
@@ -13,9 +13,9 @@ public final class a99 extends c4 {
     public final String c;
 
     public a99(String str, String str2, String str3) {
-        raf.h(str);
+        saf.h(str);
         this.a = str;
-        raf.h(str2);
+        saf.h(str2);
         this.b = str2;
         this.c = str3;
     }
@@ -25,7 +25,7 @@ public final class a99 extends c4 {
             return false;
         }
         a99 a99Var = (a99) obj;
-        return o9f.a(this.a, a99Var.a) && o9f.a(this.b, a99Var.b) && o9f.a(this.c, a99Var.c);
+        return p9f.a(this.a, a99Var.a) && p9f.a(this.b, a99Var.b) && p9f.a(this.c, a99Var.c);
     }
 
     public final int hashCode() {
@@ -43,10 +43,10 @@ public final class a99 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.l(parcel, 4, this.c);
+        vcf.s(parcel, r);
     }
 }

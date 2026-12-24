@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class vq4 implements kq4 {
     public final /* synthetic */ byte a = 0;
@@ -52,16 +52,16 @@ public final class vq4 implements kq4 {
                                 if (i == 2) {
                                     obj = uq4Var.b;
                                     this = uq4Var.a;
-                                    icf.b(obj2);
+                                    jcf.b(obj2);
                                 } else if (i != 3) {
                                     cub.b("call to 'resume' before 'invoke' with coroutine");
                                     return null;
                                 }
                             }
-                            icf.b(obj2);
+                            jcf.b(obj2);
                             return emcVar;
                         }
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         if (!((jj9) obj4).a) {
                             uq4Var.a = this;
                             uq4Var.b = obj;

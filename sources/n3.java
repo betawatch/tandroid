@@ -2,7 +2,7 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class n3 implements Map.Entry {
     public final /* synthetic */ byte a;
@@ -13,21 +13,21 @@ public abstract class n3 implements Map.Entry {
             case 0:
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
-                    if (n9f.a(getKey(), entry.getKey()) && n9f.a(getValue(), entry.getValue())) {
+                    if (o9f.a(getKey(), entry.getKey()) && o9f.a(getValue(), entry.getValue())) {
                     }
                 }
                 break;
             case 1:
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry2 = (Map.Entry) obj;
-                    if (mnf.a(getKey(), entry2.getKey()) && mnf.a(getValue(), entry2.getValue())) {
+                    if (nnf.a(getKey(), entry2.getKey()) && nnf.a(getValue(), entry2.getValue())) {
                     }
                 }
                 break;
             default:
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry3 = (Map.Entry) obj;
-                    if (ukf.a(getKey(), entry3.getKey()) && ukf.a(getValue(), entry3.getValue())) {
+                    if (vkf.a(getKey(), entry3.getKey()) && vkf.a(getValue(), entry3.getValue())) {
                     }
                 }
                 break;

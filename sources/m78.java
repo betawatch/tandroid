@@ -3,7 +3,7 @@
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class m78 extends GestureDetector.SimpleOnGestureListener {
     public float a;
@@ -43,7 +43,7 @@ public final class m78 extends GestureDetector.SimpleOnGestureListener {
             float y = ((motionEvent.getY() - motionEvent2.getY()) - this.c) / o78Var.e.height();
             float f4 = o78Var.H;
             float f5 = o78Var.G;
-            float a = t7f.a(ho4.z(f4, f5, y, f3), f5, f4);
+            float a = u7f.a(ho4.z(f4, f5, y, f3), f5, f4);
             n78 n78Var = o78Var.L;
             if (n78Var != null) {
                 n78Var.Y1(a);

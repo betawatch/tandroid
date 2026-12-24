@@ -21,7 +21,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class f44 extends FrameLayout implements h0c, tw7 {
     public Paint E;
@@ -53,7 +53,7 @@ public final class f44 extends FrameLayout implements h0c, tw7 {
         int i = p0c.Ff;
         k0c k0cVar = n54Var.a2;
         r1c.s(fd9Var, i, k0cVar, PorterDuff.Mode.SRC_ATOP);
-        addView(fd9Var, n6f.i(20.0f, 20.0f, 8388611, 10.0f, 15.0f, 0.0f, 0.0f));
+        addView(fd9Var, o6f.i(20.0f, 20.0f, 8388611, 10.0f, 15.0f, 0.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.d = xxaVar;
         xxaVar.setTextSize(15);
@@ -74,14 +74,14 @@ public final class f44 extends FrameLayout implements h0c, tw7 {
         textView.setPadding(bm.M(6.0f), bm.M(1.5f), bm.M(6.0f), bm.M(1.5f));
         textView.setText(wi6.M0(2131749116, null));
         xxaVar.setEllipsizeByGradient(true);
-        addView(xxaVar, n6f.i(-2.0f, -1.0f, 8388611, 15.0f, 15.0f, 0.0f, 0.0f));
-        addView(textView, n6f.i(-2.0f, -2.0f, 8388611, 15.0f, 10.0f, 0.0f, 0.0f));
+        addView(xxaVar, o6f.i(-2.0f, -1.0f, 8388611, 15.0f, 15.0f, 0.0f, 0.0f));
+        addView(textView, o6f.i(-2.0f, -2.0f, 8388611, 15.0f, 10.0f, 0.0f, 0.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         this.f = frameLayout;
         frameLayout.setPadding(bm.M(11.0f), bm.M(11.0f), bm.M(11.0f), 0);
         frameLayout.setClipToPadding(false);
         frameLayout.setOnClickListener(new e44(this, (byte) 1));
-        addView(frameLayout, n6f.h(-2.0f, -1.0f, 8388725));
+        addView(frameLayout, o6f.h(-2.0f, -1.0f, 8388725));
         TextView textView2 = new TextView(context);
         this.h = textView2;
         textView2.setTextSize(1, 14.0f);
@@ -93,7 +93,7 @@ public final class f44 extends FrameLayout implements h0c, tw7 {
         textView2.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
         textView2.setGravity(17);
         textView2.setOnClickListener(new e44(this, (byte) 2));
-        frameLayout.addView(textView2, n6f.h(-2.0f, 26.0f, 8388661));
+        frameLayout.addView(textView2, o6f.h(-2.0f, 26.0f, 8388661));
         TextView textView3 = new TextView(context);
         this.n = textView3;
         textView3.setTextSize(1, 14.0f);
@@ -105,7 +105,7 @@ public final class f44 extends FrameLayout implements h0c, tw7 {
         textView3.setGravity(17);
         textView3.setTranslationX(bm.M(4.0f));
         textView3.setOnClickListener(new e44(this, (byte) 3));
-        frameLayout.addView(textView3, n6f.h(-2.0f, 26.0f, 8388661));
+        frameLayout.addView(textView3, o6f.h(-2.0f, 26.0f, 8388661));
         cv8 cv8Var = new cv8(bm.M(16.0f), k0cVar, context, false);
         this.r = cv8Var;
         cv8Var.setIcon(R.raw.unlock_icon);
@@ -123,7 +123,7 @@ public final class f44 extends FrameLayout implements h0c, tw7 {
             cv8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         } catch (Exception unused) {
         }
-        this.f.addView(this.r, n6f.h(-2.0f, 26.0f, 8388661));
+        this.f.addView(this.r, o6f.h(-2.0f, 26.0f, 8388661));
         setWillNotDraw(false);
     }
 

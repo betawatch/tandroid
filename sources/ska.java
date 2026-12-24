@@ -2,18 +2,18 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ska {
     public static final rka Companion = new rka();
-    public static final l96[] d = {null, null, q6f.a(new gr8())};
+    public static final l96[] d = {null, null, r6f.a(new gr8())};
     public final wka a;
     public final m4c b;
     public final Map c;
 
     public /* synthetic */ ska(int i, wka wkaVar, m4c m4cVar, Map map) {
         if (1 != (i & 1)) {
-            paf.a(i, 1, qka.a.d());
+            qaf.a(i, 1, qka.a.d());
             throw null;
         }
         this.a = wkaVar;

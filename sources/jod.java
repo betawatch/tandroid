@@ -8,7 +8,7 @@ import android.util.Log;
 import com.google.android.gms.common.data.DataHolder;
 import org.telegram.messenger.WearAuthListenerService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jod extends hid {
     public volatile int b;
@@ -27,10 +27,10 @@ public final class jod extends hid {
         }
         int callingUid = Binder.getCallingUid();
         if (callingUid != this.b) {
-            if (v4f.a(this.c).b() && sgf.b(callingUid, this.c, "com.google.android.wearable.app.cn")) {
+            if (w4f.a(this.c).b() && tgf.b(callingUid, this.c, "com.google.android.wearable.app.cn")) {
                 this.b = callingUid;
             } else {
-                if (!sgf.a(this.c, callingUid)) {
+                if (!tgf.a(this.c, callingUid)) {
                     Log.e("WearableLS", "Caller is not GooglePlayServices; caller UID: " + callingUid);
                     return false;
                 }
@@ -106,7 +106,7 @@ public final class jod extends hid {
                 T(new pw((Binder) this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
                 return true;
             case 6:
-                Object obj4 = (off) h0e.a(parcel, off.CREATOR);
+                Object obj4 = (pff) h0e.a(parcel, pff.CREATOR);
                 h0e.b(parcel);
                 T(new pw((Binder) this, obj4, (byte) 21), "onNotificationReceived", obj4);
                 return true;

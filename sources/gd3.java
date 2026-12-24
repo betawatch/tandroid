@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gd3 implements x93 {
     public final Context a;
@@ -92,7 +92,7 @@ public final class gd3 implements x93 {
     @Override // x93
     public final long open(da3 da3Var) {
         x93 x93Var;
-        uaf.p(this.w == null);
+        vaf.p(this.w == null);
         Uri uri = da3Var.a;
         String scheme = uri.getScheme();
         String str = spc.a;
@@ -147,7 +147,7 @@ public final class gd3 implements x93 {
                     } catch (ClassNotFoundException unused) {
                         rtd.f("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
                     } catch (Exception e) {
-                        gic.h("Error instantiating RTMP extension", e);
+                        xhc.h("Error instantiating RTMP extension", e);
                         return 0L;
                     }
                     x93 x93Var4 = this.h;

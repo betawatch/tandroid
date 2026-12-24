@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzfx extends lsb implements ow4 {
     Object zza;
@@ -53,7 +53,7 @@ final class zzfx extends lsb implements ow4 {
         j03 j03Var = j03.a;
         try {
             if (i == 0) {
-                icf.b(obj);
+                jcf.b(obj);
                 zzgrVar = (zzgr) this.zzf;
                 zzfpVar = this.zzc.zza;
                 long j = this.zzd;
@@ -69,10 +69,10 @@ final class zzfx extends lsb implements ow4 {
             if (i == 1) {
                 zzgrVar = (zzgr) this.zza;
                 zzgrVar2 = (zzgr) this.zzf;
-                icf.b(obj);
+                jcf.b(obj);
             } else if (i == 2) {
                 zzgrVar3 = (zzgr) this.zzf;
-                icf.b(obj);
+                jcf.b(obj);
                 zzxn zzxnVar = (zzxn) obj;
                 zzgb zzgbVar = this.zzc;
                 zzgbVar.zze = zzxnVar;
@@ -83,14 +83,14 @@ final class zzfx extends lsb implements ow4 {
                 obj = zzfpVar2.zzn(zzxnVar, j2, this);
             } else {
                 if (i != 3) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     zzgb zzgbVar2 = this.zzc;
                     zzdsVar = zzdv.zzb;
                     zzgbVar2.zzf = zzdsVar;
                     return Boolean.valueOf(((es2) this.zze).B(emc.a));
                 }
                 zzgrVar3 = (zzgr) this.zzf;
-                icf.b(obj);
+                jcf.b(obj);
                 this.zzf = null;
                 this.zzb = 4;
             }

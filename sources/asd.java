@@ -4,7 +4,7 @@ import j$.util.Objects;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class asd extends kqd {
     public static final asd n = new asd(null, new Object[0], 0);
@@ -57,7 +57,7 @@ public final class asd extends kqd {
             Objects.requireNonNull(objArr2[1]);
             return new asd(null, objArr2, 1);
         }
-        wof.b(i5, objArr2.length >> 1);
+        xof.b(i5, objArr2.length >> 1);
         char c3 = 2;
         int max = Math.max(i5, 2);
         if (max < 751619276) {
@@ -92,7 +92,7 @@ public final class asd extends kqd {
                     Objects.requireNonNull(obj3);
                     Object obj4 = objArr2[i11 ^ i6];
                     Objects.requireNonNull(obj4);
-                    int a = lpf.a(obj3.hashCode());
+                    int a = mpf.a(obj3.hashCode());
                     while (true) {
                         int i12 = a & i7;
                         z2 = z5;
@@ -167,7 +167,7 @@ public final class asd extends kqd {
                         Objects.requireNonNull(obj8);
                         Object obj9 = objArr2[i18 ^ 1];
                         Objects.requireNonNull(obj9);
-                        int a2 = lpf.a(obj8.hashCode());
+                        int a2 = mpf.a(obj8.hashCode());
                         while (true) {
                             int i19 = a2 & i7;
                             int i20 = iArr[i19];
@@ -224,7 +224,7 @@ public final class asd extends kqd {
                     Objects.requireNonNull(obj11);
                     Object obj12 = objArr2[i25 ^ 1];
                     Objects.requireNonNull(obj12);
-                    int a3 = lpf.a(obj11.hashCode());
+                    int a3 = mpf.a(obj11.hashCode());
                     while (true) {
                         int i26 = a3 & i7;
                         char c4 = (char) sArr[i26];
@@ -290,7 +290,7 @@ public final class asd extends kqd {
                     if (obj4 instanceof byte[]) {
                         byte[] bArr = (byte[]) obj4;
                         int length = bArr.length - 1;
-                        int a = lpf.a(obj.hashCode());
+                        int a = mpf.a(obj.hashCode());
                         while (true) {
                             int i2 = a & length;
                             int i3 = bArr[i2] & 255;
@@ -306,7 +306,7 @@ public final class asd extends kqd {
                     } else if (obj4 instanceof short[]) {
                         short[] sArr = (short[]) obj4;
                         int length2 = sArr.length - 1;
-                        int a2 = lpf.a(obj.hashCode());
+                        int a2 = mpf.a(obj.hashCode());
                         while (true) {
                             int i4 = a2 & length2;
                             char c = (char) sArr[i4];
@@ -322,7 +322,7 @@ public final class asd extends kqd {
                     } else {
                         int[] iArr = (int[]) obj4;
                         int length3 = iArr.length - 1;
-                        int a3 = lpf.a(obj.hashCode());
+                        int a3 = mpf.a(obj.hashCode());
                         while (true) {
                             int i5 = a3 & length3;
                             int i6 = iArr[i5];

@@ -2,7 +2,7 @@
 
 import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class cxd extends gtd {
     public final /* synthetic */ hxd h;
@@ -16,7 +16,7 @@ public final class cxd extends gtd {
     @Override // java.util.List
     public final /* bridge */ /* synthetic */ Object get(int i) {
         hxd hxdVar = this.h;
-        cmf.a(i, hxdVar.r ? 1 : 0);
+        dmf.a(i, hxdVar.r ? 1 : 0);
         Object[] objArr = hxdVar.n;
         int i2 = i << 1;
         Object obj = objArr[i2];

@@ -85,7 +85,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jv1 implements rd2 {
     public final /* synthetic */ zv1 a;
@@ -817,7 +817,7 @@ public final class jv1 implements rd2 {
                         m6cVar3.R = viewGroup3;
                         viewGroup3.setPivotX(0.0f);
                         m6cVar3.R.setPivotY(0.0f);
-                        j6cVar4.addView(m6cVar3.R, n6f.e(-2, -2, i2));
+                        j6cVar4.addView(m6cVar3.R, o6f.e(-2, -2, i2));
                         ArrayList arrayList3 = new ArrayList();
                         ArrayList arrayList4 = new ArrayList();
                         ArrayList arrayList5 = new ArrayList();
@@ -859,7 +859,7 @@ public final class jv1 implements rd2 {
                         m6cVar.T = viewGroup4;
                         viewGroup4.setPivotX(0.0f);
                         m6cVar.T.setPivotY(0.0f);
-                        viewGroup.addView(m6cVar.T, n6f.e(-2, -2, 51));
+                        viewGroup.addView(m6cVar.T, o6f.e(-2, -2, 51));
                         viewGroup2 = m6cVar.T;
                         if (viewGroup2 instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                         }
@@ -1029,7 +1029,7 @@ public final class jv1 implements rd2 {
                         m6cVar3.R = viewGroup32;
                         viewGroup32.setPivotX(0.0f);
                         m6cVar3.R.setPivotY(0.0f);
-                        j6cVar4.addView(m6cVar3.R, n6f.e(-2, -2, i2));
+                        j6cVar4.addView(m6cVar3.R, o6f.e(-2, -2, i2));
                         ArrayList arrayList32 = new ArrayList();
                         ArrayList arrayList42 = new ArrayList();
                         ArrayList arrayList52 = new ArrayList();
@@ -1094,16 +1094,16 @@ public final class jv1 implements rd2 {
                                             sm0Var = sm0Var22;
                                             m6cVar = m6cVar3;
                                             if (z7) {
-                                                g16Var.r(new jd7(m6cVar.getContext(), 0, fc7Var3, new e6c(m6cVar, (byte) 0), m6cVar.a), n6f.o(-1, 36));
+                                                g16Var.r(new jd7(m6cVar.getContext(), 0, fc7Var3, new e6c(m6cVar, (byte) 0), m6cVar.a), o6f.o(-1, 36));
                                                 g16Var.k();
                                             } else if (z11) {
-                                                g16Var.r(new jd7(m6cVar.getContext(), 1, fc7Var3, new e6c(m6cVar, (byte) 2), m6cVar.a), n6f.o(-1, 36));
+                                                g16Var.r(new jd7(m6cVar.getContext(), 1, fc7Var3, new e6c(m6cVar, (byte) 2), m6cVar.a), o6f.o(-1, 36));
                                                 g16Var.k();
                                             }
                                         } else {
                                             pd7 pd7Var = new pd7(m6cVar3.getContext(), zv1Var.getCurrentAccount(), fc7Var2, zv1Var.e);
                                             FrameLayout frameLayout = new FrameLayout(m6cVar3.getContext());
-                                            frameLayout.addView(pd7Var, n6f.c(36.0f, -1));
+                                            frameLayout.addView(pd7Var, o6f.c(36.0f, -1));
                                             g16 M = J2.M();
                                             c8 c8Var = new c8(0, m6cVar3.a, m6cVar3.getContext(), true, false);
                                             c8Var.setItemHeight(44);
@@ -1120,7 +1120,7 @@ public final class jv1 implements rd2 {
                                             frameLayout2.addView(c8Var);
                                             linearLayout.addView(frameLayout2);
                                             z9 = z3;
-                                            linearLayout.addView(new l8(m6cVar3.getContext(), k0cVar), n6f.o(-1, 8));
+                                            linearLayout.addView(new l8(m6cVar3.getContext(), k0cVar), o6f.o(-1, 8));
                                             frameLayout2.setOnClickListener(new rs8(J2, (byte) 1));
                                             arrayList2 = arrayList52;
                                             sm0Var = sm0Var22;
@@ -1128,7 +1128,7 @@ public final class jv1 implements rd2 {
                                             g16Var = J2;
                                             m6cVar = m6cVar3;
                                             pd7Var.setOnClickListener(i6cVar);
-                                            linearLayout.addView(a, n6f.o(-1, -2));
+                                            linearLayout.addView(a, o6f.o(-1, -2));
                                             M.q(linearLayout);
                                             g16Var.q(frameLayout);
                                             g16Var.k();
@@ -1145,7 +1145,7 @@ public final class jv1 implements rd2 {
                                         m6cVar.T = viewGroup42;
                                         viewGroup42.setPivotX(0.0f);
                                         m6cVar.T.setPivotY(0.0f);
-                                        viewGroup.addView(m6cVar.T, n6f.e(-2, -2, 51));
+                                        viewGroup.addView(m6cVar.T, o6f.e(-2, -2, 51));
                                         viewGroup2 = m6cVar.T;
                                         if (viewGroup2 instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                                             ((ActionBarPopupWindow$ActionBarPopupWindowLayout) viewGroup2).setOnSizeChangedListener(new ztb(m6cVar, (byte) 6));
@@ -1163,7 +1163,7 @@ public final class jv1 implements rd2 {
                                             fc7 fc7Var6 = fc7Var3;
                                             hf9Var.setDelegate(new yja(m6cVar2, zv1Var4, fc7Var6, hf9Var, (byte) 17));
                                             m6cVar2.Q = hf9Var;
-                                            viewGroup.addView(hf9Var, n6f.e(-2, (int) ((hf9Var.getTopOffset() / bm.p) + 52.0f + 22.0f), 51));
+                                            viewGroup.addView(hf9Var, o6f.e(-2, (int) ((hf9Var.getTopOffset() / bm.p) + 52.0f + 22.0f), 51));
                                             z10 = true;
                                             hf9Var.m(fc7Var6, zv1Var4.u8, true);
                                             m6cVar2.Q.setTransitionProgress(1.0f);
@@ -1196,7 +1196,7 @@ public final class jv1 implements rd2 {
                                 m6cVar.T = viewGroup422;
                                 viewGroup422.setPivotX(0.0f);
                                 m6cVar.T.setPivotY(0.0f);
-                                viewGroup.addView(m6cVar.T, n6f.e(-2, -2, 51));
+                                viewGroup.addView(m6cVar.T, o6f.e(-2, -2, 51));
                                 viewGroup2 = m6cVar.T;
                                 if (viewGroup2 instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                                 }
@@ -1236,7 +1236,7 @@ public final class jv1 implements rd2 {
                                 m6cVar.T = viewGroup4222;
                                 viewGroup4222.setPivotX(0.0f);
                                 m6cVar.T.setPivotY(0.0f);
-                                viewGroup.addView(m6cVar.T, n6f.e(-2, -2, 51));
+                                viewGroup.addView(m6cVar.T, o6f.e(-2, -2, 51));
                                 viewGroup2 = m6cVar.T;
                                 if (viewGroup2 instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                                 }
@@ -1270,7 +1270,7 @@ public final class jv1 implements rd2 {
                         m6cVar.T = viewGroup42222;
                         viewGroup42222.setPivotX(0.0f);
                         m6cVar.T.setPivotY(0.0f);
-                        viewGroup.addView(m6cVar.T, n6f.e(-2, -2, 51));
+                        viewGroup.addView(m6cVar.T, o6f.e(-2, -2, 51));
                         viewGroup2 = m6cVar.T;
                         if (viewGroup2 instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                         }
@@ -1294,7 +1294,7 @@ public final class jv1 implements rd2 {
                 m6cVar3.R = viewGroup322;
                 viewGroup322.setPivotX(0.0f);
                 m6cVar3.R.setPivotY(0.0f);
-                j6cVar4.addView(m6cVar3.R, n6f.e(-2, -2, i2));
+                j6cVar4.addView(m6cVar3.R, o6f.e(-2, -2, i2));
                 ArrayList arrayList322 = new ArrayList();
                 ArrayList arrayList422 = new ArrayList();
                 ArrayList arrayList522 = new ArrayList();
@@ -1336,7 +1336,7 @@ public final class jv1 implements rd2 {
                 m6cVar.T = viewGroup422222;
                 viewGroup422222.setPivotX(0.0f);
                 m6cVar.T.setPivotY(0.0f);
-                viewGroup.addView(m6cVar.T, n6f.e(-2, -2, 51));
+                viewGroup.addView(m6cVar.T, o6f.e(-2, -2, 51));
                 viewGroup2 = m6cVar.T;
                 if (viewGroup2 instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                 }
@@ -1479,7 +1479,7 @@ public final class jv1 implements rd2 {
         ieVar.j(wi6.M0(2131751560, null), new o(y0Var, editText, b2));
         ieVar.g(wi6.M0(2131752564, null), null);
         deVar.O = new rf(editText, b3);
-        frameLayout.addView(editText, n6f.d(-1, -2.0f, 0, 23.0f, 0.0f, 23.0f, 21.0f));
+        frameLayout.addView(editText, o6f.d(-1, -2.0f, 0, 23.0f, 0.0f, 23.0f, 21.0f));
         editText.requestFocus();
         bm.h3(new c1(editText, (byte) 13), 100L);
         zv1Var.showDialog(deVar);
@@ -2429,7 +2429,7 @@ public final class jv1 implements rd2 {
             if (zv1Var.Ba == null) {
                 jc9 jc9Var = new jc9(zv1Var.getParentActivity());
                 zv1Var.Ba = jc9Var;
-                zv1Var.n1.addView(jc9Var, n6f.e(-1, -1, 48));
+                zv1Var.n1.addView(jc9Var, o6f.e(-1, -1, 48));
             }
             jc9 jc9Var2 = zv1Var.Ba;
             HashMap hashMap = jc9Var2.a;
@@ -3793,7 +3793,7 @@ public final class jv1 implements rd2 {
         if (ic9Var.N) {
             float f3 = (f - rectF.left) + ic9Var.V;
             float f4 = (f2 - rectF.top) + ic9Var.W;
-            int b = (((float) (-bm.M(37.0f))) >= f4 || f4 >= rectF.height()) ? -1 : t7f.b((int) Math.floor((f3 - (bm.M(9.0f) - (bm.M(11.0f) / 2.0f))) / bm.M(53.0f)), 0, fc9VarArr.length - 1);
+            int b = (((float) (-bm.M(37.0f))) >= f4 || f4 >= rectF.height()) ? -1 : u7f.b((int) Math.floor((f3 - (bm.M(9.0f) - (bm.M(11.0f) / 2.0f))) / bm.M(53.0f)), 0, fc9VarArr.length - 1);
             if (ic9Var.S != b) {
                 ic9Var.a.performHapticFeedback(3, 1);
                 ic9Var.S = b;
@@ -4218,7 +4218,7 @@ public final class jv1 implements rd2 {
         in5Var2.r0 = new ek1(this, in5Var2, (byte) 21);
         in5Var2.u(bm.W2(wi6.a0(null, null, 2131750804, str)));
         zv1Var.Q1.l(zv1Var.M);
-        zv1Var.n1.addView(zv1Var.Q1, n6f.d(-1, 520.0f, 55, 16.0f, 0.0f, 16.0f, 0.0f));
+        zv1Var.n1.addView(zv1Var.Q1, o6f.d(-1, 520.0f, 55, 16.0f, 0.0f, 16.0f, 0.0f));
         zv1Var.n1.post(new cr1((Object) this, (Object) yd2Var, i2, i, (byte) 2));
     }
 
@@ -4482,7 +4482,7 @@ public final class jv1 implements rd2 {
                 View view = new View(parentActivity);
                 d.f = view;
                 view.setBackgroundColor(2130706432);
-                d.e.addView(d.f, n6f.e(-1, -2, 80));
+                d.e.addView(d.f, o6f.e(-1, -2, 80));
                 d.e.setFocusable(false);
                 d.d.addView(d.e);
                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) d.e.getLayoutParams();
@@ -4506,29 +4506,29 @@ public final class jv1 implements rd2 {
                 d.G.K(-1, false);
                 d.G.setBackButtonImage(R.drawable.ic_ab_back);
                 d.G.setTitleRightMargin(bm.M(70.0f));
-                d.e.addView(d.G, n6f.c(-2.0f, -1));
+                d.e.addView(d.G, o6f.c(-2.0f, -1));
                 d.G.setActionBarMenuOnItemClick(new ey8(d, (byte) 13));
                 in5 in5Var = new in5(parentActivity, 1);
                 d.r = in5Var;
                 in5Var.o(1.0f, -26.0f);
                 d.r.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-                d.e.addView(d.r, n6f.d(-1, 80.0f, 53, 0.0f, 48.0f, 0.0f, 0.0f));
+                d.e.addView(d.r, o6f.d(-1, 80.0f, 53, 0.0f, 48.0f, 0.0f, 0.0f));
                 x8a x8aVar = new x8a(d, parentActivity);
                 d.n = x8aVar;
-                d.e.addView(x8aVar, n6f.d(xw7.D1, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+                d.e.addView(x8aVar, o6f.d(xw7.D1, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
                 k59 k59Var = new k59(d, (byte) 9);
                 d.T = new y8a(d, parentActivity);
                 View view2 = new View(parentActivity);
                 d.S = view2;
                 view2.setBackgroundColor(2130706432);
-                d.T.addView(d.S, n6f.e(-1, -1, xw7.D1));
+                d.T.addView(d.S, o6f.e(-1, -1, xw7.D1));
                 xxa xxaVar = new xxa(d.e.getContext());
                 d.R = xxaVar;
                 xxaVar.setTextColor(-1);
                 d.R.setGravity(53);
                 d.R.setTextSize(14);
                 d.R.setImportantForAccessibility(2);
-                d.T.addView(d.R, n6f.d(-2, -2.0f, 53, 0.0f, 15.0f, 12.0f, 0.0f));
+                d.T.addView(d.R, o6f.d(-2, -2.0f, 53, 0.0f, 15.0f, 12.0f, 0.0f));
                 g19 g19Var = new g19((byte) 4, parentActivity, d);
                 d.Q = g19Var;
                 mtc mtcVar = new mtc(g19Var);
@@ -4542,7 +4542,7 @@ public final class jv1 implements rd2 {
                 mtcVar2.A = 1509949439;
                 mtcVar2.j = k59Var;
                 d.T.addView(d.Q);
-                d.e.addView(d.T, n6f.e(-1, 48, 80));
+                d.e.addView(d.T, o6f.e(-1, 48, 80));
                 tl8 tl8Var = new tl8(null, new n83(), (byte) 1);
                 d.X = tl8Var;
                 tl8Var.j0 = true;
@@ -4576,7 +4576,7 @@ public final class jv1 implements rd2 {
                 d.U.setAlpha(0.0f);
                 d.U.setPivotX(bm.M(32.0f));
                 d.U.setPivotY(bm.M(32.0f));
-                d.e.addView(d.U, n6f.e(64, 64, 17));
+                d.e.addView(d.U, o6f.e(64, 64, 17));
                 WindowManager.LayoutParams layoutParams2 = new WindowManager.LayoutParams();
                 d.c = layoutParams2;
                 layoutParams2.height = -1;
@@ -4906,7 +4906,7 @@ public final class jv1 implements rd2 {
                     e9aVar2.R = false;
                     TextureView textureView2 = new TextureView(activity);
                     e9aVar2.Q = textureView2;
-                    viewGroup.addView(textureView2, 0, n6f.c(i, i));
+                    viewGroup.addView(textureView2, 0, o6f.c(i, i));
                 }
                 ctc ctcVar = MediaController.y().j0;
                 if (ctcVar != null) {
@@ -5009,9 +5009,9 @@ public final class jv1 implements rd2 {
                     in5 in5Var6 = e9aVar2.y;
                     yd2 yd2Var6 = e9aVar2.P;
                     if (z4) {
-                        viewGroup.addView(in5Var6, n6f.d((int) ((yd2Var6.getWidth() / bm.p) * 0.6f), 150.0f, 17, 0.0f, (-75.0f) - (((e9aVar2.P.getHeight() + e9aVar2.L) / bm.p) / 2.0f), 0.0f, 0.0f));
+                        viewGroup.addView(in5Var6, o6f.d((int) ((yd2Var6.getWidth() / bm.p) * 0.6f), 150.0f, 17, 0.0f, (-75.0f) - (((e9aVar2.P.getHeight() + e9aVar2.L) / bm.p) / 2.0f), 0.0f, 0.0f));
                     } else {
-                        viewGroup.addView(in5Var6, n6f.d((int) ((yd2Var6.getWidth() / bm.p) * 0.6f), 150.0f, 17, ((((e9aVar2.P.getWidth() * (-0.39999998f)) / 2.0f) + e9aVar2.P.getBoundsLeft()) / bm.p) + 1.0f, ((-75.0f) - ((e9aVar2.P.getHeight() / bm.p) / 2.0f)) - 8.0f, 0.0f, 0.0f));
+                        viewGroup.addView(in5Var6, o6f.d((int) ((yd2Var6.getWidth() / bm.p) * 0.6f), 150.0f, 17, ((((e9aVar2.P.getWidth() * (-0.39999998f)) / 2.0f) + e9aVar2.P.getBoundsLeft()) / bm.p) + 1.0f, ((-75.0f) - ((e9aVar2.P.getHeight() / bm.p) / 2.0f)) - 8.0f, 0.0f, 0.0f));
                     }
                     e9aVar2.y.x();
                 }
@@ -5032,10 +5032,10 @@ public final class jv1 implements rd2 {
                     textView3.setBackground(p0c.h0(64, 64, 64, 64, 771751936, 1140850688, 1140850688));
                 }
                 e9aVar2.E.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(6.0f));
-                bdf.a(e9aVar2.E);
+                cdf.a(e9aVar2.E);
                 e9aVar2.E.setText(wi6.M0(z2 ? 2131742993 : 2131742990, null));
                 e9aVar2.E.setOnClickListener(new a9a(e9aVar2, (byte) 1));
-                viewGroup.addView(e9aVar2.E, n6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 18.0f));
+                viewGroup.addView(e9aVar2.E, o6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 18.0f));
                 if (!z2 && (d9aVar = e9aVar2.O) != null && d9aVar.getMessageObject() != null && e9aVar2.O.getMessageObject().k != null) {
                     e9aVar2.O.getMessageObject().k.media_unread = false;
                     e9aVar2.O.invalidate();
@@ -5286,7 +5286,7 @@ public final class jv1 implements rd2 {
                     ws8Var.K = us8Var;
                     ws8Var.M.s0(us8Var);
                     ws8Var.K.t0(ws8Var.M);
-                    ws8Var.K.setDelegate(new klf((byte) 23));
+                    ws8Var.K.setDelegate(new llf((byte) 23));
                     us8 us8Var2 = ws8Var.K;
                     fc7 fc7Var4 = ws8Var.I;
                     ac7 currentMessagesGroup = ws8Var.M.getCurrentMessagesGroup();
@@ -5300,7 +5300,7 @@ public final class jv1 implements rd2 {
                     ws8Var.M.u0(vs8Var);
                     ws8Var.M.s0(ws8Var.L);
                     ws8Var.L.t0(ws8Var.M);
-                    ws8Var.L.setDelegate(new kif((byte) 23));
+                    ws8Var.L.setDelegate(new lif((byte) 23));
                     vs8 vs8Var2 = ws8Var.L;
                     fc7 fc7Var5 = ws8Var.I;
                     ac7 currentMessagesGroup2 = ws8Var.M.getCurrentMessagesGroup();
@@ -5432,7 +5432,7 @@ public final class jv1 implements rd2 {
                         qg9Var.setMinimumHeight(bm.M(48.0f));
                         qg9Var.setText(wi6.G(pollAnswerVoters.voters, "PollVotesCount", new Object[0]));
                         qg9Var.a.d(pollAnswerVoters.recent_voters, false);
-                        qg9Var.setLayoutParams(n6f.o(-1, 48));
+                        qg9Var.setLayoutParams(o6f.o(-1, 48));
                         int i9 = p0c.C5;
                         tx9 W = p0c.W(p0c.v0(null, i9, false), 12, 0);
                         n1c M2 = r1c.M(i9);
@@ -5526,17 +5526,17 @@ public final class jv1 implements rd2 {
                         ad0 ad0Var = new ad0((k0c) null);
                         ad0Var.k(d2);
                         mf0Var.g(d2, ad0Var);
-                        frameLayout.addView(mf0Var, n6f.d(34, 34.0f, 51, 13.0f, 11.0f, 0.0f, 11.0f));
+                        frameLayout.addView(mf0Var, o6f.d(34, 34.0f, 51, 13.0f, 11.0f, 0.0f, 11.0f));
                         TextView textView = new TextView(context);
                         r1c.X(textView, p0c.d5, k0cVar2);
                         textView.setTextSize(1, 14.0f);
                         textView.setText(V2);
                         textView.setMaxWidth(bm.M(150.0f));
                         textView.setLineSpacing(bm.M(3.0f), 1.0f);
-                        frameLayout.addView(textView, n6f.d(-2, -2.0f, 55, 59.0f, 8.0f, 16.0f, 0.0f));
+                        frameLayout.addView(textView, o6f.d(-2, -2.0f, 55, 59.0f, 8.0f, 16.0f, 0.0f));
                         frameLayout.setOnClickListener(new sy5(J, kx6Var, (byte) 2));
                         i = -2;
-                        J.r(frameLayout, n6f.o(-1, -2));
+                        J.r(frameLayout, o6f.o(-1, -2));
                         J.W(p0c.p1(0.06f, p0c.u0(p0c.y8, k0cVar)));
                         J.T(sm0Var, v7e.k(k0cVar), false);
                         J.b0();
@@ -5544,7 +5544,7 @@ public final class jv1 implements rd2 {
                         ws8Var2.S = viewGroup2;
                         viewGroup2.setPivotX(0.0f);
                         ws8Var2.S.setPivotY(0.0f);
-                        ts8Var4.addView(ws8Var2.S, n6f.e(i, i, 51));
+                        ts8Var4.addView(ws8Var2.S, o6f.e(i, i, 51));
                         ArrayList arrayList8 = new ArrayList();
                         ArrayList arrayList9 = new ArrayList();
                         ArrayList arrayList10 = new ArrayList();
@@ -5598,16 +5598,16 @@ public final class jv1 implements rd2 {
                                     lm1Var = lm1Var2;
                                     ws8Var3 = ws8Var2;
                                     if (z4) {
-                                        g16Var.r(new jd7(ws8Var3.getContext(), 0, fc7Var3, new os8(ws8Var3, (byte) 1), ws8Var3.b), n6f.o(-1, 36));
+                                        g16Var.r(new jd7(ws8Var3.getContext(), 0, fc7Var3, new os8(ws8Var3, (byte) 1), ws8Var3.b), o6f.o(-1, 36));
                                         g16Var.k();
                                     } else if (z13) {
-                                        g16Var.r(new jd7(ws8Var3.getContext(), 1, fc7Var3, new os8(ws8Var3, (byte) 2), ws8Var3.b), n6f.o(-1, 36));
+                                        g16Var.r(new jd7(ws8Var3.getContext(), 1, fc7Var3, new os8(ws8Var3, (byte) 2), ws8Var3.b), o6f.o(-1, 36));
                                         g16Var.k();
                                     }
                                 } else {
                                     pd7 pd7Var = new pd7(ws8Var2.getContext(), zv1Var.getCurrentAccount(), fc7Var2, zv1Var.e);
                                     FrameLayout frameLayout2 = new FrameLayout(ws8Var2.getContext());
-                                    frameLayout2.addView(pd7Var, n6f.c(36.0f, -1));
+                                    frameLayout2.addView(pd7Var, o6f.c(36.0f, -1));
                                     g16 M4 = J2.M();
                                     c8 c8Var = new c8(0, ws8Var2.b, ws8Var2.getContext(), true, false);
                                     c8Var.setItemHeight(44);
@@ -5623,7 +5623,7 @@ public final class jv1 implements rd2 {
                                     frameLayout3.addView(c8Var);
                                     linearLayout.addView(frameLayout3);
                                     z5 = z12;
-                                    linearLayout.addView(new l8(ws8Var7.getContext(), k0cVar), n6f.o(-1, 8));
+                                    linearLayout.addView(new l8(ws8Var7.getContext(), k0cVar), o6f.o(-1, 8));
                                     frameLayout3.setOnClickListener(new rs8(J2, (byte) 0));
                                     fc7Var3 = fc7Var2;
                                     arrayList = arrayList10;
@@ -5633,7 +5633,7 @@ public final class jv1 implements rd2 {
                                     g16Var = J2;
                                     ws8Var3 = ws8Var7;
                                     pd7Var.setOnClickListener(ss8Var);
-                                    linearLayout.addView(a2, n6f.o(-1, -2));
+                                    linearLayout.addView(a2, o6f.o(-1, -2));
                                     M4.q(linearLayout);
                                     g16Var.q(frameLayout2);
                                     g16Var.k();
@@ -5652,7 +5652,7 @@ public final class jv1 implements rd2 {
                                 ws8Var3.U = viewGroup3;
                                 viewGroup3.setPivotX(0.0f);
                                 ws8Var3.U.setPivotY(0.0f);
-                                ts8Var4.addView(ws8Var3.U, n6f.e(-2, -2, 51));
+                                ts8Var4.addView(ws8Var3.U, o6f.e(-2, -2, 51));
                                 viewGroup = ws8Var3.U;
                                 if (viewGroup instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                                     ((ActionBarPopupWindow$ActionBarPopupWindowLayout) viewGroup).setOnSizeChangedListener(new e78(ws8Var3, (byte) 14));
@@ -5670,7 +5670,7 @@ public final class jv1 implements rd2 {
                                     fc7 fc7Var6 = fc7Var3;
                                     hf9Var.setDelegate(new yja(ws8Var4, zv1Var6, fc7Var6, hf9Var, (byte) 13));
                                     ws8Var4.R = hf9Var;
-                                    ts8Var4.addView(hf9Var, n6f.e(-2, (int) ((hf9Var.getTopOffset() / bm.p) + 52.0f + 22.0f), 51));
+                                    ts8Var4.addView(hf9Var, o6f.e(-2, (int) ((hf9Var.getTopOffset() / bm.p) + 52.0f + 22.0f), 51));
                                     z6 = true;
                                     hf9Var.m(fc7Var6, zv1Var6.u8, true);
                                     ws8Var4.R.setTransitionProgress(1.0f);
@@ -5699,7 +5699,7 @@ public final class jv1 implements rd2 {
                         ws8Var3.U = viewGroup32;
                         viewGroup32.setPivotX(0.0f);
                         ws8Var3.U.setPivotY(0.0f);
-                        ts8Var4.addView(ws8Var3.U, n6f.e(-2, -2, 51));
+                        ts8Var4.addView(ws8Var3.U, o6f.e(-2, -2, 51));
                         viewGroup = ws8Var3.U;
                         if (viewGroup instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                         }
@@ -5726,7 +5726,7 @@ public final class jv1 implements rd2 {
                 ws8Var2.S = viewGroup22;
                 viewGroup22.setPivotX(0.0f);
                 ws8Var2.S.setPivotY(0.0f);
-                ts8Var4.addView(ws8Var2.S, n6f.e(i, i, 51));
+                ts8Var4.addView(ws8Var2.S, o6f.e(i, i, 51));
                 ArrayList arrayList82 = new ArrayList();
                 ArrayList arrayList92 = new ArrayList();
                 ArrayList arrayList102 = new ArrayList();
@@ -5766,7 +5766,7 @@ public final class jv1 implements rd2 {
                         ws8Var3.U = viewGroup322;
                         viewGroup322.setPivotX(0.0f);
                         ws8Var3.U.setPivotY(0.0f);
-                        ts8Var4.addView(ws8Var3.U, n6f.e(-2, -2, 51));
+                        ts8Var4.addView(ws8Var3.U, o6f.e(-2, -2, 51));
                         viewGroup = ws8Var3.U;
                         if (viewGroup instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                         }
@@ -5796,7 +5796,7 @@ public final class jv1 implements rd2 {
                 ws8Var3.U = viewGroup3222;
                 viewGroup3222.setPivotX(0.0f);
                 ws8Var3.U.setPivotY(0.0f);
-                ts8Var4.addView(ws8Var3.U, n6f.e(-2, -2, 51));
+                ts8Var4.addView(ws8Var3.U, o6f.e(-2, -2, 51));
                 viewGroup = ws8Var3.U;
                 if (viewGroup instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
                 }

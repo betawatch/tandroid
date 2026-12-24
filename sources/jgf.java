@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class jgf implements m08 {
-    public static final jgf a = new jgf();
-
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
-    }
-
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class jgf {
+    public static rjc a(rjc rjcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (rjcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (rjc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                rjc rjcVar2 = new rjc();
+                int length = strArr.length;
+                while (i < length) {
+                    rjcVar2.a((rjc) map.get(strArr[i]));
+                    i++;
+                }
+                return rjcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                rjcVar.a((rjc) map.get(strArr[0]));
+                return rjcVar;
+            }
+            if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    rjcVar.a((rjc) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
-        throw null;
+        return rjcVar;
     }
 }

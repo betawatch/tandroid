@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class p8 extends FrameLayout {
     public final l61 a;
@@ -21,10 +21,10 @@ public final class p8 extends FrameLayout {
         this.c = k0cVar;
         View view = new View(context);
         this.b = view;
-        addView(view, n6f.o(-1, -1));
+        addView(view, o6f.o(-1, -1));
         l61 l61Var = new l61(k0cVar, context, true);
         this.a = l61Var;
-        addView(l61Var, n6f.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(l61Var, o6f.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
     public final void a(int i, boolean z) {

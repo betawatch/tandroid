@@ -24,7 +24,7 @@ import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mzf {
     public static final ql6 v = new ql6("MediaSessionManager", null);
@@ -37,7 +37,7 @@ public final class mzf {
     public final ComponentName g;
     public final ko2 h;
     public final ko2 i;
-    public final eof j;
+    public final fof j;
     public final yj9 k;
     public final uvd l;
     public final euf m;
@@ -56,9 +56,9 @@ public final class mzf {
         this.b = ve1Var;
         this.c = vvdVar;
         ql6 ql6Var = se1.l;
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         se1 se1Var = se1.n;
-        eof eofVar = null;
+        fof fofVar = null;
         this.d = se1Var != null ? se1Var.b() : null;
         te1 te1Var = ve1Var.f;
         this.e = te1Var == null ? null : te1Var.d;
@@ -74,7 +74,7 @@ public final class mzf {
         this.i = ko2Var2;
         ko2Var2.f = new yfe(this);
         this.k = new yj9(Looper.getMainLooper(), (byte) 3);
-        ql6 ql6Var2 = eof.u;
+        ql6 ql6Var2 = fof.u;
         te1 te1Var2 = ve1Var.f;
         if (te1Var2 != null && (dy7Var = te1Var2.d) != null) {
             hce hceVar = dy7Var.W;
@@ -97,9 +97,9 @@ public final class mzf {
                     }
                 }
             }
-            eofVar = new eof(context);
+            fofVar = new fof(context);
         }
-        this.j = eofVar;
+        this.j = fofVar;
         this.l = new uvd((Object) this, (byte) 6);
     }
 
@@ -177,8 +177,8 @@ public final class mzf {
                 return;
             }
             if (s != 0) {
-                eof eofVar = this.j;
-                if (eofVar != null) {
+                fof fofVar = this.j;
+                if (fofVar != null) {
                     v.b("Update media notification.", new Object[0]);
                     CastDevice castDevice = this.o;
                     sk9 sk9Var2 = this.n;
@@ -200,17 +200,17 @@ public final class mzf {
                                 boolean z4 = z3;
                                 boolean z5 = z;
                                 boolean z6 = z2;
-                                g01Var = eofVar.k;
+                                g01Var = fofVar.k;
                                 if (g01Var != null || z4 != g01Var.a || i2 != g01Var.b || !af1.d(string, (String) g01Var.f) || !af1.d(str, (String) g01Var.g) || z5 != g01Var.c || z6 != g01Var.d) {
-                                    eofVar.k = g01Var2;
-                                    eofVar.b();
+                                    fofVar.k = g01Var2;
+                                    fofVar.b();
                                 }
                                 awb awbVar2 = new awb((arrayList != null || arrayList.isEmpty()) ? null : (wbd) arrayList.get(0));
                                 uri = (Uri) awbVar2.b;
-                                awbVar = eofVar.l;
+                                awbVar = fofVar.l;
                                 if (awbVar != null || !af1.d(uri, (Uri) awbVar.b)) {
-                                    ko2 ko2Var = eofVar.i;
-                                    ko2Var.f = new zob(eofVar, awbVar2, (byte) 20);
+                                    ko2 ko2Var = fofVar.i;
+                                    ko2Var.f = new zob(fofVar, awbVar2, (byte) 20);
                                     ko2Var.H(uri);
                                 }
                             } else {
@@ -229,18 +229,18 @@ public final class mzf {
                                     boolean z42 = z3;
                                     boolean z52 = z;
                                     boolean z62 = z2;
-                                    g01Var = eofVar.k;
+                                    g01Var = fofVar.k;
                                     if (g01Var != null) {
                                     }
-                                    eofVar.k = g01Var22;
-                                    eofVar.b();
+                                    fofVar.k = g01Var22;
+                                    fofVar.b();
                                     awb awbVar22 = new awb((arrayList != null || arrayList.isEmpty()) ? null : (wbd) arrayList.get(0));
                                     uri = (Uri) awbVar22.b;
-                                    awbVar = eofVar.l;
+                                    awbVar = fofVar.l;
                                     if (awbVar != null) {
                                     }
-                                    ko2 ko2Var2 = eofVar.i;
-                                    ko2Var2.f = new zob(eofVar, awbVar22, (byte) 20);
+                                    ko2 ko2Var2 = fofVar.i;
+                                    ko2Var2.f = new zob(fofVar, awbVar22, (byte) 20);
                                     ko2Var2.H(uri);
                                 }
                             }
@@ -257,18 +257,18 @@ public final class mzf {
                         boolean z422 = z3;
                         boolean z522 = z;
                         boolean z622 = z2;
-                        g01Var = eofVar.k;
+                        g01Var = fofVar.k;
                         if (g01Var != null) {
                         }
-                        eofVar.k = g01Var222;
-                        eofVar.b();
+                        fofVar.k = g01Var222;
+                        fofVar.b();
                         awb awbVar222 = new awb((arrayList != null || arrayList.isEmpty()) ? null : (wbd) arrayList.get(0));
                         uri = (Uri) awbVar222.b;
-                        awbVar = eofVar.l;
+                        awbVar = fofVar.l;
                         if (awbVar != null) {
                         }
-                        ko2 ko2Var22 = eofVar.i;
-                        ko2Var22.f = new zob(eofVar, awbVar222, (byte) 20);
+                        ko2 ko2Var22 = fofVar.i;
+                        ko2Var22.f = new zob(fofVar, awbVar222, (byte) 20);
                         ko2Var22.H(uri);
                     }
                 }
@@ -302,7 +302,7 @@ public final class mzf {
                 sk9 sk9Var = this.n;
                 if (sk9Var != null && sk9Var.h()) {
                     t77 e = sk9Var.e();
-                    raf.h(e);
+                    saf.h(e);
                     if ((e.n & 128) != 0 || e.G != 0) {
                         return 16L;
                     }
@@ -318,7 +318,7 @@ public final class mzf {
             sk9 sk9Var2 = this.n;
             if (sk9Var2 != null && sk9Var2.h()) {
                 t77 e2 = sk9Var2.e();
-                raf.h(e2);
+                saf.h(e2);
                 if ((e2.n & 64) != 0 || e2.G != 0) {
                     return 32L;
                 }
@@ -587,13 +587,13 @@ public final class mzf {
     }
 
     public final void h() {
-        eof eofVar = this.j;
-        if (eofVar != null) {
+        fof fofVar = this.j;
+        if (fofVar != null) {
             v.b("Stopping media notification.", new Object[0]);
-            ko2 ko2Var = eofVar.i;
+            ko2 ko2Var = fofVar.i;
             ko2Var.I();
             ko2Var.f = null;
-            NotificationManager notificationManager = eofVar.b;
+            NotificationManager notificationManager = fofVar.b;
             if (notificationManager != null) {
                 notificationManager.cancel("castMediaNotification", 1);
             }

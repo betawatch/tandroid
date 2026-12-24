@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
-public final class ngf implements m08 {
-    public static final ngf a = new ngf();
+import java.util.Arrays;
 
-    static {
-        m0c.y(m0c.p(m1e.class, new gzd(1)));
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
+public final class ngf {
+    public final Float a;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof ngf) {
+            return p9f.a(null, null) && p9f.a(this.a, ((ngf) obj).a) && p9f.a(null, null);
+        }
+        return false;
     }
 
-    @Override // k64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

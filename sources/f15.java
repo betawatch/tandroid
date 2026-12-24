@@ -11,7 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class f15 extends LinearLayout {
     public final a15 a;
@@ -34,20 +34,20 @@ public final class f15 extends LinearLayout {
         int i = i15Var.x1;
         a15 a15Var = new a15(context, k0cVar);
         this.a = a15Var;
-        addView(a15Var, n6f.t(18, 18, 16, 20, 0, 0, 0));
+        addView(a15Var, o6f.t(18, 18, 16, 20, 0, 0, 0));
         FrameLayout frameLayout = new FrameLayout(context);
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         byte b = i15Var.h1;
         int i2 = b == 3 ? 24 : 28;
-        frameLayout.addView(mf0Var, n6f.e(i2, i2, 17));
+        frameLayout.addView(mf0Var, o6f.e(i2, i2, 17));
         h15 h15Var = new h15(context);
         this.c = h15Var;
-        frameLayout.addView(h15Var, n6f.e(24, 24, 17));
+        frameLayout.addView(h15Var, o6f.e(24, 24, 17));
         if (b == 3) {
             mf0Var.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
         }
-        addView(frameLayout, n6f.t(28, 28, 16, 14, 0, 0, 0));
+        addView(frameLayout, o6f.t(28, 28, 16, 14, 0, 0, 0));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 15.0f);
@@ -57,7 +57,7 @@ public final class f15 extends LinearLayout {
         if (b == 0) {
             textView.setTypeface(bm.o());
         }
-        addView(textView, n6f.q(-2, -2, 0.0f, 16, 10, 0, 0, 0));
+        addView(textView, o6f.q(-2, -2, 0.0f, 16, 10, 0, 0, 0));
         TextView textView2 = new TextView(context);
         this.e = textView2;
         textView2.setTextSize(1, 10.0f);
@@ -65,8 +65,8 @@ public final class f15 extends LinearLayout {
         textView2.setGravity(17);
         textView2.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
         textView2.setBackground(p0c.Z(bm.M(7.0f), p0c.p1(0.1f, -14509328)));
-        addView(textView2, n6f.q(-2, 15, 0.0f, 16, 6, 0, 0, 0));
-        addView(new View(context), n6f.l(1.0f, 0, 1));
+        addView(textView2, o6f.q(-2, 15, 0.0f, 16, 6, 0, 0, 0));
+        addView(new View(context), o6f.l(1.0f, 0, 1));
         TextView textView3 = new TextView(context);
         this.f = textView3;
         textView3.setTextSize(1, 15.0f);
@@ -77,6 +77,6 @@ public final class f15 extends LinearLayout {
         mutate.setBounds(0, 0, bm.M(13.0f), bm.M(13.0f));
         textView3.setCompoundDrawables(mutate, null, null, null);
         textView3.setCompoundDrawablePadding(bm.M(3.0f));
-        addView(textView3, n6f.q(-2, -2, 0.0f, 16, 8, 0, 20, 0));
+        addView(textView3, o6f.q(-2, -2, 0.0f, 16, 8, 0, 20, 0));
     }
 }

@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class xda extends ScrollView implements h0c {
     public final gn E;
@@ -75,7 +75,7 @@ public abstract class xda extends ScrollView implements h0c {
         bm.y3(this, v0);
         wda wdaVar = new wda(this, context);
         this.d = wdaVar;
-        addView(wdaVar, n6f.c(-2.0f, -1));
+        addView(wdaVar, o6f.c(-2.0f, -1));
         n7 n7Var = new n7((byte) 6, context, this);
         this.b = n7Var;
         if (Build.VERSION.SDK_INT >= 25) {

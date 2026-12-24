@@ -48,7 +48,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class x6d extends View {
     public static final /* synthetic */ int J1 = 0;
@@ -270,8 +270,8 @@ public final class x6d extends View {
         r6d r6dVar = new r6d(this, getContext());
         this.M = r6dVar;
         q6dVar.setTag(y4d.o0);
-        f5dVar.getFrontFace().addView(q6dVar, 0, n6f.c(-1.0f, -1));
-        f5dVar.getFrontFace().addView(r6dVar, f5dVar.getStickerLayerIndex(), n6f.c(-1.0f, -1));
+        f5dVar.getFrontFace().addView(q6dVar, 0, o6f.c(-1.0f, -1));
+        f5dVar.getFrontFace().addView(r6dVar, f5dVar.getStickerLayerIndex(), o6f.c(-1.0f, -1));
         if (z) {
             r6dVar.addOnLayoutChangeListener(new yl1(this, (byte) 14));
             d(cardVar);
@@ -554,7 +554,7 @@ public final class x6d extends View {
         in5Var.u(M0);
         in5Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
         in5Var.setTranslationZ(getTranslationZ() + 1.0f);
-        ((ViewGroup) getParent()).addView(in5Var, n6f.e(-1, xw7.f2, 48));
+        ((ViewGroup) getParent()).addView(in5Var, o6f.e(-1, xw7.f2, 48));
         return in5Var;
     }
 

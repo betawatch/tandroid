@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class g3c extends ai9 {
     public final Context c;
@@ -608,14 +608,14 @@ public final class g3c extends ai9 {
         if (ac2Var == ac2Var2) {
             i2 = ((e) k3cVar).currentAccount;
             yd2 yd2Var = new yd2(this.c, i2, false, null, new zd(this, (byte) 4));
-            yd2Var.setDelegate(new klf((byte) 27));
+            yd2Var.setDelegate(new llf((byte) 27));
             view = yd2Var;
         } else {
             boolean b = ac2Var.b();
             Context context = this.c;
             if (b) {
                 im1 B = im1.B(context, ac2Var, false, k3cVar.a);
-                B.setDelegate(new qof((byte) 27));
+                B.setDelegate(new rof((byte) 27));
                 view = B;
             } else {
                 if (ac2Var == ac2.w) {
@@ -623,7 +623,7 @@ public final class g3c extends ai9 {
                         ((ViewGroup) k3cVar.A0.getParent()).removeView(k3cVar.A0);
                     }
                     y19Var = new y19(context, (byte) 14);
-                    y19Var.addView(k3cVar.A0, n6f.e(-1, 76, 17));
+                    y19Var.addView(k3cVar.A0, o6f.e(-1, 76, 17));
                 } else if (ac2Var == ac2.f) {
                     view = new i82(k3cVar.getParentActivity(), (byte) 28);
                 } else {
@@ -631,7 +631,7 @@ public final class g3c extends ai9 {
                         ((ViewGroup) k3cVar.B0.getParent()).removeView(k3cVar.B0);
                     }
                     y19Var = new y19(context, (byte) 15);
-                    y19Var.addView(k3cVar.B0, n6f.e(-1, 76, 17));
+                    y19Var.addView(k3cVar.B0, o6f.e(-1, 76, 17));
                 }
                 view = y19Var;
             }

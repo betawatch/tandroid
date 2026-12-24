@@ -15,7 +15,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class i17 {
     public final ht6 a;
@@ -116,12 +116,12 @@ public final class i17 {
         this.f = false;
         for (int i5 = 0; i5 < t3aVarArr.length; i5++) {
             if (t3aVarArr[i5] != null) {
-                uaf.p(bs6Var.r(i5));
+                vaf.p(bs6Var.r(i5));
                 if (ei0VarArr[i5].b != -2) {
                     this.f = true;
                 }
             } else {
-                uaf.p(aa4VarArr[i5] == null);
+                vaf.p(aa4VarArr[i5] == null);
             }
         }
         return c;
@@ -528,12 +528,12 @@ public final class i17 {
             iArr3 = iArr8;
             int size = arrayList.size();
             sec[] secVarArr2 = new sec[size];
-            uaf.p(arrayList.size() == size);
+            vaf.p(arrayList.size() == size);
             arrayList.toArray(secVarArr2);
             tec tecVar6 = new tec(secVarArr2);
             int size2 = arrayList2.size();
             int[][] iArr19 = new int[size2][];
-            uaf.p(arrayList2.size() == size2);
+            vaf.p(arrayList2.size() == size2);
             arrayList2.toArray(iArr19);
             for (int i37 = 0; i37 < i3; i37++) {
                 if (iArr2[i37] == 5) {
@@ -555,7 +555,7 @@ public final class i17 {
         eg3.c(xy4Var, eg3Var.g, z94VarArr);
         eg3.a(xy4Var, eg3Var.g, z94VarArr);
         eg3.b(xy4Var, eg3Var.g, z94VarArr);
-        qof qofVar = eg3Var.e;
+        rof rofVar = eg3Var.e;
         bd3 bd3Var = eg3Var.b;
         bd3Var.getClass();
         ArrayList arrayList3 = new ArrayList();
@@ -854,9 +854,9 @@ public final class i17 {
             boolean r = bs6Var.r(i78);
             aa4[] aa4VarArr3 = (aa4[]) bs6Var.d;
             if (r) {
-                uaf.p(aa4VarArr3[i78] != null || this.j[i78].b == -2);
+                vaf.p(aa4VarArr3[i78] != null || this.j[i78].b == -2);
             } else {
-                uaf.p(aa4VarArr3[i78] == null);
+                vaf.p(aa4VarArr3[i78] == null);
             }
         }
         for (aa4 aa4Var4 : (aa4[]) bs6Var.d) {

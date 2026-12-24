@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class by8 extends FrameLayout {
     public gf0 a;
@@ -66,11 +66,11 @@ public final class by8 extends FrameLayout {
         i5 = ((e) privacyControlActivity).currentAccount;
         yd2 yd2Var = new yd2(context, i5);
         this.b = yd2Var;
-        yd2Var.setDelegate(new qof((byte) 23));
+        yd2Var.setDelegate(new rof((byte) 23));
         yd2Var.i6 = false;
         yd2Var.setFullyDraw(true);
         yd2Var.L3(fc7Var, null, false, false, false, false);
-        addView(yd2Var, n6f.o(-1, -2));
+        addView(yd2Var, o6f.o(-1, -2));
     }
 
     @Override // android.view.ViewGroup, android.view.View

@@ -7,7 +7,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class j9d {
     public static final Rect h = new Rect();
@@ -15,9 +15,9 @@ public final class j9d {
     public wh8 d;
     public final u55 a = new u55();
     public final t55 b = new t55();
-    public final b57 e = new b57(new gic((byte) 17));
-    public final b57 f = new b57(new gic((byte) 18));
-    public final b57 g = new b57(new gic((byte) 19));
+    public final b57 e = new b57(new xhc((byte) 18));
+    public final b57 f = new b57(new xhc((byte) 19));
+    public final b57 g = new b57(new xhc((byte) 20));
 
     public final int a(p55 p55Var) {
         if (p55Var instanceof u55) {

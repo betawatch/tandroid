@@ -9,7 +9,7 @@ import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hi7 implements Runnable {
     public final /* synthetic */ pk7 a;
@@ -273,7 +273,7 @@ public final /* synthetic */ class hi7 implements Runnable {
                 si7 si7Var = this;
                 pk7 pk7Var5 = pk7.this;
                 ArrayList arrayList12 = pk7Var5.y;
-                aic aicVar = pk7Var5.l4;
+                bic bicVar = pk7Var5.l4;
                 SparseArray sparseArray3 = pk7Var5.L0;
                 kp6 kp6Var5 = pk7Var5.U;
                 kp6 kp6Var6 = pk7Var5.V;
@@ -370,7 +370,7 @@ public final /* synthetic */ class hi7 implements Runnable {
                                     }
                                 }
                             }
-                            aicVar.d(j8);
+                            bicVar.d(j8);
                             pk7Var3 = pk7Var5;
                             i13 = i17;
                         } else {
@@ -431,7 +431,7 @@ public final /* synthetic */ class hi7 implements Runnable {
                                             }
                                         }
                                     }
-                                    aicVar.d(j8);
+                                    bicVar.d(j8);
                                 }
                                 pk7Var3 = pk7Var5;
                                 break;
@@ -488,7 +488,7 @@ public final /* synthetic */ class hi7 implements Runnable {
                                     }
                                 }
                             }
-                            aicVar.d(j8);
+                            bicVar.d(j8);
                         }
                         i17 = i13 + 1;
                         si7Var = this;

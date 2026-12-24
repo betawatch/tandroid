@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
-public final class cz3 extends ybf {
+public final class cz3 extends zbf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,7 +11,7 @@ public final class cz3 extends ybf {
         this.b = obj;
     }
 
-    @Override // ybf
+    @Override // zbf
     public final void a() {
         byte b = this.a;
         Object obj = this.b;
@@ -31,7 +31,7 @@ public final class cz3 extends ybf {
         }
     }
 
-    @Override // ybf
+    @Override // zbf
     public final void b() {
         byte b = this.a;
         Object obj = this.b;

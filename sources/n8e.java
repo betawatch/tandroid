@@ -9,7 +9,7 @@ import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class n8e extends c4 {
     public static final Parcelable.Creator<n8e> CREATOR = new u8e(0);
@@ -21,11 +21,11 @@ public final class n8e extends c4 {
         this.a = uri;
         HashMap hashMap = new HashMap();
         ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        raf.h(classLoader);
+        saf.h(classLoader);
         bundle.setClassLoader(classLoader);
         for (String str : bundle.keySet()) {
             Parcelable parcelable = bundle.getParcelable(str);
-            raf.h(parcelable);
+            saf.h(parcelable);
             hashMap.put(str, (DataItemAssetParcelable) parcelable);
         }
         this.b = hashMap;
@@ -55,17 +55,17 @@ public final class n8e extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
         Bundle bundle = new Bundle();
         ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        raf.h(classLoader);
+        saf.h(classLoader);
         bundle.setClassLoader(classLoader);
         for (Map.Entry entry : this.b.entrySet()) {
             bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
         }
-        ucf.b(parcel, 4, bundle);
-        ucf.c(parcel, 5, this.c);
-        ucf.s(parcel, r);
+        vcf.b(parcel, 4, bundle);
+        vcf.c(parcel, 5, this.c);
+        vcf.s(parcel, r);
     }
 }

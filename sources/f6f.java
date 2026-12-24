@@ -1,27 +1,45 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class f6f {
-    public static k66 a() {
-        j66 j66Var = (j66) eo7.c().a(j66.class);
-        hpe hpeVar = j66Var.b;
-        hpeVar.getClass();
-        vgf vgfVar = j66Var.a;
-        k66 k66Var = new k66(hpeVar, vgfVar, (Executor) j66Var.c.a.get());
-        xcd xcdVar = new xcd();
-        xcdVar.c = k66Var.f;
-        b0e b0eVar = new b0e((byte) 10);
-        b0eVar.c = k66.f();
-        xcdVar.d = new j7f(b0eVar);
-        oy oyVar = new oy(xcdVar, 1);
-        Task task = vgfVar.e;
-        m0c.c(1, new ne1(vgfVar, oyVar, l0f.c, task.isSuccessful() ? (String) task.getResult() : z96.c.a(vgfVar.g), (byte) 3));
-        ((AtomicInteger) ((hpe) k66Var.d.get()).b).incrementAndGet();
-        return k66Var;
+    public static void a(String str, g66 g66Var, f66 f66Var) {
+        b(str, g66Var, f66Var, false);
+    }
+
+    public static void b(String str, g66 g66Var, f66 f66Var, boolean z) {
+        if (z) {
+            try {
+                Context context = a.b;
+                synchronized (eo7.b) {
+                    try {
+                        eo7.d(context, TaskExecutors.MAIN_THREAD);
+                    } finally {
+                    }
+                }
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, g66Var, f66Var, true);
+                    return;
+                } else {
+                    f66Var.l(e);
+                    zf4.g(e, false);
+                    return;
+                }
+            } catch (Exception e2) {
+                f66Var.l(e2);
+                zf4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                f66Var.l(null);
+                zf4.g(th, false);
+                return;
+            }
+        }
+        g6f.a().d(str).addOnSuccessListener(new c45((Object) g66Var, (byte) 21)).addOnFailureListener(new c45((Object) f66Var, (byte) 22));
     }
 }

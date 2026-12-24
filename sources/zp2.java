@@ -12,7 +12,7 @@ import org.telegram.tlgen.TLMethod_communities_getJoinedCommunities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class zp2 extends e implements tw7 {
     public u55 a;
@@ -111,8 +111,8 @@ public final class zp2 extends e implements tw7 {
         jmcVar.r = false;
         jmcVar.s = true;
         pmcVar2.z1();
-        this.e.addView(this.f, n6f.c(-1.0f, -1));
-        this.e.addView(this.actionBar, n6f.e(-1, -2, 48));
+        this.e.addView(this.f, o6f.c(-1.0f, -1));
+        this.e.addView(this.actionBar, o6f.e(-1, -2, 48));
         FrameLayout frameLayout2 = this.e;
         this.fragmentView = frameLayout2;
         return frameLayout2;

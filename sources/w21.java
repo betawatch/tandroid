@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class w21 extends f31 {
     private v21 button;
@@ -58,7 +58,7 @@ public abstract class w21 extends f31 {
         this.button = v21Var;
         if (v21Var != null) {
             addCallback(v21Var);
-            addView(v21Var, 0, n6f.h(-2.0f, -2.0f, 8388629));
+            addView(v21Var, 0, o6f.h(-2.0f, -2.0f, 8388629));
         }
     }
 
@@ -66,7 +66,7 @@ public abstract class w21 extends f31 {
         u31 u31Var = new u31(getContext(), this.resourcesProvider);
         this.timerView = u31Var;
         u31Var.b = 5000L;
-        addView(u31Var, n6f.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(u31Var, o6f.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
     public void setWrapWidth() {

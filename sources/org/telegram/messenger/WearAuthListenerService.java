@@ -8,12 +8,12 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.util.Log;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class WearAuthListenerService extends Service implements xh1 {
     public static final /* synthetic */ int r = 0;
     public ComponentName a;
-    public wlf b;
+    public xlf b;
     public jod c;
     public Intent d;
     public Looper e;
@@ -95,7 +95,7 @@ public class WearAuthListenerService extends Service implements xh1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new wlf(this, looper);
+        this.b = new xlf(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
@@ -109,12 +109,12 @@ public class WearAuthListenerService extends Service implements xh1 {
         }
         synchronized (this.f) {
             this.h = true;
-            wlf wlfVar = this.b;
-            if (wlfVar == null) {
+            xlf xlfVar = this.b;
+            if (xlfVar == null) {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
-            wlfVar.getLooper().quit();
-            wlfVar.a("quit");
+            xlfVar.getLooper().quit();
+            xlfVar.a("quit");
         }
         super.onDestroy();
     }

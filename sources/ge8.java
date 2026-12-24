@@ -9,7 +9,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ge8 extends FrameLayout implements h0c {
     public final TextView a;
@@ -35,7 +35,7 @@ public final class ge8 extends FrameLayout implements h0c {
         } else {
             textView.setText(wi6.M0(z2 ? 2131752282 : 2131743210, null));
         }
-        addView(textView, n6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
         this.c = new om(bm.M(24.0f), 13, this, false);
     }
 

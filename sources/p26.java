@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class p26 extends zo9 implements ow4 {
     public dw7 b;
@@ -41,7 +41,7 @@ public final class p26 extends zo9 implements ow4 {
         byte b2 = this.d;
         j03 j03Var = j03.a;
         if (b2 == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             fja fjaVar2 = (fja) this.e;
             Object v = this.f.v();
             if (v instanceof ij2) {
@@ -61,7 +61,7 @@ public final class p26 extends zo9 implements ow4 {
                 }
             }
         } else if (b2 == 1) {
-            icf.b(obj);
+            jcf.b(obj);
         } else {
             if (b2 != 2) {
                 cub.b("call to 'resume' before 'invoke' with coroutine");
@@ -70,7 +70,7 @@ public final class p26 extends zo9 implements ow4 {
             dl6Var = this.c;
             dw7Var = this.b;
             fjaVar = (fja) this.e;
-            icf.b(obj);
+            jcf.b(obj);
             dl6Var = dl6Var.g();
             if (!dl6Var.equals(dw7Var)) {
                 if (dl6Var instanceof ij2) {

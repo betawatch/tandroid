@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pb implements dy3 {
     public static final byte[] x = {73, 68, 51};
@@ -291,7 +291,7 @@ public final class pb implements dy3 {
                     int i23 = this.k + min3;
                     this.k = i23;
                     if (i23 == this.t) {
-                        uaf.p(this.u != -9223372036854775807L);
+                        vaf.p(this.u != -9223372036854775807L);
                         this.v.a(this.u, 1, this.t, 0, null);
                         this.u += this.w;
                         this.j = (byte) 0;

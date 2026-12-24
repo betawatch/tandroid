@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class r23 {
     public static final HashMap f;
@@ -63,7 +63,7 @@ public final class r23 {
         int i3 = i2;
         List d = d(stackTraceElementArr, 4);
         if (d == null) {
-            hed.f("Null frames");
+            hed.e("Null frames");
             return null;
         }
         byte b = (byte) (0 | 1);
@@ -112,7 +112,7 @@ public final class r23 {
         ds dsVar = this.c;
         String str = dsVar.e;
         if (str == null) {
-            hed.f("Null name");
+            hed.e("Null name");
             return null;
         }
         String str2 = dsVar.b;

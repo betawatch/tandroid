@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.view.View;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class lm2 extends LinearLayout {
     public final Paint a;
@@ -86,7 +86,7 @@ public abstract class lm2 extends LinearLayout {
                     i9 = 7;
                     i4 = 42;
                     i5 = 34;
-                    addView(this.f[i7], n6f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+                    addView(this.f[i7], o6f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
                     this.f[i7].addTextChangedListener(new km2(this, i7, i));
                     this.f[i7].setOnEditorActionListener(new t6(this, (byte) 9));
                     i7++;
@@ -94,7 +94,7 @@ public abstract class lm2 extends LinearLayout {
             }
             i5 = i8;
             i4 = i3;
-            addView(this.f[i7], n6f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
+            addView(this.f[i7], o6f.t(i5, i4, 1, 0, 0, i7 == i + (-1) ? i9 : 0, 0));
             this.f[i7].addTextChangedListener(new km2(this, i7, i));
             this.f[i7].setOnEditorActionListener(new t6(this, (byte) 9));
             i7++;

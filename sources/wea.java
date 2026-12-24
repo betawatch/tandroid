@@ -20,7 +20,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class wea extends FrameLayout implements h0c, tw7 {
     public static final /* synthetic */ int c0 = 0;
@@ -103,17 +103,17 @@ public abstract class wea extends FrameLayout implements h0c, tw7 {
         int u0 = p0c.u0(i, n83Var);
         this.b0 = u0;
         view.setBackground(new GradientDrawable(orientation, new int[]{u0, 0}));
-        frameLayout.addView(view, n6f.d(-1, 8.0f, 0, 0.0f, this.e - 8, 0.0f, 0.0f));
+        frameLayout.addView(view, o6f.d(-1, 8.0f, 0, 0.0f, this.e - 8, 0.0f, 0.0f));
         View view2 = new View(getContext());
         this.b = view2;
         r1c.h(i, n83Var, view2);
-        frameLayout.addView(view2, n6f.d(-1, 10.0f, 0, 0.0f, this.e - 17, 0.0f, 0.0f));
+        frameLayout.addView(view2, o6f.d(-1, 10.0f, 0, 0.0f, this.e - 17, 0.0f, 0.0f));
         frameLayout.addView(oeaVar);
         frameLayout.addView(textView);
         jea jeaVar = new jea(this, getContext(), n83Var);
         this.M = jeaVar;
         jeaVar.setHint(wi6.M0(2131745426, null));
-        frameLayout.addView(jeaVar, n6f.d(-1, -1.0f, 51, 0.0f, 36.0f, 0.0f, 0.0f));
+        frameLayout.addView(jeaVar, o6f.d(-1, -1.0f, 51, 0.0f, 36.0f, 0.0f, 0.0f));
         addView(frameLayout);
     }
 

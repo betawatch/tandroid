@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class i64 {
     public final m64 a;
@@ -10,11 +10,11 @@ public final class i64 {
 
     public i64(m64 m64Var, byte[] bArr) {
         if (m64Var == null) {
-            hed.f("encoding is null");
+            hed.e("encoding is null");
             throw null;
         }
         if (bArr == null) {
-            hed.f("bytes is null");
+            hed.e("bytes is null");
             throw null;
         }
         this.a = m64Var;

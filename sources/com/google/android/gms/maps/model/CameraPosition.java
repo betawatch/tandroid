@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class CameraPosition extends c4 implements ReflectedParcelable {
     public static final Parcelable.Creator<CameraPosition> CREATOR = new fkd((byte) 29);
@@ -15,8 +15,8 @@ public final class CameraPosition extends c4 implements ReflectedParcelable {
     public final float d;
 
     public CameraPosition(LatLng latLng, float f, float f2, float f3) {
-        raf.i(latLng, "camera target must not be null.");
-        raf.c(f2 >= 0.0f && f2 <= 90.0f, "Tilt needs to be between 0 and 90 inclusive: %s", Float.valueOf(f2));
+        saf.i(latLng, "camera target must not be null.");
+        saf.c(f2 >= 0.0f && f2 <= 90.0f, "Tilt needs to be between 0 and 90 inclusive: %s", Float.valueOf(f2));
         this.a = latLng;
         this.b = f;
         this.c = f2 + 0.0f;
@@ -49,14 +49,14 @@ public final class CameraPosition extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
-        ucf.q(parcel, 3, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
+        vcf.q(parcel, 3, 4);
         parcel.writeFloat(this.b);
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeFloat(this.c);
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeFloat(this.d);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

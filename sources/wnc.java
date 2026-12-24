@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class wnc extends FrameLayout implements tw7, h0c {
     public final k0c E;
@@ -74,7 +74,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             textView.setText(wi6.M0(2131754479, null));
             textView.setPadding(bm.M(17.0f), 0, bm.M(17.0f), 0);
             boolean z3 = wi6.a0;
-            addView(textView, n6f.d(-2, 28.0f, (z3 ? 3 : 5) | 48, z3 ? 14.0f : 0.0f, 15.0f, z3 ? 0.0f : 14.0f, 0.0f));
+            addView(textView, o6f.d(-2, 28.0f, (z3 ? 3 : 5) | 48, z3 ? 14.0f : 0.0f, 15.0f, z3 ? 0.0f : 14.0f, 0.0f));
             i3 = (int) Math.ceil((vu8.e(textView, textView.getPaint()) + bm.M(48.0f)) / bm.p);
         } else {
             i3 = 0;
@@ -86,7 +86,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         this.a = vc0Var;
         vc0Var.setRoundRadius(bm.M(24.0f));
         boolean z4 = wi6.a0;
-        addView(vc0Var, n6f.d(46, 46.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : i + 7, 6.0f, z4 ? i + 7 : 0.0f, 0.0f));
+        addView(vc0Var, o6f.d(46, 46.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : i + 7, 6.0f, z4 ? i + 7 : 0.0f, 0.0f));
         setClipChildren(false);
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
@@ -107,7 +107,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         } else {
             i5 = (i2 != 2 ? 0 : 18) + 28 + i3;
         }
-        addView(xxaVar, n6f.d(-1, 20.0f, i6, f, 10.0f, i5, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, i6, f, 10.0f, i5, 0.0f));
         this.w = new om(bm.M(20.0f), xxaVar);
         this.x = new om(bm.M(20.0f), xxaVar);
         xxa xxaVar2 = new xxa(context);
@@ -115,7 +115,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
         xxaVar2.setTextSize(15);
         xxaVar2.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z6 = wi6.a0;
-        addView(xxaVar2, n6f.d(-1, 20.0f, (z6 ? 5 : 3) | 48, z6 ? i3 + 28 : i + 64, 32.0f, z6 ? i + 64 : i3 + 28, 0.0f));
+        addView(xxaVar2, o6f.d(-1, 20.0f, (z6 ? 5 : 3) | 48, z6 ? i3 + 28 : i + 64, 32.0f, z6 ? i + 64 : i3 + 28, 0.0f));
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -125,12 +125,12 @@ public class wnc extends FrameLayout implements tw7, h0c {
         r1c.s(imageView, i7, k0cVar, mode);
         imageView.setVisibility(8);
         boolean z7 = wi6.a0;
-        addView(imageView, n6f.d(-2, -2.0f, (z7 ? 5 : 3) | 16, z7 ? 0.0f : 16.0f, 0.0f, z7 ? 16.0f : 0.0f, 0.0f));
+        addView(imageView, o6f.d(-2, -2.0f, (z7 ? 5 : 3) | 16, z7 ? 0.0f : 16.0f, 0.0f, z7 ? 16.0f : 0.0f, 0.0f));
         if (i2 == 2) {
             CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
             this.f = checkBoxSquare;
             boolean z8 = wi6.a0;
-            addView(checkBoxSquare, n6f.d(18, 18.0f, (z8 ? 3 : 5) | 16, z8 ? 19.0f : 0.0f, 0.0f, z8 ? 0.0f : 19.0f, 0.0f));
+            addView(checkBoxSquare, o6f.d(18, 18.0f, (z8 ? 3 : 5) | 16, z8 ? 19.0f : 0.0f, 0.0f, z8 ? 0.0f : 19.0f, 0.0f));
         } else if (i2 == 1) {
             yi2 yi2Var = new yi2(21, k0cVar, context);
             this.e = yi2Var;
@@ -138,7 +138,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             yi2Var.setDrawBackgroundAsArc(3);
             yi2Var.b(-1, p0c.X5, p0c.e7);
             boolean z9 = wi6.a0;
-            addView(yi2Var, n6f.d(24, 24.0f, (z9 ? 5 : 3) | 48, z9 ? 0.0f : i + 24, 36.0f, z9 ? i + 24 : 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, (z9 ? 5 : 3) | 48, z9 ? 0.0f : i + 24, 36.0f, z9 ? i + 24 : 0.0f, 0.0f));
         } else if (i2 == 3) {
             ImageView imageView2 = new ImageView(context);
             this.h = imageView2;
@@ -147,17 +147,17 @@ public class wnc extends FrameLayout implements tw7, h0c {
             r1c.s(imageView2, p0c.xi, k0cVar, mode);
             imageView2.setVisibility(8);
             boolean z10 = wi6.a0;
-            addView(imageView2, n6f.d(24, 24.0f, (z10 ? 3 : 5) | 16, z10 ? i + 10 : 0.0f, 0.0f, z10 ? 0.0f : i + 10, 0.0f));
+            addView(imageView2, o6f.d(24, 24.0f, (z10 ? 3 : 5) | 16, z10 ? i + 10 : 0.0f, 0.0f, z10 ? 0.0f : i + 10, 0.0f));
         }
         if (z) {
             TextView textView2 = new TextView(context);
             this.n = textView2;
-            bdf.b(textView2, 0.05f, 1.2f);
+            cdf.b(textView2, 0.05f, 1.2f);
             textView2.setTextSize(1, 14.0f);
             r1c.X(textView2, p0c.di, k0cVar);
             textView2.setImportantForAccessibility(2);
             boolean z11 = wi6.a0;
-            addView(textView2, n6f.d(-2, -2.0f, (z11 ? 3 : 5) | 48, z11 ? 23.0f : 0.0f, 10.0f, z11 ? 0.0f : 23.0f, 0.0f));
+            addView(textView2, o6f.d(-2, -2.0f, (z11 ? 3 : 5) | 48, z11 ? 23.0f : 0.0f, 10.0f, z11 ? 0.0f : 23.0f, 0.0f));
         }
         setFocusable(true);
     }
@@ -943,20 +943,20 @@ public class wnc extends FrameLayout implements tw7, h0c {
         xxa xxaVar = this.b;
         xxaVar.setTextSize(15);
         boolean z = wi6.a0;
-        xxaVar.setLayoutParams(n6f.d(-1, 20.0f, (z ? 5 : 3) | 48, z ? 30.0f : i + 66, 10.0f, z ? i + 66 : 30.0f, 0.0f));
+        xxaVar.setLayoutParams(o6f.d(-1, 20.0f, (z ? 5 : 3) | 48, z ? 30.0f : i + 66, 10.0f, z ? i + 66 : 30.0f, 0.0f));
         xxa xxaVar2 = this.c;
         xxaVar2.setTextSize(13);
         boolean z2 = wi6.a0;
-        xxaVar2.setLayoutParams(n6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 30.0f : i + 66, 32.0f, z2 ? i + 66 : 30.0f, 0.0f));
+        xxaVar2.setLayoutParams(o6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 30.0f : i + 66, 32.0f, z2 ? i + 66 : 30.0f, 0.0f));
         int M = bm.M(22.0f);
         vc0 vc0Var = this.a;
         vc0Var.setRoundRadius(M);
         boolean z3 = wi6.a0;
-        vc0Var.setLayoutParams(n6f.d(44, 44.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : i + 8, 6.0f, z3 ? i + 8 : 0.0f, 0.0f));
+        vc0Var.setLayoutParams(o6f.d(44, 44.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : i + 8, 6.0f, z3 ? i + 8 : 0.0f, 0.0f));
         yi2 yi2Var = this.e;
         if (yi2Var != null) {
             boolean z4 = wi6.a0;
-            yi2Var.setLayoutParams(n6f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : i + 37, 32.0f, z4 ? i + 37 : 0.0f, 0.0f));
+            yi2Var.setLayoutParams(o6f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : i + 37, 32.0f, z4 ? i + 37 : 0.0f, 0.0f));
         }
     }
 
@@ -981,7 +981,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             ImageView imageView2 = new ImageView(getContext());
             this.y = imageView2;
             imageView2.setScaleType(ImageView.ScaleType.CENTER);
-            bdf.a(this.y);
+            cdf.a(this.y);
             this.y.setImageResource(R.drawable.ic_close_white);
             ImageView imageView3 = this.y;
             int i = p0c.u6;
@@ -993,7 +993,7 @@ public class wnc extends FrameLayout implements tw7, h0c {
             r1c.R(imageView4, p0c.d0(p0c.u0(i2, k0cVar), 5, -1), null, r1c.M(i2), k0cVar);
             ImageView imageView5 = this.y;
             boolean z = wi6.a0;
-            addView(imageView5, n6f.d(30, 30.0f, (z ? 3 : 5) | 16, z ? 14.0f : 0.0f, 0.0f, z ? 0.0f : 14.0f, 0.0f));
+            addView(imageView5, o6f.d(30, 30.0f, (z ? 3 : 5) | 16, z ? 14.0f : 0.0f, 0.0f, z ? 0.0f : 14.0f, 0.0f));
         }
         this.y.setOnClickListener(onClickListener);
     }

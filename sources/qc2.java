@@ -20,7 +20,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class qc2 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final class qc2 extends FrameLayout {
         if (!z) {
             view.setBackground(g0c.f(p0c.xi, 4.0f));
         }
-        addView(view, n6f.d(-1, -1.0f, 0, 16.0f, z ? 0.0f : 16.0f, 16.0f, 16.0f));
+        addView(view, o6f.d(-1, -1.0f, 0, 16.0f, z ? 0.0f : 16.0f, 16.0f, 16.0f));
         for (int i = 0; i < 2; i++) {
             ((TextView[]) this.b)[i] = new TextView(context);
             ((TextView[]) this.b)[i].setFocusable(false);
@@ -62,7 +62,7 @@ public final class qc2 extends FrameLayout {
             ((TextView[]) this.b)[i].setImportantForAccessibility(2);
             ((TextView[]) this.b)[i].setTextSize(1, 14.0f);
             ((TextView[]) this.b)[i].setPadding(0, 0, 0, this.c ? 0 : bm.M(13.0f));
-            addView(((TextView[]) this.b)[i], n6f.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+            addView(((TextView[]) this.b)[i], o6f.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
             if (i == 1) {
                 ((TextView[]) this.b)[i].setAlpha(0.0f);
             }
@@ -414,7 +414,7 @@ public final class qc2 extends FrameLayout {
                 textView.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
                 textView.setText(wi6.M0(2131752564, null).toUpperCase());
                 textView.setTypeface(bm.o());
-                addView(textView, n6f.e(-2, -1, 51));
+                addView(textView, o6f.e(-2, -1, 51));
                 TextView textView2 = new TextView(context);
                 this.b = textView2;
                 textView2.setTextSize(1, 14.0f);
@@ -424,7 +424,7 @@ public final class qc2 extends FrameLayout {
                 textView2.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
                 textView2.setText(wi6.M0(2131745224, null).toUpperCase());
                 textView2.setTypeface(bm.o());
-                addView(textView2, n6f.e(-2, -1, 53));
+                addView(textView2, o6f.e(-2, -1, 53));
                 TextView textView3 = new TextView(context);
                 this.e = textView3;
                 textView3.setTypeface(bm.o());
@@ -434,7 +434,7 @@ public final class qc2 extends FrameLayout {
                 textView3.setBackgroundResource(R.drawable.photobadge);
                 textView3.setMinWidth(bm.M(23.0f));
                 textView3.setPadding(bm.M(8.0f), 0, bm.M(8.0f), bm.M(1.0f));
-                addView(textView3, n6f.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
+                addView(textView3, o6f.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
                 break;
             default:
                 break;

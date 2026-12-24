@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLRPC;
 import org.webrtc.RendererCommon;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class fh6 extends FrameLayout implements RendererCommon.RendererEvents, tw7 {
     public long E;
@@ -47,12 +47,12 @@ public final class fh6 extends FrameLayout implements RendererCommon.RendererEve
         mf0 mf0Var = new mf0(context);
         this.s = mf0Var;
         mf0Var.setAlpha(0.75f);
-        addView(mf0Var, n6f.e(-1, -1, xw7.D1));
+        addView(mf0Var, o6f.e(-1, -1, xw7.D1));
         zl3 zl3Var = new zl3(context);
         this.b = zl3Var;
         zl3Var.setAlpha(0.0f);
         zl3Var.setVisibility(8);
-        addView(zl3Var, n6f.e(-1, -1, xw7.D1));
+        addView(zl3Var, o6f.e(-1, -1, xw7.D1));
     }
 
     private void setStreamMode(boolean z) {
@@ -62,17 +62,17 @@ public final class fh6 extends FrameLayout implements RendererCommon.RendererEve
                 int indexOfChild = indexOfChild(view);
                 k91 k91Var = new k91(getContext());
                 this.f = k91Var;
-                addView(k91Var, indexOfChild, n6f.e(-1, -1, xw7.D1));
+                addView(k91Var, indexOfChild, o6f.e(-1, -1, xw7.D1));
                 lh6 lh6Var = new lh6(getContext(), new pr4((Object) this, (byte) 12));
                 this.e = lh6Var;
-                addView(lh6Var, indexOfChild + 1, n6f.e(-1, -1, xw7.D1));
+                addView(lh6Var, indexOfChild + 1, o6f.e(-1, -1, xw7.D1));
                 this.e.setAlpha(0.0f);
             }
         } else if (this.d == null) {
             int indexOfChild2 = indexOfChild(view);
             TextureView textureView = new TextureView(getContext());
             this.d = textureView;
-            addView(textureView, indexOfChild2, n6f.e(-1, -1, xw7.D1));
+            addView(textureView, indexOfChild2, o6f.e(-1, -1, xw7.D1));
             qzb qzbVar = new qzb(getContext());
             this.c = qzbVar;
             qzbVar.setOpaque(false);
@@ -80,7 +80,7 @@ public final class fh6 extends FrameLayout implements RendererCommon.RendererEve
             this.c.setIsCamera(true);
             this.c.setRotateTextureWithScreen(true);
             this.c.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
-            addView(this.c, indexOfChild2 + 1, n6f.e(-1, -1, xw7.D1));
+            addView(this.c, indexOfChild2 + 1, o6f.e(-1, -1, xw7.D1));
             this.c.setAlpha(1.0f);
             if (isAttachedToWindow()) {
                 c();
@@ -378,7 +378,7 @@ public final class fh6 extends FrameLayout implements RendererCommon.RendererEve
         if (this.w == null) {
             View view = new View(getContext());
             this.w = view;
-            addView(view, n6f.g());
+            addView(view, o6f.g());
         }
         return this.w;
     }

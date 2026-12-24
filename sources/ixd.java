@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ixd implements Runnable {
     public final /* synthetic */ byte a;
@@ -51,7 +51,7 @@ public final /* synthetic */ class ixd implements Runnable {
         yxdVar.c.h();
         fyd fydVar3 = yxdVar.c;
         df6 df6Var = zd3.B0(fydVar3.g, fydVar3.l, "castDeviceControllerListenerKey").b;
-        raf.i(df6Var, "Key must not be null");
+        saf.i(df6Var, "Key must not be null");
         fydVar3.c(df6Var, 8415);
     }
 

@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hla {
     public static final pq8 k;
@@ -47,7 +47,7 @@ public final class hla {
     }
 
     public hla(pq8 pq8Var, boolean z, long j, long j2, long j3, int i, long j4, long j5, long j6, long j7) {
-        uaf.f(z == (pq8Var.h != -1));
+        vaf.f(z == (pq8Var.h != -1));
         this.a = pq8Var;
         this.b = z;
         this.c = j;

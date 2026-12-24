@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vd8 extends FrameLayout {
     public long a;
@@ -24,18 +24,18 @@ public final class vd8 extends FrameLayout {
         r35 r35Var = new r35(k0cVar, frameLayout, false);
         this.e = r35Var;
         frameLayout.setBackground(r35Var);
-        addView(frameLayout, n6f.e(-1, -1, xw7.D1));
-        bdf.b(frameLayout, 0.025f, 1.25f);
+        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
+        cdf.b(frameLayout, 0.025f, 1.25f);
         mf0 mf0Var = new mf0(context);
         this.f = mf0Var;
-        frameLayout.addView(mf0Var, n6f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
+        frameLayout.addView(mf0Var, o6f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
         if (!z) {
             this.h = null;
             return;
         }
         v35 v35Var = new v35(context);
         this.h = v35Var;
-        addView(v35Var, n6f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
+        addView(v35Var, o6f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
     }
 
     public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {

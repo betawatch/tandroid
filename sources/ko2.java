@@ -55,7 +55,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.SaveToGallerySettingsActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
     public static final y17 h = new y17(4);
@@ -194,7 +194,7 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
             K = ko2Var.K();
             ko2Var.e = K;
         }
-        raf.h(K);
+        saf.h(K);
         z0gVar.d = K.h;
         K.b.add(z0gVar);
     }
@@ -255,7 +255,7 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
         Bundle bundle = (Bundle) this.b;
         String[] strArr2 = (String[]) Arrays.copyOf(strArr, strArr.length);
         if (strArr2.length <= 0) {
-            gpf.a("String array is empty and is ignored by put method.");
+            hpf.a("String array is empty and is ignored by put method.");
             return;
         }
         int i = 0;
@@ -267,7 +267,7 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
                 sb.append("String at ");
                 sb.append(i2);
                 sb.append(" is null and is ignored by put method.");
-                gpf.a(sb.toString());
+                hpf.a(sb.toString());
             } else {
                 int i3 = 20000;
                 if (str2.length() > 20000) {
@@ -275,7 +275,7 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
                     sb2.append("String at ");
                     sb2.append(i2);
                     sb2.append(" is too long, truncating string.");
-                    gpf.a(sb2.toString());
+                    hpf.a(sb2.toString());
                     String str3 = strArr2[i];
                     if (str3.length() > 20000) {
                         if (Character.isHighSurrogate(str3.charAt(19999)) && Character.isLowSurrogate(str3.charAt(20000))) {
@@ -291,7 +291,7 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
         if (i > 0) {
             Object[] objArr = (String[]) Arrays.copyOfRange(strArr2, 0, i);
             if (objArr.length >= 100) {
-                gpf.a("Input Array of elements is too big, cutting off.");
+                hpf.a("Input Array of elements is too big, cutting off.");
                 objArr = Arrays.copyOf(objArr, 100);
             }
             bundle.putStringArray(str, (String[]) objArr);
@@ -457,7 +457,7 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
             this.e = cieVar;
         }
         Uri uri2 = (Uri) this.d;
-        raf.h(uri2);
+        saf.h(uri2);
         cieVar.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, uri2);
     }
 
@@ -482,13 +482,13 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public final void L() {
         int i;
-        zmf zmfVar;
+        anf anfVar;
         int i2;
         long j;
         o0g o0gVar = (o0g) this.e;
         if (o0gVar != null) {
             Map map = o0gVar.e;
-            List<osf> list = o0gVar.d;
+            List<psf> list = o0gVar.d;
             List<tod> list2 = o0gVar.c;
             List<z0g> list3 = o0gVar.b;
             we1 we1Var = o0gVar.j;
@@ -497,39 +497,39 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
                 o0gVar.j = null;
             }
             long j2 = o0gVar.i;
-            zmf m = bnf.m();
+            anf m = cnf.m();
             m.c();
-            bnf.t((bnf) m.b, j2);
+            cnf.t((cnf) m.b, j2);
             String str = o0gVar.l;
             if (str != null) {
                 m.c();
-                bnf.y((bnf) m.b, str);
+                cnf.y((cnf) m.b, str);
             }
             String str2 = o0gVar.m;
             if (str2 != null) {
                 m.c();
-                bnf.u((bnf) m.b, str2);
+                cnf.u((cnf) m.b, str2);
             }
-            imf l = lmf.l();
+            jmf l = mmf.l();
             String str3 = o0g.o;
             l.c();
-            lmf.n((lmf) l.b, str3);
+            mmf.n((mmf) l.b, str3);
             String str4 = o0gVar.g;
             l.c();
-            lmf.m((lmf) l.b, str4);
-            lmf lmfVar = (lmf) l.a();
+            mmf.m((mmf) l.b, str4);
+            mmf mmfVar = (mmf) l.a();
             m.c();
-            bnf.r((bnf) m.b, lmfVar);
+            cnf.r((cnf) m.b, mmfVar);
             gz2 gz2Var = o0gVar.a;
-            lnf l2 = nnf.l();
+            mnf l2 = onf.l();
             Object zza = gz2Var.zza();
             if (zza != null) {
-                hpf l3 = jpf.l();
+                ipf l3 = kpf.l();
                 l3.c();
-                jpf.m((jpf) l3.b, (String) zza);
-                jpf jpfVar = (jpf) l3.a();
+                kpf.m((kpf) l3.b, (String) zza);
+                kpf kpfVar = (kpf) l3.a();
                 l2.c();
-                nnf.m((nnf) l2.b, jpfVar);
+                onf.m((onf) l2.b, kpfVar);
             }
             String str5 = o0gVar.k;
             if (str5 != null) {
@@ -542,35 +542,35 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
                     j = 0;
                 }
                 l2.c();
-                nnf.n((nnf) l2.b, j);
+                onf.n((onf) l2.b, j);
             }
             if (!list3.isEmpty()) {
                 ArrayList arrayList = new ArrayList();
                 for (z0g z0gVar : list3) {
                     z0gVar.getClass();
-                    hnf l4 = jnf.l();
+                    inf l4 = knf.l();
                     byte b = z0gVar.e;
                     l4.c();
-                    jnf.p((jnf) l4.b, b);
+                    knf.p((knf) l4.b, b);
                     int i3 = (int) (z0gVar.b - z0gVar.d);
                     l4.c();
-                    jnf.m((jnf) l4.b, i3);
+                    knf.m((knf) l4.b, i3);
                     Integer num = z0gVar.a;
                     if (num != null) {
                         int intValue = num.intValue();
                         l4.c();
-                        jnf.n((jnf) l4.b, intValue);
+                        knf.n((knf) l4.b, intValue);
                     }
                     Boolean bool = z0gVar.c;
                     if (bool != null) {
                         boolean booleanValue = bool.booleanValue();
                         l4.c();
-                        jnf.o((jnf) l4.b, booleanValue);
+                        knf.o((knf) l4.b, booleanValue);
                     }
-                    arrayList.add((jnf) l4.a());
+                    arrayList.add((knf) l4.a());
                 }
                 l2.c();
-                nnf.o((nnf) l2.b, arrayList);
+                onf.o((onf) l2.b, arrayList);
             }
             int i4 = 2;
             if (list2.isEmpty()) {
@@ -579,27 +579,27 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
                 ArrayList arrayList2 = new ArrayList();
                 for (tod todVar : list2) {
                     todVar.getClass();
-                    unf l5 = wnf.l();
+                    vnf l5 = xnf.l();
                     int i5 = (int) (todVar.b - todVar.c);
                     l5.c();
-                    wnf.m((wnf) l5.b, i5);
+                    xnf.m((xnf) l5.b, i5);
                     byte b2 = todVar.a;
                     int i6 = b2 != 1 ? b2 != 2 ? b2 != 3 ? 1 : 4 : 3 : 2;
                     l5.c();
-                    wnf.n((wnf) l5.b, i6);
-                    arrayList2.add((wnf) l5.a());
+                    xnf.n((xnf) l5.b, i6);
+                    arrayList2.add((xnf) l5.a());
                 }
                 i = 1;
                 l2.c();
-                nnf.q((nnf) l2.b, arrayList2);
+                onf.q((onf) l2.b, arrayList2);
             }
             if (list.isEmpty()) {
-                zmfVar = m;
+                anfVar = m;
             } else {
                 ArrayList arrayList3 = new ArrayList();
-                for (osf osfVar : list) {
-                    String str6 = osfVar.a;
-                    enf l6 = fnf.l();
+                for (psf psfVar : list) {
+                    String str6 = psfVar.a;
+                    fnf l6 = gnf.l();
                     switch (str6.hashCode()) {
                         case -1189611734:
                             if (str6.equals("queueInsert")) {
@@ -760,53 +760,53 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
                             break;
                     }
                     l6.c();
-                    fnf.q((fnf) l6.b, i2);
-                    int i7 = (int) osfVar.b;
+                    gnf.q((gnf) l6.b, i2);
+                    int i7 = (int) psfVar.b;
                     l6.c();
-                    fnf.m((fnf) l6.b, i7);
-                    int i8 = osfVar.c;
+                    gnf.m((gnf) l6.b, i7);
+                    int i8 = psfVar.c;
                     l6.c();
-                    fnf.n((fnf) l6.b, i8);
-                    int i9 = (int) (osfVar.d - osfVar.f);
+                    gnf.n((gnf) l6.b, i8);
+                    int i9 = (int) (psfVar.d - psfVar.f);
                     l6.c();
-                    fnf.o((fnf) l6.b, i9);
-                    int i10 = (int) (osfVar.e - osfVar.f);
+                    gnf.o((gnf) l6.b, i9);
+                    int i10 = (int) (psfVar.e - psfVar.f);
                     l6.c();
-                    fnf.p((fnf) l6.b, i10);
-                    arrayList3.add((fnf) l6.a());
+                    gnf.p((gnf) l6.b, i10);
+                    arrayList3.add((gnf) l6.a());
                     m = m;
                     i4 = 2;
                 }
-                zmfVar = m;
+                anfVar = m;
                 l2.c();
-                nnf.p((nnf) l2.b, arrayList3);
+                onf.p((onf) l2.b, arrayList3);
             }
             if (!map.isEmpty()) {
                 ArrayList arrayList4 = new ArrayList();
                 for (fpd fpdVar : map.values()) {
                     fpdVar.getClass();
-                    pnf l7 = rnf.l();
+                    qnf l7 = snf.l();
                     byte b3 = fpdVar.e;
                     l7.c();
-                    rnf.p((rnf) l7.b, b3);
+                    snf.p((snf) l7.b, b3);
                     int i11 = fpdVar.d.get();
                     l7.c();
-                    rnf.m((rnf) l7.b, i11);
+                    snf.m((snf) l7.b, i11);
                     int i12 = (int) (fpdVar.a - fpdVar.c);
                     l7.c();
-                    rnf.n((rnf) l7.b, i12);
+                    snf.n((snf) l7.b, i12);
                     int i13 = (int) (fpdVar.b - fpdVar.c);
                     l7.c();
-                    rnf.o((rnf) l7.b, i13);
-                    arrayList4.add((rnf) l7.a());
+                    snf.o((snf) l7.b, i13);
+                    arrayList4.add((snf) l7.a());
                 }
                 l2.c();
-                nnf.r((nnf) l2.b, arrayList4);
+                onf.r((onf) l2.b, arrayList4);
             }
-            nnf nnfVar = (nnf) l2.a();
-            zmfVar.c();
-            bnf.q((bnf) zmfVar.b, nnfVar);
-            o0gVar.f.a((bnf) zmfVar.a(), xw7.J3);
+            onf onfVar = (onf) l2.a();
+            anfVar.c();
+            cnf.q((cnf) anfVar.b, onfVar);
+            o0gVar.f.a((cnf) anfVar.a(), xw7.J3);
             this.e = null;
         }
     }
@@ -1066,7 +1066,7 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
     }
 
     public final l0e m() {
-        raf.i((String) this.f, "setActionToken is required before calling build().");
+        saf.i((String) this.f, "setActionToken is required before calling build().");
         new String((String) this.e);
         C("actionToken", (String) this.f);
         String str = (String) this.c;
@@ -1081,8 +1081,8 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
             this.d = concat;
             C("url", concat);
         }
-        raf.i((String) this.c, "setObject is required before calling build().");
-        raf.i((String) this.d, "setObject is required before calling build().");
+        saf.i((String) this.c, "setObject is required before calling build().");
+        saf.i((String) this.d, "setObject is required before calling build().");
         return new l0e("AssistAction", (String) this.c, (String) this.d, null, new qud(), (String) this.e, (Bundle) this.b);
     }
 
@@ -1111,7 +1111,7 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
         k9a k9aVar = (k9a) this.b;
         f75 f75Var = new f75(this, dw2Var);
         k9aVar.getClass();
-        raf.e("getMapAsync() must be called on the main thread");
+        saf.e("getMapAsync() must be called on the main thread");
         gt2 gt2Var = (gt2) k9aVar.b;
         on9 on9Var = (on9) gt2Var.a;
         if (on9Var != null) {
@@ -1354,10 +1354,10 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
             }
         } else {
             try {
-                mff mffVar = (mff) on9Var.c;
-                mffVar.V(mffVar.R(), 5);
+                nff nffVar = (nff) on9Var.c;
+                nffVar.V(nffVar.R(), 5);
             } catch (RemoteException e) {
-                hed.g(e);
+                hed.f(e);
             }
         }
     }
@@ -1371,10 +1371,10 @@ public final class ko2 implements w79, uq5, v79, zs2, p9a, vqb {
             }
         } else {
             try {
-                mff mffVar = (mff) on9Var.c;
-                mffVar.V(mffVar.R(), 4);
+                nff nffVar = (nff) on9Var.c;
+                nffVar.V(nffVar.R(), 4);
             } catch (RemoteException e) {
-                hed.g(e);
+                hed.f(e);
             }
         }
     }

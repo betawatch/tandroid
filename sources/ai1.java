@@ -12,7 +12,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ai1 extends oa {
     public int d = -1;
@@ -196,7 +196,7 @@ public final class ai1 extends oa {
                 ho4.u(14.0f, bf2.V(ci1Var.J) ? 2131747831 : 2131747832, 1, textView, null);
                 r1c.X(textView, p0c.s6, null);
                 textView.setGravity(17);
-                b6Var.addView(textView, n6f.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
+                b6Var.addView(textView, o6f.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
                 view = b6Var;
                 break;
             case 9:
@@ -231,7 +231,7 @@ public final class ai1 extends oa {
                 ci1Var.f.setCompactPills(true);
                 k9a k9aVar = new k9a(this, pdbVar.getParentActivity());
                 ci1Var.f.setDelegate(new vx9((Object) this, (byte) 18));
-                k9aVar.addView(ci1Var.f, n6f.c(48.0f, -2));
+                k9aVar.addView(ci1Var.f, o6f.c(48.0f, -2));
                 view = k9aVar;
                 break;
             default:

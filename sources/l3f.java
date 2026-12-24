@@ -15,7 +15,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class l3f extends k65 {
     public final ExecutorService F;
@@ -29,13 +29,13 @@ public final class l3f extends k65 {
     public final dgd N;
     public final dgd O;
     public final dgd P;
-    public final v4f Q;
+    public final w4f Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public l3f(eh4 eh4Var, q65 q65Var, r65 r65Var, Context context, Looper looper) {
         super(14, eh4Var, q65Var, r65Var, context, looper);
         ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
-        v4f a = v4f.a(context);
+        w4f a = w4f.a(context);
         this.G = new dgd((byte) 8);
         this.H = new dgd((byte) 8);
         this.I = new dgd((byte) 8);
@@ -46,7 +46,7 @@ public final class l3f extends k65 {
         this.N = new dgd((byte) 8);
         this.O = new dgd((byte) 8);
         this.P = new dgd((byte) 8);
-        raf.h(unconfigurableExecutorService);
+        saf.h(unconfigurableExecutorService);
         this.F = unconfigurableExecutorService;
         this.Q = a;
         File file = new File(new File(context.getFilesDir(), "wearos_assets"), "streamtmp");
@@ -75,13 +75,13 @@ public final class l3f extends k65 {
                         intent = new Intent("android.intent.action.VIEW", Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.wearable.app.cn").build());
                     }
                     PendingIntent activity = PendingIntent.getActivity(context, 0, intent, j6e.a);
-                    raf.i(ph0Var, "Connection progress callbacks cannot be null.");
+                    saf.i(ph0Var, "Connection progress callbacks cannot be null.");
                     this.o = ph0Var;
                     vudVar.sendMessage(vudVar.obtainMessage(3, atomicInteger.get(), 6, activity));
                     return;
                 }
             } catch (PackageManager.NameNotFoundException unused) {
-                raf.i(ph0Var, "Connection progress callbacks cannot be null.");
+                saf.i(ph0Var, "Connection progress callbacks cannot be null.");
                 this.o = ph0Var;
                 vudVar.sendMessage(vudVar.obtainMessage(3, atomicInteger.get(), 16, null));
                 return;

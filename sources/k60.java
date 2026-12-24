@@ -10,7 +10,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class k60 extends m60 {
     public static final Parcelable.Creator<k60> CREATOR = new t0f((byte) 18);
@@ -20,16 +20,16 @@ public final class k60 extends m60 {
     public final String[] d;
 
     public k60(byte[] bArr, byte[] bArr2, byte[] bArr3, String[] strArr) {
-        raf.h(bArr);
+        saf.h(bArr);
         ste o = ste.o(bArr.length, bArr);
-        raf.h(bArr2);
+        saf.h(bArr2);
         ste o2 = ste.o(bArr2.length, bArr2);
-        raf.h(bArr3);
+        saf.h(bArr3);
         ste o3 = ste.o(bArr3.length, bArr3);
         this.a = o;
         this.b = o2;
         this.c = o3;
-        raf.h(strArr);
+        saf.h(strArr);
         this.d = strArr;
     }
 
@@ -89,7 +89,7 @@ public final class k60 extends m60 {
                                     int n = ste.n(position, bArr2.length, steVar2.k());
                                     jze jzeVar = new jze((n == 0 ? ste.c : new bte(bArr2, position, n)).m());
                                     try {
-                                        uye a = ulf.a(jzeVar);
+                                        uye a = vlf.a(jzeVar);
                                         try {
                                             jzeVar.close();
                                         } catch (IOException unused) {
@@ -131,7 +131,7 @@ public final class k60 extends m60 {
                                                     if (steVar3.b.length != 32 || steVar4.b.length != 32) {
                                                         throw new IllegalArgumentException("COSE coordinates are the wrong size");
                                                     }
-                                                    bArr = nlf.a(Base64.decode("MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE", 0), steVar3.p(), steVar4.p());
+                                                    bArr = olf.a(Base64.decode("MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE", 0), steVar3.p(), steVar4.p());
                                                 } else if (j2 == 1 && j3 == 6) {
                                                     uye uyeVar7 = (uye) t2eVar.get(new wxe(-2L));
                                                     if (uyeVar7 == null) {
@@ -141,7 +141,7 @@ public final class k60 extends m60 {
                                                     if (steVar5.b.length != 32) {
                                                         throw new IllegalArgumentException("COSE coordinates are the wrong size");
                                                     }
-                                                    bArr = nlf.a(Base64.decode("MCowBQYDK2VwAyEA", 0), steVar5.p());
+                                                    bArr = olf.a(Base64.decode("MCowBQYDK2VwAyEA", 0), steVar5.p());
                                                 } else {
                                                     bArr = null;
                                                 }
@@ -198,7 +198,7 @@ public final class k60 extends m60 {
                 }
             } catch (JSONException e13) {
                 e = e13;
-                gic.h("Error encoding AuthenticatorAttestationResponse to JSON object", e);
+                xhc.h("Error encoding AuthenticatorAttestationResponse to JSON object", e);
                 return null;
             }
         } catch (JSONException e14) {
@@ -211,7 +211,7 @@ public final class k60 extends m60 {
             return false;
         }
         k60 k60Var = (k60) obj;
-        return o9f.a(this.a, k60Var.a) && o9f.a(this.b, k60Var.b) && o9f.a(this.c, k60Var.c);
+        return p9f.a(this.a, k60Var.a) && p9f.a(this.b, k60Var.b) && p9f.a(this.c, k60Var.c);
     }
 
     public final int hashCode() {
@@ -233,11 +233,11 @@ public final class k60 extends m60 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.c(parcel, 2, this.a.p());
-        ucf.c(parcel, 3, this.b.p());
-        ucf.c(parcel, 4, this.c.p());
-        ucf.m(parcel, 5, this.d);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.c(parcel, 2, this.a.p());
+        vcf.c(parcel, 3, this.b.p());
+        vcf.c(parcel, 4, this.c.p());
+        vcf.m(parcel, 5, this.d);
+        vcf.s(parcel, r);
     }
 }

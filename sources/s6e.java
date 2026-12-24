@@ -5,7 +5,7 @@ import android.os.IBinder;
 import android.os.Parcel;
 import android.util.Log;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class s6e extends hid {
     public rh0 b;
@@ -31,7 +31,7 @@ public final class s6e extends hid {
             IBinder readStrongBinder = parcel.readStrongBinder();
             Bundle bundle = (Bundle) rzd.a(parcel, Bundle.CREATOR);
             rzd.c(parcel);
-            raf.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            saf.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
             this.b.u(readInt, readStrongBinder, bundle, this.c);
             this.b = null;
         } else if (i == 2) {
@@ -44,14 +44,14 @@ public final class s6e extends hid {
             }
             int readInt2 = parcel.readInt();
             IBinder readStrongBinder2 = parcel.readStrongBinder();
-            z5f z5fVar = (z5f) rzd.a(parcel, z5f.CREATOR);
+            a6f a6fVar = (a6f) rzd.a(parcel, a6f.CREATOR);
             rzd.c(parcel);
             rh0 rh0Var = this.b;
-            raf.i(rh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
-            raf.h(z5fVar);
-            rh0Var.B = z5fVar;
+            saf.i(rh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
+            saf.h(a6fVar);
+            rh0Var.B = a6fVar;
             if (rh0Var.x()) {
-                mv2 mv2Var = z5fVar.d;
+                mv2 mv2Var = a6fVar.d;
                 vx9 a0 = vx9.a0();
                 wx9 wx9Var = mv2Var == null ? null : mv2Var.a;
                 synchronized (a0) {
@@ -65,8 +65,8 @@ public final class s6e extends hid {
                     a0.b = wx9Var;
                 }
             }
-            Bundle bundle2 = z5fVar.a;
-            raf.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
+            Bundle bundle2 = a6fVar.a;
+            saf.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
             this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
             this.b = null;
         }

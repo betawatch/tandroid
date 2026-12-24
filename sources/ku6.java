@@ -12,10 +12,10 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ku6 {
-    public static final zrb m = gef.a(new u50(4));
+    public static final zrb m = hef.a(new u50(4));
     public final String a;
     public final String b;
     public final String c;
@@ -294,9 +294,9 @@ public final class ku6 {
                 if (!z4) {
                     return z2;
                 }
-                uaf.p(z4);
+                vaf.p(z4);
                 int i6 = d.a;
-                uaf.p(z4);
+                vaf.p(z4);
                 int i7 = d.b;
                 boolean equals = "video/dolby-vision".equals(str2);
                 String str5 = this.b;
@@ -448,7 +448,7 @@ public final class ku6 {
         if (d == null || !(z = d.c)) {
             return false;
         }
-        uaf.p(z);
+        vaf.p(z);
         return d.a == 42;
     }
 
@@ -466,7 +466,7 @@ public final class ku6 {
         }
         int i3 = Build.VERSION.SDK_INT;
         if (i3 >= 29) {
-            int a = (i3 < 29 || ((bool = x7f.a) != null && bool.booleanValue())) ? 0 : td.a(videoCapabilities, i, i2, d);
+            int a = (i3 < 29 || ((bool = y7f.a) != null && bool.booleanValue())) ? 0 : td.a(videoCapabilities, i, i2, d);
             if (a != 2) {
                 if (a == 1) {
                     StringBuilder n = xu2.n("sizeAndRate.cover, ", i, "x", i2, "@");

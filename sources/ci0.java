@@ -6,7 +6,7 @@ import android.util.Pair;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ci0 extends yj9 {
     @Override // android.os.Handler
@@ -24,10 +24,10 @@ public final class ci0 extends yj9 {
             return;
         }
         Pair pair = (Pair) message.obj;
-        mof mofVar = (mof) pair.first;
+        nof nofVar = (nof) pair.first;
         cp9 cp9Var = (cp9) pair.second;
         try {
-            mofVar.a(cp9Var);
+            nofVar.a(cp9Var);
         } catch (RuntimeException e) {
             BasePendingResult.m(cp9Var);
             throw e;

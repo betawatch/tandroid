@@ -21,7 +21,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ExternalActionActivity extends Activity implements pr5 {
     public boolean a;
@@ -327,11 +327,11 @@ public class ExternalActionActivity extends Activity implements pr5 {
             this.e = wa4Var;
             wa4Var.setOccupyStatusBar(false);
             this.e.P(p0c.q0());
-            relativeLayout.addView(this.e, n6f.w(-1, -1));
-            relativeLayout.addView(this.c.getView(), n6f.w(-1, -1));
+            relativeLayout.addView(this.e, o6f.w(-1, -1));
+            relativeLayout.addView(this.c.getView(), o6f.w(-1, -1));
             FrameLayout frameLayout = new FrameLayout(this);
             frameLayout.setBackgroundColor(2130706432);
-            relativeLayout.addView(frameLayout, n6f.w(-1, -1));
+            relativeLayout.addView(frameLayout, o6f.w(-1, -1));
             frameLayout.setOnTouchListener(new c7(this, (byte) 5));
             frameLayout.setOnClickListener(new f20((byte) 4));
             ActionBarLayout actionBarLayout = new ActionBarLayout(this, false);
@@ -340,19 +340,19 @@ public class ExternalActionActivity extends Activity implements pr5 {
             this.d.setBackgroundView(frameLayout);
             this.d.setUseAlphaAnimations(true);
             this.d.getView().setBackgroundResource(R.drawable.boxshadow);
-            relativeLayout.addView(this.d.getView(), n6f.w(530, bm.R1() ? 528 : 700));
+            relativeLayout.addView(this.d.getView(), o6f.w(530, bm.R1() ? 528 : 700));
             this.d.setFragmentStack(E);
             this.d.setDelegate(this);
             this.d.setDrawerLayoutContainer(this.f);
         } else {
             RelativeLayout relativeLayout2 = new RelativeLayout(this);
-            this.f.addView(relativeLayout2, n6f.c(-1.0f, -1));
+            this.f.addView(relativeLayout2, o6f.c(-1.0f, -1));
             wa4 wa4Var2 = new wa4(this, null, (byte) 1);
             this.e = wa4Var2;
             wa4Var2.setOccupyStatusBar(false);
             this.e.P(p0c.q0());
-            relativeLayout2.addView(this.e, n6f.w(-1, -1));
-            relativeLayout2.addView(this.c.getView(), n6f.w(-1, -1));
+            relativeLayout2.addView(this.e, o6f.w(-1, -1));
+            relativeLayout2.addView(this.c.getView(), o6f.w(-1, -1));
         }
         this.f.setParentActionBarLayout(this.c);
         this.c.setDrawerLayoutContainer(this.f);
@@ -360,7 +360,7 @@ public class ExternalActionActivity extends Activity implements pr5 {
         this.c.setDelegate(this);
         n98 n98Var = new n98(this);
         this.b = n98Var;
-        this.f.addView(n98Var, n6f.c(-1.0f, -1));
+        this.f.addView(n98Var, o6f.c(-1.0f, -1));
         xw7.e().k(xw7.s4, this);
         this.c.Y();
         ActionBarLayout actionBarLayout2 = this.d;

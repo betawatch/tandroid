@@ -13,7 +13,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class q91 extends GestureDetector.SimpleOnGestureListener {
     public final /* synthetic */ Context a;
@@ -266,7 +266,7 @@ public final class q91 extends GestureDetector.SimpleOnGestureListener {
         v91Var.w.setVisibility(8);
         v91Var.w.setFitsSystemWindows(true);
         tr5Var = ((e) v91Var).parentLayout;
-        tr5Var.getOverlayContainerView().addView(v91Var.w, n6f.c(-1.0f, -1));
+        tr5Var.getOverlayContainerView().addView(v91Var.w, o6f.c(-1.0f, -1));
         v91Var.z0();
         v91Var.presentFragmentAsPreviewWithMenu(zv1Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
     }

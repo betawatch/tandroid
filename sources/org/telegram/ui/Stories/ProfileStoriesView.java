@@ -24,7 +24,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public class ProfileStoriesView extends View implements tw7 {
     public static final /* synthetic */ int t0 = 0;
@@ -1273,7 +1273,7 @@ public class ProfileStoriesView extends View implements tw7 {
         }
         if (motionEvent.getAction() == 1) {
             bm.r(i69Var);
-            if (contains && System.currentTimeMillis() - this.q0 <= ViewConfiguration.getTapTimeout() && s7f.a(this.r0, this.s0, motionEvent.getX(), motionEvent.getY()) <= bm.M(12.0f)) {
+            if (contains && System.currentTimeMillis() - this.q0 <= ViewConfiguration.getTapTimeout() && t7f.a(this.r0, this.s0, motionEvent.getX(), motionEvent.getY()) <= bm.M(12.0f)) {
                 yhb yhbVar = this.N;
                 long j = this.d;
                 if (yhbVar.L(j) || yhbVar.J(j) || !this.x.isEmpty()) {

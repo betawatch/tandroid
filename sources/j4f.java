@@ -1,17 +1,48 @@
 // default package
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class j4f {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, cx5 cx5Var) {
-        if (editorInfo != null) {
-            return Build.VERSION.SDK_INT >= 25 ? new ax5(inputConnection, cx5Var) : wx3.a(editorInfo).length == 0 ? inputConnection : new bx5(inputConnection, cx5Var);
+    public static void a(exb exbVar, exb exbVar2, int i) {
+        if (exbVar == null || exbVar2 == null || exbVar == exbVar2) {
+            return;
         }
-        hed.f("editorInfo must be non-null");
-        return null;
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(exbVar.g);
+        jq6 jq6Var = (jq6) exbVar.f;
+        jq6 jq6Var2 = (jq6) exbVar2.f;
+        while (jq6Var != jq6Var2) {
+            sb.append(((exb) jq6Var).g);
+            jq6 jq6Var3 = (jq6) jq6Var.f;
+            jq6Var.g();
+            jq6Var = jq6Var3;
+        }
+        exbVar.g = sb.toString();
+    }
+
+    public static void b(jq6 jq6Var, jq6 jq6Var2) {
+        exb exbVar = null;
+        exb exbVar2 = null;
+        int i = 0;
+        while (jq6Var != null) {
+            if (jq6Var instanceof exb) {
+                exbVar2 = (exb) jq6Var;
+                if (exbVar == null) {
+                    exbVar = exbVar2;
+                }
+                i = exbVar2.g.length() + i;
+            } else {
+                a(exbVar, exbVar2, i);
+                exbVar = null;
+                exbVar2 = null;
+                i = 0;
+            }
+            if (jq6Var == jq6Var2) {
+                break;
+            } else {
+                jq6Var = (jq6) jq6Var.f;
+            }
+        }
+        a(exbVar, exbVar2, i);
     }
 }

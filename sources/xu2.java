@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract /* synthetic */ class xu2 {
     public static float A(float f, float f2, float f3, float f4) {
@@ -171,7 +171,7 @@ public abstract /* synthetic */ class xu2 {
         if (obj == null) {
             return;
         }
-        gic.e();
+        xhc.e();
     }
 
     public static void u(String str, int i, j41 j41Var, int i2, int i3) {

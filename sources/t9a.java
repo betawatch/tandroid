@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class t9a {
     public static Paint N;
@@ -180,7 +180,7 @@ public final class t9a {
                             break;
                         }
                         float O3 = bm.O(3.0f) * f8;
-                        float a = t7f.a((f7 * f) - f8, 0.0f, 1.0f);
+                        float a = u7f.a((f7 * f) - f8, 0.0f, 1.0f);
                         a(O3, j47.z(1.0f, a, bm.O(1.0f), bm.O(this.G[z ? (r3.length - 1) - i4 : i4]) * a), this.x);
                         i4++;
                     }
@@ -207,7 +207,7 @@ public final class t9a {
                 while (i8 < max) {
                     float f10 = i8;
                     float f11 = O2;
-                    int b = t7f.b((int) Math.floor((f10 / max) * min), 0, min - 1);
+                    int b = u7f.b((int) Math.floor((f10 / max) * min), 0, min - 1);
                     float f12 = b;
                     if (i7 < b) {
                         a(bm.O(3.0f) * bm.V1(f12, f10, f9), bm.O(bm.V1(fArr6[z ? (fArr6.length - 1) - b : b], fArr7[z ? (fArr7.length - 1) - i8 : i8], f9)), this.x);
@@ -254,7 +254,7 @@ public final class t9a {
                         i9 = (int) ((f - 1.0f) - i9);
                     }
                     if (i9 >= 0 && i9 < fArr.length) {
-                        float O5 = bm.O(this.G[i9]) * t7f.a((f7 * f) - i9, 0.0f, 1.0f);
+                        float O5 = bm.O(this.G[i9]) * u7f.a((f7 * f) - i9, 0.0f, 1.0f);
                         rectF = bm.P;
                         float O6 = bm.O(f2) * (1.0f - this.K) * f;
                         float O7 = bm.O(2.0f);

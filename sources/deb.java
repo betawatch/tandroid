@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class deb {
     public final c45 a;
@@ -35,14 +35,14 @@ public final class deb {
     }
 
     public final void b() {
-        uaf.p(this.j);
+        vaf.p(this.j);
         Uri uri = this.d;
         uri.getClass();
         Uri.Builder buildUpon = uri.buildUpon();
         en4 en4Var = this.e;
         en4Var.getClass();
         rn5 rn5Var = (rn5) en4Var.b;
-        uaf.p(rn5Var.k);
+        vaf.p(rn5Var.k);
         String str = rn5Var.l;
         String valueOf = String.valueOf(rn5Var.c.b());
         uae.a("_HLS_pathway", str);
@@ -53,7 +53,7 @@ public final class deb {
         Map map = Collections.EMPTY_MAP;
         Uri build = buildUpon.build();
         build.getClass();
-        r88 r88Var = new r88(this.a.createDataSource(), new da3(build, 1, null, map, 0L, -1L, null, 0), 8, new klf((byte) 26));
+        r88 r88Var = new r88(this.a.createDataSource(), new da3(build, 1, null, map, 0L, -1L, null, 0), 8, new llf((byte) 26));
         b57 b57Var = this.i;
         b57Var.getClass();
         b57Var.x0(r88Var, this.b, 0);

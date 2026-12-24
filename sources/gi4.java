@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gi4 extends ai9 {
     public final /* synthetic */ hi4 c;
@@ -233,14 +233,14 @@ public final class gi4 extends ai9 {
         fd9Var.setScaleType(ImageView.ScaleType.CENTER);
         fd9Var.d();
         fd9Var.setImportantForAccessibility(2);
-        vh4Var.addView(fd9Var, n6f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+        vh4Var.addView(fd9Var, o6f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
         j1b j1bVar = new j1b(parentActivity);
         vh4Var.a = j1bVar;
         r1c.X(j1bVar, p0c.v6, null);
         j1bVar.setTextSize(1, 14.0f);
         j1bVar.setGravity(17);
         j1bVar.setLines(2);
-        vh4Var.addView(j1bVar, n6f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+        vh4Var.addView(j1bVar, o6f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
         view = vh4Var;
         view2 = view;
         return new lh9(view2);

@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uwc implements sxf {
     public long a;
@@ -70,9 +70,9 @@ public final class uwc implements sxf {
 
     @Override // sxf
     public final oy zza() {
-        x5f x5fVar = (x5f) this.c;
+        y5f y5fVar = (y5f) this.c;
         long j = this.a;
-        oof oofVar = (oof) this.d;
+        pof pofVar = (pof) this.d;
         boolean z = this.b;
         fx5 fx5Var = (fx5) this.e;
         vyf vyfVar = (vyf) this.f;
@@ -80,24 +80,24 @@ public final class uwc implements sxf {
         ko2 ko2Var = new ko2((byte) 20, z2);
         b0e b0eVar = new b0e((byte) 13);
         b0eVar.b = Long.valueOf(j & Long.MAX_VALUE);
-        b0eVar.c = oofVar;
+        b0eVar.c = pofVar;
         b0eVar.d = Boolean.valueOf(z);
-        ko2Var.b = new dnf(b0eVar);
-        x5f.x.getClass();
+        ko2Var.b = new enf(b0eVar);
+        y5f.x.getClass();
         Bitmap bitmap = fx5Var.a;
-        raf.h(bitmap);
+        saf.h(bitmap);
         int allocationByteCount = bitmap.getAllocationByteCount();
         zob zobVar = new zob((byte) 23, z2);
-        zobVar.b = pmf.b;
+        zobVar.b = qmf.b;
         zobVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        ko2Var.c = new smf(zobVar);
-        ko2Var.d = x5fVar.e.a();
+        ko2Var.c = new tmf(zobVar);
+        ko2Var.d = y5fVar.e.a();
         if (vyfVar != null) {
             ArrayList arrayList = vyfVar.d;
             qsd qsdVar = gtd.f;
             Object[] array = arrayList.toArray();
             int length = array.length;
-            sjf.a(length, array);
+            tjf.a(length, array);
             ko2Var.f = gtd.m(length, array);
             ArrayList arrayList2 = vyfVar.a;
             if (!arrayList2.isEmpty()) {
@@ -134,15 +134,15 @@ public final class uwc implements sxf {
             }
         }
         qac qacVar = new qac((byte) 4);
-        qacVar.d = xnf.b;
+        qacVar.d = ynf.b;
         qacVar.g = new luf(ko2Var);
         return new oy(qacVar, 0);
     }
 
-    public /* synthetic */ uwc(x5f x5fVar, long j, oof oofVar, boolean z, fx5 fx5Var, vyf vyfVar) {
-        this.c = x5fVar;
+    public /* synthetic */ uwc(y5f y5fVar, long j, pof pofVar, boolean z, fx5 fx5Var, vyf vyfVar) {
+        this.c = y5fVar;
         this.a = j;
-        this.d = oofVar;
+        this.d = pofVar;
         this.b = z;
         this.e = fx5Var;
         this.f = vyfVar;

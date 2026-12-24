@@ -31,7 +31,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xo6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -340,7 +340,7 @@ public final /* synthetic */ class xo6 implements Runnable {
                 ResultReceiver resultReceiver = (ResultReceiver) this.c;
                 try {
                     mlaVar = (mla) zu5Var.a;
-                    uaf.l(mlaVar, "SessionResult must not be null");
+                    vaf.l(mlaVar, "SessionResult must not be null");
                 } catch (InterruptedException e6) {
                     e = e6;
                     rtd.g("MediaSessionLegacyStub", "Custom command failed", e);

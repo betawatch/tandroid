@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fe3 extends q1f implements Map {
     public final Map b;
@@ -50,12 +50,12 @@ public final class fe3 extends q1f implements Map {
 
     @Override // java.util.Map
     public final Set entrySet() {
-        return jdf.b(this.b.entrySet(), new ee3((byte) 0));
+        return kdf.b(this.b.entrySet(), new ee3((byte) 0));
     }
 
     @Override // java.util.Map
     public final boolean equals(Object obj) {
-        return obj != null && o7f.b(this, obj);
+        return obj != null && p7f.b(this, obj);
     }
 
     @Override // java.util.Map
@@ -68,7 +68,7 @@ public final class fe3 extends q1f implements Map {
 
     @Override // java.util.Map
     public final int hashCode() {
-        return jdf.c(entrySet());
+        return kdf.c(entrySet());
     }
 
     @Override // java.util.Map
@@ -79,7 +79,7 @@ public final class fe3 extends q1f implements Map {
 
     @Override // java.util.Map
     public final Set keySet() {
-        return jdf.b(this.b.keySet(), new ee3((byte) 1));
+        return kdf.b(this.b.keySet(), new ee3((byte) 1));
     }
 
     @Override // java.util.Map

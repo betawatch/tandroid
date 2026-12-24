@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.Map;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class cla {
     public static final double f = Math.random();
@@ -63,7 +63,7 @@ public final class cla {
                 hma hmaVar = this.c;
                 j03 j03Var = j03.a;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     in4 in4Var = in4.a;
                     blaVar.c = 1;
                     obj = in4Var.b(blaVar);
@@ -73,7 +73,7 @@ public final class cla {
                             cub.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        icf.b(obj);
+                        jcf.b(obj);
                         Boolean b = hmaVar.a.b();
                         if (!((b == null && (b = hmaVar.b.b()) == null) ? true : b.booleanValue())) {
                             Log.d("FirebaseSessions", "Sessions SDK disabled through settings API. Events will not be sent.");
@@ -85,7 +85,7 @@ public final class cla {
                         Log.d("FirebaseSessions", "Sessions SDK has dropped this session due to sampling.");
                         return Boolean.FALSE;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 values = ((Map) obj).values();
                 if ((values instanceof Collection) || !values.isEmpty()) {

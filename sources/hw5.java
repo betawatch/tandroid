@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hw5 implements v9a {
     public final qd a;
@@ -10,7 +10,7 @@ public final class hw5 implements v9a {
     public hw5(long j, long[] jArr, long[] jArr2) {
         qd qdVar;
         qd qdVar2;
-        uaf.f(jArr.length == jArr2.length);
+        vaf.f(jArr.length == jArr2.length);
         int length = jArr2.length;
         if (length <= 0 || jArr2[0] <= 0) {
             qdVar = new qd(length, (byte) 8);

@@ -1,200 +1,155 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.NinePatchDrawable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import org.telegram.messenger.a;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class e9f {
-    public static NinePatchDrawable a(Bitmap bitmap, Rect rect, int i, int i2) {
-        if (bitmap == null) {
-            vi6.i("bitmap == null");
-            return null;
-        }
-        if (bitmap.isRecycled()) {
-            vi6.i("bitmap is recycled");
-            return null;
-        }
-        if (i >= 0 && i < bitmap.getWidth() && i2 >= 0 && i2 < bitmap.getHeight()) {
-            return new NinePatchDrawable(a.b.getResources(), bitmap, c(i, i + 1, i2, i2 + 1, rect.left, rect.top, rect.right, rect.bottom, bitmap.getPixel(i, i2)).array(), rect, null);
-        }
-        StringBuilder n = xu2.n("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
-        n.append(bitmap.getWidth());
-        n.append("x");
-        hed.e(bitmap.getHeight(), n);
-        return null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00e7  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00ef  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x013a  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0146  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static NinePatchDrawable b(Bitmap[] bitmapArr, int i, float[] fArr, float f, int i2, float f2, int i3) {
-        boolean z;
-        float f3;
-        Bitmap bitmap;
-        Bitmap bitmap2;
-        if (fArr.length != 8) {
-            vi6.i("radii must have 8 values: TLx,TLy, TRx,TRy, BRx,BRy, BLx,BLy");
-            return null;
-        }
-        float max = Math.max(0.0f, fArr[0]);
-        float max2 = Math.max(0.0f, fArr[1]);
-        float max3 = Math.max(0.0f, fArr[2]);
-        float max4 = Math.max(0.0f, fArr[3]);
-        float max5 = Math.max(0.0f, fArr[4]);
-        float max6 = Math.max(0.0f, fArr[5]);
-        float max7 = Math.max(0.0f, fArr[6]);
-        float max8 = Math.max(0.0f, fArr[7]);
-        int ceil = (int) Math.ceil(f * 2.0f);
-        int ceil2 = ((int) Math.ceil(Math.max(0.0f, -f2))) + ceil;
-        int ceil3 = ceil + ((int) Math.ceil(Math.max(0.0f, f2)));
-        float max9 = Math.max(max + max3, max7 + max5);
-        float max10 = Math.max(max2 + max8, max4 + max6);
-        int ceil4 = (int) Math.ceil(max9 + 2.0f);
-        int ceil5 = (int) Math.ceil(max10 + 2.0f);
-        int i4 = ceil4 + ceil;
-        int i5 = i4 + ceil;
-        int i6 = ceil5 + ceil2;
-        int i7 = i6 + ceil3;
-        boolean z2 = bitmapArr.length == 1;
-        if (!z2 || (bitmap2 = bitmapArr[0]) == null || bitmap2.isRecycled() || !bitmap2.isMutable()) {
-            z = z2;
-        } else {
-            z = z2;
-            if (bitmap2.getWidth() == i5 && bitmap2.getHeight() == i7) {
-                f3 = max8;
-                if (bitmap2.getConfig() == Bitmap.Config.ARGB_8888) {
-                    bitmap2.eraseColor(0);
-                    bitmap = bitmap2;
-                    if (bitmap == null) {
-                        bitmap = Bitmap.createBitmap(i5, i7, Bitmap.Config.ARGB_8888);
-                    }
-                    if (z) {
-                        bitmapArr[0] = bitmap;
-                    }
-                    Canvas canvas = new Canvas(bitmap);
-                    Bitmap bitmap3 = bitmap;
-                    RectF rectF = new RectF(ceil, ceil2, i4, i6);
-                    float[] fArr2 = {max, max2, max3, max4, max5, max6, max7, f3};
-                    Path path = new Path();
-                    path.addRoundRect(rectF, fArr2, Path.Direction.CW);
-                    Paint paint = new Paint(1);
-                    paint.setStyle(Paint.Style.FILL);
-                    paint.setColor(i);
-                    if (f > 0.0f) {
-                        paint.setShadowLayer(f, 0.0f, f2, i2);
-                    }
-                    canvas.drawPath(path, paint);
-                    if (f > 0.0f) {
-                        paint.clearShadowLayer();
-                        canvas.drawPath(path, paint);
-                    }
-                    float max11 = Math.max(max, max7);
-                    float max12 = Math.max(max3, max5);
-                    float max13 = Math.max(max2, max4);
-                    float max14 = Math.max(f3, max6);
-                    int b = t7f.b(ceil + ((int) Math.ceil(max11)), 1, i5 - 2);
-                    int b2 = t7f.b((i5 - ceil) - ((int) Math.ceil(max12)), b + 1, i5 - 1);
-                    int b3 = t7f.b(((int) Math.ceil(max13)) + ceil2, 1, i7 - 2);
-                    return new NinePatchDrawable(a.b.getResources(), bitmap3, c(b, b2, b3, t7f.b((i7 - ceil3) - ((int) Math.ceil(max14)), b3 + 1, i7 - 1), ceil, ceil2, ceil, ceil3, i3).array(), new Rect(ceil, ceil2, ceil, ceil3), null);
-                }
-                bitmap = null;
-                if (bitmap == null) {
-                }
-                if (z) {
-                }
-                Canvas canvas2 = new Canvas(bitmap);
-                Bitmap bitmap32 = bitmap;
-                RectF rectF2 = new RectF(ceil, ceil2, i4, i6);
-                float[] fArr22 = {max, max2, max3, max4, max5, max6, max7, f3};
-                Path path2 = new Path();
-                path2.addRoundRect(rectF2, fArr22, Path.Direction.CW);
-                Paint paint2 = new Paint(1);
-                paint2.setStyle(Paint.Style.FILL);
-                paint2.setColor(i);
-                if (f > 0.0f) {
-                }
-                canvas2.drawPath(path2, paint2);
-                if (f > 0.0f) {
-                }
-                float max112 = Math.max(max, max7);
-                float max122 = Math.max(max3, max5);
-                float max132 = Math.max(max2, max4);
-                float max142 = Math.max(f3, max6);
-                int b4 = t7f.b(ceil + ((int) Math.ceil(max112)), 1, i5 - 2);
-                int b22 = t7f.b((i5 - ceil) - ((int) Math.ceil(max122)), b4 + 1, i5 - 1);
-                int b32 = t7f.b(((int) Math.ceil(max132)) + ceil2, 1, i7 - 2);
-                return new NinePatchDrawable(a.b.getResources(), bitmap32, c(b4, b22, b32, t7f.b((i7 - ceil3) - ((int) Math.ceil(max142)), b32 + 1, i7 - 1), ceil, ceil2, ceil, ceil3, i3).array(), new Rect(ceil, ceil2, ceil, ceil3), null);
-            }
-        }
-        f3 = max8;
-        bitmap = null;
-        if (bitmap == null) {
-        }
+    public static void a(g16 g16Var, LinearLayout linearLayout, k0c k0cVar, String str, String str2, boolean z, HashSet hashSet, String str3, nv7 nv7Var) {
+        int i = p0c.y8;
+        c8 c8Var = new c8(0, k0cVar, linearLayout.getContext(), false, false);
+        c8Var.setPadding(bm.M(16.0f), 0, bm.M(15.0f), 0);
+        c8Var.setText(str2);
+        c8Var.getTextView().setTextSize(1, 16.0f);
+        int i2 = p0c.A6;
+        c8Var.d(p0c.u0(i2, k0cVar), p0c.u0(i2, k0cVar));
+        c8Var.setSelectorColor(p0c.p1(0.12f, p0c.u0(i, k0cVar)));
+        kha khaVar = new kha(str, str3, z, hashSet, c8Var, k0cVar);
+        khaVar.run();
         if (z) {
+            c8Var.setOnClickListener(new wg((Object) str, (Object) str3, (Object) hashSet, (Object) khaVar, (byte) 13));
+        } else {
+            c8Var.setOnClickListener(new u93(g16Var, TextUtils.equals(str, str3), nv7Var, str));
         }
-        Canvas canvas22 = new Canvas(bitmap);
-        Bitmap bitmap322 = bitmap;
-        RectF rectF22 = new RectF(ceil, ceil2, i4, i6);
-        float[] fArr222 = {max, max2, max3, max4, max5, max6, max7, f3};
-        Path path22 = new Path();
-        path22.addRoundRect(rectF22, fArr222, Path.Direction.CW);
-        Paint paint22 = new Paint(1);
-        paint22.setStyle(Paint.Style.FILL);
-        paint22.setColor(i);
-        if (f > 0.0f) {
-        }
-        canvas22.drawPath(path22, paint22);
-        if (f > 0.0f) {
-        }
-        float max1122 = Math.max(max, max7);
-        float max1222 = Math.max(max3, max5);
-        float max1322 = Math.max(max2, max4);
-        float max1422 = Math.max(f3, max6);
-        int b42 = t7f.b(ceil + ((int) Math.ceil(max1122)), 1, i5 - 2);
-        int b222 = t7f.b((i5 - ceil) - ((int) Math.ceil(max1222)), b42 + 1, i5 - 1);
-        int b322 = t7f.b(((int) Math.ceil(max1322)) + ceil2, 1, i7 - 2);
-        return new NinePatchDrawable(a.b.getResources(), bitmap322, c(b42, b222, b322, t7f.b((i7 - ceil3) - ((int) Math.ceil(max1422)), b322 + 1, i7 - 1), ceil, ceil2, ceil, ceil3, i3).array(), new Rect(ceil, ceil2, ceil, ceil3), null);
+        linearLayout.addView(c8Var, o6f.o(-1, -2));
     }
 
-    public static ByteBuffer c(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-        ByteBuffer order = ByteBuffer.allocate(84).order(ByteOrder.nativeOrder());
-        order.put((byte) 1);
-        order.put((byte) 2);
-        order.put((byte) 2);
-        order.put((byte) 9);
-        order.putInt(0);
-        order.putInt(0);
-        order.putInt(i5);
-        order.putInt(i7);
-        order.putInt(i6);
-        order.putInt(i8);
-        order.putInt(0);
-        order.putInt(i);
-        order.putInt(i2);
-        order.putInt(i3);
-        order.putInt(i4);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(i9);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        return order;
+    public static void b(e eVar, View view, String str, HashSet hashSet, nv7 nv7Var, cqc cqcVar) {
+        int i;
+        float f;
+        Context context = eVar.getContext();
+        if (context == null) {
+            return;
+        }
+        k0c resourceProvider = eVar.getResourceProvider();
+        byte b = 1;
+        boolean z = hashSet != null;
+        g16 K = g16.K(eVar, view);
+        K.u = false;
+        K.v = true;
+        K.C = bm.M(16.0f);
+        if (z) {
+            int[] iArr = new int[2];
+            view.getLocationOnScreen(iArr);
+            Rect rect = new Rect();
+            view.getWindowVisibleDisplayFrame(rect);
+            i = vu8.C(6.0f, view.getHeight() + iArr[1], rect.bottom - bm.M(8.0f));
+        } else {
+            i = 0;
+        }
+        boolean z2 = z && i >= bm.M(192.0f) + (bm.M(48.0f) + 1);
+        if (z) {
+            K.Y(5);
+            int[] iArr2 = new int[2];
+            view.getLocationOnScreen(iArr2);
+            int min = Math.min(view.getRootView().getWidth() - bm.M(12.0f), Math.max(bm.M(220.0f) + bm.M(12.0f), view.getWidth() + iArr2[0]));
+            if (z2) {
+                K.n0 = true;
+                K.d0(min - r9, bm.M(6.0f) + view.getHeight());
+            } else {
+                K.l0 = true;
+                K.d0(min - r9, bm.M(8.0f) + (-bm.M(6.0f)));
+            }
+            f = 8.0f;
+        } else {
+            K.n0 = true;
+            K.i = (byte) 3;
+            int M = bm.M(1.0f);
+            K.d0(-bm.M(16.0f), bm.M(6.0f) + view.getHeight() + M);
+            f = 8.0f;
+            K.G.set(-bm.M(2.0f), M, -bm.M(3.0f), M);
+            K.Z(p0c.Z(bm.M(10.0f), p0c.u0(p0c.X5, resourceProvider)));
+        }
+        K.t = !z;
+        K.q0 = true;
+        K.s = (short) 51;
+        LinearLayout i2 = nu9.i(context, 1);
+        int u0 = p0c.u0(p0c.y8, resourceProvider);
+        p0c.u0(p0c.z8, resourceProvider);
+        K.i0 = true;
+        FrameLayout frameLayout = new FrameLayout(context);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setImageResource(R.drawable.outline_search_1_24);
+        int p1 = p0c.p1(0.6f, p0c.u0(p0c.A6, resourceProvider));
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView.setColorFilter(p1, mode);
+        frameLayout.addView(imageView, o6f.d(24, 24.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        int i3 = i;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setTextColor(u0);
+        editTextBoldCursor.setHintText(wi6.M0(2131745426, null));
+        editTextBoldCursor.setHintColor(p0c.u0(p0c.s6, resourceProvider));
+        editTextBoldCursor.setCursorColor(p0c.u0(p0c.xi, resourceProvider));
+        editTextBoldCursor.setCursorSize(bm.M(18.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setInputType(524289);
+        editTextBoldCursor.setImeOptions(268435459);
+        editTextBoldCursor.setGravity(19);
+        editTextBoldCursor.setOnEditorActionListener(new j(editTextBoldCursor, b));
+        frameLayout.addView(editTextBoldCursor, o6f.d(-1, -1.0f, xw7.D1, 52.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        imageView2.setImageResource(R.drawable.miniplayer_close);
+        imageView2.setColorFilter(p1, mode);
+        imageView2.setBackground(p0c.d0(p0c.p1(0.12f, u0), 1, -1));
+        imageView2.setContentDescription(wi6.M0(2131752055, null));
+        imageView2.setVisibility(8);
+        imageView2.setOnClickListener(new k(editTextBoldCursor, (byte) 2));
+        frameLayout.addView(imageView2, o6f.d(32, 32.0f, 21, 0.0f, 0.0f, 8.0f, 0.0f));
+        i2.addView(frameLayout, o6f.o(-1, 48));
+        View view2 = new View(context);
+        view2.setBackgroundColor(p0c.u0(p0c.X6, resourceProvider));
+        i2.addView(view2, new LinearLayout.LayoutParams(-1, 1));
+        nl3 nl3Var = new nl3(context, (byte) 4);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        nl3Var.addView(linearLayout);
+        i2.addView(nl3Var, o6f.l(1.0f, -1, 0));
+        vx6 vx6Var = new vx6(linearLayout, editTextBoldCursor, str, z, hashSet, K, resourceProvider, nv7Var, (byte) 5);
+        vx6Var.run();
+        editTextBoldCursor.addTextChangedListener(new bp2(imageView2, vx6Var, nl3Var));
+        K.p = new sj7(editTextBoldCursor, z, cqcVar, hashSet);
+        int M2 = bm.M(384.0f);
+        if (z2) {
+            M2 = Math.min(M2, i3);
+        } else if (!z) {
+            int[] iArr3 = new int[2];
+            view.getLocationOnScreen(iArr3);
+            Rect rect2 = new Rect();
+            view.getWindowVisibleDisplayFrame(rect2);
+            M2 = Math.max(bm.M(144.0f), Math.min(M2, (rect2.bottom - bm.M(f)) - (bm.M(6.0f) + (bm.M(2.0f) + (view.getHeight() + iArr3[1])))));
+        }
+        K.r(i2, new LinearLayout.LayoutParams(bm.M(220.0f), M2));
+        K.c0();
+        i2.getViewTreeObserver().addOnGlobalLayoutListener(new av7(i2, new int[]{TLObject.FLAG_31, 0}, M2, Math.min(M2, bm.M(216.0f) + bm.M(48.0f) + 1), new ValueAnimator[1], new float[]{0.0f, M2}, K));
     }
 }

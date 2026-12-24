@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class y2e extends ikf {
-    @Override // ikf
+public final class y2e extends jkf {
+    @Override // jkf
     public final s2e a(w7e w7eVar) {
         s2e s2eVar;
         s2e s2eVar2 = s2e.d;
@@ -16,7 +16,7 @@ public final class y2e extends ikf {
         return s2eVar;
     }
 
-    @Override // ikf
+    @Override // jkf
     public final a3e b(w7e w7eVar) {
         a3e a3eVar;
         a3e a3eVar2 = a3e.c;
@@ -29,17 +29,17 @@ public final class y2e extends ikf {
         return a3eVar;
     }
 
-    @Override // ikf
+    @Override // jkf
     public final void c(a3e a3eVar, a3e a3eVar2) {
         a3eVar.b = a3eVar2;
     }
 
-    @Override // ikf
+    @Override // jkf
     public final void d(a3e a3eVar, Thread thread) {
         a3eVar.a = thread;
     }
 
-    @Override // ikf
+    @Override // jkf
     public final boolean e(w7e w7eVar, s2e s2eVar, s2e s2eVar2) {
         synchronized (w7eVar) {
             if (w7eVar.b != s2eVar) {
@@ -50,7 +50,7 @@ public final class y2e extends ikf {
         }
     }
 
-    @Override // ikf
+    @Override // jkf
     public final boolean f(g3e g3eVar, Object obj, Object obj2) {
         synchronized (g3eVar) {
             if (g3eVar.a != obj) {
@@ -61,7 +61,7 @@ public final class y2e extends ikf {
         }
     }
 
-    @Override // ikf
+    @Override // jkf
     public final boolean g(g3e g3eVar, a3e a3eVar, a3e a3eVar2) {
         synchronized (g3eVar) {
             if (g3eVar.c != a3eVar) {

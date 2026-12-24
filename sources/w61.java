@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class w61 implements Iterable, Serializable {
     public static final w61 c = new w61(my5.b);
@@ -13,7 +13,7 @@ public class w61 implements Iterable, Serializable {
     public final byte[] b;
 
     static {
-        d = rk.a() ? new gxf((byte) 14) : new qof((byte) 14);
+        d = rk.a() ? new gxf((byte) 14) : new rof((byte) 14);
     }
 
     public w61(byte[] bArr) {
@@ -64,11 +64,11 @@ public class w61 implements Iterable, Serializable {
             if (i == 0 || i2 == 0 || i == i2) {
                 int size = size();
                 if (size > w61Var.size()) {
-                    tsf.b(size, size());
+                    v3f.b(size, size());
                     return false;
                 }
                 if (size > w61Var.size()) {
-                    hed.e(w61Var.size(), nu9.m(size, "Ran off end of other: 0, ", ", "));
+                    hed.d(w61Var.size(), nu9.m(size, "Ran off end of other: 0, ", ", "));
                     return false;
                 }
                 byte[] bArr = w61Var.b;
@@ -132,10 +132,10 @@ public class w61 implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int size = size();
         if (size() <= 50) {
-            concat = pef.a(this);
+            concat = qef.a(this);
         } else {
             int i = i(0, 47, size());
-            concat = pef.a(i == 0 ? c : new u61(this.b, l(), i)).concat("...");
+            concat = qef.a(i == 0 ? c : new u61(this.b, l(), i)).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

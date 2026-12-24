@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class na3 extends lsb implements qw4 {
     public final /* synthetic */ byte a = 1;
@@ -36,7 +36,7 @@ public final class na3 extends lsb implements qw4 {
             case 0:
                 boolean z = this.b;
                 if (!z) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     eb3 eb3Var = (eb3) this.c;
                     this.b = true;
                     if (eb3Var.b(this) == j03Var) {
@@ -47,20 +47,20 @@ public final class na3 extends lsb implements qw4 {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 return emc.a;
             default:
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 jg4 jg4Var = (jg4) this.c;
                 this.b = true;
                 jg4Var.getClass();

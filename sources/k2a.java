@@ -11,7 +11,7 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class k2a implements s01 {
     public final HandlerThread a;
@@ -78,7 +78,7 @@ public final class k2a implements s01 {
             n61 n61Var = new n61(Arrays.copyOfRange(bArr2, i3, i + i3));
             e78 e78Var = new e78(new d0a((byte) 4), (byte) 24);
             Object obj = new Object();
-            klf klfVar = new klf((byte) 17);
+            llf llfVar = new llf((byte) 17);
             Uri parse = Uri.parse("tgstream://part/" + j);
             p07 p07Var = p07.g;
             d07 d07Var = new d07();
@@ -88,7 +88,7 @@ public final class k2a implements s01 {
             gk9 gk9Var = gk9.e;
             i07 i07Var = new i07();
             l07 l07Var = l07.d;
-            uaf.p(g07Var.b == null || g07Var.a != null);
+            vaf.p(g07Var.b == null || g07Var.a != null);
             if (parse != null) {
                 h07 h07Var = g07Var.a != null ? new h07(g07Var) : null;
                 z = false;
@@ -110,7 +110,7 @@ public final class k2a implements s01 {
                     x.getClass();
                 }
             }
-            g79 g79Var = new g79(p07Var2, n61Var, e78Var, x, klfVar, TLObject.FLAG_20, null);
+            g79 g79Var = new g79(p07Var2, n61Var, e78Var, x, llfVar, TLObject.FLAG_20, null);
             if (i2 != this.m) {
                 StringBuilder sb = new StringBuilder("quality ");
                 xu2.v(sb, this.m, " -> ", i2, " at ");

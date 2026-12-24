@@ -31,7 +31,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class hy4 extends FrameLayout implements tw7 {
     public static final mv6 m0 = new mv6();
@@ -118,7 +118,7 @@ public abstract class hy4 extends FrameLayout implements tw7 {
         cvVar.i(new ej3((byte) 5));
         final byte b = 0;
         cvVar.setClipToPadding(false);
-        addView(cvVar, n6f.e(-1, -1, xw7.D1));
+        addView(cvVar, o6f.e(-1, -1, xw7.D1));
         cvVar.setOnItemClickListener(new ph9(this) { // from class: vx4
             public final /* synthetic */ hy4 b;
 
@@ -208,13 +208,13 @@ public abstract class hy4 extends FrameLayout implements tw7 {
         aVar.J(436207615, false);
         aVar.K(-1, false);
         aVar.K(-1, true);
-        addView(aVar, n6f.e(-1, -2, 55));
+        addView(aVar, o6f.e(-1, -2, 55));
         aVar.setActionBarMenuOnItemClick(new ui2(this, (byte) 19));
         s6 w = aVar.w();
         x62 x62Var = new x62(this, context, w, n83Var, (byte) 1);
         this.G = x62Var;
         x62Var.setSubMenuOpenSide(1);
-        aVar.addView(x62Var, 0, n6f.d(-2, -1.0f, 51, bm.S1() ? 64.0f : 56.0f, 0.0f, 40.0f, 0.0f));
+        aVar.addView(x62Var, 0, o6f.d(-2, -1.0f, 51, bm.S1() ? 64.0f : 56.0f, 0.0f, 40.0f, 0.0f));
         final byte b2 = 2;
         x62Var.setOnClickListener(new View.OnClickListener(this) { // from class: tx4
             public final /* synthetic */ hy4 b;
@@ -264,12 +264,12 @@ public abstract class hy4 extends FrameLayout implements tw7 {
         mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
         textView.setCompoundDrawablePadding(bm.M(4.0f));
         textView.setPadding(0, bm.m, bm.M(10.0f), 0);
-        x62Var.addView(textView, n6f.d(-2, -2.0f, 16, 16.0f, 0.0f, 0.0f, 0.0f));
+        x62Var.addView(textView, o6f.d(-2, -2.0f, 16, 16.0f, 0.0f, 0.0f, 0.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         this.h = frameLayout;
         frameLayout.setVisibility(8);
         frameLayout.setAlpha(0.0f);
-        addView(frameLayout, n6f.e(-1, -1, xw7.D1));
+        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
         bi9 bi9Var = new bi9(context, n83Var);
         this.n = bi9Var;
         float f2 = 10.0f;
@@ -281,12 +281,12 @@ public abstract class hy4 extends FrameLayout implements tw7 {
         bi9Var.setOnScrollListener(new yx4(this, b3));
         bi9Var.setClipToPadding(true);
         bi9Var.i(new ej3((byte) 4));
-        frameLayout.addView(bi9Var, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(bi9Var, o6f.e(-1, -1, xw7.D1));
         bo2 bo2Var = new bo2(context, n83Var, b3);
         bo2Var.setViewType(2);
         bo2Var.setAlpha(0.0f);
         bo2Var.setVisibility(8);
-        frameLayout.addView(bo2Var, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(bo2Var, o6f.e(-1, -1, xw7.D1));
         teb tebVar = new teb(context, bo2Var, 11, n83Var);
         this.s = tebVar;
         tebVar.d.setTextSize(1, 16.0f);
@@ -294,7 +294,7 @@ public abstract class hy4 extends FrameLayout implements tw7 {
         tebVar.d.setTypeface(null);
         tebVar.d.setText(wi6.M0(2131745350, null));
         this.w = new r46(this, false, new zh3(this, (byte) 11));
-        frameLayout.addView(tebVar, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(tebVar, o6f.e(-1, -1, xw7.D1));
         bi9Var.setEmptyView(tebVar);
         t7 a = w.a(0, R.drawable.outline_header_search);
         a.N();
@@ -401,7 +401,7 @@ public abstract class hy4 extends FrameLayout implements tw7 {
             linearLayout.setOrientation(1);
             r1c.h(p0c.b5, n83Var, linearLayout);
             linearLayout.setPadding(bm.M(10.0f), bm.M(10.0f), bm.M(10.0f), bm.M(bm.n > 0 ? 0.0f : f2) + bm.n);
-            addView(linearLayout, n6f.d(-1, -2.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(linearLayout, o6f.d(-1, -2.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
             linearLayout.setAlpha(0.0f);
             linearLayout.setTranslationY(bm.M(32.0f));
             linearLayout.setVisibility(8);
@@ -410,7 +410,7 @@ public abstract class hy4 extends FrameLayout implements tw7 {
             this.K = l61Var;
             l61Var.i(wi6.H(',', "StoriesCreate", 1), false, true);
             if (!z3) {
-                linearLayout.addView(l61Var, n6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, 48));
+                linearLayout.addView(l61Var, o6f.k(0.0f, 0.0f, 0.0f, 8.0f, -1, 48));
                 final byte b5 = 3;
                 l61Var.setOnClickListener(new View.OnClickListener(this) { // from class: tx4
                     public final /* synthetic */ hy4 b;
@@ -458,7 +458,7 @@ public abstract class hy4 extends FrameLayout implements tw7 {
             spannableStringBuilder.setSpan(gp2Var, 0, 1, 33);
             spannableStringBuilder.append((CharSequence) " ").append((CharSequence) wi6.M0(2131744260, null));
             l61Var2.i(spannableStringBuilder, false, true);
-            linearLayout.addView(l61Var2, n6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 48));
+            linearLayout.addView(l61Var2, o6f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 48));
             l61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: tx4
                 public final /* synthetic */ hy4 b;
 
@@ -505,8 +505,8 @@ public abstract class hy4 extends FrameLayout implements tw7 {
             n1c M3 = r1c.M(i3);
             imageView.setBackground(I);
             r1c.j(imageView, I, M3, null, n83Var);
-            bdf.b(imageView, 0.1f, 1.5f);
-            addView(imageView, n6f.d(-2, -2.0f, 85, 0.0f, 0.0f, 14.0f, 14.0f));
+            cdf.b(imageView, 0.1f, 1.5f);
+            addView(imageView, o6f.d(-2, -2.0f, 85, 0.0f, 0.0f, 14.0f, 14.0f));
             final byte b7 = 1;
             imageView.setOnClickListener(new View.OnClickListener(this) { // from class: tx4
                 public final /* synthetic */ hy4 b;

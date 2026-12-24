@@ -30,7 +30,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y7b implements Runnable {
     public final /* synthetic */ byte a;
@@ -390,13 +390,13 @@ public final /* synthetic */ class y7b implements Runnable {
                 }
                 return;
             case 11:
-                aic aicVar = (aic) obj4;
+                bic bicVar = (bic) obj4;
                 fc7 fc7Var = (fc7) obj5;
                 String str5 = (String) obj2;
                 b31 b31Var = (b31) obj3;
                 fc7Var.k.originalLanguage = str5;
-                aicVar.getMessagesStorage().c2(b31Var.a, fc7Var.k);
-                aicVar.M.remove(b31Var);
+                bicVar.getMessagesStorage().c2(b31Var.a, fc7Var.k);
+                bicVar.M.remove(b31Var);
                 ((ir2) obj).a(str5);
                 return;
             case 12:

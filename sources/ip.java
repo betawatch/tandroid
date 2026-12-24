@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ip extends c4 {
     public static final Parcelable.Creator<ip> CREATOR = m41.b;
@@ -29,7 +29,7 @@ public final class ip extends c4 {
             return false;
         }
         ip ipVar = (ip) obj;
-        return o9f.a(this.a, ipVar.a) && this.c == ipVar.c && this.b == ipVar.b;
+        return p9f.a(this.a, ipVar.a) && this.c == ipVar.c && this.b == ipVar.b;
     }
 
     public final int hashCode() {
@@ -49,10 +49,10 @@ public final class ip extends c4 {
             return;
         }
         parcel.writeInt(-204102970);
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 1, this.a, i);
-        ucf.q(parcel, 2, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 1, this.a, i);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

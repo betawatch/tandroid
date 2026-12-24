@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tlgen.TLMethod_account_updateBusinessWorkHours;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class y38 extends e implements tw7 {
     public pmc a;
@@ -242,7 +242,7 @@ public final class y38 extends e implements tw7 {
         pmc pmcVar2 = this.a;
         pmcVar2.g3.r = false;
         pmcVar2.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         j0();
         this.fragmentView = frameLayout;
         return frameLayout;

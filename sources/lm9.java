@@ -6,7 +6,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class lm9 extends FrameLayout implements h0c {
     public int a;
@@ -29,7 +29,7 @@ public final class lm9 extends FrameLayout implements h0c {
         this.e = frameLayout;
         frameLayout.setPadding(0, bm.m, 0, 0);
         frameLayout.setClipToPadding(true);
-        addView(frameLayout, n6f.e(-1, -1, xw7.D1));
+        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
         int i = mm9.r1;
         qp0 qp0Var = new qp0(context, mm9Var.H0);
         TextView textView = (TextView) qp0Var.b;
@@ -44,13 +44,13 @@ public final class lm9 extends FrameLayout implements h0c {
         }
         ((pe0) qp0Var.d).a(p0c.u0(p0c.A6, mm9Var.H0));
         r1c.h(p0c.b5, mm9Var.H0, qp0Var);
-        addView(qp0Var, n6f.e(-1, -2, 55));
+        addView(qp0Var, o6f.e(-1, -2, 55));
         pmc pmcVar = new pmc(context, mm9Var.a, 0, true, new ys8(this, (byte) 9), new gh9((Object) this, (byte) 2), null, mm9Var.H0);
         this.f = pmcVar;
         pmcVar.setClipToPadding(false);
         pmcVar.f3.j1(true);
         pmcVar.setOnScrollListener(new eq7(this, (byte) 13));
-        frameLayout.addView(pmcVar, n6f.c(-1.0f, -1));
+        frameLayout.addView(pmcVar, o6f.c(-1.0f, -1));
     }
 
     public final void a(int i) {

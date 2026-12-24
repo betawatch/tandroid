@@ -17,7 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.concurrent.Executor;
 import org.json.JSONException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class f43 extends ResultReceiver {
     public final /* synthetic */ byte a;
@@ -182,7 +182,7 @@ public final class f43 extends ResultReceiver {
                     return;
                 }
                 try {
-                    e4f.a(e53Var.e);
+                    f4f.a(e53Var.e);
                     yz4 d = e53Var.d(umd.f(intent2));
                     CancellationSignal cancellationSignal6 = e53Var.h;
                     CredentialProviderPlayServicesImpl.Companion.getClass();
@@ -285,7 +285,7 @@ public final class f43 extends ResultReceiver {
                         throw null;
                     }
                 }
-                v89 v89Var = (v89) xcf.a(byteArrayExtra, v89.CREATOR);
+                v89 v89Var = (v89) ycf.a(byteArrayExtra, v89.CREATOR);
                 v89Var.getClass();
                 LinkedHashMap linkedHashMap = w89.a;
                 k60 k60Var = v89Var.d;
@@ -397,7 +397,7 @@ public final class f43 extends ResultReceiver {
                 }
                 w43 w43Var4 = q53Var.f;
                 if (w43Var4 != null) {
-                    fcf.a(i7, i, intent4, executor12, w43Var4, q53Var.h);
+                    gcf.a(i7, i, intent4, executor12, w43Var4, q53Var.h);
                     return;
                 } else {
                     ry5.e("callback");
@@ -429,7 +429,7 @@ public final class f43 extends ResultReceiver {
                 }
                 w43 w43Var6 = tz4Var.f;
                 if (w43Var6 != null) {
-                    fcf.a(i8, i, intent5, executor14, w43Var6, tz4Var.h);
+                    gcf.a(i8, i, intent5, executor14, w43Var6, tz4Var.h);
                     return;
                 } else {
                     ry5.e("callback");
@@ -468,7 +468,7 @@ public final class f43 extends ResultReceiver {
                                 hw6Var.d.put(null, new ew6());
                                 throw null;
                             }
-                            gic.e();
+                            xhc.e();
                         }
                     }
                 }

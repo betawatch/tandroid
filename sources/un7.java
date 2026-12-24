@@ -6,14 +6,14 @@ import android.os.Message;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class un7 extends ei0 implements Handler.Callback {
-    public final kif K;
+    public final lif K;
     public final j94 L;
     public final Handler M;
     public final rn7 N;
-    public qdf O;
+    public rdf O;
     public boolean P;
     public boolean Q;
     public long R;
@@ -24,7 +24,7 @@ public final class un7 extends ei0 implements Handler.Callback {
     public un7(j94 j94Var, Looper looper) {
         super(5);
         Handler handler;
-        kif kifVar = kif.d;
+        lif lifVar = lif.d;
         this.L = j94Var;
         if (looper == null) {
             handler = null;
@@ -33,7 +33,7 @@ public final class un7 extends ei0 implements Handler.Callback {
             handler = new Handler(looper, this);
         }
         this.M = handler;
-        this.K = kifVar;
+        this.K = lifVar;
         this.N = new rn7();
         this.T = -9223372036854775807L;
     }
@@ -166,9 +166,9 @@ public final class un7 extends ei0 implements Handler.Callback {
             }
             is4 a = nn7VarArr[i].a();
             if (a != null) {
-                kif kifVar = this.K;
-                if (kifVar.j(a)) {
-                    qdf c = kifVar.c(a);
+                lif lifVar = this.K;
+                if (lifVar.j(a)) {
+                    rdf c = lifVar.c(a);
                     byte[] c2 = nn7VarArr[i].c();
                     c2.getClass();
                     rn7 rn7Var = this.N;
@@ -191,8 +191,8 @@ public final class un7 extends ei0 implements Handler.Callback {
     }
 
     public final long L(long j) {
-        uaf.p(j != -9223372036854775807L);
-        uaf.p(this.T != -9223372036854775807L);
+        vaf.p(j != -9223372036854775807L);
+        vaf.p(this.T != -9223372036854775807L);
         return j - this.T;
     }
 

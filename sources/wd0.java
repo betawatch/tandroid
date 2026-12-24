@@ -3,7 +3,7 @@
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wd0 extends z1 {
     public static final /* synthetic */ gm3 E;
@@ -71,23 +71,23 @@ public final class wd0 extends z1 {
         xd0Var.o = 31;
         xd0Var.p = 31;
         xd0Var.q = 31;
-        xd0Var.a = p4f.i(byteBuffer);
-        xd0Var.b = p4f.a(byteBuffer.get());
-        xd0Var.c = p4f.a(byteBuffer.get());
-        xd0Var.d = p4f.a(byteBuffer.get());
+        xd0Var.a = q4f.i(byteBuffer);
+        xd0Var.b = q4f.a(byteBuffer.get());
+        xd0Var.c = q4f.a(byteBuffer.get());
+        xd0Var.d = q4f.a(byteBuffer.get());
         g18 g18Var = new g18(byteBuffer, (byte) 1);
         xd0Var.m = g18Var.a(6);
         xd0Var.e = g18Var.a(2);
         xd0Var.n = g18Var.a(3);
         int a = g18Var.a(5);
         for (int i2 = 0; i2 < a; i2++) {
-            byte[] bArr = new byte[p4f.f(byteBuffer)];
+            byte[] bArr = new byte[q4f.f(byteBuffer)];
             byteBuffer.get(bArr);
             xd0Var.f.add(bArr);
         }
-        long a2 = p4f.a(byteBuffer.get());
+        long a2 = q4f.a(byteBuffer.get());
         for (int i3 = 0; i3 < a2; i3++) {
-            byte[] bArr2 = new byte[p4f.f(byteBuffer)];
+            byte[] bArr2 = new byte[q4f.f(byteBuffer)];
             byteBuffer.get(bArr2);
             xd0Var.g.add(bArr2);
         }
@@ -102,9 +102,9 @@ public final class wd0 extends z1 {
             xd0Var.j = g18Var2.a(3);
             xd0Var.q = g18Var2.a(5);
             xd0Var.k = g18Var2.a(3);
-            long a3 = p4f.a(byteBuffer.get());
+            long a3 = q4f.a(byteBuffer.get());
             for (int i4 = 0; i4 < a3; i4++) {
-                byte[] bArr3 = new byte[p4f.f(byteBuffer)];
+                byte[] bArr3 = new byte[q4f.f(byteBuffer)];
                 byteBuffer.get(bArr3);
                 xd0Var.l.add(bArr3);
             }
@@ -130,7 +130,7 @@ public final class wd0 extends z1 {
     public final void getContent(ByteBuffer byteBuffer) {
         xr1.s(pb4.c(y, this, this, byteBuffer));
         xd0 xd0Var = this.a;
-        r4f.f(xd0Var.a, byteBuffer);
+        s4f.f(xd0Var.a, byteBuffer);
         byteBuffer.put((byte) (xd0Var.b & xw7.d4));
         byteBuffer.put((byte) (xd0Var.c & xw7.d4));
         byteBuffer.put((byte) (xd0Var.d & xw7.d4));
@@ -147,7 +147,7 @@ public final class wd0 extends z1 {
             Object obj = arrayList.get(i2);
             i2++;
             byte[] bArr = (byte[]) obj;
-            r4f.d(bArr.length, byteBuffer);
+            s4f.d(bArr.length, byteBuffer);
             byteBuffer.put(bArr);
         }
         byteBuffer.put((byte) (xd0Var.g.size() & xw7.d4));
@@ -158,7 +158,7 @@ public final class wd0 extends z1 {
             Object obj2 = arrayList2.get(i3);
             i3++;
             byte[] bArr2 = (byte[]) obj2;
-            r4f.d(bArr2.length, byteBuffer);
+            s4f.d(bArr2.length, byteBuffer);
             byteBuffer.put(bArr2);
         }
         if (xd0Var.h) {
@@ -177,7 +177,7 @@ public final class wd0 extends z1 {
                     Object obj3 = arrayList3.get(i);
                     i++;
                     byte[] bArr3 = (byte[]) obj3;
-                    r4f.d(bArr3.length, byteBuffer);
+                    s4f.d(bArr3.length, byteBuffer);
                     byteBuffer.put(bArr3);
                 }
             }

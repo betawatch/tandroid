@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzeh {
     private final Application zza;
@@ -14,7 +14,7 @@ public final class zzeh {
     public zzeh(Application application) {
         this.zza = application;
         int i = zzby.zza;
-        this.zzd = q6f.b(zzef.zza);
+        this.zzd = r6f.b(zzef.zza);
         zzdp.zza(application);
     }
 
@@ -73,7 +73,7 @@ public final class zzeh {
                     i = zzeaVar2.zzg;
                     j03Var = j03.a;
                     if (i != 0) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         mr7 mr7Var = this.zzb;
                         str2 = str;
                         zzeaVar2.zza = str2;
@@ -97,7 +97,7 @@ public final class zzeh {
                         }
                         obj3 = (mr7) zzeaVar2.zza;
                         try {
-                            icf.b(obj);
+                            jcf.b(obj);
                             zzeq zzeqVar = (zzeq) obj;
                             ((or7) obj3).f(null);
                             return zzeqVar;
@@ -111,7 +111,7 @@ public final class zzeh {
                     Object obj4 = (mr7) zzeaVar2.zzc;
                     zzdq zzdqVar3 = zzeaVar2.zzh;
                     String str3 = (String) zzeaVar2.zza;
-                    icf.b(obj);
+                    jcf.b(obj);
                     obj2 = obj4;
                     zzdqVar2 = zzdqVar3;
                     str2 = str3;

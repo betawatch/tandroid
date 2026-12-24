@@ -21,7 +21,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class i8a extends owc implements uk4, tw7, vp5 {
     public f8a A0;
@@ -106,7 +106,7 @@ public abstract class i8a extends owc implements uk4, tw7, vp5 {
         if (i2 == 15) {
             ArrayList o3 = om3Var.o3(i4, i2, i3, true);
             ArrayList arrayList = new ArrayList();
-            for (int i5 = 0; i5 < o3.size(); i5 = odf.c(i5, 1, ((TLRPC.Dialog) o3.get(i5)).id, arrayList)) {
+            for (int i5 = 0; i5 < o3.size(); i5 = pdf.c(i5, 1, ((TLRPC.Dialog) o3.get(i5)).id, arrayList)) {
             }
             this.e0.r0 = arrayList;
         }
@@ -647,7 +647,7 @@ public abstract class i8a extends owc implements uk4, tw7, vp5 {
                         int i = p0c.t8;
                         r1c.R(imageView2, p0c.d0(p0c.v0(null, i, false), 1, -1), null, r1c.M(i), null);
                         this.z0.setOnClickListener(new aw8(this, (byte) 22));
-                        this.I0.addView(this.z0, n6f.p(54, 54, 0.0f, 16));
+                        this.I0.addView(this.z0, o6f.p(54, 54, 0.0f, 16));
                     }
                     f8a f8aVar = new f8a(this.I0.getContext());
                     this.A0 = f8aVar;
@@ -665,7 +665,7 @@ public abstract class i8a extends owc implements uk4, tw7, vp5 {
                     w.o = d0aVar2;
                     w.m = false;
                     w.g = P;
-                    this.I0.addView(this.A0, n6f.m(1.0f, 0, -1, om3Var.X ? 18 : 72, 0, 0));
+                    this.I0.addView(this.A0, o6f.m(1.0f, 0, -1, om3Var.X ? 18 : 72, 0, 0));
                     this.A0.setOnTouchListener(new s52((byte) 19));
                     t7 g = this.I0.g(203, R.drawable.avd_speed, bm.M(54.0f), wi6.M0(2131754796, null));
                     this.E0 = g;

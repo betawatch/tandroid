@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bu6 extends e implements dua, ap4, tw7 {
     public boolean E;
@@ -155,7 +155,7 @@ public final class bu6 extends e implements dua, ap4, tw7 {
         au6Var.setOnTopPanelShiftChanged(new xt6(this, b));
         this.S.w0.setOpen(true);
         this.S.setPinnedToTop(true);
-        bm6Var.addView(this.S, n6f.c(-1.0f, -1));
+        bm6Var.addView(this.S, o6f.c(-1.0f, -1));
         final byte b2 = 2;
         if (d0()) {
             kxa a = this.simpleActionBar.D().a(0, R.drawable.ic_ab_other);
@@ -759,7 +759,7 @@ public final class bu6 extends e implements dua, ap4, tw7 {
             qm0 c = oh0Var.c.c(this.K, v7e.g(getResourceProvider()), false);
             vu8.s(c, bm.M(28.0f), 7.666f);
             this.K.setBackground(c);
-            bm6Var.addView(this.K, n6f.e(-2, 72, 81));
+            bm6Var.addView(this.K, o6f.e(-2, 72, 81));
             FrameLayout frameLayout = new FrameLayout(context);
             this.N = frameLayout;
             frameLayout.setPadding(bm.M(16.0f), bm.M(8.0f), bm.M(16.0f), bm.M(8.0f));
@@ -910,9 +910,9 @@ public final class bu6 extends e implements dua, ap4, tw7 {
                     }
                 }
             });
-            this.N.addView(this.O, n6f.c(56.0f, -1));
+            this.N.addView(this.O, o6f.c(56.0f, -1));
             this.N.setVisibility(4);
-            bm6Var.addView(this.N, n6f.e(-1, 72, 80));
+            bm6Var.addView(this.N, o6f.e(-1, 72, 80));
             this.P = new mn0(0, new rq6(this, (byte) 2), a73.h, 320L, false);
             setBulletinDelegate(new dz(this, (byte) 14));
         } else {
@@ -928,7 +928,7 @@ public final class bu6 extends e implements dua, ap4, tw7 {
         view3.setBackground(oh0Var.d(view3));
         View view4 = this.navigationBarFadeView;
         tq6 tq6Var2 = this.K;
-        bm6Var.addView(view4, tq6Var2 != null ? bm6Var.indexOfChild(tq6Var2) : bm6Var.getChildCount(), n6f.e(-1, 0, 80));
+        bm6Var.addView(view4, tq6Var2 != null ? bm6Var.indexOfChild(tq6Var2) : bm6Var.getChildCount(), o6f.e(-1, 0, 80));
         oh0Var.k(bm6Var, this.simpleActionBar, getResourceProvider());
         oh0Var.p = new nh0(this, bm6Var, (byte) 6);
         this.S.setPagesGlassEngine(this.glassEngine);

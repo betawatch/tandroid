@@ -15,12 +15,12 @@ public final class ll2 {
     public final jqe f;
     public final ne4 g;
     public final gpe h;
-    public final qqf i;
+    public final rqf i;
 
     public ll2(Context context) {
         ne4 ne4Var = new ne4(context, j, null, new gxf((byte) 13));
         gpe gpeVar = gpe.a;
-        qqf qqfVar = new qqf(context);
+        rqf rqfVar = new rqf(context);
         this.e = -1;
         jqe jqeVar = jqe.b;
         this.f = jqeVar;
@@ -38,6 +38,6 @@ public final class ll2 {
         this.g = ne4Var;
         this.h = gpeVar;
         this.f = jqeVar;
-        this.i = qqfVar;
+        this.i = rqfVar;
     }
 }

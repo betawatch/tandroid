@@ -7,7 +7,7 @@ import android.os.Parcelable;
 import android.util.Log;
 import java.io.Closeable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class DataHolder extends c4 implements Closeable {
     public static final Parcelable.Creator<DataHolder> CREATOR = new fkd((byte) 7);
@@ -71,15 +71,15 @@ public final class DataHolder extends c4 implements Closeable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.m(parcel, 1, this.b);
-        ucf.o(parcel, 2, this.d, i);
-        ucf.q(parcel, 3, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.m(parcel, 1, this.b);
+        vcf.o(parcel, 2, this.d, i);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.e);
-        ucf.b(parcel, 4, this.f);
-        ucf.q(parcel, 1000, 4);
+        vcf.b(parcel, 4, this.f);
+        vcf.q(parcel, 1000, 4);
         parcel.writeInt(this.a);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
         if ((i & 1) != 0) {
             close();
         }

@@ -15,7 +15,7 @@ import android.view.ViewParent;
 import android.view.animation.OvershootInterpolator;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bzb extends View {
     public final Paint a;
@@ -55,7 +55,7 @@ public final class bzb extends View {
                 this.b = motionEvent.getX();
                 this.c = motionEvent.getY();
                 this.d = System.currentTimeMillis();
-            } else if (action == 1 && System.currentTimeMillis() - this.d < 200 && s7f.b((int) this.b, (int) this.c, (int) motionEvent.getX(), (int) motionEvent.getY()) < czbVar.m) {
+            } else if (action == 1 && System.currentTimeMillis() - this.d < 200 && t7f.b((int) this.b, (int) this.c, (int) motionEvent.getX(), (int) motionEvent.getY()) < czbVar.m) {
                 czbVar.J(motionEvent.getRawX(), motionEvent.getRawY());
                 czbVar.t();
                 czbVar.e(false);

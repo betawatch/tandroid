@@ -50,7 +50,7 @@ import org.webrtc.RtpSender;
 import org.webrtc.RtpTransceiver;
 import org.webrtc.StatsObserver;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tw2 implements vd, Continuation, OnFailureListener, ftb, bg3, fqc, qq3, rz6, SuccessContinuation, qh9, ky, cw2, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
@@ -399,7 +399,7 @@ public final /* synthetic */ class tw2 implements vd, Continuation, OnFailureLis
         fx8 fx8Var = cc0Var.c;
         String str = ab0Var.a;
         String str2 = cc0Var.a;
-        String c = f7f.c("SQLiteEventStore");
+        String c = g7f.c("SQLiteEventStore");
         if (Log.isLoggable(c, 3)) {
             Log.d(c, "Storing event with priority=" + fx8Var + ", name=" + str + " for destination " + str2);
         }

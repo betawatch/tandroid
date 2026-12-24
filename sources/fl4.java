@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class fl4 extends oa {
     public final Context d;
@@ -313,7 +313,7 @@ public final class fl4 extends oa {
                 TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
                 textView.setEllipsize(truncateAt);
                 textView.setGravity(wi6.a0 ? 5 : 3);
-                gl4Var.addView(textView, n6f.d(-2, -2.0f, wi6.a0 ? 5 : 3, 22.0f, 10.0f, 22.0f, 0.0f));
+                gl4Var.addView(textView, o6f.d(-2, -2.0f, wi6.a0 ? 5 : 3, 22.0f, 10.0f, 22.0f, 0.0f));
                 TextView textView2 = new TextView(context);
                 gl4Var.b = textView2;
                 r1c.X(textView2, p0c.t6, null);
@@ -321,7 +321,7 @@ public final class fl4 extends oa {
                 textView2.setSingleLine(true);
                 textView2.setEllipsize(truncateAt);
                 textView2.setGravity(wi6.a0 ? 5 : 3);
-                gl4Var.addView(textView2, n6f.d(-2, -2.0f, wi6.a0 ? 5 : 3, 22.0f, 35.0f, 22.0f, 0.0f));
+                gl4Var.addView(textView2, o6f.d(-2, -2.0f, wi6.a0 ? 5 : 3, 22.0f, 35.0f, 22.0f, 0.0f));
                 w69 w69Var = new w69(context);
                 gl4Var.c = w69Var;
                 w69Var.setText(wi6.M0(2131754479, null));
@@ -335,7 +335,7 @@ public final class fl4 extends oa {
                 n1c M = r1c.M(i3);
                 w69Var.setBackground(background);
                 r1c.j(w69Var, background, M, null, null);
-                gl4Var.addView(w69Var, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
+                gl4Var.addView(w69Var, o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
                 gl4Var.setAddOnClickListener(new bh3(this, gl4Var, (byte) 13));
                 frameLayout = gl4Var;
             } else {
@@ -350,14 +350,14 @@ public final class fl4 extends oa {
             fd9Var.setScaleType(ImageView.ScaleType.CENTER);
             fd9Var.d();
             fd9Var.setImportantForAccessibility(2);
-            cl4Var.addView(fd9Var, n6f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+            cl4Var.addView(fd9Var, o6f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
             fd9Var.setOnClickListener(new th3(cl4Var, (byte) 18));
             TextView textView3 = new TextView(context);
             r1c.X(textView3, p0c.v6, null);
             textView3.setTextSize(1, 14.0f);
             textView3.setGravity(17);
             textView3.setText(W2);
-            cl4Var.addView(textView3, n6f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+            cl4Var.addView(textView3, o6f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
             frameLayout = cl4Var;
         }
         return new lh9(frameLayout);

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ohe implements m08 {
     public static final ohe a = new ohe();
@@ -11,11 +11,11 @@ public final class ohe implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        j7f j7fVar = (j7f) obj;
+        k7f k7fVar = (k7f) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, j7fVar.a);
-        n08Var.a(c, j7fVar.b);
-        n08Var.a(d, j7fVar.c);
+        n08Var.a(b, k7fVar.a);
+        n08Var.a(c, k7fVar.b);
+        n08Var.a(d, k7fVar.c);
         n08Var.a(e, null);
     }
 }

@@ -9,7 +9,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mf9 extends e implements tw7 {
     public bi9 a;
@@ -44,7 +44,7 @@ public final class mf9 extends e implements tw7 {
         this.b = if9Var;
         bi9Var2.setAdapter(if9Var);
         this.a.setOnItemClickListener(new fe9(this, (byte) 2));
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         this.fragmentView = frameLayout;
         this.b.f();
         h0();
@@ -128,7 +128,7 @@ public final class mf9 extends e implements tw7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
-        return rdf.a(new b20(this, (byte) 16), p0c.X5, p0c.A6, p0c.t6, p0c.c6, p0c.U6, p0c.v6, p0c.j7, p0c.Z5, p0c.a6, p0c.I6, p0c.J6, p0c.K6, p0c.L6);
+        return sdf.a(new b20(this, (byte) 16), p0c.X5, p0c.A6, p0c.t6, p0c.c6, p0c.U6, p0c.v6, p0c.j7, p0c.Z5, p0c.a6, p0c.I6, p0c.J6, p0c.K6, p0c.L6);
     }
 
     public final void h0() {

@@ -3,7 +3,7 @@
 import java.util.Iterator;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class x0b implements Iterator {
     public String b;
@@ -24,7 +24,7 @@ public final class x0b implements Iterator {
     public final boolean hasNext() {
         String str;
         int i;
-        uaf.p(this.a != 4);
+        vaf.p(this.a != 4);
         int F = vu8.F(this.a);
         if (F == 0) {
             return true;
@@ -42,7 +42,7 @@ public final class x0b implements Iterator {
                 ll1 ll1Var = (ll1) this.h.b;
                 CharSequence charSequence = this.c;
                 int length = charSequence.length();
-                uaf.m(i3, length);
+                vaf.m(i3, length);
                 while (true) {
                     if (i3 >= length) {
                         i3 = -1;

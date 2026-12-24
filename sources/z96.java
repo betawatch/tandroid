@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class z96 {
     public static final oh3 b = new oh3("LibraryVersion", "");
@@ -23,7 +23,7 @@ public final class z96 {
         String str2;
         InputStream inputStream;
         oh3 oh3Var = b;
-        raf.g(str, "Please provide a valid libraryName");
+        saf.g(str, "Please provide a valid libraryName");
         ConcurrentHashMap concurrentHashMap = this.a;
         if (concurrentHashMap.containsKey(str)) {
             return (String) concurrentHashMap.get(str);
@@ -100,12 +100,12 @@ public final class z96 {
             th = th2;
             inputStream2 = inputStream;
             if (inputStream2 != null) {
-                v3f.a(inputStream2);
+                w3f.a(inputStream2);
             }
             throw th;
         }
         if (inputStream != null) {
-            v3f.a(inputStream);
+            w3f.a(inputStream);
         }
         if (str3 == null) {
             if (Log.isLoggable(oh3Var.b, 3)) {

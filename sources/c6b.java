@@ -19,7 +19,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class c6b extends as2 {
     public io E;
@@ -145,7 +145,7 @@ public final class c6b extends as2 {
                                     if (pointF5 != null) {
                                         i3 = ceil;
                                         pointF = pointF3;
-                                        if (s7f.a(pointF5.x, pointF5.y, pointF4.x, pointF4.y) < f2) {
+                                        if (t7f.a(pointF5.x, pointF5.y, pointF4.x, pointF4.y) < f2) {
                                             break;
                                         }
                                     } else {

@@ -9,7 +9,7 @@ import org.telegram.messenger.a;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.IUpdateLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mnc extends IUpdateLayout {
     public FrameLayout a;
@@ -36,7 +36,7 @@ public final class mnc extends IUpdateLayout {
         frameLayout.setVisibility(4);
         this.a.setTranslationY(bm.M(44.0f));
         this.a.setBackground(p0c.d0(1090519039, 2, -1));
-        viewGroup.addView(this.a, n6f.e(-1, 44, 83));
+        viewGroup.addView(this.a, o6f.e(-1, 44, 83));
         this.a.setOnClickListener(new g9d(this, i, (byte) 1));
         bj2 bj2Var = new bj2(this, activity);
         this.c = bj2Var;
@@ -44,7 +44,7 @@ public final class mnc extends IUpdateLayout {
         this.c.setTypeface(bm.o());
         this.c.setTextColor(-1);
         this.c.setGravity(17);
-        this.a.addView(this.c, n6f.g());
+        this.a.addView(this.c, o6f.g());
         this.c.c(wi6.M0(2131754214, null), false, true);
         RadialProgress2 radialProgress2 = new RadialProgress2(this.c, null);
         this.b = radialProgress2;

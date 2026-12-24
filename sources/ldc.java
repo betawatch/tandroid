@@ -35,7 +35,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ldc extends FrameLayout implements tw7 {
     public static final /* synthetic */ int r0 = 0;
@@ -136,7 +136,7 @@ public final class ldc extends FrameLayout implements tw7 {
         y19Var.setOutlineProvider(new sj((byte) 19));
         y19Var.setClipToOutline(true);
         y19Var.setOnTouchListener(new s52((byte) 28));
-        addView(y19Var, n6f.e(xw7.K4, -1, 53));
+        addView(y19Var, o6f.e(xw7.K4, -1, 53));
         int i3 = bm.m;
         pk7 u1 = pk7.u1(i);
         mf0 mf0Var = new mf0(activity);
@@ -290,8 +290,8 @@ public final class ldc extends FrameLayout implements tw7 {
                 }
             }
         });
-        y19Var.addView(lnbVar, n6f.f(48.0f, -1, 51, bm.M(6.0f), i2 - bm.M(1.0f), bm.M(52.0f), 0));
-        lnbVar.addView(mf0Var, n6f.f(40.0f, 40, 51, bm.M(6.0f), bm.M(4.0f), 0, 0));
+        y19Var.addView(lnbVar, o6f.f(48.0f, -1, 51, bm.M(6.0f), i2 - bm.M(1.0f), bm.M(52.0f), 0));
+        lnbVar.addView(mf0Var, o6f.f(40.0f, 40, 51, bm.M(6.0f), bm.M(4.0f), 0, 0));
         ImageView imageView = new ImageView(activity);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.ic_ab_other);
@@ -399,7 +399,7 @@ public final class ldc extends FrameLayout implements tw7 {
                 }
             }
         });
-        y19Var.addView(imageView, n6f.f(40.0f, 40, 53, 0, bm.M(3.0f) + i2, bm.M(8.0f), 0));
+        y19Var.addView(imageView, o6f.f(40.0f, 40, 53, 0, bm.M(3.0f) + i2, bm.M(8.0f), 0));
         this.n = imageView;
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 16.0f);
@@ -410,7 +410,7 @@ public final class ldc extends FrameLayout implements tw7 {
         textView.setTextColor(p0c.u0(i5, k0cVar));
         textView.setText(str);
         textView.setIncludeFontPadding(false);
-        lnbVar.addView(textView, n6f.f(-2.0f, -1, 51, bm.M(58.0f), bm.M(7.0f), bm.M(6.0f), 0));
+        lnbVar.addView(textView, o6f.f(-2.0f, -1, 51, bm.M(58.0f), bm.M(7.0f), bm.M(6.0f), 0));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 13.0f);
         textView2.setSingleLine();
@@ -419,7 +419,7 @@ public final class ldc extends FrameLayout implements tw7 {
         textView2.setTextColor(p0c.u0(i6, k0cVar));
         textView2.setText(M0);
         textView2.setIncludeFontPadding(false);
-        lnbVar.addView(textView2, n6f.f(-2.0f, -1, 51, bm.M(58.0f), bm.M(26.0f), bm.M(6.0f), 0));
+        lnbVar.addView(textView2, o6f.f(-2.0f, -1, 51, bm.M(58.0f), bm.M(26.0f), bm.M(6.0f), 0));
         FrameLayout frameLayout = new FrameLayout(activity);
         int M = bm.M(4.0f);
         frameLayout.setPadding(M, M, M, M);
@@ -428,7 +428,7 @@ public final class ldc extends FrameLayout implements tw7 {
         imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView2.setImageResource(R.drawable.outline_header_search);
         imageView2.setColorFilter(new PorterDuffColorFilter(p0c.u0(i6, k0cVar), mode));
-        frameLayout.addView(imageView2, n6f.d(20, 20.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(imageView2, o6f.d(20, 20.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
         EditText editText = new EditText(activity);
         this.w = editText;
         editText.setBackground(null);
@@ -441,8 +441,8 @@ public final class ldc extends FrameLayout implements tw7 {
         editText.setTextColor(p0c.u0(i5, k0cVar));
         byte b3 = 22;
         editText.addTextChangedListener(new fn6(this, b3));
-        frameLayout.addView(editText, n6f.d(-1, -1.0f, xw7.D1, 48.0f, 0.0f, 12.0f, 0.0f));
-        y19Var.addView(frameLayout, n6f.f(48.0f, -1, 51, bm.M(12.0f) - M, (bm.M(56.0f) + i2) - M, bm.M(8.0f) - M, 0));
+        frameLayout.addView(editText, o6f.d(-1, -1.0f, xw7.D1, 48.0f, 0.0f, 12.0f, 0.0f));
+        y19Var.addView(frameLayout, o6f.f(48.0f, -1, 51, bm.M(12.0f) - M, (bm.M(56.0f) + i2) - M, bm.M(8.0f) - M, 0));
         bi9 bi9Var = new bi9(activity, k0cVar);
         this.r = bi9Var;
         bi9Var.setLayoutManager(new cc6());
@@ -465,7 +465,7 @@ public final class ldc extends FrameLayout implements tw7 {
         bi9Var.setOnItemClickListener(new l0(this, et1Var, b3));
         bi9Var.setOnItemLongClickListener((rh9) new n2a(this, et1Var, (byte) 19));
         bi9Var.l(new fdc(this, i, j));
-        y19Var.addView(bi9Var, n6f.f(-1.0f, -1, xw7.D1, bm.M(8.0f), bm.M(100.0f) + i2, bm.M(8.0f), 0));
+        y19Var.addView(bi9Var, o6f.f(-1.0f, -1, xw7.D1, bm.M(8.0f), bm.M(100.0f) + i2, bm.M(8.0f), 0));
         f1c f1cVar = new f1c(activity, k0cVar, (byte) 13);
         this.S = f1cVar;
         f1cVar.setLayoutManager(new cc6(0, false));
@@ -484,16 +484,16 @@ public final class ldc extends FrameLayout implements tw7 {
         f1cVar.setAdapter(sy0Var);
         f1cVar.setOnItemClickListener(new fe9(this, (byte) 27));
         f1cVar.setVisibility(8);
-        y19Var.addView(f1cVar, n6f.f(36.0f, -1, 51, 0, bm.M(100.0f) + i2, 0, 0));
+        y19Var.addView(f1cVar, o6f.f(36.0f, -1, 51, 0, bm.M(100.0f) + i2, 0, 0));
         int i7 = p0c.X5;
         int u02 = p0c.u0(i7, k0cVar);
         View view = new View(activity);
         view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{u02, fp2.p(u02, 0)}));
-        y19Var.addView(view, n6f.f(bm.M(16.0f), -1, 51, 0, bm.M(100.0f) + i2, 0, 0));
+        y19Var.addView(view, o6f.f(bm.M(16.0f), -1, 51, 0, bm.M(100.0f) + i2, 0, 0));
         View view2 = new View(activity);
         this.G = view2;
         view2.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{u02, fp2.p(u02, 0)}));
-        y19Var.addView(view2, n6f.e(-1, 24, 87));
+        y19Var.addView(view2, o6f.e(-1, 24, 87));
         this.F = view;
         o();
         TLRPC.User Z12 = j > 0 ? pk7.u1(i).Z1(Long.valueOf(j)) : null;
@@ -518,10 +518,10 @@ public final class ldc extends FrameLayout implements tw7 {
             mutate.setColorFilter(new PorterDuffColorFilter(p0c.u0(i8, k0cVar), mode));
             textView3.setCompoundDrawablesWithIntrinsicBounds(mutate, (Drawable) null, (Drawable) null, (Drawable) null);
             textView3.setBackground(p0c.Z(bm.M(22.0f), p0c.u0(p0c.xi, k0cVar)));
-            bdf.a(textView3);
+            cdf.a(textView3);
             textView3.setOnClickListener(new sub(this, et1Var, (byte) 5));
-            frameLayout2.addView(textView3, n6f.c(44.0f, -2));
-            y19Var.addView(frameLayout2, n6f.d(-2, 50.0f, 81, 0.0f, 0.0f, 0.0f, 8.0f));
+            frameLayout2.addView(textView3, o6f.c(44.0f, -2));
+            y19Var.addView(frameLayout2, o6f.d(-2, 50.0f, 81, 0.0f, 0.0f, 0.0f, 8.0f));
             this.E = frameLayout2;
         }
         y19Var.setBackgroundColor(p0c.u0(i7, k0cVar));

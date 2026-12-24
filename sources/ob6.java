@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ob6 extends LinearLayout {
     public TextView a;
@@ -290,18 +290,18 @@ public final class ob6 extends LinearLayout {
                             sd0Var.b(i8, qb6Var.a, pk7.u1(qb6Var.a).Z1(l));
                         }
                         sd0Var.a(false);
-                        addView(sd0Var, n6f.t(((min - 1) * 30) + 72, 72, 1, 0, 16, 0, 13));
+                        addView(sd0Var, o6f.t(((min - 1) * 30) + 72, 72, 1, 0, 16, 0, 13));
                         TextView textView = new TextView(context);
                         textView.setGravity(17);
                         vu8.w(textView, i7, 20.0f);
                         int i28 = p0c.d5;
                         vu8.y(textView, i28, qb6Var.H0, null, 2131748800);
-                        addView(textView, n6f.t(-1, -2, 1, 32, 0, 32, 9));
+                        addView(textView, o6f.t(-1, -2, 1, 32, 0, 32, 9));
                         TextView textView2 = new TextView(context);
                         textView2.setGravity(17);
                         textView2.setTextSize(1, 14.0f);
                         r1c.X(textView2, i28, qb6Var.H0);
-                        addView(textView2, n6f.t(-1, -2, 1, 32, 0, 32, 19));
+                        addView(textView2, o6f.t(-1, -2, 1, 32, 0, 32, 19));
                         boolean z4 = i14 == 34;
                         ArrayList arrayList10 = qb6Var.t2;
                         boolean z5 = arrayList10 == null && arrayList10.size() >= qb6Var.u2.size();
@@ -333,7 +333,7 @@ public final class ob6 extends LinearLayout {
                         } else {
                             final byte b2 = 0;
                             cv8 cv8Var = new cv8(qb6Var.H0, context, false);
-                            bdf.b(cv8Var, 0.02f, 1.2f);
+                            cdf.b(cv8Var, 0.02f, 1.2f);
                             cv8Var.b(wi6.M0(2131748802, null), new View.OnClickListener(this) { // from class: mb6
                                 public final /* synthetic */ ob6 b;
 
@@ -364,18 +364,18 @@ public final class ob6 extends LinearLayout {
                                 }
                             }, false);
                             float f12 = (qb6Var.s0 / bm.p) + 4.0f;
-                            addView(cv8Var, n6f.k(f12, 0.0f, f12, 18.0f, -1, 48));
+                            addView(cv8Var, o6f.k(f12, 0.0f, f12, 18.0f, -1, 48));
                             w8 w8Var = new w8(this, context);
                             w8Var.setGravity(17);
                             r1c.X(w8Var, p0c.t6, qb6Var.H0);
                             w8Var.setText(" " + wi6.M0(2131748803, null) + " ");
                             w8Var.setTextSize(14.0f);
-                            addView(w8Var, n6f.t(xw7.T2, -2, 1, 12, 0, 12, 20));
+                            addView(w8Var, o6f.t(xw7.T2, -2, 1, 12, 0, 12, 20));
                             TextView textView3 = new TextView(context);
                             textView3.setGravity(17);
                             vu8.w(textView3, 1, 20.0f);
                             vu8.y(textView3, i28, qb6Var.H0, null, 2131748843);
-                            addView(textView3, n6f.t(-1, -2, 1, 32, 0, 32, 9));
+                            addView(textView3, o6f.t(-1, -2, 1, 32, 0, 32, 9));
                             TextView textView4 = new TextView(context);
                             textView4.setGravity(17);
                             textView4.setTextSize(1, 14.0f);
@@ -385,7 +385,7 @@ public final class ob6 extends LinearLayout {
                             } else {
                                 textView4.setText(wi6.L0(2131748845));
                             }
-                            addView(textView4, n6f.t(-1, -2, 1, 32, 0, 32, 19));
+                            addView(textView4, o6f.t(-1, -2, 1, 32, 0, 32, 19));
                         }
                         qb6Var.s1();
                     }
@@ -429,7 +429,7 @@ public final class ob6 extends LinearLayout {
                                 if (i14 != i12 || i14 == 5) {
                                     qb6Var.o2.I = z2;
                                 }
-                                addView(qb6Var.o2, n6f.q(-1, -2, 0.0f, 0, -4, 0, -4, 0));
+                                addView(qb6Var.o2, o6f.q(-1, -2, 0.0f, 0, -4, 0, -4, 0));
                             }
                         }
                         i12 = 2;
@@ -438,21 +438,21 @@ public final class ob6 extends LinearLayout {
                         if (i14 != i12) {
                         }
                         qb6Var.o2.I = z2;
-                        addView(qb6Var.o2, n6f.q(-1, -2, 0.0f, 0, -4, 0, -4, 0));
+                        addView(qb6Var.o2, o6f.q(-1, -2, 0.0f, 0, -4, 0, -4, 0));
                     }
                     if (i14 == 31) {
                         FrameLayout frameLayout = new FrameLayout(context);
                         ImageView imageView = new ImageView(context);
                         imageView.setImageDrawable(getContext().getDrawable(R.drawable.large_boosts));
                         i10 = 17;
-                        frameLayout.addView(imageView, n6f.e(-2, -2, 17));
+                        frameLayout.addView(imageView, o6f.e(-2, -2, 17));
                         int M = bm.M(79.0f);
                         int i29 = p0c.xi;
                         ShapeDrawable I = p0c.I(M, p0c.t0(i29));
                         n1c M2 = r1c.M(i29);
                         frameLayout.setBackground(I);
                         r1c.j(frameLayout, I, M2, null, null);
-                        addView(frameLayout, n6f.t(79, 79, 1, 0, 23, 0, 0));
+                        addView(frameLayout, o6f.t(79, 79, 1, 0, 23, 0, 0));
                     } else {
                         i10 = 17;
                     }
@@ -532,7 +532,7 @@ public final class ob6 extends LinearLayout {
                                     tn0Var.setVisibility(8);
                                 }
                                 if (qb6Var.V1) {
-                                    addView(this.a, n6f.t(-2, -2, 1, 0, z ? 8 : i11, 0, 0));
+                                    addView(this.a, o6f.t(-2, -2, 1, 0, z ? 8 : i11, 0, 0));
                                     LinearLayout linearLayout = new LinearLayout(getContext());
                                     linearLayout.setOrientation(0);
                                     linearLayout.setClipChildren(false);
@@ -546,7 +546,7 @@ public final class ob6 extends LinearLayout {
                                     ad0 ad0Var = new ad0();
                                     ad0Var.p(M0);
                                     mf0Var.g(M0, ad0Var);
-                                    frameLayout2.addView(mf0Var, n6f.c(28.0f, 28));
+                                    frameLayout2.addView(mf0Var, o6f.c(28.0f, 28));
                                     TextView textView10 = new TextView(getContext());
                                     if (M0 != null) {
                                         textView10.setText(M0.title);
@@ -556,15 +556,15 @@ public final class ob6 extends LinearLayout {
                                     textView10.setEllipsize(TextUtils.TruncateAt.END);
                                     textView10.setTextSize(1, 13.0f);
                                     r1c.X(textView10, i31, qb6Var.H0);
-                                    frameLayout2.addView(textView10, n6f.d(-2, -2.0f, 16, 36.0f, 0.0f, 12.0f, 0.0f));
-                                    linearLayout.addView(frameLayout2, n6f.t(-2, 28, 80, 18, 0, 18, 0));
+                                    frameLayout2.addView(textView10, o6f.d(-2, -2.0f, 16, 36.0f, 0.0f, 12.0f, 0.0f));
+                                    linearLayout.addView(frameLayout2, o6f.t(-2, 28, 80, 18, 0, 18, 0));
                                     LayoutTransition layoutTransition = new LayoutTransition();
                                     layoutTransition.setDuration(100L);
                                     layoutTransition.enableTransitionType(4);
                                     linearLayout.setLayoutTransition(layoutTransition);
-                                    linearLayout.addView(tn0Var, n6f.t(-2, -2, 48, -30, 2, 18, 0));
-                                    addView(linearLayout, n6f.t(-2, 38, 17, 0, -4, 0, 12));
-                                    bdf.a(linearLayout);
+                                    linearLayout.addView(tn0Var, o6f.t(-2, -2, 48, -30, 2, 18, 0));
+                                    addView(linearLayout, o6f.t(-2, 38, 17, 0, -4, 0, 12));
+                                    cdf.a(linearLayout);
                                     b = 1;
                                     linearLayout.setOnClickListener(new View.OnClickListener(this) { // from class: mb6
                                         public final /* synthetic */ ob6 b;
@@ -616,9 +616,9 @@ public final class ob6 extends LinearLayout {
                                     }
                                     View view = this.b;
                                     if (i14 != 19) {
-                                        addView(view, n6f.t(-2, -2, 1, 24, -2, 24, 17));
+                                        addView(view, o6f.t(-2, -2, 1, 24, -2, 24, 17));
                                     } else {
-                                        addView(view, n6f.t(-2, -2, 1, 24, 0, 24, 24));
+                                        addView(view, o6f.t(-2, -2, 1, 24, 0, 24, 24));
                                     }
                                     if (i14 == 31) {
                                         ((ViewGroup.MarginLayoutParams) this.b.getLayoutParams()).bottomMargin = bm.M(15.0f);
@@ -632,11 +632,11 @@ public final class ob6 extends LinearLayout {
                                 this.d = linearLayout2;
                                 linearLayout2.setOrientation(0);
                                 this.d.setWeightSum(1.0f);
-                                this.d.addView(this.a, n6f.p(-2, -2, 1.0f, 0));
-                                this.d.addView(tn0Var, n6f.t(-2, -2, 48, 0, 2, 0, 0));
-                                addView(this.d, n6f.t(-2, -2, 1, 12, z ? 8 : i11, 12, 9));
+                                this.d.addView(this.a, o6f.p(-2, -2, 1.0f, 0));
+                                this.d.addView(tn0Var, o6f.t(-2, -2, 48, 0, 2, 0, 0));
+                                addView(this.d, o6f.t(-2, -2, 1, 12, z ? 8 : i11, 12, 9));
                             } else {
-                                addView(this.a, n6f.t(-2, -2, 1, 0, z ? 8 : i11, 0, 10));
+                                addView(this.a, o6f.t(-2, -2, 1, 0, z ? 8 : i11, 0, 10));
                             }
                             b = 1;
                             TextView textView112 = new TextView(context);
@@ -697,18 +697,18 @@ public final class ob6 extends LinearLayout {
                 while (i8 < min) {
                 }
                 sd0Var2.a(false);
-                addView(sd0Var2, n6f.t(((min - 1) * 30) + 72, 72, 1, 0, 16, 0, 13));
+                addView(sd0Var2, o6f.t(((min - 1) * 30) + 72, 72, 1, 0, 16, 0, 13));
                 TextView textView14 = new TextView(context);
                 textView14.setGravity(17);
                 vu8.w(textView14, i7, 20.0f);
                 int i282 = p0c.d5;
                 vu8.y(textView14, i282, qb6Var.H0, null, 2131748800);
-                addView(textView14, n6f.t(-1, -2, 1, 32, 0, 32, 9));
+                addView(textView14, o6f.t(-1, -2, 1, 32, 0, 32, 9));
                 TextView textView22 = new TextView(context);
                 textView22.setGravity(17);
                 textView22.setTextSize(1, 14.0f);
                 r1c.X(textView22, i282, qb6Var.H0);
-                addView(textView22, n6f.t(-1, -2, 1, 32, 0, 32, 19));
+                addView(textView22, o6f.t(-1, -2, 1, 32, 0, 32, 19));
                 if (i14 == 34) {
                 }
                 ArrayList arrayList102 = qb6Var.t2;
@@ -768,18 +768,18 @@ public final class ob6 extends LinearLayout {
         while (i8 < min) {
         }
         sd0Var22.a(false);
-        addView(sd0Var22, n6f.t(((min - 1) * 30) + 72, 72, 1, 0, 16, 0, 13));
+        addView(sd0Var22, o6f.t(((min - 1) * 30) + 72, 72, 1, 0, 16, 0, 13));
         TextView textView142 = new TextView(context);
         textView142.setGravity(17);
         vu8.w(textView142, i7, 20.0f);
         int i2822 = p0c.d5;
         vu8.y(textView142, i2822, qb6Var.H0, null, 2131748800);
-        addView(textView142, n6f.t(-1, -2, 1, 32, 0, 32, 9));
+        addView(textView142, o6f.t(-1, -2, 1, 32, 0, 32, 9));
         TextView textView222 = new TextView(context);
         textView222.setGravity(17);
         textView222.setTextSize(1, 14.0f);
         r1c.X(textView222, i2822, qb6Var.H0);
-        addView(textView222, n6f.t(-1, -2, 1, 32, 0, 32, 19));
+        addView(textView222, o6f.t(-1, -2, 1, 32, 0, 32, 19));
         if (i14 == 34) {
         }
         ArrayList arrayList1022 = qb6Var.t2;

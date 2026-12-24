@@ -16,7 +16,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class aw5 extends ry0 implements tw7 {
     public final TextView[] h1;
@@ -48,7 +48,7 @@ public final class aw5 extends ry0 implements tw7 {
         textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        frameLayout.addView(textView, n6f.d(-2, -2.0f, 51, 17.0f, 20.0f, 17.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-2, -2.0f, 51, 17.0f, 20.0f, 17.0f, 0.0f));
         cd9 cd9Var = new cd9(R.raw.import_finish, bm.M(120.0f), bm.M(120.0f), false, null);
         this.o1 = cd9Var;
         cd9Var.F(true);
@@ -57,19 +57,19 @@ public final class aw5 extends ry0 implements tw7 {
         fd9Var.setAutoRepeat(true);
         fd9Var.f(R.raw.import_loop, xw7.E1, xw7.E1, null);
         fd9Var.d();
-        frameLayout.addView(fd9Var, n6f.d(xw7.p2, 160.0f, 49, 17.0f, 79.0f, 17.0f, 0.0f));
+        frameLayout.addView(fd9Var, o6f.d(xw7.p2, 160.0f, 49, 17.0f, 79.0f, 17.0f, 0.0f));
         fd9Var.getAnimatedDrawable().O(xw7.H2, ya5Var);
         TextView textView2 = new TextView(context);
         this.i1 = textView2;
         vu8.w(textView2, 1, 24.0f);
         r1c.X(textView2, i, k0cVar);
-        frameLayout.addView(textView2, n6f.d(-2, -2.0f, 49, 17.0f, 262.0f, 17.0f, 0.0f));
+        frameLayout.addView(textView2, o6f.d(-2, -2.0f, 49, 17.0f, 262.0f, 17.0f, 0.0f));
         sb6 sb6Var = new sb6(getContext());
         this.j1 = sb6Var;
         int i2 = p0c.xi;
         sb6Var.setProgressColor(p0c.u0(i2, this.H0));
         sb6Var.setBackColor(p0c.u0(p0c.A5, this.H0));
-        frameLayout.addView(sb6Var, n6f.d(-1, 4.0f, 51, 50.0f, 307.0f, 50.0f, 0.0f));
+        frameLayout.addView(sb6Var, o6f.d(-1, 4.0f, 51, 50.0f, 307.0f, 50.0f, 0.0f));
         zv5 zv5Var = new zv5(context);
         View view = new View(context);
         zv5Var.a = view;
@@ -82,11 +82,11 @@ public final class aw5 extends ry0 implements tw7 {
         n1c M3 = r1c.M(i3);
         view.setBackground(h0);
         r1c.j(view, h0, M2, M3, k0cVar);
-        zv5Var.addView(view, n6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        zv5Var.addView(view, o6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         zv5Var.d = linearLayout;
         linearLayout.setOrientation(0);
-        zv5Var.addView(linearLayout, n6f.e(-2, -2, 17));
+        zv5Var.addView(linearLayout, o6f.e(-2, -2, 17));
         fd9 fd9Var2 = new fd9(context);
         zv5Var.c = fd9Var2;
         int M4 = bm.M(20.0f);
@@ -100,7 +100,7 @@ public final class aw5 extends ry0 implements tw7 {
         fd9Var2.f(R.raw.import_check, 26, 26, null);
         fd9Var2.setScaleX(0.8f);
         fd9Var2.setScaleY(0.8f);
-        linearLayout.addView(fd9Var2, n6f.r(20, 20, 16));
+        linearLayout.addView(fd9Var2, o6f.r(20, 20, 16));
         TextView textView3 = new TextView(context);
         zv5Var.b = textView3;
         textView3.setLines(1);
@@ -109,7 +109,7 @@ public final class aw5 extends ry0 implements tw7 {
         textView3.setEllipsize(truncateAt);
         textView3.setGravity(17);
         xu2.s(textView3, i4, k0cVar, 1, 14.0f);
-        linearLayout.addView(textView3, n6f.t(-2, -2, 16, 10, 0, 0, 0));
+        linearLayout.addView(textView3, o6f.t(-2, -2, 16, 10, 0, 0, 0));
         this.m1 = zv5Var;
         zv5Var.setBackground(null);
         zv5Var.setText(wi6.M0(2131748934, null));
@@ -117,18 +117,18 @@ public final class aw5 extends ry0 implements tw7 {
         view.setOnClickListener(new uf5(this, (byte) 13));
         view.setPivotY(bm.M(48.0f));
         view.setScaleY(0.04f);
-        frameLayout.addView(zv5Var, n6f.d(-1, 50.0f, 51, 34.0f, 247.0f, 34.0f, 0.0f));
+        frameLayout.addView(zv5Var, o6f.d(-1, 50.0f, 51, 34.0f, 247.0f, 34.0f, 0.0f));
         for (int i5 = 0; i5 < 2; i5++) {
             this.h1[i5] = new TextView(context);
             this.h1[i5].setTextSize(1, 16.0f);
             this.h1[i5].setTypeface(bm.o());
             r1c.X(this.h1[i5], p0c.d5, k0cVar);
-            frameLayout.addView(this.h1[i5], n6f.d(-2, -2.0f, 49, 17.0f, 340.0f, 17.0f, 0.0f));
+            frameLayout.addView(this.h1[i5], o6f.d(-2, -2.0f, 49, 17.0f, 340.0f, 17.0f, 0.0f));
             this.p1[i5] = new TextView(context);
             this.p1[i5].setTextSize(1, 14.0f);
             r1c.X(this.p1[i5], p0c.l5, k0cVar);
             this.p1[i5].setGravity(1);
-            frameLayout.addView(this.p1[i5], n6f.d(-2, -2.0f, 49, 30.0f, 368.0f, 30.0f, 44.0f));
+            frameLayout.addView(this.p1[i5], o6f.d(-2, -2.0f, 49, 30.0f, 368.0f, 30.0f, 44.0f));
             TextView[] textViewArr = this.p1;
             if (i5 == 0) {
                 textViewArr[i5].setText(wi6.M0(2131748919, null));

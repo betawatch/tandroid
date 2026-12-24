@@ -30,7 +30,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class ykb extends FrameLayout implements View.OnClickListener {
     public final gn E;
@@ -139,7 +139,7 @@ public abstract class ykb extends FrameLayout implements View.OnClickListener {
                     if (storyItem != null) {
                         fmbVar.c(storyItem.views, false);
                     }
-                    bdf.a(fmbVar);
+                    cdf.a(fmbVar);
                     view = fmbVar;
                 } else if (mediaArea instanceof TL_stories.TL_mediaAreaWeather) {
                     TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = (TL_stories.TL_mediaAreaWeather) mediaArea;
@@ -563,7 +563,7 @@ public abstract class ykb extends FrameLayout implements View.OnClickListener {
                     }
                     in5Var2.setOnClickListener(new wsa(this, (byte) 19));
                     in5Var2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-                    this.d.addView(in5Var2, n6f.c(f11, -1));
+                    this.d.addView(in5Var2, o6f.c(f11, -1));
                     in5Var2.x();
                     b(true);
                 }
@@ -603,7 +603,7 @@ public abstract class ykb extends FrameLayout implements View.OnClickListener {
             }
             in5Var2.setOnClickListener(new wsa(this, (byte) 19));
             in5Var2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-            this.d.addView(in5Var2, n6f.c(f112, -1));
+            this.d.addView(in5Var2, o6f.c(f112, -1));
             in5Var2.x();
             b(true);
         }

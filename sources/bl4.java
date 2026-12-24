@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bl4 extends FrameLayout implements h0c {
     public ValueAnimator E;
@@ -62,10 +62,10 @@ public final class bl4 extends FrameLayout implements h0c {
         r1c.s(imageView, i, null, mode);
         imageView.setContentDescription(wi6.M0(2131750661, null));
         imageView.setClickable(true);
-        addView(imageView, n6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 16, 7.0f, 0.0f, 6.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 16, 7.0f, 0.0f, 6.0f, 0.0f));
         View view = new View(context);
         this.f = view;
-        addView(view, n6f.d(20, 20.0f, (wi6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+        addView(view, o6f.d(20, 20.0f, (wi6.a0 ? 5 : 3) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.a = xxaVar;
         xxaVar.setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
@@ -80,7 +80,7 @@ public final class bl4 extends FrameLayout implements h0c {
         k0cVar = ((e) filtersSetupActivity).resourceProvider;
         xxaVar.setEmojiColor(p0c.u0(i2, k0cVar));
         boolean z = wi6.a0;
-        addView(xxaVar, n6f.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 80.0f : 64.0f, 10.0f, z ? 64.0f : 80.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 80.0f : 64.0f, 10.0f, z ? 64.0f : 80.0f, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         r1c.X(textView, p0c.t6, null);
@@ -92,7 +92,7 @@ public final class bl4 extends FrameLayout implements h0c {
         textView.setPadding(0, 0, 0, 0);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         boolean z2 = wi6.a0;
-        addView(textView, n6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 80.0f : 64.0f, 35.0f, z2 ? 64.0f : 80.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 80.0f : 64.0f, 35.0f, z2 ? 64.0f : 80.0f, 0.0f));
         textView.setVisibility(8);
         ci6 ci6Var = new ci6();
         this.s = ci6Var;
@@ -119,7 +119,7 @@ public final class bl4 extends FrameLayout implements h0c {
         al4Var.setImageResource(R.drawable.msg_link_folder);
         r1c.s(al4Var, i, null, mode);
         boolean z3 = wi6.a0;
-        addView(al4Var, n6f.d(40, 40.0f, (z3 ? 3 : 5) | 16, z3 ? 52.0f : 6.0f, 0.0f, z3 ? 6.0f : 52.0f, 0.0f));
+        addView(al4Var, o6f.d(40, 40.0f, (z3 ? 3 : 5) | 16, z3 ? 52.0f : 6.0f, 0.0f, z3 ? 6.0f : 52.0f, 0.0f));
         al4Var.setOnClickListener(new th3(this, (byte) 17));
         ImageView imageView2 = new ImageView(context);
         this.h = imageView2;
@@ -132,7 +132,7 @@ public final class bl4 extends FrameLayout implements h0c {
         r1c.s(imageView2, i, null, mode);
         imageView2.setImageResource(R.drawable.msg_actions);
         imageView2.setContentDescription(wi6.M0(2131754834, null));
-        addView(imageView2, n6f.d(40, 40.0f, (wi6.a0 ? 3 : 5) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+        addView(imageView2, o6f.d(40, 40.0f, (wi6.a0 ? 3 : 5) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
     }
 
     public vj7 getCurrentFilter() {

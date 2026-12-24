@@ -21,7 +21,7 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_stories;
 import org.xml.sax.Attributes;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class bm2 implements zz2, qdd, ct2, vie, xfc, l40, xz1, r40, v79, rd2, qw5, l59, im0, gna, s43 {
     public final /* synthetic */ byte a;
@@ -304,7 +304,7 @@ public final class bm2 implements zz2, qdd, ct2, vie, xfc, l40, xz1, r40, v79, r
                             shortBuffer2.put(s2);
                             shortBuffer2.put(s3);
                         } else if (i2 == 1) {
-                            shortBuffer2.put(klf.x3(s2, s3));
+                            shortBuffer2.put(llf.x3(s2, s3));
                         }
                     }
                     break;
@@ -454,7 +454,7 @@ public final class bm2 implements zz2, qdd, ct2, vie, xfc, l40, xz1, r40, v79, r
     }
 
     @Override // gna
-    public final nma g0(kif kifVar, JSONObject jSONObject) {
+    public final nma g0(lif lifVar, JSONObject jSONObject) {
         jSONObject.optInt("settings_version", 0);
         int optInt = jSONObject.optInt("cache_duration", 3600);
         double optDouble = jSONObject.optDouble("on_demand_upload_rate_per_minute", 10.0d);

@@ -20,7 +20,7 @@ import org.telegram.tlgen.TLMethod_account_verifyEmail;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class qn6 extends uya {
     public GoogleSignInAccount E;
@@ -57,27 +57,27 @@ public final class qn6 extends uya {
         this.h = fd9Var;
         fd9Var.f(R.raw.tsv_setup_mail, xw7.E1, xw7.E1, null);
         fd9Var.setAutoRepeat(false);
-        frameLayout.addView(fd9Var, n6f.e(xw7.E1, xw7.E1, 1));
+        frameLayout.addView(fd9Var, o6f.e(xw7.E1, xw7.E1, 1));
         if (!bm.Q1()) {
             Point point = bm.q;
             if (point.x <= point.y || bm.S1()) {
                 i = 0;
                 frameLayout.setVisibility(i);
-                addView(frameLayout, n6f.e(-1, -2, 1));
+                addView(frameLayout, o6f.e(-1, -2, 1));
                 TextView textView = new TextView(context);
                 this.c = textView;
                 xu2.r(textView, 1, 18.0f);
                 textView.setText(wi6.M0(cp6Var.G != 3 ? 2131751076 : 2131754434, null));
                 textView.setGravity(17);
                 textView.setLineSpacing(bm.M(2.0f), 1.0f);
-                addView(textView, n6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+                addView(textView, o6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
                 ud6 ud6Var = new ud6(context, null);
                 this.d = ud6Var;
                 ud6Var.setTextSize(1, 14.0f);
                 ud6Var.setGravity(17);
                 ud6Var.setLineSpacing(bm.M(2.0f), 1.0f);
                 ud6Var.setText(wi6.M0(2131754435, null));
-                addView(ud6Var, n6f.t(-2, -2, 1, 32, 8, 32, 0));
+                addView(ud6Var, o6f.t(-2, -2, 1, 32, 8, 32, 0));
                 n48 n48Var = new n48(context, null);
                 this.a = n48Var;
                 n48Var.setText(wi6.M0(cp6Var.G != 3 ? 2131742181 : 2131742197, null));
@@ -93,9 +93,9 @@ public final class qn6 extends uya {
                 editTextBoldCursor.setBackground(null);
                 editTextBoldCursor.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
                 n48Var.e(editTextBoldCursor);
-                n48Var.addView(editTextBoldCursor, n6f.e(-1, -2, 48));
+                n48Var.addView(editTextBoldCursor, o6f.e(-1, -2, 48));
                 editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 16));
-                addView(n48Var, n6f.k(16.0f, 24.0f, 16.0f, 0.0f, -1, 58));
+                addView(n48Var, o6f.k(16.0f, 24.0f, 16.0f, 0.0f, -1, 58));
                 TextView textView2 = new TextView(context);
                 this.e = textView2;
                 textView2.setGravity(3);
@@ -112,33 +112,33 @@ public final class qn6 extends uya {
                 textView2.setText(spannableStringBuilder);
                 dp6 dp6Var = new dp6(context);
                 this.f = dp6Var;
-                addView(new Space(context), n6f.l(1.0f, 0, 0));
+                addView(new Space(context), o6f.l(1.0f, 0, 0));
                 FrameLayout frameLayout2 = new FrameLayout(context);
-                frameLayout2.addView(textView2, n6f.d(-2, -2.0f, 83, 0.0f, 0.0f, 0.0f, 24.0f));
-                frameLayout2.addView(dp6Var, n6f.d(-2, 16.0f, 83, 0.0f, 0.0f, 0.0f, 70.0f));
+                frameLayout2.addView(textView2, o6f.d(-2, -2.0f, 83, 0.0f, 0.0f, 0.0f, 24.0f));
+                frameLayout2.addView(dp6Var, o6f.d(-2, 16.0f, 83, 0.0f, 0.0f, 0.0f, 70.0f));
                 dp6Var.setMeasureAfter(textView2);
-                addView(frameLayout2, n6f.o(-1, -2));
+                addView(frameLayout2, o6f.o(-1, -2));
                 on9.b(frameLayout2);
                 frameLayout2.setOnClickListener(new uf5(this, (byte) 27));
             }
         }
         i = 8;
         frameLayout.setVisibility(i);
-        addView(frameLayout, n6f.e(-1, -2, 1));
+        addView(frameLayout, o6f.e(-1, -2, 1));
         TextView textView3 = new TextView(context);
         this.c = textView3;
         xu2.r(textView3, 1, 18.0f);
         textView3.setText(wi6.M0(cp6Var.G != 3 ? 2131751076 : 2131754434, null));
         textView3.setGravity(17);
         textView3.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView3, n6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+        addView(textView3, o6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
         ud6 ud6Var2 = new ud6(context, null);
         this.d = ud6Var2;
         ud6Var2.setTextSize(1, 14.0f);
         ud6Var2.setGravity(17);
         ud6Var2.setLineSpacing(bm.M(2.0f), 1.0f);
         ud6Var2.setText(wi6.M0(2131754435, null));
-        addView(ud6Var2, n6f.t(-2, -2, 1, 32, 8, 32, 0));
+        addView(ud6Var2, o6f.t(-2, -2, 1, 32, 8, 32, 0));
         n48 n48Var2 = new n48(context, null);
         this.a = n48Var2;
         n48Var2.setText(wi6.M0(cp6Var.G != 3 ? 2131742181 : 2131742197, null));
@@ -154,9 +154,9 @@ public final class qn6 extends uya {
         editTextBoldCursor2.setBackground(null);
         editTextBoldCursor2.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
         n48Var2.e(editTextBoldCursor2);
-        n48Var2.addView(editTextBoldCursor2, n6f.e(-1, -2, 48));
+        n48Var2.addView(editTextBoldCursor2, o6f.e(-1, -2, 48));
         editTextBoldCursor2.setOnEditorActionListener(new t6(this, (byte) 16));
-        addView(n48Var2, n6f.k(16.0f, 24.0f, 16.0f, 0.0f, -1, 58));
+        addView(n48Var2, o6f.k(16.0f, 24.0f, 16.0f, 0.0f, -1, 58));
         TextView textView22 = new TextView(context);
         this.e = textView22;
         textView22.setGravity(3);
@@ -173,12 +173,12 @@ public final class qn6 extends uya {
         textView22.setText(spannableStringBuilder2);
         dp6 dp6Var2 = new dp6(context);
         this.f = dp6Var2;
-        addView(new Space(context), n6f.l(1.0f, 0, 0));
+        addView(new Space(context), o6f.l(1.0f, 0, 0));
         FrameLayout frameLayout22 = new FrameLayout(context);
-        frameLayout22.addView(textView22, n6f.d(-2, -2.0f, 83, 0.0f, 0.0f, 0.0f, 24.0f));
-        frameLayout22.addView(dp6Var2, n6f.d(-2, 16.0f, 83, 0.0f, 0.0f, 0.0f, 70.0f));
+        frameLayout22.addView(textView22, o6f.d(-2, -2.0f, 83, 0.0f, 0.0f, 0.0f, 24.0f));
+        frameLayout22.addView(dp6Var2, o6f.d(-2, 16.0f, 83, 0.0f, 0.0f, 0.0f, 70.0f));
         dp6Var2.setMeasureAfter(textView22);
-        addView(frameLayout22, n6f.o(-1, -2));
+        addView(frameLayout22, o6f.o(-1, -2));
         on9.b(frameLayout22);
         frameLayout22.setOnClickListener(new uf5(this, (byte) 27));
     }

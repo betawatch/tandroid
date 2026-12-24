@@ -56,7 +56,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ii3 extends rg0 implements dib, h0c {
     public boolean A0;
@@ -5610,7 +5610,7 @@ public class ii3 extends rg0 implements dib, h0c {
                                 ii3Var2.P4 = t0;
                                 gradientDrawable.setColors(new int[]{t0, 16777215 & t0});
                             }
-                            float a2 = t7f.a((f48 - 0.05f) * 10.0f, 0.0f, f10);
+                            float a2 = u7f.a((f48 - 0.05f) * 10.0f, 0.0f, f10);
                             ii3Var2.O4.setBounds(r12, measuredHeight2, ii3Var2.getMeasuredWidth(), bm.M(6.0f) + measuredHeight2);
                             ii3Var2.O4.setAlpha((int) (a2 * 255.0f));
                             ii3Var2.O4.draw(canvas2);

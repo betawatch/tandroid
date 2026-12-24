@@ -32,7 +32,7 @@ import com.google.android.gms.tasks.Tasks;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class td {
     public static int a(MediaCodecInfo.VideoCapabilities videoCapabilities, int i, int i2, double d) {
@@ -55,22 +55,22 @@ public abstract class td {
                 }
                 i4++;
             }
-            if (i3 == 1 && x7f.a == null) {
+            if (i3 == 1 && y7f.a == null) {
                 int i5 = Build.VERSION.SDK_INT;
                 if (i5 < 37) {
                     int d2 = d(true);
                     if (i5 < 35) {
-                        x7f.a = Boolean.valueOf(z);
+                        y7f.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     } else {
-                        x7f.a = Boolean.valueOf(z);
+                        y7f.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     }
                 }
                 z = false;
-                x7f.a = Boolean.valueOf(z);
+                y7f.a = Boolean.valueOf(z);
                 if (!z) {
                 }
             }
@@ -83,7 +83,7 @@ public abstract class td {
         if (str != null) {
             return (Build.VERSION.SDK_INT >= 33 || !TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) ? context.checkPermission(str, Process.myPid(), Process.myUid()) : new cy7(context).a() ? 0 : -1;
         }
-        hed.f("permission must be non-null");
+        hed.e("permission must be non-null");
         return 0;
     }
 
@@ -222,7 +222,7 @@ public abstract class td {
         PackageManager packageManager;
         ApplicationInfo applicationInfo;
         Bundle bundle;
-        if (mbf.a(context).getBoolean("proxy_notification_initialized", false)) {
+        if (nbf.a(context).getBoolean("proxy_notification_initialized", false)) {
             return;
         }
         try {
@@ -239,7 +239,7 @@ public abstract class td {
             TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
             try {
                 if (Binder.getCallingUid() == context.getApplicationInfo().uid) {
-                    SharedPreferences.Editor edit = mbf.a(context).edit();
+                    SharedPreferences.Editor edit = nbf.a(context).edit();
                     edit.putBoolean("proxy_notification_initialized", true);
                     edit.apply();
                     NotificationManager notificationManager = (NotificationManager) context.getSystemService(NotificationManager.class);
@@ -285,12 +285,12 @@ public abstract class td {
 
     public static String l(Context context) {
         String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-        if (daf.b(context, str) == 0) {
+        if (eaf.b(context, str) == 0) {
             return str;
         }
         if (Build.VERSION.SDK_INT >= 29) {
             str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-            if (daf.b(context, str) == 0) {
+            if (eaf.b(context, str) == 0) {
                 return str;
             }
         }

@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hrb extends jm5 {
     public final jo r;
@@ -16,7 +16,7 @@ public final class hrb extends jm5 {
         joVar.setTextSize(bm.M(15.0f));
         joVar.setTypeface(bm.o());
         r1c.U(joVar, p0c.F6, k0cVar);
-        addView(joVar, n6f.d(-2, 24.0f, (wi6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        addView(joVar, o6f.d(-2, 24.0f, (wi6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
         r1c.h(p0c.b5, k0cVar, this);
     }
 }

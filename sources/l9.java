@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class l9 extends FrameLayout implements h0c {
     public final l61 a;
@@ -55,10 +55,10 @@ public final class l9 extends FrameLayout implements h0c {
         if (document != null) {
             fd9Var.g(44, 44, document);
         }
-        addView(joVar, n6f.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
-        addView(joVar2, n6f.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
-        addView(fd9Var, n6f.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
-        addView(l61Var, n6f.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
+        addView(joVar, o6f.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
+        addView(joVar2, o6f.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
+        addView(fd9Var, o6f.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
+        addView(l61Var, o6f.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
         b(false);
     }
 

@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class il2 extends FrameLayout {
     public final View a;
@@ -28,7 +28,7 @@ public final class il2 extends FrameLayout {
         n1c M3 = r1c.M(i2);
         view.setBackground(h0);
         r1c.j(view, h0, M2, M3, null);
-        addView(view, n6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        addView(view, o6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         TextView textView = new TextView(activity);
         this.b = textView;
         textView.setLines(1);
@@ -37,7 +37,7 @@ public final class il2 extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(17);
         xu2.s(textView, p0c.Bi, null, 1, 14.0f);
-        addView(textView, n6f.e(-2, -2, 17));
+        addView(textView, o6f.e(-2, -2, 17));
     }
 
     @Override // android.widget.FrameLayout, android.view.View

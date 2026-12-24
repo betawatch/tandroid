@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zl3 extends FrameLayout {
     public final /* synthetic */ byte a = 5;
@@ -34,20 +34,20 @@ public final class zl3 extends FrameLayout {
     public zl3(Context context) {
         super(context);
         LinearLayout i = nu9.i(context, 1);
-        addView(i, n6f.e(-2, -2, 17));
+        addView(i, o6f.e(-2, -2, 17));
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
-        i.addView(mf0Var, n6f.r(xw7.N1, xw7.N1, 1));
+        i.addView(mf0Var, o6f.r(xw7.N1, xw7.N1, 1));
         TextView textView = new TextView(context);
         textView.setTextColor(-1);
         textView.setText(wi6.M0(2131748491, null));
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
-        i.addView(textView, n6f.t(-2, -2, 1, 0, 8, 0, 0));
+        i.addView(textView, o6f.t(-2, -2, 1, 0, 8, 0, 0));
         l61 l61Var = new l61(null, context, true);
         this.d = l61Var;
         l61Var.i(wi6.M0(2131748490, null), false, true);
-        i.addView(l61Var, n6f.t((int) ((l61Var.d.e() + bm.M(24.0f)) / bm.p), 38, 1, 0, 18, 0, 0));
+        i.addView(l61Var, o6f.t((int) ((l61Var.d.e() + bm.M(24.0f)) / bm.p), 38, 1, 0, 18, 0, 0));
         l61Var.setOnClickListener(new f20((byte) 1));
         setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{-16777216, -11184811}));
     }

@@ -16,7 +16,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class j89 extends FrameLayout implements h0c {
     public final TextView a;
@@ -43,7 +43,7 @@ public final class j89 extends FrameLayout implements h0c {
         textView.setEllipsize(truncateAt);
         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
         boolean z = wi6.a0;
-        addView(textView, n6f.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 56 : 21, 10.0f, z ? 21 : 56, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 56 : 21, 10.0f, z ? 21 : 56, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 13.0f);
@@ -55,21 +55,21 @@ public final class j89 extends FrameLayout implements h0c {
         textView2.setEllipsize(truncateAt);
         textView2.setPadding(0, 0, 0, 0);
         boolean z2 = wi6.a0;
-        addView(textView2, n6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 56 : 21, 35.0f, z2 ? 21 : 56, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 56 : 21, 35.0f, z2 ? 21 : 56, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setImageResource(R.drawable.msg_info);
         r1c.s(imageView, p0c.u6, null, PorterDuff.Mode.MULTIPLY);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setContentDescription(wi6.M0(2131751291, null));
-        addView(imageView, n6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 48, 8.0f, 8.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 48, 8.0f, 8.0f, 8.0f, 0.0f));
         imageView.setOnClickListener(new aw8(this, (byte) 9));
         yi2 yi2Var = new yi2(21, null, context);
         this.f = yi2Var;
         yi2Var.b(p0c.c7, p0c.a7, p0c.e7);
         yi2Var.setDrawBackgroundAsArc(14);
         yi2Var.setVisibility(8);
-        addView(yi2Var, n6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 8.0f, 0.0f));
+        addView(yi2Var, o6f.d(24, 24.0f, (wi6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 8.0f, 0.0f));
         setWillNotDraw(false);
     }
 

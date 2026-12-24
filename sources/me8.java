@@ -8,7 +8,7 @@ import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class me8 extends FrameLayout implements h0c {
     public fk7 E;
@@ -55,13 +55,13 @@ public class me8 extends FrameLayout implements h0c {
         nt1Var.setTextSize(20);
         nt1Var.setTypeface(bm.o());
         nt1Var.setWidthWrapContent(true);
-        addView(nt1Var, n6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 40.33f));
+        addView(nt1Var, o6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 40.33f));
         xxa xxaVar = new xxa(context);
         this.h = xxaVar;
         xxaVar.setTextSize(14);
         xxaVar.setTextColor(-2130706433);
         xxaVar.setGravity(1);
-        addView(xxaVar, n6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 20.66f));
+        addView(xxaVar, o6f.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 20.66f));
         imageReceiver.o0(bm.M(96.0f));
         if (z) {
             TLRPC.Chat M0 = pk7.u1(i).M0(Long.valueOf(-j));

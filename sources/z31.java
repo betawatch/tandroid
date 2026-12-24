@@ -8,7 +8,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class z31 extends v21 implements h0c {
     public final k0c a;
@@ -41,8 +41,8 @@ public final class z31 extends v21 implements h0c {
                 f = f2;
                 f2 = 12.0f;
             }
-            fhf.a(textView, f, 8.0f, f2, 8.0f);
-            addView(textView, n6f.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
+            ghf.a(textView, f, 8.0f, f2, 8.0f);
+            addView(textView, o6f.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
         if (z2) {
             ImageView imageView = new ImageView(getContext());
@@ -52,8 +52,8 @@ public final class z31 extends v21 implements h0c {
                 imageView.setBackground(p0c.d0((h & 16777215) | 419430400, 1, -1));
                 this.n = imageView.getBackground();
             }
-            fhf.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
-            addView(imageView, n6f.h(56.0f, 48.0f, 16));
+            ghf.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, o6f.h(56.0f, 48.0f, 16));
         }
         setOnClickListener(new k1(this, (byte) 25));
     }

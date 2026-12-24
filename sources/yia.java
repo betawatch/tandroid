@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yia extends LinearLayout {
     public final oxa a;
@@ -22,10 +22,10 @@ public final class yia extends LinearLayout {
         setPadding(M, i, M, i);
         oxa oxaVar = new oxa(context);
         this.a = oxaVar;
-        addView(oxaVar, n6f.c(40.0f, 40));
+        addView(oxaVar, o6f.c(40.0f, 40));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.m(1.0f, 0, -1, 12, 0, 0));
+        addView(linearLayout, o6f.m(1.0f, 0, -1, 12, 0, 0));
         TextView textView = new TextView(context);
         this.b = textView;
         int i2 = p0c.y8;

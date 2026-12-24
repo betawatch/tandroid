@@ -25,7 +25,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class y2b implements Runnable {
     public final /* synthetic */ byte a;
@@ -185,18 +185,18 @@ public final /* synthetic */ class y2b implements Runnable {
                     float f2 = 14.0f;
                     limitPreviewView.setTranslationY(-bm.M(14.0f));
                     limitPreviewView.setIconScale(1.8f);
-                    LinearLayout.LayoutParams s = n6f.s(-1, -2, 17, f, 20.0f, f, 10.0f);
+                    LinearLayout.LayoutParams s = o6f.s(-1, -2, 17, f, 20.0f, f, 10.0f);
                     LinearLayout linearLayout = m6bVar2.O1;
                     linearLayout.addView(limitPreviewView, s);
                     m6bVar2.U0(j6);
                     int i5 = p0c.A6;
-                    TextView b6 = sef.b(context, 20.0f, i5, true, null);
+                    TextView b6 = tef.b(context, 20.0f, i5, true, null);
                     nu9.q(b6, 17, null, 2131749768);
                     m6bVar2.setTitle(wi6.M0(2131749768, null));
-                    linearLayout.addView(b6, n6f.t(-1, -2, 17, 32, 0, 32, 0));
-                    TextView b7 = sef.b(context, 14.0f, i5, false, null);
+                    linearLayout.addView(b6, o6f.t(-1, -2, 17, 32, 0, 32, 0));
+                    TextView b7 = tef.b(context, 14.0f, i5, false, null);
                     nu9.q(b7, 17, null, 2131749769);
-                    linearLayout.addView(b7, n6f.t(-1, -2, 17, 32, 10, 32, 10));
+                    linearLayout.addView(b7, o6f.t(-1, -2, 17, 32, 10, 32, 10));
                     int currentTime = ConnectionsManager.getInstance(m6bVar2.a).getCurrentTime();
                     vvb vvbVar = new vvb(context, k0cVar);
                     int i6 = 0;
@@ -216,22 +216,22 @@ public final /* synthetic */ class y2b implements Runnable {
                                 }
                             }
                             float f4 = f + f3;
-                            linearLayout.addView(vvbVar, n6f.s(-1, -2, 7, f4, 16.0f, f4, 15.0f));
-                            TextView b8 = sef.b(context, 12.0f, p0c.s6, false, null);
+                            linearLayout.addView(vvbVar, o6f.s(-1, -2, 7, f4, 16.0f, f4, 15.0f));
+                            TextView b8 = tef.b(context, 12.0f, p0c.s6, false, null);
                             nu9.q(b8, 17, null, 2131749771);
-                            linearLayout.addView(b8, n6f.t(-1, -2, 17, 32, 0, 32, 15));
+                            linearLayout.addView(b8, o6f.t(-1, -2, 17, 32, 0, 32, 15));
                             float f5 = m6bVar2.s0 / bm.p;
                             FrameLayout frameLayout = new FrameLayout(m6bVar2.getContext());
                             m6bVar2.P1 = frameLayout;
                             r1c.h(p0c.b5, m6bVar2.H0, frameLayout);
                             View view = new View(m6bVar2.getContext());
                             r1c.h(p0c.X6, m6bVar2.H0, view);
-                            m6bVar2.P1.addView(view, n6f.a(-1.0f, 1.0f / bm.p, 55));
+                            m6bVar2.P1.addView(view, o6f.a(-1.0f, 1.0f / bm.p, 55));
                             l61 l61Var2 = new l61(m6bVar2.H0, m6bVar2.getContext(), true);
                             m6bVar2.Q1 = l61Var2;
                             float f6 = f5 + 16.0f;
-                            m6bVar2.P1.addView(l61Var2, n6f.d(-1, 48.0f, xw7.D1, f6, 16.0f, f6, 16.0f));
-                            m6bVar2.b.addView(m6bVar2.P1, n6f.e(-1, -2, 87));
+                            m6bVar2.P1.addView(l61Var2, o6f.d(-1, 48.0f, xw7.D1, f6, 16.0f, f6, 16.0f));
+                            m6bVar2.b.addView(m6bVar2.P1, o6f.e(-1, -2, 87));
                             bi9 bi9Var = m6bVar2.j1;
                             bi9Var.setPadding(bi9Var.getPaddingLeft(), bi9Var.getPaddingTop(), bi9Var.getPaddingRight(), bm.M(80.0f) + bi9Var.getPaddingBottom());
                             m6bVar2.Q1.i(o6b.k2(wi6.M0(2131743365, null)), false, true);

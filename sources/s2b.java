@@ -8,7 +8,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class s2b extends FrameLayout implements nb4, h0c {
     public final k0c a;
@@ -33,11 +33,11 @@ public final class s2b extends FrameLayout implements nb4, h0c {
         this.c = r35Var;
         frameLayout.setBackground(r35Var);
         r35Var.x = true;
-        addView(frameLayout, n6f.e(-1, -1, xw7.D1));
+        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
         mf0 mf0Var = new mf0(context);
         this.d = mf0Var;
         mf0Var.getImageReceiver().L(0);
-        addView(mf0Var, n6f.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTypeface(bm.o());
@@ -45,7 +45,7 @@ public final class s2b extends FrameLayout implements nb4, h0c {
         textView.setGravity(17);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTextColor(-1);
-        addView(textView, n6f.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
+        addView(textView, o6f.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
         TextView textView2 = new TextView(context);
         this.f = textView2;
         textView2.setClickable(false);
@@ -53,7 +53,7 @@ public final class s2b extends FrameLayout implements nb4, h0c {
         textView2.setTextSize(1, 11.0f);
         textView2.setPadding(bm.M(5.0f), bm.M(1.0f), bm.M(5.0f), bm.M(1.0f));
         textView2.setBackground(p0c.Z(bm.M(10.0f), 285212671));
-        addView(textView2, n6f.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
     }
 
     public final void a() {
@@ -106,7 +106,7 @@ public final class s2b extends FrameLayout implements nb4, h0c {
         sb.append(i);
         sb.append(z ? "_nolimit_pcache" : "");
         String sb2 = sb.toString();
-        mf0Var.setLayoutParams(n6f.d(i, i, 49, 0.0f, r0 + 17, 0.0f, (80 - i) / 2));
+        mf0Var.setLayoutParams(o6f.d(i, i, 49, 0.0f, r0 + 17, 0.0f, (80 - i) / 2));
         mf0Var.k(gu5.b(document), sb2, gu5.c(y, document), sb2, f, obj);
     }
 

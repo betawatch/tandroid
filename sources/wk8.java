@@ -18,7 +18,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wk8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -211,8 +211,8 @@ public final /* synthetic */ class wk8 implements View.OnClickListener {
                         c8Var.k(wi6.M0(2131753742, null), R.drawable.msg_arrow_back, null);
                         c8Var.getTextView().setPadding(wi6.a0 ? 0 : bm.M(40.0f), 0, wi6.a0 ? bm.M(40.0f) : 0, 0);
                         c8Var.setOnClickListener(new oo1(J, b3));
-                        M.r(c8Var, n6f.o(-1, -2));
-                        M.r(new l8(photoViewer.F, n83Var), n6f.o(-1, 8));
+                        M.r(c8Var, o6f.o(-1, -2));
+                        M.r(new l8(photoViewer.F, n83Var), o6f.o(-1, 8));
                         ArrayList arrayList = new ArrayList();
                         String str3 = photoViewer.S4.T0;
                         if (str3 != null) {
@@ -319,11 +319,11 @@ public final /* synthetic */ class wk8 implements View.OnClickListener {
                             if (i6 > 0) {
                                 FrameLayout frameLayout = new FrameLayout(photoViewer.F);
                                 r1c.h(p0c.X6, n83Var, frameLayout);
-                                LinearLayout.LayoutParams o = n6f.o(-1, 1);
+                                LinearLayout.LayoutParams o = o6f.o(-1, 1);
                                 o.height = 1;
                                 M.r(frameLayout, o);
                             }
-                            M.r(view2, n6f.o(-1, -2));
+                            M.r(view2, o6f.o(-1, -2));
                         }
                         J.b(R.drawable.msg_channel, wi6.M0(2131744729, null), new j20(J, M, (byte) 8), false);
                         if (!znc.h(i2).p()) {

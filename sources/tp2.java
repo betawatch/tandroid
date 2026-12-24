@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class tp2 extends sz0 {
     public jmc O1;
@@ -50,7 +50,7 @@ public final class tp2 extends sz0 {
                 i2 = -1;
                 d69Var2 = d69Var;
                 d69Var2.x(Z1, null, qi3.l(Z1), wi6.M0(2131753143, null), false, false);
-                frameLayout.addView(d69Var2, n6f.c(-2.0f, i2));
+                frameLayout.addView(d69Var2, o6f.c(-2.0f, i2));
                 bi9 bi9Var = this.j1;
                 int i3 = this.s0;
                 bi9Var.setPadding(i3, 0, i3, bm.M(64.0f) + bm.n);
@@ -65,13 +65,13 @@ public final class tp2 extends sz0 {
                 }
                 l61Var.f();
                 l61Var.setOnClickListener(new c0(this, cqcVar, chat, (byte) 25));
-                this.b.addView(l61Var, n6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
+                this.b.addView(l61Var, o6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
                 this.O1.O(false);
             }
         }
         i2 = i;
         d69Var2 = d69Var;
-        frameLayout.addView(d69Var2, n6f.c(-2.0f, i2));
+        frameLayout.addView(d69Var2, o6f.c(-2.0f, i2));
         bi9 bi9Var2 = this.j1;
         int i32 = this.s0;
         bi9Var2.setPadding(i32, 0, i32, bm.M(64.0f) + bm.n);
@@ -83,7 +83,7 @@ public final class tp2 extends sz0 {
         }
         l61Var2.f();
         l61Var2.setOnClickListener(new c0(this, cqcVar, chat, (byte) 25));
-        this.b.addView(l61Var2, n6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
+        this.b.addView(l61Var2, o6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
         this.O1.O(false);
     }
 

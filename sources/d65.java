@@ -39,7 +39,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, isc, uk4, SuccessContinuation, jq4, eq3, mua {
     public static volatile d65 b;
@@ -83,7 +83,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
             }
         }
         d65 d65Var = d;
-        raf.h(d65Var);
+        saf.h(d65Var);
         return d65Var;
     }
 
@@ -145,7 +145,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
             }
             if (i12 == ((al0) d65Var.a).b(i10, i11)) {
                 if (i22 == 2) {
-                    return s7f.b(i20, i21, i5, i6);
+                    return t7f.b(i20, i21, i5, i6);
                 }
                 i22++;
             }
@@ -165,7 +165,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
             i15 = 2;
         }
         if (i22 == i9) {
-            return s7f.b(i19, i8, i5, i6);
+            return t7f.b(i19, i8, i5, i6);
         }
         return Float.NaN;
     }
@@ -244,7 +244,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
 
     public final void F(Context context, ServiceConnection serviceConnection) {
         ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) this.a;
-        if ((serviceConnection instanceof jof) || !concurrentHashMap.containsKey(serviceConnection)) {
+        if ((serviceConnection instanceof kof) || !concurrentHashMap.containsKey(serviceConnection)) {
             try {
                 context.unbindService(serviceConnection);
             } catch (IllegalArgumentException | IllegalStateException | NoSuchElementException unused) {
@@ -280,7 +280,7 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
             } catch (PackageManager.NameNotFoundException unused) {
             }
         }
-        if (serviceConnection instanceof jof) {
+        if (serviceConnection instanceof kof) {
             return context.bindService(intent, serviceConnection, i);
         }
         ServiceConnection serviceConnection2 = (ServiceConnection) concurrentHashMap.putIfAbsent(serviceConnection, serviceConnection);
@@ -817,14 +817,14 @@ public final class d65 implements n97, ia7, p9a, im0, yva, v81, c3c, uj1, i97, i
             j += iArr2.length;
         }
         int i = (int) j;
-        uaf.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
+        vaf.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
         int[] iArr3 = new int[i];
         int i2 = 0;
         for (int[] iArr4 : iArr) {
             System.arraycopy(iArr4, 0, iArr3, i2, iArr4.length);
             i2 += iArr4.length;
         }
-        return new ck2(iArr3, l7f.a((long[][]) arrayList2.toArray(new long[arrayList2.size()][])), l7f.a((long[][]) arrayList3.toArray(new long[arrayList3.size()][])), l7f.a((long[][]) arrayList4.toArray(new long[arrayList4.size()][])));
+        return new ck2(iArr3, m7f.a((long[][]) arrayList2.toArray(new long[arrayList2.size()][])), m7f.a((long[][]) arrayList3.toArray(new long[arrayList3.size()][])), m7f.a((long[][]) arrayList4.toArray(new long[arrayList4.size()][])));
     }
 
     @Override // im0

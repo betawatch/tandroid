@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class u44 extends FrameLayout implements h0c {
     public final ImageView a;
@@ -32,17 +32,17 @@ public final class u44 extends FrameLayout implements h0c {
         int i = p0c.xf;
         k0c k0cVar = n54Var.a2;
         r1c.s(imageView, i, k0cVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, n6f.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         this.b = textView;
         ho4.u(16.0f, 2131747804, 1, textView, null);
         r1c.X(textView, i, k0cVar);
-        addView(textView, n6f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, k0cVar);
         this.c = radialProgressView;
         radialProgressView.setVisibility(8);
         radialProgressView.setProgressColor(n54Var.x(p0c.b6));
-        addView(radialProgressView, n6f.e(-2, -2, 17));
+        addView(radialProgressView, o6f.e(-2, -2, 17));
     }
 
     public final void a(boolean z) {

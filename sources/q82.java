@@ -30,7 +30,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class q82 extends i22 implements h0c, nya, tw7 {
     public static final a73 E1 = bd2.V;
@@ -200,7 +200,7 @@ public final class q82 extends i22 implements h0c, nya, tw7 {
         f1cVar.setLayoutManager(x32Var);
         x32Var.O = true;
         new m16(new z20(this, b2)).h(f1cVar);
-        addView(f1cVar, n6f.e(-1, -1, 51));
+        addView(f1cVar, o6f.e(-1, -1, 51));
         f1cVar.setPreserveFocusAfterLayout(true);
         f1cVar.setAdapter(o82Var);
         f1cVar.setOnItemClickListener(new w72(this, k0cVar, u22Var, context));
@@ -209,7 +209,7 @@ public final class q82 extends i22 implements h0c, nya, tw7 {
         this.P = jn5Var;
         jn5Var.setAlpha(0.0f);
         jn5Var.setVisibility(4);
-        addView(jn5Var, n6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+        addView(jn5Var, o6f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
         this.e1 = pk7.u1(this.d.N2).n4.b0.f();
         this.f0 = new jcd(this.d.N2);
         xw7.f(this.d.N2).b(this, xw7.y0);
@@ -220,7 +220,7 @@ public final class q82 extends i22 implements h0c, nya, tw7 {
             h82Var.E = true;
             h82Var.F = true;
             h82Var.setHorizontalPadding(bm.M(24.0f));
-            addView(h82Var, n6f.e(-2, xw7.p2, 51));
+            addView(h82Var, o6f.e(-2, xw7.p2, 51));
         }
         h0();
     }

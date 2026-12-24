@@ -8,7 +8,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zm4 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -102,7 +102,7 @@ public final class zm4 extends lsb implements ow4 {
                 hma hmaVar = an4Var.b;
                 byte b4 = this.b;
                 if (b4 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     in4 in4Var = in4.a;
                     this.b = (byte) 1;
                     b = in4Var.b(this);
@@ -113,7 +113,7 @@ public final class zm4 extends lsb implements ow4 {
                             cub.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        icf.b(obj);
+                        jcf.b(obj);
                         Boolean b5 = hmaVar.a.b();
                         if ((b5 == null && (b5 = hmaVar.b.b()) == null) ? true : b5.booleanValue()) {
                             dm4 dm4Var = an4Var.a;
@@ -125,7 +125,7 @@ public final class zm4 extends lsb implements ow4 {
                         }
                         return emcVar2;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                     b = obj;
                 }
                 Collection values = ((Map) b).values();
@@ -158,7 +158,7 @@ public final class zm4 extends lsb implements ow4 {
                     }
                 }
                 if (b6 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     ea3 ea3Var = cvaVar.e;
                     ava avaVar = new ava(cvaVar, null, (byte) 1);
                     this.b = (byte) 1;
@@ -166,24 +166,24 @@ public final class zm4 extends lsb implements ow4 {
                 } else {
                     if (b6 != 1) {
                         if (b6 == 2) {
-                            icf.b(obj);
+                            jcf.b(obj);
                             return emcVar2;
                         }
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 return emcVar2;
             default:
                 yja yjaVar = (yja) obj3;
                 byte b7 = this.b;
                 if (b7 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     if (((AtomicInteger) ((mnd) yjaVar.e).b).get() <= 0) {
                         cub.b("Check failed.");
                     }
-                    x4f.a(((i03) yjaVar.b).c());
+                    y4f.a(((i03) yjaVar.b).c());
                     rj1 rj1Var2 = (rj1) yjaVar.c;
                     f21Var = (f21) yjaVar.d;
                     this.c = rj1Var2;
@@ -201,7 +201,7 @@ public final class zm4 extends lsb implements ow4 {
                 }
                 if (b7 == 1) {
                     rj1 rj1Var3 = (rj1) this.c;
-                    icf.b(obj);
+                    jcf.b(obj);
                     rj1Var = rj1Var3;
                     emcVar = emcVar2;
                     obj2 = obj;
@@ -209,14 +209,14 @@ public final class zm4 extends lsb implements ow4 {
                     this.b = (byte) 2;
                 } else {
                     if (b7 == 2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         emcVar = emcVar2;
                         emcVar2 = emcVar;
                         if (((AtomicInteger) ((mnd) yjaVar.e).b).decrementAndGet() == 0) {
                             return emcVar2;
                         }
                         b3 = 1;
-                        x4f.a(((i03) yjaVar.b).c());
+                        y4f.a(((i03) yjaVar.b).c());
                         rj1 rj1Var22 = (rj1) yjaVar.c;
                         f21Var = (f21) yjaVar.d;
                         this.c = rj1Var22;
@@ -254,7 +254,7 @@ public final class zm4 extends lsb implements ow4 {
                                 if (C != kf3Var2) {
                                     emcVar = emcVar2;
                                     if (C == h21.n) {
-                                        gc1 a2 = o9e.a(l4f.a(this));
+                                        gc1 a2 = o9e.a(m4f.a(this));
                                         try {
                                             Object C2 = f21Var.C(zk1Var3, i2, andIncrement, a2);
                                             if (C2 == kf3Var) {

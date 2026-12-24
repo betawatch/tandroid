@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ql6 {
     public final String a;
@@ -13,7 +13,7 @@ public final class ql6 {
     public final String c;
 
     public ql6(String str, String str2) {
-        raf.g(str, "The log tag cannot be null or empty.");
+        saf.g(str, "The log tag cannot be null or empty.");
         this.a = str;
         this.b = str.length() <= 23;
         this.c = TextUtils.isEmpty(str2) ? null : ho4.x("[", str2, "] ");

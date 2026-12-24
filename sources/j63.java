@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class j63 extends FrameLayout {
     public final Paint a;
@@ -92,7 +92,7 @@ public final class j63 extends FrameLayout {
         });
         imageView.setOnLongClickListener(new yt(this, (byte) 3));
         imageView.setContentDescription(wi6.M0(2131754835, null));
-        addView(imageView, n6f.e(70, 64, 19));
+        addView(imageView, o6f.e(70, 64, 19));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setImageResource(R.drawable.msg_photo_cropfix);
@@ -136,7 +136,7 @@ public final class j63 extends FrameLayout {
         });
         imageView2.setVisibility(8);
         imageView2.setContentDescription(wi6.M0(2131754918, null));
-        addView(imageView2, n6f.e(70, 64, 19));
+        addView(imageView2, o6f.e(70, 64, 19));
         ImageView imageView3 = new ImageView(context);
         this.d = imageView3;
         imageView3.setImageResource(R.drawable.msg_photo_rotate);
@@ -180,7 +180,7 @@ public final class j63 extends FrameLayout {
             }
         });
         imageView3.setContentDescription(wi6.M0(2131754778, null));
-        addView(imageView3, n6f.e(70, 64, 21));
+        addView(imageView3, o6f.e(70, 64, 21));
         TextPaint textPaint = new TextPaint(1);
         this.h = textPaint;
         textPaint.setColor(-1);

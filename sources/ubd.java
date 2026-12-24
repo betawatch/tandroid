@@ -26,7 +26,7 @@ import org.telegram.tlgen.TLMethod_account_deleteWebBrowserSettingsExceptions;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class ubd extends lmc implements tw7 {
     public lf8 e;
@@ -796,7 +796,7 @@ public final class ubd extends lmc implements tw7 {
             ckVar.setOnEditorActionListener(new t6(og7Var, (byte) 1));
             LinearLayout linearLayout2 = new LinearLayout(parentActivity);
             linearLayout2.setOrientation(1);
-            linearLayout2.addView(ckVar, n6f.k(24.0f, 4.0f, 24.0f, 9.0f, -1, -2));
+            linearLayout2.addView(ckVar, o6f.k(24.0f, 4.0f, 24.0f, 9.0f, -1, -2));
             alertDialog$Builder6.b();
             alertDialog$Builder6.n(linearLayout2);
             deVar6.a = Math.min(bm.M(320.0f), (bm.q.x * 85) / 100);

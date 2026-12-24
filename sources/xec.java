@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xec {
     public final oec a;
@@ -17,9 +17,9 @@ public final class xec {
     public final boolean j;
 
     public xec(oec oecVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
-        uaf.f(iArr.length == jArr2.length);
-        uaf.f(jArr.length == jArr2.length);
-        uaf.f(iArr2.length == jArr2.length);
+        vaf.f(iArr.length == jArr2.length);
+        vaf.f(jArr.length == jArr2.length);
+        vaf.f(iArr2.length == jArr2.length);
         this.a = oecVar;
         this.c = jArr;
         this.d = iArr;

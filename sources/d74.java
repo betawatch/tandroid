@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class d74 extends FrameLayout {
     public final Paint a;
@@ -149,8 +149,8 @@ public abstract class d74 extends FrameLayout {
                                     e74Var.w = true;
                                     bm.r(z64Var);
                                     int[] v = e74Var.H.v(e74Var);
-                                    float a = s7f.a(v[0], v[1], e74Var.b, e74Var.c);
-                                    float a2 = s7f.a(v[0], v[1], f, f2);
+                                    float a = t7f.a(v[0], v[1], e74Var.b, e74Var.c);
+                                    float a2 = t7f.a(v[0], v[1], f, f2);
                                     float f7 = 0.0f;
                                     if (a > 0.0f) {
                                         e74Var.j(a2 / a);

@@ -11,7 +11,7 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
 import com.google.android.gms.wallet.FullWallet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class t0f implements Parcelable.Creator {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final class t0f implements Parcelable.Creator {
         int i11 = 0;
         switch (this.a) {
             case 0:
-                int z3 = tcf.z(parcel);
+                int z3 = ucf.z(parcel);
                 float f = 0.5f;
                 float f2 = 1.0f;
                 boolean z4 = false;
@@ -59,53 +59,53 @@ public final class t0f implements Parcelable.Creator {
                     int readInt = parcel.readInt();
                     switch ((char) readInt) {
                         case 2:
-                            latLng = (LatLng) tcf.g(parcel, readInt, LatLng.CREATOR);
+                            latLng = (LatLng) ucf.g(parcel, readInt, LatLng.CREATOR);
                             break;
                         case 3:
-                            str = tcf.h(parcel, readInt);
+                            str = ucf.h(parcel, readInt);
                             break;
                         case 4:
-                            str2 = tcf.h(parcel, readInt);
+                            str2 = ucf.h(parcel, readInt);
                             break;
                         case 5:
-                            iBinder = tcf.t(parcel, readInt);
+                            iBinder = ucf.t(parcel, readInt);
                             break;
                         case 6:
-                            f3 = tcf.r(parcel, readInt);
+                            f3 = ucf.r(parcel, readInt);
                             break;
                         case 7:
-                            f4 = tcf.r(parcel, readInt);
+                            f4 = ucf.r(parcel, readInt);
                             break;
                         case '\b':
-                            z4 = tcf.n(parcel, readInt);
+                            z4 = ucf.n(parcel, readInt);
                             break;
                         case '\t':
-                            z5 = tcf.n(parcel, readInt);
+                            z5 = ucf.n(parcel, readInt);
                             break;
                         case '\n':
-                            z6 = tcf.n(parcel, readInt);
+                            z6 = ucf.n(parcel, readInt);
                             break;
                         case 11:
-                            f5 = tcf.r(parcel, readInt);
+                            f5 = ucf.r(parcel, readInt);
                             break;
                         case '\f':
-                            f = tcf.r(parcel, readInt);
+                            f = ucf.r(parcel, readInt);
                             break;
                         case '\r':
-                            f6 = tcf.r(parcel, readInt);
+                            f6 = ucf.r(parcel, readInt);
                             break;
                         case 14:
-                            f2 = tcf.r(parcel, readInt);
+                            f2 = ucf.r(parcel, readInt);
                             break;
                         case 15:
-                            f7 = tcf.r(parcel, readInt);
+                            f7 = ucf.r(parcel, readInt);
                             break;
                         default:
-                            tcf.y(parcel, readInt);
+                            ucf.y(parcel, readInt);
                             break;
                     }
                 }
-                tcf.m(parcel, z3);
+                ucf.m(parcel, z3);
                 bt6 bt6Var = new bt6();
                 bt6Var.e = 0.5f;
                 bt6Var.f = 1.0f;
@@ -135,23 +135,23 @@ public final class t0f implements Parcelable.Creator {
                 bt6Var.E = f7;
                 return bt6Var;
             case 1:
-                int z7 = tcf.z(parcel);
+                int z7 = ucf.z(parcel);
                 boolean z8 = false;
                 while (parcel.dataPosition() < z7) {
                     int readInt2 = parcel.readInt();
                     char c = (char) readInt2;
                     if (c == 2) {
-                        i2 = tcf.u(parcel, readInt2);
+                        i2 = ucf.u(parcel, readInt2);
                     } else if (c != 3) {
-                        tcf.y(parcel, readInt2);
+                        ucf.y(parcel, readInt2);
                     } else {
-                        z8 = tcf.n(parcel, readInt2);
+                        z8 = ucf.n(parcel, readInt2);
                     }
                 }
-                tcf.m(parcel, z7);
+                ucf.m(parcel, z7);
                 return new kve(i2, z8);
             case 2:
-                int z9 = tcf.z(parcel);
+                int z9 = ucf.z(parcel);
                 String str3 = null;
                 String str4 = null;
                 String str5 = null;
@@ -163,32 +163,32 @@ public final class t0f implements Parcelable.Creator {
                     int readInt3 = parcel.readInt();
                     switch ((char) readInt3) {
                         case 2:
-                            str9 = tcf.h(parcel, readInt3);
+                            str9 = ucf.h(parcel, readInt3);
                             break;
                         case 3:
-                            str3 = tcf.h(parcel, readInt3);
+                            str3 = ucf.h(parcel, readInt3);
                             break;
                         case 4:
-                            str4 = tcf.h(parcel, readInt3);
+                            str4 = ucf.h(parcel, readInt3);
                             break;
                         case 5:
-                            str5 = tcf.h(parcel, readInt3);
+                            str5 = ucf.h(parcel, readInt3);
                             break;
                         case 6:
-                            str6 = tcf.h(parcel, readInt3);
+                            str6 = ucf.h(parcel, readInt3);
                             break;
                         case 7:
-                            str7 = tcf.h(parcel, readInt3);
+                            str7 = ucf.h(parcel, readInt3);
                             break;
                         case '\b':
-                            str8 = tcf.h(parcel, readInt3);
+                            str8 = ucf.h(parcel, readInt3);
                             break;
                         default:
-                            tcf.y(parcel, readInt3);
+                            ucf.y(parcel, readInt3);
                             break;
                     }
                 }
-                tcf.m(parcel, z9);
+                ucf.m(parcel, z9);
                 dg0 dg0Var = new dg0();
                 dg0Var.a = str9;
                 dg0Var.b = str3;
@@ -199,36 +199,36 @@ public final class t0f implements Parcelable.Creator {
                 dg0Var.h = str8;
                 return dg0Var;
             case 3:
-                int z10 = tcf.z(parcel);
+                int z10 = ucf.z(parcel);
                 String str10 = null;
                 String str11 = null;
                 while (parcel.dataPosition() < z10) {
                     int readInt4 = parcel.readInt();
                     switch ((char) readInt4) {
                         case 2:
-                            i11 = tcf.u(parcel, readInt4);
+                            i11 = ucf.u(parcel, readInt4);
                             break;
                         case 3:
-                            str11 = tcf.h(parcel, readInt4);
+                            str11 = ucf.h(parcel, readInt4);
                             break;
                         case 4:
-                            d = tcf.q(parcel, readInt4);
+                            d = ucf.q(parcel, readInt4);
                             break;
                         case 5:
-                            str10 = tcf.h(parcel, readInt4);
+                            str10 = ucf.h(parcel, readInt4);
                             break;
                         case 6:
-                            j = tcf.w(parcel, readInt4);
+                            j = ucf.w(parcel, readInt4);
                             break;
                         case 7:
-                            i = tcf.u(parcel, readInt4);
+                            i = ucf.u(parcel, readInt4);
                             break;
                         default:
-                            tcf.y(parcel, readInt4);
+                            ucf.y(parcel, readInt4);
                             break;
                     }
                 }
-                tcf.m(parcel, z10);
+                ucf.m(parcel, z10);
                 sp6 sp6Var = new sp6();
                 sp6Var.a = i11;
                 sp6Var.b = str11;
@@ -238,71 +238,71 @@ public final class t0f implements Parcelable.Creator {
                 sp6Var.f = i;
                 return sp6Var;
             case 4:
-                int z11 = tcf.z(parcel);
+                int z11 = ucf.z(parcel);
                 byte[] bArr = null;
                 while (parcel.dataPosition() < z11) {
                     int readInt5 = parcel.readInt();
                     char c2 = (char) readInt5;
                     if (c2 == 1) {
-                        z2 = tcf.n(parcel, readInt5);
+                        z2 = ucf.n(parcel, readInt5);
                     } else if (c2 != 2) {
-                        tcf.y(parcel, readInt5);
+                        ucf.y(parcel, readInt5);
                     } else {
-                        bArr = tcf.b(parcel, readInt5);
+                        bArr = ucf.b(parcel, readInt5);
                     }
                 }
-                tcf.m(parcel, z11);
+                ucf.m(parcel, z11);
                 return new nve(z2, bArr == null ? null : ste.o(bArr.length, bArr));
             case 5:
-                int z12 = tcf.z(parcel);
+                int z12 = ucf.z(parcel);
                 boolean z13 = false;
                 while (parcel.dataPosition() < z12) {
                     int readInt6 = parcel.readInt();
                     char c3 = (char) readInt6;
                     if (c3 == 2) {
-                        i10 = tcf.u(parcel, readInt6);
+                        i10 = ucf.u(parcel, readInt6);
                     } else if (c3 != 3) {
-                        tcf.y(parcel, readInt6);
+                        ucf.y(parcel, readInt6);
                     } else {
-                        z13 = tcf.n(parcel, readInt6);
+                        z13 = ucf.n(parcel, readInt6);
                     }
                 }
-                tcf.m(parcel, z12);
-                bbf bbfVar = new bbf();
-                bbfVar.a = i10;
-                bbfVar.b = z13;
-                return bbfVar;
+                ucf.m(parcel, z12);
+                cbf cbfVar = new cbf();
+                cbfVar.a = i10;
+                cbfVar.b = z13;
+                return cbfVar;
             case 6:
-                int z14 = tcf.z(parcel);
+                int z14 = ucf.z(parcel);
                 byte[] bArr2 = null;
                 while (parcel.dataPosition() < z14) {
                     int readInt7 = parcel.readInt();
                     if (((char) readInt7) != 2) {
-                        tcf.y(parcel, readInt7);
+                        ucf.y(parcel, readInt7);
                     } else {
-                        bArr2 = tcf.b(parcel, readInt7);
+                        bArr2 = ucf.b(parcel, readInt7);
                     }
                 }
-                tcf.m(parcel, z14);
+                ucf.m(parcel, z14);
                 return new s0f(bArr2);
             case 7:
-                int z15 = tcf.z(parcel);
+                int z15 = ucf.z(parcel);
                 Float f8 = null;
                 while (parcel.dataPosition() < z15) {
                     int readInt8 = parcel.readInt();
                     char c4 = (char) readInt8;
                     if (c4 == 2) {
-                        i9 = tcf.u(parcel, readInt8);
+                        i9 = ucf.u(parcel, readInt8);
                     } else if (c4 != 3) {
-                        tcf.y(parcel, readInt8);
+                        ucf.y(parcel, readInt8);
                     } else {
-                        f8 = tcf.s(parcel, readInt8);
+                        f8 = ucf.s(parcel, readInt8);
                     }
                 }
-                tcf.m(parcel, z15);
+                ucf.m(parcel, z15);
                 return new ac8(i9, f8);
             case 8:
-                int z16 = tcf.z(parcel);
+                int z16 = ucf.z(parcel);
                 DataHolder dataHolder = null;
                 ParcelFileDescriptor parcelFileDescriptor = null;
                 byte[] bArr3 = null;
@@ -311,20 +311,20 @@ public final class t0f implements Parcelable.Creator {
                     int readInt9 = parcel.readInt();
                     char c5 = (char) readInt9;
                     if (c5 == 2) {
-                        str12 = tcf.h(parcel, readInt9);
+                        str12 = ucf.h(parcel, readInt9);
                     } else if (c5 == 3) {
-                        dataHolder = (DataHolder) tcf.g(parcel, readInt9, DataHolder.CREATOR);
+                        dataHolder = (DataHolder) ucf.g(parcel, readInt9, DataHolder.CREATOR);
                     } else if (c5 == 4) {
-                        parcelFileDescriptor = (ParcelFileDescriptor) tcf.g(parcel, readInt9, ParcelFileDescriptor.CREATOR);
+                        parcelFileDescriptor = (ParcelFileDescriptor) ucf.g(parcel, readInt9, ParcelFileDescriptor.CREATOR);
                     } else if (c5 == 5) {
-                        j = tcf.w(parcel, readInt9);
+                        j = ucf.w(parcel, readInt9);
                     } else if (c5 != 6) {
-                        tcf.y(parcel, readInt9);
+                        ucf.y(parcel, readInt9);
                     } else {
-                        bArr3 = tcf.b(parcel, readInt9);
+                        bArr3 = ucf.b(parcel, readInt9);
                     }
                 }
-                tcf.m(parcel, z16);
+                ucf.m(parcel, z16);
                 y2a y2aVar = new y2a();
                 y2aVar.a = str12;
                 y2aVar.b = dataHolder;
@@ -333,26 +333,26 @@ public final class t0f implements Parcelable.Creator {
                 y2aVar.e = bArr3;
                 return y2aVar;
             case 9:
-                int z17 = tcf.z(parcel);
+                int z17 = ucf.z(parcel);
                 double d2 = 0.0d;
                 while (parcel.dataPosition() < z17) {
                     int readInt10 = parcel.readInt();
                     char c6 = (char) readInt10;
                     if (c6 == 2) {
-                        d = tcf.q(parcel, readInt10);
+                        d = ucf.q(parcel, readInt10);
                     } else if (c6 != 3) {
-                        tcf.y(parcel, readInt10);
+                        ucf.y(parcel, readInt10);
                     } else {
-                        d2 = tcf.q(parcel, readInt10);
+                        d2 = ucf.q(parcel, readInt10);
                     }
                 }
-                tcf.m(parcel, z17);
+                ucf.m(parcel, z17);
                 cg0 cg0Var = new cg0();
                 cg0Var.a = d;
                 cg0Var.b = d2;
                 return cg0Var;
             case 10:
-                int z18 = tcf.z(parcel);
+                int z18 = ucf.z(parcel);
                 sp6 sp6Var2 = null;
                 n4c n4cVar = null;
                 String str13 = null;
@@ -360,42 +360,42 @@ public final class t0f implements Parcelable.Creator {
                     int readInt11 = parcel.readInt();
                     char c7 = (char) readInt11;
                     if (c7 == 2) {
-                        str13 = tcf.h(parcel, readInt11);
+                        str13 = ucf.h(parcel, readInt11);
                     } else if (c7 == 3) {
-                        sp6Var2 = (sp6) tcf.g(parcel, readInt11, sp6.CREATOR);
+                        sp6Var2 = (sp6) ucf.g(parcel, readInt11, sp6.CREATOR);
                     } else if (c7 != 5) {
-                        tcf.y(parcel, readInt11);
+                        ucf.y(parcel, readInt11);
                     } else {
-                        n4cVar = (n4c) tcf.g(parcel, readInt11, n4c.CREATOR);
+                        n4cVar = (n4c) ucf.g(parcel, readInt11, n4c.CREATOR);
                     }
                 }
-                tcf.m(parcel, z18);
+                ucf.m(parcel, z18);
                 rp6 rp6Var = new rp6();
                 rp6Var.a = str13;
                 rp6Var.b = sp6Var2;
                 rp6Var.c = n4cVar;
                 return rp6Var;
             case 11:
-                int z19 = tcf.z(parcel);
+                int z19 = ucf.z(parcel);
                 byte b2 = 0;
                 String str14 = null;
                 while (parcel.dataPosition() < z19) {
                     int readInt12 = parcel.readInt();
                     char c8 = (char) readInt12;
                     if (c8 == 2) {
-                        b = tcf.p(parcel, readInt12);
+                        b = ucf.p(parcel, readInt12);
                     } else if (c8 == 3) {
-                        b2 = tcf.p(parcel, readInt12);
+                        b2 = ucf.p(parcel, readInt12);
                     } else if (c8 != 4) {
-                        tcf.y(parcel, readInt12);
+                        ucf.y(parcel, readInt12);
                     } else {
-                        str14 = tcf.h(parcel, readInt12);
+                        str14 = ucf.h(parcel, readInt12);
                     }
                 }
-                tcf.m(parcel, z19);
+                ucf.m(parcel, z19);
                 return new v0f(b, b2, str14);
             case 12:
-                int z20 = tcf.z(parcel);
+                int z20 = ucf.z(parcel);
                 byte[] bArr4 = null;
                 byte[] bArr5 = null;
                 byte[] bArr6 = null;
@@ -405,23 +405,23 @@ public final class t0f implements Parcelable.Creator {
                     int readInt13 = parcel.readInt();
                     char c9 = (char) readInt13;
                     if (c9 == 2) {
-                        bArr4 = tcf.b(parcel, readInt13);
+                        bArr4 = ucf.b(parcel, readInt13);
                     } else if (c9 == 3) {
-                        bArr5 = tcf.b(parcel, readInt13);
+                        bArr5 = ucf.b(parcel, readInt13);
                     } else if (c9 == 4) {
-                        bArr6 = tcf.b(parcel, readInt13);
+                        bArr6 = ucf.b(parcel, readInt13);
                     } else if (c9 == 5) {
-                        bArr7 = tcf.b(parcel, readInt13);
+                        bArr7 = ucf.b(parcel, readInt13);
                     } else if (c9 != 6) {
-                        tcf.y(parcel, readInt13);
+                        ucf.y(parcel, readInt13);
                     } else {
-                        bArr8 = tcf.b(parcel, readInt13);
+                        bArr8 = ucf.b(parcel, readInt13);
                     }
                 }
-                tcf.m(parcel, z20);
+                ucf.m(parcel, z20);
                 return new j60(bArr4, bArr5, bArr6, bArr7, bArr8);
             case 13:
-                int z21 = tcf.z(parcel);
+                int z21 = ucf.z(parcel);
                 String str15 = null;
                 String str16 = null;
                 String str17 = null;
@@ -429,19 +429,19 @@ public final class t0f implements Parcelable.Creator {
                     int readInt14 = parcel.readInt();
                     char c10 = (char) readInt14;
                     if (c10 == 1) {
-                        str17 = tcf.h(parcel, readInt14);
+                        str17 = ucf.h(parcel, readInt14);
                     } else if (c10 == 2) {
-                        str15 = tcf.h(parcel, readInt14);
+                        str15 = ucf.h(parcel, readInt14);
                     } else if (c10 != 3) {
-                        tcf.y(parcel, readInt14);
+                        ucf.y(parcel, readInt14);
                     } else {
-                        str16 = tcf.h(parcel, readInt14);
+                        str16 = ucf.h(parcel, readInt14);
                     }
                 }
-                tcf.m(parcel, z21);
+                ucf.m(parcel, z21);
                 return new x0f(str17, str15, str16);
             case 14:
-                int z22 = tcf.z(parcel);
+                int z22 = ucf.z(parcel);
                 int i12 = 0;
                 int i13 = 0;
                 float f9 = 0.0f;
@@ -449,61 +449,61 @@ public final class t0f implements Parcelable.Creator {
                     int readInt15 = parcel.readInt();
                     char c11 = (char) readInt15;
                     if (c11 == 2) {
-                        i8 = tcf.u(parcel, readInt15);
+                        i8 = ucf.u(parcel, readInt15);
                     } else if (c11 == 3) {
-                        i12 = tcf.u(parcel, readInt15);
+                        i12 = ucf.u(parcel, readInt15);
                     } else if (c11 == 4) {
-                        f9 = tcf.r(parcel, readInt15);
+                        f9 = ucf.r(parcel, readInt15);
                     } else if (c11 != 5) {
-                        tcf.y(parcel, readInt15);
+                        ucf.y(parcel, readInt15);
                     } else {
-                        i13 = tcf.u(parcel, readInt15);
+                        i13 = ucf.u(parcel, readInt15);
                     }
                 }
-                tcf.m(parcel, z22);
-                return new s5f(i8, i12, f9, i13);
+                ucf.m(parcel, z22);
+                return new t5f(i8, i12, f9, i13);
             case 15:
-                int z23 = tcf.z(parcel);
+                int z23 = ucf.z(parcel);
                 String str18 = null;
                 String str19 = null;
                 while (parcel.dataPosition() < z23) {
                     int readInt16 = parcel.readInt();
                     char c12 = (char) readInt16;
                     if (c12 == 2) {
-                        str19 = tcf.h(parcel, readInt16);
+                        str19 = ucf.h(parcel, readInt16);
                     } else if (c12 != 3) {
-                        tcf.y(parcel, readInt16);
+                        ucf.y(parcel, readInt16);
                     } else {
-                        str18 = tcf.h(parcel, readInt16);
+                        str18 = ucf.h(parcel, readInt16);
                     }
                 }
-                tcf.m(parcel, z23);
+                ucf.m(parcel, z23);
                 fg0 fg0Var = new fg0();
                 fg0Var.a = str19;
                 fg0Var.b = str18;
                 return fg0Var;
             case 16:
-                int z24 = tcf.z(parcel);
+                int z24 = ucf.z(parcel);
                 String str20 = null;
                 String str21 = null;
                 while (parcel.dataPosition() < z24) {
                     int readInt17 = parcel.readInt();
                     char c13 = (char) readInt17;
                     if (c13 == 2) {
-                        str21 = tcf.h(parcel, readInt17);
+                        str21 = ucf.h(parcel, readInt17);
                     } else if (c13 != 3) {
-                        tcf.y(parcel, readInt17);
+                        ucf.y(parcel, readInt17);
                     } else {
-                        str20 = tcf.h(parcel, readInt17);
+                        str20 = ucf.h(parcel, readInt17);
                     }
                 }
-                tcf.m(parcel, z24);
+                ucf.m(parcel, z24);
                 zxb zxbVar = new zxb();
                 zxbVar.a = str21;
                 zxbVar.b = str20;
                 return zxbVar;
             case 17:
-                int z25 = tcf.z(parcel);
+                int z25 = ucf.z(parcel);
                 vb4[] vb4VarArr = null;
                 mv2 mv2Var = null;
                 Bundle bundle = null;
@@ -511,26 +511,26 @@ public final class t0f implements Parcelable.Creator {
                     int readInt18 = parcel.readInt();
                     char c14 = (char) readInt18;
                     if (c14 == 1) {
-                        bundle = tcf.a(parcel, readInt18);
+                        bundle = ucf.a(parcel, readInt18);
                     } else if (c14 == 2) {
-                        vb4VarArr = (vb4[]) tcf.k(parcel, readInt18, vb4.CREATOR);
+                        vb4VarArr = (vb4[]) ucf.k(parcel, readInt18, vb4.CREATOR);
                     } else if (c14 == 3) {
-                        i7 = tcf.u(parcel, readInt18);
+                        i7 = ucf.u(parcel, readInt18);
                     } else if (c14 != 4) {
-                        tcf.y(parcel, readInt18);
+                        ucf.y(parcel, readInt18);
                     } else {
-                        mv2Var = (mv2) tcf.g(parcel, readInt18, mv2.CREATOR);
+                        mv2Var = (mv2) ucf.g(parcel, readInt18, mv2.CREATOR);
                     }
                 }
-                tcf.m(parcel, z25);
-                z5f z5fVar = new z5f();
-                z5fVar.a = bundle;
-                z5fVar.b = vb4VarArr;
-                z5fVar.c = i7;
-                z5fVar.d = mv2Var;
-                return z5fVar;
+                ucf.m(parcel, z25);
+                a6f a6fVar = new a6f();
+                a6fVar.a = bundle;
+                a6fVar.b = vb4VarArr;
+                a6fVar.c = i7;
+                a6fVar.d = mv2Var;
+                return a6fVar;
             case 18:
-                int z26 = tcf.z(parcel);
+                int z26 = ucf.z(parcel);
                 byte[] bArr9 = null;
                 byte[] bArr10 = null;
                 String[] strArr = null;
@@ -539,65 +539,65 @@ public final class t0f implements Parcelable.Creator {
                     int readInt19 = parcel.readInt();
                     char c15 = (char) readInt19;
                     if (c15 == 2) {
-                        bArr11 = tcf.b(parcel, readInt19);
+                        bArr11 = ucf.b(parcel, readInt19);
                     } else if (c15 == 3) {
-                        bArr9 = tcf.b(parcel, readInt19);
+                        bArr9 = ucf.b(parcel, readInt19);
                     } else if (c15 == 4) {
-                        bArr10 = tcf.b(parcel, readInt19);
+                        bArr10 = ucf.b(parcel, readInt19);
                     } else if (c15 != 5) {
-                        tcf.y(parcel, readInt19);
+                        ucf.y(parcel, readInt19);
                     } else {
-                        strArr = tcf.i(parcel, readInt19);
+                        strArr = ucf.i(parcel, readInt19);
                     }
                 }
-                tcf.m(parcel, z26);
+                ucf.m(parcel, z26);
                 return new k60(bArr11, bArr9, bArr10, strArr);
             case 19:
-                int z27 = tcf.z(parcel);
+                int z27 = ucf.z(parcel);
                 while (parcel.dataPosition() < z27) {
                     int readInt20 = parcel.readInt();
                     if (((char) readInt20) != 2) {
-                        tcf.y(parcel, readInt20);
+                        ucf.y(parcel, readInt20);
                     } else {
-                        z = tcf.n(parcel, readInt20);
+                        z = ucf.n(parcel, readInt20);
                     }
                 }
-                tcf.m(parcel, z27);
-                return new d6f(z);
+                ucf.m(parcel, z27);
+                return new e6f(z);
             case 20:
-                int z28 = tcf.z(parcel);
+                int z28 = ucf.z(parcel);
                 byte[] bArr12 = null;
                 while (parcel.dataPosition() < z28) {
                     int readInt21 = parcel.readInt();
                     if (((char) readInt21) != 2) {
-                        tcf.y(parcel, readInt21);
+                        ucf.y(parcel, readInt21);
                     } else {
-                        bArr12 = tcf.b(parcel, readInt21);
+                        bArr12 = ucf.b(parcel, readInt21);
                     }
                 }
-                tcf.m(parcel, z28);
-                return new cbf(bArr12);
+                ucf.m(parcel, z28);
+                return new dbf(bArr12);
             case 21:
-                int z29 = tcf.z(parcel);
+                int z29 = ucf.z(parcel);
                 String str22 = null;
                 while (parcel.dataPosition() < z29) {
                     int readInt22 = parcel.readInt();
                     char c16 = (char) readInt22;
                     if (c16 == 2) {
-                        i6 = tcf.u(parcel, readInt22);
+                        i6 = ucf.u(parcel, readInt22);
                     } else if (c16 != 3) {
-                        tcf.y(parcel, readInt22);
+                        ucf.y(parcel, readInt22);
                     } else {
-                        str22 = tcf.h(parcel, readInt22);
+                        str22 = ucf.h(parcel, readInt22);
                     }
                 }
-                tcf.m(parcel, z29);
+                ucf.m(parcel, z29);
                 eg0 eg0Var = new eg0();
                 eg0Var.a = i6;
                 eg0Var.b = str22;
                 return eg0Var;
             case 22:
-                int z30 = tcf.z(parcel);
+                int z30 = ucf.z(parcel);
                 String str23 = null;
                 qqd qqdVar = null;
                 String str24 = null;
@@ -613,44 +613,44 @@ public final class t0f implements Parcelable.Creator {
                     int readInt23 = parcel.readInt();
                     switch ((char) readInt23) {
                         case 2:
-                            str25 = tcf.h(parcel, readInt23);
+                            str25 = ucf.h(parcel, readInt23);
                             break;
                         case 3:
-                            str23 = tcf.h(parcel, readInt23);
+                            str23 = ucf.h(parcel, readInt23);
                             break;
                         case 4:
-                            qqdVar = (qqd) tcf.g(parcel, readInt23, qqd.CREATOR);
+                            qqdVar = (qqd) ucf.g(parcel, readInt23, qqd.CREATOR);
                             break;
                         case 5:
-                            str24 = tcf.h(parcel, readInt23);
+                            str24 = ucf.h(parcel, readInt23);
                             break;
                         case 6:
-                            aodVar = (aod) tcf.g(parcel, readInt23, aod.CREATOR);
+                            aodVar = (aod) ucf.g(parcel, readInt23, aod.CREATOR);
                             break;
                         case 7:
-                            aodVar2 = (aod) tcf.g(parcel, readInt23, aod.CREATOR);
+                            aodVar2 = (aod) ucf.g(parcel, readInt23, aod.CREATOR);
                             break;
                         case '\b':
-                            strArr2 = tcf.i(parcel, readInt23);
+                            strArr2 = ucf.i(parcel, readInt23);
                             break;
                         case '\t':
-                            userAddress = (UserAddress) tcf.g(parcel, readInt23, UserAddress.CREATOR);
+                            userAddress = (UserAddress) ucf.g(parcel, readInt23, UserAddress.CREATOR);
                             break;
                         case '\n':
-                            userAddress2 = (UserAddress) tcf.g(parcel, readInt23, UserAddress.CREATOR);
+                            userAddress2 = (UserAddress) ucf.g(parcel, readInt23, UserAddress.CREATOR);
                             break;
                         case 11:
-                            ay5VarArr = (ay5[]) tcf.k(parcel, readInt23, ay5.CREATOR);
+                            ay5VarArr = (ay5[]) ucf.k(parcel, readInt23, ay5.CREATOR);
                             break;
                         case '\f':
-                            kd8Var = (kd8) tcf.g(parcel, readInt23, kd8.CREATOR);
+                            kd8Var = (kd8) ucf.g(parcel, readInt23, kd8.CREATOR);
                             break;
                         default:
-                            tcf.y(parcel, readInt23);
+                            ucf.y(parcel, readInt23);
                             break;
                     }
                 }
-                tcf.m(parcel, z30);
+                ucf.m(parcel, z30);
                 FullWallet fullWallet = new FullWallet();
                 fullWallet.a = str25;
                 fullWallet.b = str23;
@@ -665,26 +665,26 @@ public final class t0f implements Parcelable.Creator {
                 fullWallet.w = kd8Var;
                 return fullWallet;
             case 23:
-                int z31 = tcf.z(parcel);
+                int z31 = ucf.z(parcel);
                 long j2 = 0;
                 while (parcel.dataPosition() < z31) {
                     int readInt24 = parcel.readInt();
                     char c17 = (char) readInt24;
                     if (c17 == 2) {
-                        j = tcf.w(parcel, readInt24);
+                        j = ucf.w(parcel, readInt24);
                     } else if (c17 != 3) {
-                        tcf.y(parcel, readInt24);
+                        ucf.y(parcel, readInt24);
                     } else {
-                        j2 = tcf.w(parcel, readInt24);
+                        j2 = ucf.w(parcel, readInt24);
                     }
                 }
-                tcf.m(parcel, z31);
+                ucf.m(parcel, z31);
                 n4c n4cVar2 = new n4c();
                 n4cVar2.a = j;
                 n4cVar2.b = j2;
                 return n4cVar2;
             case 24:
-                int z32 = tcf.z(parcel);
+                int z32 = ucf.z(parcel);
                 boolean z33 = false;
                 boolean z34 = false;
                 int i14 = 0;
@@ -695,51 +695,51 @@ public final class t0f implements Parcelable.Creator {
                     int readInt25 = parcel.readInt();
                     switch ((char) readInt25) {
                         case 1:
-                            wx9Var = (wx9) tcf.g(parcel, readInt25, wx9.CREATOR);
+                            wx9Var = (wx9) ucf.g(parcel, readInt25, wx9.CREATOR);
                             break;
                         case 2:
-                            z33 = tcf.n(parcel, readInt25);
+                            z33 = ucf.n(parcel, readInt25);
                             break;
                         case 3:
-                            z34 = tcf.n(parcel, readInt25);
+                            z34 = ucf.n(parcel, readInt25);
                             break;
                         case 4:
-                            iArr = tcf.d(parcel, readInt25);
+                            iArr = ucf.d(parcel, readInt25);
                             break;
                         case 5:
-                            i14 = tcf.u(parcel, readInt25);
+                            i14 = ucf.u(parcel, readInt25);
                             break;
                         case 6:
-                            iArr2 = tcf.d(parcel, readInt25);
+                            iArr2 = ucf.d(parcel, readInt25);
                             break;
                         default:
-                            tcf.y(parcel, readInt25);
+                            ucf.y(parcel, readInt25);
                             break;
                     }
                 }
-                tcf.m(parcel, z32);
+                ucf.m(parcel, z32);
                 return new mv2(wx9Var, z33, z34, iArr, i14, iArr2);
             case 25:
-                int z35 = tcf.z(parcel);
+                int z35 = ucf.z(parcel);
                 int i15 = 0;
                 String str26 = null;
                 while (parcel.dataPosition() < z35) {
                     int readInt26 = parcel.readInt();
                     char c18 = (char) readInt26;
                     if (c18 == 2) {
-                        i5 = tcf.u(parcel, readInt26);
+                        i5 = ucf.u(parcel, readInt26);
                     } else if (c18 == 3) {
-                        str26 = tcf.h(parcel, readInt26);
+                        str26 = ucf.h(parcel, readInt26);
                     } else if (c18 != 4) {
-                        tcf.y(parcel, readInt26);
+                        ucf.y(parcel, readInt26);
                     } else {
-                        i15 = tcf.u(parcel, readInt26);
+                        i15 = ucf.u(parcel, readInt26);
                     }
                 }
-                tcf.m(parcel, z35);
+                ucf.m(parcel, z35);
                 return new l60(i5, i15, str26);
             case 26:
-                int z36 = tcf.z(parcel);
+                int z36 = ucf.z(parcel);
                 tvf tvfVar = null;
                 byte[] bArr13 = null;
                 String str27 = null;
@@ -747,44 +747,44 @@ public final class t0f implements Parcelable.Creator {
                     int readInt27 = parcel.readInt();
                     char c19 = (char) readInt27;
                     if (c19 == 1) {
-                        str27 = tcf.h(parcel, readInt27);
+                        str27 = ucf.h(parcel, readInt27);
                     } else if (c19 == 3) {
-                        tvfVar = (tvf) tcf.g(parcel, readInt27, tvf.CREATOR);
+                        tvfVar = (tvf) ucf.g(parcel, readInt27, tvf.CREATOR);
                     } else if (c19 == 4) {
-                        i = tcf.u(parcel, readInt27);
+                        i = ucf.u(parcel, readInt27);
                     } else if (c19 != 5) {
-                        tcf.y(parcel, readInt27);
+                        ucf.y(parcel, readInt27);
                     } else {
-                        bArr13 = tcf.b(parcel, readInt27);
+                        bArr13 = ucf.b(parcel, readInt27);
                     }
                 }
-                tcf.m(parcel, z36);
-                return new hbf(str27, tvfVar, i, bArr13);
+                ucf.m(parcel, z36);
+                return new ibf(str27, tvfVar, i, bArr13);
             case 27:
-                int z37 = tcf.z(parcel);
+                int z37 = ucf.z(parcel);
                 String str28 = null;
                 String str29 = null;
                 while (parcel.dataPosition() < z37) {
                     int readInt28 = parcel.readInt();
                     char c20 = (char) readInt28;
                     if (c20 == 2) {
-                        str29 = tcf.h(parcel, readInt28);
+                        str29 = ucf.h(parcel, readInt28);
                     } else if (c20 == 3) {
-                        str28 = tcf.h(parcel, readInt28);
+                        str28 = ucf.h(parcel, readInt28);
                     } else if (c20 != 4) {
-                        tcf.y(parcel, readInt28);
+                        ucf.y(parcel, readInt28);
                     } else {
-                        i4 = tcf.u(parcel, readInt28);
+                        i4 = ucf.u(parcel, readInt28);
                     }
                 }
-                tcf.m(parcel, z37);
+                ucf.m(parcel, z37);
                 hg0 hg0Var = new hg0();
                 hg0Var.a = str29;
                 hg0Var.b = str28;
                 hg0Var.c = i4;
                 return hg0Var;
             case 28:
-                int z38 = tcf.z(parcel);
+                int z38 = ucf.z(parcel);
                 int i16 = 0;
                 float f10 = 0.0f;
                 float f11 = 0.0f;
@@ -792,35 +792,35 @@ public final class t0f implements Parcelable.Creator {
                     int readInt29 = parcel.readInt();
                     char c21 = (char) readInt29;
                     if (c21 == 1) {
-                        i3 = tcf.u(parcel, readInt29);
+                        i3 = ucf.u(parcel, readInt29);
                     } else if (c21 == 2) {
-                        f11 = tcf.r(parcel, readInt29);
+                        f11 = ucf.r(parcel, readInt29);
                     } else if (c21 == 3) {
-                        f10 = tcf.r(parcel, readInt29);
+                        f10 = ucf.r(parcel, readInt29);
                     } else if (c21 != 4) {
-                        tcf.y(parcel, readInt29);
+                        ucf.y(parcel, readInt29);
                     } else {
-                        i16 = tcf.u(parcel, readInt29);
+                        i16 = ucf.u(parcel, readInt29);
                     }
                 }
-                tcf.m(parcel, z38);
+                ucf.m(parcel, z38);
                 return new LandmarkParcel(i3, f11, f10, i16);
             default:
-                int z39 = tcf.z(parcel);
+                int z39 = ucf.z(parcel);
                 String str30 = null;
                 String str31 = null;
                 while (parcel.dataPosition() < z39) {
                     int readInt30 = parcel.readInt();
                     char c22 = (char) readInt30;
                     if (c22 == 2) {
-                        str31 = tcf.h(parcel, readInt30);
+                        str31 = ucf.h(parcel, readInt30);
                     } else if (c22 != 3) {
-                        tcf.y(parcel, readInt30);
+                        ucf.y(parcel, readInt30);
                     } else {
-                        str30 = tcf.h(parcel, readInt30);
+                        str30 = ucf.h(parcel, readInt30);
                     }
                 }
-                tcf.m(parcel, z39);
+                ucf.m(parcel, z39);
                 snc sncVar = new snc();
                 sncVar.a = str31;
                 sncVar.b = str30;
@@ -842,7 +842,7 @@ public final class t0f implements Parcelable.Creator {
             case 4:
                 return new nve[i];
             case 5:
-                return new bbf[i];
+                return new cbf[i];
             case 6:
                 return new s0f[i];
             case 7:
@@ -860,19 +860,19 @@ public final class t0f implements Parcelable.Creator {
             case 13:
                 return new x0f[i];
             case 14:
-                return new s5f[i];
+                return new t5f[i];
             case 15:
                 return new fg0[i];
             case 16:
                 return new zxb[i];
             case 17:
-                return new z5f[i];
+                return new a6f[i];
             case 18:
                 return new k60[i];
             case 19:
-                return new d6f[i];
+                return new e6f[i];
             case 20:
-                return new cbf[i];
+                return new dbf[i];
             case 21:
                 return new eg0[i];
             case 22:
@@ -884,7 +884,7 @@ public final class t0f implements Parcelable.Creator {
             case 25:
                 return new l60[i];
             case 26:
-                return new hbf[i];
+                return new ibf[i];
             case 27:
                 return new hg0[i];
             case 28:

@@ -8,7 +8,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class fg9 extends FrameLayout implements h0c {
     public final mf0 a;
@@ -33,8 +33,8 @@ public final class fg9 extends FrameLayout implements h0c {
         paint2.setColor(p0c.v0(null, i, false));
         this.b = hwVar;
         hwVar.setAlpha(0.0f);
-        addView(mf0Var, n6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(hwVar, n6f.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        addView(mf0Var, o6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(hwVar, o6f.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
         paint.setColor(p0c.v0(null, i, false));
     }
 

@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class rue {
     public static final dpd a;
@@ -71,7 +71,7 @@ public abstract class rue {
         }
         ffe ffeVar = (ffe) yfeVar.a;
         if (list instanceof ppe) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -149,7 +149,7 @@ public abstract class rue {
         }
         ffe ffeVar = (ffe) yfeVar.a;
         if (list instanceof ppe) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -383,7 +383,7 @@ public abstract class rue {
         int i2 = ffeVar.c;
         byte[] bArr = ffeVar.b;
         if (list instanceof wbe) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i3 = 0;
@@ -430,7 +430,7 @@ public abstract class rue {
         }
         ffe ffeVar = (ffe) yfeVar.a;
         if (list instanceof dge) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -554,7 +554,7 @@ public abstract class rue {
         }
         ffe ffeVar = (ffe) yfeVar.a;
         if (list instanceof ppe) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -584,7 +584,7 @@ public abstract class rue {
         }
         ffe ffeVar = (ffe) yfeVar.a;
         if (list instanceof oie) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -660,7 +660,7 @@ public abstract class rue {
         }
         ffe ffeVar = (ffe) yfeVar.a;
         if (list instanceof ppe) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -737,7 +737,7 @@ public abstract class rue {
         }
         ffe ffeVar = (ffe) yfeVar.a;
         if (list instanceof ppe) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;

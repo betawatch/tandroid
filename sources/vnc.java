@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class vnc extends FrameLayout implements h0c {
     public final k0c a;
@@ -39,7 +39,7 @@ public final class vnc extends FrameLayout implements h0c {
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(24.0f));
         boolean z = wi6.a0;
-        addView(mf0Var, n6f.d(48, 48.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 11.0f, z ? 11.0f : 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(48, 48.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 11.0f, z ? 11.0f : 0.0f, 0.0f));
         og0 og0Var = new og0(context, (byte) 5);
         this.c = og0Var;
         xw7.i(og0Var);
@@ -47,20 +47,20 @@ public final class vnc extends FrameLayout implements h0c {
         og0Var.setTextSize(17);
         og0Var.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z2 = wi6.a0;
-        addView(og0Var, n6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 14.5f, z2 ? 72.0f : 28.0f, 0.0f));
+        addView(og0Var, o6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 14.5f, z2 ? 72.0f : 28.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.d = xxaVar;
         xxaVar.setTextSize(14);
         xxaVar.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z3 = wi6.a0;
-        addView(xxaVar, n6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 37.5f, z3 ? 72.0f : 28.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 37.5f, z3 ? 72.0f : 28.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(imageView, p0c.g6, k0cVar, PorterDuff.Mode.MULTIPLY);
         imageView.setVisibility(8);
         boolean z4 = wi6.a0;
-        addView(imageView, n6f.d(-2, -2.0f, (z4 ? 5 : 3) | 16, z4 ? 0.0f : 16.0f, 0.0f, z4 ? 16.0f : 0.0f, 0.0f));
+        addView(imageView, o6f.d(-2, -2.0f, (z4 ? 5 : 3) | 16, z4 ? 0.0f : 16.0f, 0.0f, z4 ? 16.0f : 0.0f, 0.0f));
     }
 
     public final void a(String str, TLObject tLObject) {

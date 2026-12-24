@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class qxb extends FrameLayout implements h0c {
     public final j1b a;
@@ -96,7 +96,7 @@ public class qxb extends FrameLayout implements h0c {
         j1bVar.setImportantForAccessibility(2);
         j1bVar.setPadding(bm.M(6.0f), bm.M(2.0f), bm.M(6.0f), bm.M(5.0f));
         float f = i - 6;
-        addView(j1bVar, n6f.d(-2, -2.0f, wi6.a0 ? 5 : 3, f, 6.0f, f, z ? 27.0f : 0.0f));
+        addView(j1bVar, o6f.d(-2, -2.0f, wi6.a0 ? 5 : 3, f, 6.0f, f, z ? 27.0f : 0.0f));
         pxb pxbVar = new pxb(this, context, k0cVar, (byte) 0);
         this.b = pxbVar;
         pxbVar.setOnLinkLongPressListener(new td6(this) { // from class: oxb
@@ -159,11 +159,11 @@ public class qxb extends FrameLayout implements h0c {
         if (z) {
             int i2 = (z4 ? 5 : 3) | 80;
             float f2 = i;
-            addView(pxbVar, n6f.d(-1, -2.0f, i2, f2, 32.0f, f2, 4.0f));
+            addView(pxbVar, o6f.d(-1, -2.0f, i2, f2, 32.0f, f2, 4.0f));
         } else {
             int i3 = z4 ? 5 : 3;
             float f3 = i;
-            addView(pxbVar, n6f.d(-1, -2.0f, i3, f3, 32.0f, f3, 4.0f));
+            addView(pxbVar, o6f.d(-1, -2.0f, i3, f3, 32.0f, f3, 4.0f));
         }
         pxb pxbVar2 = new pxb(this, context, k0cVar, (byte) 1);
         this.c = pxbVar2;
@@ -227,17 +227,17 @@ public class qxb extends FrameLayout implements h0c {
         boolean z5 = wi6.a0;
         if (z) {
             float f4 = i;
-            addView(pxbVar2, n6f.d(-1, -2.0f, (z5 ? 5 : 3) | 80, f4, 32.0f, f4, 4.0f));
+            addView(pxbVar2, o6f.d(-1, -2.0f, (z5 ? 5 : 3) | 80, f4, 32.0f, f4, 4.0f));
         } else {
             float f5 = i;
-            addView(pxbVar2, n6f.d(-1, -2.0f, z5 ? 5 : 3, f5, 32.0f, f5, 4.0f));
+            addView(pxbVar2, o6f.d(-1, -2.0f, z5 ? 5 : 3, f5, 32.0f, f5, 4.0f));
         }
         updateColors();
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setImportantForAccessibility(2);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.i(48.0f, 48.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+        addView(imageView, o6f.i(48.0f, 48.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
     }
 
     public final void b(Drawable drawable, String str) {

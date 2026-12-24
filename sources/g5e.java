@@ -19,7 +19,7 @@ import android.view.InflateException;
 import android.view.animation.AnimationUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class g5e {
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0381, code lost:
@@ -125,7 +125,7 @@ public abstract class g5e {
                     Resources.Theme theme3 = theme;
                     if (name.equals("set")) {
                         AnimatorSet animatorSet2 = new AnimatorSet();
-                        TypedArray d = lgf.d(resources3, theme3, attributeSet, af0.i);
+                        TypedArray d = mgf.d(resources3, theme3, attributeSet, af0.i);
                         if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "ordering") != null) {
                             theme2 = theme3;
                             i8 = d.getInt(0, 0);
@@ -153,7 +153,7 @@ public abstract class g5e {
                     } else {
                         String str3 = "propertyValuesHolder";
                         if (!name.equals("propertyValuesHolder")) {
-                            gic.l(xmlResourceParser.getName(), "Unknown animator name: ");
+                            xhc.l(xmlResourceParser.getName(), "Unknown animator name: ");
                             return null;
                         }
                         AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
@@ -167,8 +167,8 @@ public abstract class g5e {
                                 xmlResourceParser.next();
                             } else {
                                 if (xmlResourceParser.getName().equals(str3)) {
-                                    TypedArray d2 = lgf.d(resources3, theme3, asAttributeSet, af0.j);
-                                    String b = lgf.b(d2, xmlResourceParser, "propertyName", i9);
+                                    TypedArray d2 = mgf.d(resources3, theme3, asAttributeSet, af0.j);
+                                    String b = mgf.b(d2, xmlResourceParser, "propertyName", i9);
                                     int i13 = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "valueType") != null ? d2.getInt(i12, 4) : 4;
                                     attributeSet2 = asAttributeSet;
                                     int i14 = i13;
@@ -184,13 +184,13 @@ public abstract class g5e {
                                             int[] iArr = af0.k;
                                             str2 = str3;
                                             if (i14 == 4) {
-                                                TypedArray d3 = lgf.d(resources3, theme3, Xml.asAttributeSet(xmlResourceParser), iArr);
+                                                TypedArray d3 = mgf.d(resources3, theme3, Xml.asAttributeSet(xmlResourceParser), iArr);
                                                 TypedValue peekValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "value") != null ? d3.peekValue(0) : null;
                                                 int i15 = (peekValue == null || !c(peekValue.type)) ? 0 : 3;
                                                 d3.recycle();
                                                 i14 = i15;
                                             }
-                                            TypedArray d4 = lgf.d(resources3, theme3, Xml.asAttributeSet(xmlResourceParser), iArr);
+                                            TypedArray d4 = mgf.d(resources3, theme3, Xml.asAttributeSet(xmlResourceParser), iArr);
                                             float f = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "fraction") != null ? d4.getFloat(3, -1.0f) : -1.0f;
                                             TypedValue peekValue2 = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "value") != null ? d4.peekValue(0) : null;
                                             boolean z = peekValue2 != null;
@@ -373,8 +373,8 @@ public abstract class g5e {
         if (i == 2) {
             String string = typedArray.getString(i2);
             String string2 = typedArray.getString(i3);
-            yb8[] c = caf.c(string);
-            yb8[] c2 = caf.c(string2);
+            yb8[] c = daf.c(string);
+            yb8[] c2 = daf.c(string2);
             if (c == null) {
                 if (c2 != null) {
                     return PropertyValuesHolder.ofObject(str, new uo(), c2);
@@ -385,7 +385,7 @@ public abstract class g5e {
             if (c2 == null) {
                 return PropertyValuesHolder.ofObject(str, uoVar, c);
             }
-            if (caf.a(c, c2)) {
+            if (daf.a(c, c2)) {
                 return PropertyValuesHolder.ofObject(str, uoVar, c, c2);
             }
             throw new InflateException(ho4.q(" Can't morph from ", string, " to ", string2));
@@ -427,10 +427,10 @@ public abstract class g5e {
         ValueAnimator valueAnimator;
         int i;
         ValueAnimator valueAnimator2;
-        TypedArray d = lgf.d(resources, theme, attributeSet, af0.h);
-        TypedArray d2 = lgf.d(resources, theme, attributeSet, af0.l);
+        TypedArray d = mgf.d(resources, theme, attributeSet, af0.h);
+        TypedArray d2 = mgf.d(resources, theme, attributeSet, af0.l);
         ValueAnimator valueAnimator3 = objectAnimator == null ? new ValueAnimator() : objectAnimator;
-        boolean c = lgf.c(xmlResourceParser, "duration");
+        boolean c = mgf.c(xmlResourceParser, "duration");
         int i2 = xw7.W4;
         if (c) {
             i2 = d.getInt(1, xw7.W4);
@@ -458,14 +458,14 @@ public abstract class g5e {
         valueAnimator3.setRepeatMode(xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", "repeatMode") != null ? d.getInt(4, 1) : 1);
         if (d2 != null) {
             ObjectAnimator objectAnimator2 = (ObjectAnimator) valueAnimator3;
-            String b2 = lgf.b(d2, xmlResourceParser, "pathData", 1);
+            String b2 = mgf.b(d2, xmlResourceParser, "pathData", 1);
             if (b2 != null) {
-                String b3 = lgf.b(d2, xmlResourceParser, "propertyXName", 2);
-                String b4 = lgf.b(d2, xmlResourceParser, "propertyYName", 3);
+                String b3 = mgf.b(d2, xmlResourceParser, "propertyXName", 2);
+                String b4 = mgf.b(d2, xmlResourceParser, "propertyYName", 3);
                 if (b3 == null && b4 == null) {
                     throw new InflateException(d2.getPositionDescription() + " propertyXName or propertyYName is needed for PathData");
                 }
-                Path d3 = caf.d(b2);
+                Path d3 = daf.d(b2);
                 PathMeasure pathMeasure = new PathMeasure(d3, false);
                 ArrayList arrayList = new ArrayList();
                 arrayList.add(Float.valueOf(0.0f));
@@ -514,7 +514,7 @@ public abstract class g5e {
             } else {
                 valueAnimator = valueAnimator3;
                 i = 0;
-                objectAnimator2.setPropertyName(lgf.b(d2, xmlResourceParser, "propertyName", 0));
+                objectAnimator2.setPropertyName(mgf.b(d2, xmlResourceParser, "propertyName", 0));
             }
         } else {
             valueAnimator = valueAnimator3;

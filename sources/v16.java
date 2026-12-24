@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class v16 extends y1 {
     public final u16 a = new u16();
@@ -48,7 +48,7 @@ public final class v16 extends y1 {
                 i3++;
             }
             int i4 = this.c;
-            if (i == i4 && z9f.b(' ', str, i2 + i4, length) == length) {
+            if (i == i4 && aaf.b(' ', str, i2 + i4, length) == length) {
                 return new an2(-1, -1, true);
             }
         }

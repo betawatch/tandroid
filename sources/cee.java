@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class cee implements Iterable, Serializable {
     public static final cee c = new cee(lme.b);
@@ -65,7 +65,7 @@ public class cee implements Iterable, Serializable {
             if (i == 0 || i2 == 0 || i == i2) {
                 int j = j();
                 if (j > ceeVar.j()) {
-                    tsf.b(j, j());
+                    v3f.b(j, j());
                     return false;
                 }
                 if (j > ceeVar.j()) {
@@ -123,10 +123,10 @@ public class cee implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int j = j();
         if (j() <= 50) {
-            concat = qlf.a(this);
+            concat = rlf.a(this);
         } else {
             int k = k(0, 47, j());
-            concat = qlf.a(k == 0 ? c : new hde(k, this.b)).concat("...");
+            concat = rlf.a(k == 0 ? c : new hde(k, this.b)).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

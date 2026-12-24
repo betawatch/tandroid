@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hoa extends koa {
     public final /* synthetic */ byte f;
@@ -78,7 +78,7 @@ public final class hoa extends koa {
                 coa coaVar = loaVar.h;
                 double atan2 = Math.atan2(coaVar.c - coaVar.j, coaVar.b - coaVar.i) + 1.5707963267948966d;
                 coa coaVar2 = loaVar.h;
-                float a = (s7f.a(coaVar2.b, coaVar2.c, coaVar2.i, coaVar2.j) * 5.5f) / 2.0f;
+                float a = (t7f.a(coaVar2.b, coaVar2.c, coaVar2.i, coaVar2.j) * 5.5f) / 2.0f;
                 coa coaVar3 = loaVar.h;
                 float f3 = coaVar3.b;
                 float f4 = coaVar3.c;
@@ -90,13 +90,13 @@ public final class hoa extends koa {
                 this.d = f;
                 this.e = f2;
                 coa coaVar4 = loaVar.h;
-                float a2 = s7f.a(coaVar4.b, coaVar4.c, f, f2);
+                float a2 = t7f.a(coaVar4.b, coaVar4.c, f, f2);
                 coaVar4.e = a2;
                 coaVar4.d = a2;
                 return;
             case 2:
                 coa coaVar5 = loaVar.h;
-                float a3 = s7f.a(coaVar5.b, coaVar5.c, f, f2);
+                float a3 = t7f.a(coaVar5.b, coaVar5.c, f, f2);
                 coaVar5.e = a3;
                 coaVar5.d = a3;
                 loaVar.h.h = (float) ((((float) Math.atan2(r0.c - f2, f - r0.b)) - 0.3141592653589793d) + r0.h);

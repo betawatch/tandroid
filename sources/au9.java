@@ -17,7 +17,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class au9 extends sp9 implements h0c, pyb {
     public ns9 E;
@@ -49,7 +49,7 @@ public final class au9 extends sp9 implements h0c, pyb {
         horizontalScrollView.setPadding(0, 0, 0, 0);
         horizontalScrollView.setFillViewport(true);
         horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
-        addView(horizontalScrollView, n6f.e(-1, -2, 16));
+        addView(horizontalScrollView, o6f.e(-1, -2, 16));
         updateColors();
     }
 
@@ -113,7 +113,7 @@ public final class au9 extends sp9 implements h0c, pyb {
     public final void j(ArrayList arrayList) {
         int[] iArr = this.G;
         i(iArr);
-        arrayList.add(mcf.a(iArr[0], iArr[1], iArr[2], iArr[3]));
+        arrayList.add(ncf.a(iArr[0], iArr[1], iArr[2], iArr[3]));
     }
 
     @Override // android.view.View

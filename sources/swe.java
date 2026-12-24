@@ -5,41 +5,41 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class swe {
     protected int zza;
 
     public static void a(List list, List list2) {
-        Charset charset = i7f.a;
+        Charset charset = j7f.a;
         list.getClass();
-        if (list instanceof gaf) {
-            List zzd = ((gaf) list).zzd();
-            gaf gafVar = (gaf) list2;
+        if (list instanceof haf) {
+            List zzd = ((haf) list).zzd();
+            haf hafVar = (haf) list2;
             int size = list2.size();
             for (Object obj : zzd) {
                 if (obj == null) {
-                    int size2 = gafVar.size() - size;
+                    int size2 = hafVar.size() - size;
                     StringBuilder sb = new StringBuilder(37);
                     sb.append("Element at index ");
                     sb.append(size2);
                     sb.append(" is null.");
                     String sb2 = sb.toString();
-                    for (int size3 = gafVar.size() - 1; size3 >= size; size3--) {
-                        gafVar.remove(size3);
+                    for (int size3 = hafVar.size() - 1; size3 >= size; size3--) {
+                        hafVar.remove(size3);
                     }
-                    hed.f(sb2);
+                    hed.e(sb2);
                     return;
                 }
                 if (obj instanceof u1f) {
-                    gafVar.f((u1f) obj);
+                    hafVar.f((u1f) obj);
                 } else {
-                    gafVar.add((String) obj);
+                    hafVar.add((String) obj);
                 }
             }
             return;
         }
-        if (list instanceof aff) {
+        if (list instanceof bff) {
             list2.addAll(list);
             return;
         }
@@ -58,7 +58,7 @@ public abstract class swe {
                 for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
                     list2.remove(size6);
                 }
-                hed.f(sb4);
+                hed.e(sb4);
                 return;
             }
             list2.add(obj2);

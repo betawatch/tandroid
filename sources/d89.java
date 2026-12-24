@@ -16,7 +16,7 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class d89 extends FrameLayout {
     public int E;
@@ -181,7 +181,7 @@ public final class d89 extends FrameLayout {
         if (fn4Var != null) {
             fn4Var.E(i);
             if (z) {
-                en4 en4Var = (en4) ((kif) a.j()).onCreateLatLngBoundsBuilder();
+                en4 en4Var = (en4) ((lif) a.j()).onCreateLatLngBoundsBuilder();
                 en4Var.J(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()));
                 try {
                     int max = Math.max(i, xw7.Y3);
@@ -194,7 +194,7 @@ public final class d89 extends FrameLayout {
                     b75 E = en4Var.E();
                     try {
                         ck6Var.F.n(bm.M(70.0f), 0, bm.M(70.0f), ((int) ((ck6Var.O.getCustomView().getMeasuredHeight() - bm.M(40.0f)) + ck6Var.P.getTranslationY())) + ck6Var.h0 + ck6Var.c0);
-                        ck6Var.F.c(((kif) a.j()).newCameraUpdateLatLngBounds(E, 0));
+                        ck6Var.F.c(((lif) a.j()).newCameraUpdateLatLngBounds(E, 0));
                     } catch (Exception e) {
                         zf4.g(e, true);
                     }

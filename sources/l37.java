@@ -7,7 +7,7 @@ import android.os.RemoteException;
 import android.util.Log;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class l37 {
     public final Context a;
@@ -120,7 +120,7 @@ public abstract class l37 {
                 try {
                     xv3Var = xv3.c(this.a, xv3.b, concat);
                 } catch (uv3 e) {
-                    p5f.a(e, "Error loading optional module %s", concat);
+                    q5f.a(e, "Error loading optional module %s", concat);
                     if (!this.b) {
                         String str = (String) this.h;
                         if (Log.isLoggable("Vision", 3)) {

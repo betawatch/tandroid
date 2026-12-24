@@ -28,7 +28,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gv4 extends FrameLayout {
     public static final float[] g0 = {0.0f, 11.2f, 11.0f, 6.0f, 1.0f, -30.5f, 11.0f, 6.0f};
@@ -121,14 +121,14 @@ public final class gv4 extends FrameLayout {
                 SpannableString spannableString = new SpannableString(o40.j("@", str));
                 spannableString.setSpan(new ev4(), 0, 1, 33);
                 textView.setText(spannableString);
-                addView(textView, n6f.d(-1, -2.0f, 48, 0.0f, 61.9f, 0.0f, 0.0f));
+                addView(textView, o6f.d(-1, -2.0f, 48, 0.0f, 61.9f, 0.0f, 0.0f));
                 TextView textView2 = new TextView(activity);
                 this.n = textView2;
                 textView2.setTextColor(this.M[3]);
                 textView2.setTextSize(1, 14.0f);
                 textView2.setGravity(17);
                 textView2.setText(wi6.M0(2131750449, null));
-                addView(textView2, n6f.d(-1, -2.0f, 48, 20.0f, 122.4f, 20.0f, 0.0f));
+                addView(textView2, o6f.d(-1, -2.0f, 48, 20.0f, 122.4f, 20.0f, 0.0f));
                 return;
             }
             drawableArr[i2] = activity.getResources().getDrawable(iArr2[i2]).mutate();

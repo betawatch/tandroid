@@ -34,7 +34,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class kf7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -278,11 +278,11 @@ public final /* synthetic */ class kf7 implements Runnable {
     }
 
     private final void d() {
-        aic aicVar = (aic) this.b;
+        bic bicVar = (bic) this.b;
         fc7 fc7Var = (fc7) this.e;
         fc7Var.k.originalLanguage = "und";
-        aicVar.getMessagesStorage().c2(this.c, fc7Var.k);
-        aicVar.x.remove(Integer.valueOf(this.d));
+        bicVar.getMessagesStorage().c2(this.c, fc7Var.k);
+        bicVar.x.remove(Integer.valueOf(this.d));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:58:0x017a  */

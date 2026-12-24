@@ -9,7 +9,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class f0a extends e {
     public static final int[] d = {750000, 1000000, 1200000, 2000000};
@@ -66,7 +66,7 @@ public final class f0a extends e {
                 this.c = z30Var;
                 bi9Var2.setAdapter(z30Var);
                 this.b.setOnItemClickListener(new fe9(this, b));
-                frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+                frameLayout.addView(this.b, o6f.c(-1.0f, -1));
                 break;
             default:
                 setHasOwnBackground(true);
@@ -86,7 +86,7 @@ public final class f0a extends e {
                 this.c = z30Var2;
                 bi9Var4.setAdapter(z30Var2);
                 this.b.setOnItemClickListener(new u(this, (byte) 5));
-                frameLayout2.addView(this.b, n6f.c(-1.0f, -1));
+                frameLayout2.addView(this.b, o6f.c(-1.0f, -1));
                 break;
         }
         return this.fragmentView;

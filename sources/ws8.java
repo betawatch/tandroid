@@ -17,7 +17,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ws8 extends Dialog {
     public float E;
@@ -86,19 +86,19 @@ public final class ws8 extends Dialog {
         ts8 ts8Var2 = new ts8(this, activity, (byte) 1);
         this.d = ts8Var2;
         ts8Var2.setClipToPadding(false);
-        ts8Var.addView(ts8Var2, n6f.e(-1, -1, xw7.D1));
+        ts8Var.addView(ts8Var2, o6f.e(-1, -1, xw7.D1));
         ks1 ks1Var = new ks1((byte) 6, activity, this);
         this.f = ks1Var;
         ks1Var.setAdapter(new io0((byte) 4, activity, this));
-        ts8Var2.addView(ks1Var, n6f.e(-1, -1, xw7.D1));
+        ts8Var2.addView(ks1Var, o6f.e(-1, -1, xw7.D1));
         ts8 ts8Var3 = new ts8(this, activity, (byte) 2);
         this.e = ts8Var3;
-        ts8Var2.addView(ts8Var3, n6f.e(-1, -1, xw7.D1));
+        ts8Var2.addView(ts8Var3, o6f.e(-1, -1, xw7.D1));
         fd7 fd7Var = new fd7(activity, k0cVar);
         this.n = fd7Var;
         fd7Var.a(0, wi6.M0(2131746760, null));
         fd7Var.a(1, wi6.M0(2131746759, null));
-        ts8Var2.addView(fd7Var, n6f.e(-1, 66, 80));
+        ts8Var2.addView(fd7Var, o6f.e(-1, 66, 80));
         fd7Var.setOnTabClick(new qc7(ks1Var, (byte) 17));
         qm0 c = sm0Var.c(fd7Var, null, false);
         c.q(v7e.k(k0cVar));
@@ -112,7 +112,7 @@ public final class ws8 extends Dialog {
         textView.setTextColor(fd7Var.getColor());
         textView.setText(wi6.M0(2131746761, null));
         textView.setGravity(17);
-        ts8Var2.addView(textView, n6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 66.0f));
+        ts8Var2.addView(textView, o6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 66.0f));
         en4 en4Var = new en4((Object) this, (byte) 22);
         WeakHashMap weakHashMap = cvc.a;
         uuc.i(ts8Var, en4Var);

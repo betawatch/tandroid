@@ -14,10 +14,10 @@ import j$.util.Objects;
 import java.math.RoundingMode;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class v50 implements a20 {
-    public static final zrb k = gef.a(new u50((byte) 0));
+    public static final zrb k = hef.a(new u50((byte) 0));
     public final Context a;
     public final mo7 b;
     public final vc3 c;
@@ -142,7 +142,7 @@ public final class v50 implements a20 {
         int i6 = is4Var.P;
         int i7 = is4Var.Q;
         if (Objects.equals(str, "audio/raw")) {
-            uaf.f(spc.N(i7));
+            vaf.f(spc.N(i7));
             if (i4 == -1) {
                 i4 = spc.t(i5);
             }
@@ -173,7 +173,7 @@ public final class v50 implements a20 {
                 if (Objects.equals(str, "audio/vnd.dts.hd;profile=lbr") && i2 == -1) {
                     i2 = 768000;
                 }
-                uaf.p(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
+                vaf.p(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
                 if (i == -1) {
                     i = 1;
                 }
@@ -181,12 +181,12 @@ public final class v50 implements a20 {
                 this.b.getClass();
                 if (c != 0) {
                     z3 = true;
-                    b = o4f.b(((500000 * i6) * i) / 1000000);
+                    b = p4f.b(((500000 * i6) * i) / 1000000);
                 } else if (c == 1) {
                     z3 = true;
                     int b2 = gze.b(i7);
-                    uaf.p(b2 != -2147483647);
-                    b = o4f.b((50000000 * b2) / 1000000);
+                    vaf.p(b2 != -2147483647);
+                    b = p4f.b((50000000 * b2) / 1000000);
                 } else {
                     if (c != 2) {
                         ze8.h();
@@ -195,14 +195,14 @@ public final class v50 implements a20 {
                     int i8 = i7 == 5 ? 500000 : i7 == 8 ? 1000000 : 250000;
                     if (i2 != -1) {
                         RoundingMode roundingMode = RoundingMode.CEILING;
-                        i3 = k4f.b(i2, 8);
+                        i3 = l4f.b(i2, 8);
                     } else {
                         int b3 = gze.b(i7);
-                        uaf.p(b3 != -2147483647);
+                        vaf.p(b3 != -2147483647);
                         i3 = b3;
                     }
                     z3 = true;
-                    b = o4f.b((i8 * i3) / 1000000);
+                    b = p4f.b((i8 * i3) / 1000000);
                 }
                 int max = (((Math.max(r5, (int) (b * d)) + i) - 1) / i) * i;
                 y10 y10Var = new y10();
@@ -237,7 +237,7 @@ public final class v50 implements a20 {
         if (Objects.equals(str, "audio/vnd.dts.hd;profile=lbr")) {
             i2 = 768000;
         }
-        uaf.p(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
+        vaf.p(AudioTrack.getMinBufferSize(i6, i4, i7) == -2);
         if (i == -1) {
         }
         if (!z2) {
@@ -355,7 +355,7 @@ public final class v50 implements a20 {
         if (z) {
             this.i = myLooper;
         } else {
-            cub.b(ydf.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, name2));
+            cub.b(zdf.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, name2));
         }
     }
 }

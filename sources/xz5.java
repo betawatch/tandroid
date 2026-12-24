@@ -11,7 +11,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class xz5 extends FrameLayout implements h0c {
     public final ImageView a;
@@ -31,17 +31,17 @@ public final class xz5 extends FrameLayout implements h0c {
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         imageView.setImageResource(R.drawable.large_income);
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, n6f.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         xu2.r(textView, 1, 16.0f);
         r1c.X(textView, p0c.A6, null);
-        addView(textView, n6f.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         textView2.setTextSize(1, 14.0f);
         r1c.X(textView2, p0c.s6, null);
-        addView(textView2, n6f.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
     }
 
     @Override // android.widget.FrameLayout, android.view.View

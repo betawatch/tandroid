@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class qt2 extends bi0 {
     public final HashMap i = new HashMap();
@@ -54,7 +54,7 @@ public abstract class qt2 extends bi0 {
     /* JADX WARN: Type inference failed for: r1v2, types: [g77, nt2] */
     public final void y(final Integer num, bi0 bi0Var) {
         HashMap hashMap = this.i;
-        uaf.f(!hashMap.containsKey(num));
+        vaf.f(!hashMap.containsKey(num));
         ?? r1 = new g77() { // from class: nt2
             @Override // g77
             public final void a(bi0 bi0Var2, y4c y4cVar) {

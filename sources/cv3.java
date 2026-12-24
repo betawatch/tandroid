@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_help_saveAppLog;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class cv3 extends CameraView {
     public static final int[] b0 = {1893745684, -215458996, -862041025, -1258375037, -1320049076, -215749424, 1901578030, -215451421, 1908491424, -1321491332, -1155551678, 1908524435, 976847578, -1489198134, 1910814392, -713271737, -2010722764, 1407170066, -821405251, -1394190955, -1394190055, 1407170066, 1407159934, 1407172057, 1231389747, -2076538925, 41497626, 846150482, -1198092731, -251277614, -2073158771, 1273004781};
@@ -167,11 +167,11 @@ public abstract class cv3 extends CameraView {
         fArr[1] = 0.0f;
         matrix.mapPoints(fArr);
         this.S = (float) Math.toDegrees(Math.atan2(fArr[1] - this.R, fArr[0] - this.Q));
-        this.T = s7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.T = t7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
         fArr[0] = 0.0f;
         fArr[1] = 1.0f;
         matrix.mapPoints(fArr);
-        this.U = s7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.U = t7f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
     }
 
     public final boolean i0(float f, float f2) {
@@ -281,7 +281,7 @@ public abstract class cv3 extends CameraView {
                 if (z3) {
                     pointF.x = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
                     pointF.y = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
-                    f = s7f.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
+                    f = t7f.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
                     d = Math.atan2(motionEvent.getY(1) - motionEvent.getY(0), motionEvent.getX(1) - motionEvent.getX(0));
                 } else {
                     pointF.x = motionEvent.getX(0);
@@ -432,7 +432,7 @@ public abstract class cv3 extends CameraView {
                     f2 = 0.0f;
                 }
                 if (motionEvent.getAction() == 2 && this.s) {
-                    if (s7f.a(f8, f9, f10, f11) > bm.M(2.0f) && (bv3Var = this.N) != null) {
+                    if (t7f.a(f8, f9, f10, f11) > bm.M(2.0f) && (bv3Var = this.N) != null) {
                         bm.r(bv3Var);
                         this.N = null;
                     }
@@ -564,7 +564,7 @@ public abstract class cv3 extends CameraView {
                 return this.s || z2;
             }
         } else if (motionEvent.getAction() == 1) {
-            if (System.currentTimeMillis() - this.L <= ViewConfiguration.getTapTimeout() && s7f.a(this.J, this.K, motionEvent.getX(), motionEvent.getY()) < bm.M(10.0f)) {
+            if (System.currentTimeMillis() - this.L <= ViewConfiguration.getTapTimeout() && t7f.a(this.J, this.K, motionEvent.getX(), motionEvent.getY()) < bm.M(10.0f)) {
                 if (i0(this.J, this.K)) {
                     switchCamera();
                     this.O = null;

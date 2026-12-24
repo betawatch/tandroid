@@ -2,7 +2,7 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class s08 {
     public final boolean a;
@@ -23,7 +23,7 @@ public final class s08 {
         byte b4 = r08Var.a;
         ByteBuffer byteBuffer = r08Var.b;
         boolean z2 = true;
-        uaf.f(b4 == 1);
+        vaf.f(b4 == 1);
         int remaining = byteBuffer.remaining();
         byte[] bArr = new byte[remaining];
         byteBuffer.asReadOnlyBuffer().get(bArr);

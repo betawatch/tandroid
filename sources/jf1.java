@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jf1 {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final class jf1 {
     public final void a() {
         int i;
         int i2 = this.c;
-        uaf.p(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
+        vaf.p(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
     }
 
     public final int b() {
@@ -37,7 +37,7 @@ public final class jf1 {
     }
 
     public final int d() {
-        uaf.p(this.d == 0);
+        vaf.p(this.d == 0);
         return this.c;
     }
 
@@ -152,7 +152,7 @@ public final class jf1 {
     }
 
     public final void i(int i, byte[] bArr) {
-        uaf.p(this.d == 0);
+        vaf.p(this.d == 0);
         System.arraycopy(this.b, this.c, bArr, 0, i);
         this.c += i;
         a();
@@ -214,13 +214,13 @@ public final class jf1 {
                     i8 -= 8;
                     this.e = i8;
                 }
-                uaf.p(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
+                vaf.p(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
                 break;
         }
     }
 
     public final void o(int i) {
-        uaf.p(this.d == 0);
+        vaf.p(this.d == 0);
         this.c += i;
         a();
     }

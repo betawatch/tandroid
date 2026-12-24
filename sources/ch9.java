@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ch9 implements View.OnLayoutChangeListener {
     public final /* synthetic */ gi9 a;
@@ -69,9 +69,9 @@ public final class ch9 implements View.OnLayoutChangeListener {
                         ((mr5) view2).b(false, false);
                     }
                     arrayList.remove(view2);
-                    ybf ybfVar = (ybf) q37Var.i;
-                    if (ybfVar != null) {
-                        ybfVar.d(view2);
+                    zbf zbfVar = (zbf) q37Var.i;
+                    if (zbfVar != null) {
+                        zbfVar.d(view2);
                     }
                     int top = childAt.getTop() - view2.getTop();
                     if (top != 0) {
@@ -108,9 +108,9 @@ public final class ch9 implements View.OnLayoutChangeListener {
             }
         }
         int i17 = i16 == Integer.MAX_VALUE ? 0 : i16;
-        ybf ybfVar2 = (ybf) q37Var.i;
-        if (ybfVar2 != null) {
-            ybfVar2.b();
+        zbf zbfVar2 = (zbf) q37Var.i;
+        if (zbfVar2 != null) {
+            zbfVar2.b();
         }
         if (arrayList.isEmpty()) {
             i9 = Math.abs(i13);

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class arc extends zqc {
     public yb8[] a;
@@ -11,7 +11,7 @@ public abstract class arc extends zqc {
         this.a = null;
         this.c = 0;
         this.b = arcVar.b;
-        this.a = caf.e(arcVar.a);
+        this.a = daf.e(arcVar.a);
     }
 
     public yb8[] getPathData() {
@@ -23,8 +23,8 @@ public abstract class arc extends zqc {
     }
 
     public void setPathData(yb8[] yb8VarArr) {
-        if (!caf.a(this.a, yb8VarArr)) {
-            this.a = caf.e(yb8VarArr);
+        if (!daf.a(this.a, yb8VarArr)) {
+            this.a = daf.e(yb8VarArr);
             return;
         }
         yb8[] yb8VarArr2 = this.a;

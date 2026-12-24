@@ -22,7 +22,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class l14 extends ry0 implements tw7 {
     public static Pattern L1;
@@ -109,16 +109,16 @@ public class l14 extends ry0 implements tw7 {
         jc5Var.j1(false);
         jc5Var.O = new a14(this);
         this.u1 = new q37(exVar, jc5Var);
-        this.b.addView(exVar, n6f.e(-1, -1, 51));
+        this.b.addView(exVar, o6f.e(-1, -1, 51));
         View view = new View(context);
         this.o1 = view;
         r1c.h(p0c.P5, null, view);
-        this.b.addView(view, n6f.a(-1.0f, 1.0f / bm.p, 80));
+        this.b.addView(view, o6f.a(-1.0f, 1.0f / bm.p, 80));
         view.setTranslationY(-bm.M(68.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         this.p1 = frameLayout;
         r1c.h(p0c.b5, this.H0, frameLayout);
-        this.b.addView(frameLayout, n6f.e(-1, 68, 87));
+        this.b.addView(frameLayout, o6f.e(-1, 68, 87));
         TextView textView = new TextView(context);
         this.q1 = textView;
         textView.setVisibility(8);
@@ -131,8 +131,8 @@ public class l14 extends ry0 implements tw7 {
         r1c.X(textView, p0c.Bi, this.H0);
         textView.setTypeface(bm.o());
         textView.setGravity(17);
-        bdf.b(textView, 0.02f, 1.2f);
-        TextView m = vu8.m(frameLayout, textView, n6f.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f), context);
+        cdf.b(textView, 0.02f, 1.2f);
+        TextView m = vu8.m(frameLayout, textView, o6f.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f), context);
         this.r1 = m;
         m.setVisibility(8);
         int i3 = p0c.k7;
@@ -145,13 +145,13 @@ public class l14 extends ry0 implements tw7 {
         m.setTypeface(bm.o());
         m.setGravity(17);
         m.setClickable(true);
-        frameLayout.addView(m, n6f.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 19.0f));
+        frameLayout.addView(m, o6f.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 19.0f));
         cv8 cv8Var = new cv8(this.H0, context, false);
         this.s1 = cv8Var;
         cv8Var.b(wi6.M0(2131743342, null), new th3(this, (byte) 6), false);
         cv8Var.setIcon(R.raw.unlock_icon);
         cv8Var.y.setClickable(true);
-        frameLayout.addView(cv8Var, n6f.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f));
+        frameLayout.addView(cv8Var, o6f.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f));
     }
 
     public static void A0(final e eVar, TLObject tLObject, final boolean z, final ir2 ir2Var, final nz3 nz3Var) {

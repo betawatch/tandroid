@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class f48 extends apb {
     public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
@@ -24,7 +24,7 @@ public final class f48 extends apb {
     @Override // apb
     public final long b(m88 m88Var) {
         byte[] bArr = m88Var.a;
-        return (this.i * u9f.b(bArr[0], bArr.length > 1 ? bArr[1] : (byte) 0)) / 1000000;
+        return (this.i * v9f.b(bArr[0], bArr.length > 1 ? bArr[1] : (byte) 0)) / 1000000;
     }
 
     @Override // apb
@@ -32,7 +32,7 @@ public final class f48 extends apb {
         if (e(m88Var, o)) {
             byte[] copyOf = Arrays.copyOf(m88Var.a, m88Var.c);
             int i = copyOf[9] & 255;
-            ArrayList a = u9f.a(copyOf);
+            ArrayList a = v9f.a(copyOf);
             if (((is4) zobVar.b) == null) {
                 hs4 hs4Var = new hs4();
                 hs4Var.r = yn7.n("audio/ogg");
@@ -54,7 +54,7 @@ public final class f48 extends apb {
             if (!this.n) {
                 this.n = true;
                 m88Var.O(8);
-                pn7 a2 = k2d.a(lv5.r((String[]) mhf.b(m88Var, false, false).b));
+                pn7 a2 = k2d.a(lv5.r((String[]) nhf.b(m88Var, false, false).b));
                 if (a2 != null) {
                     hs4 a3 = ((is4) zobVar.b).a();
                     a3.l = a2.b(((is4) zobVar.b).m);

@@ -15,7 +15,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class z1d extends FrameLayout {
     public boolean E;
@@ -87,7 +87,7 @@ public final class z1d extends FrameLayout {
         n7Var.setHint("Nothing recognised — type here");
         n7Var.setVisibility(8);
         n7Var.setAlpha(0.0f);
-        addView(n7Var, n6f.d(-1, -2.0f, 51, 10.0f, 40.0f, 6.0f, 11.0f));
+        addView(n7Var, o6f.d(-1, -2.0f, 51, 10.0f, 40.0f, 6.0f, 11.0f));
         int u0 = p0c.u0(p0c.Je, k0cVar);
         int i = p0c.Fe;
         n7Var.setTextColor(p0c.u0(i, k0cVar));

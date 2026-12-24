@@ -13,7 +13,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class ukb extends FrameLayout {
     public final Paint a;
@@ -37,11 +37,11 @@ public final class ukb extends FrameLayout {
         imageView.setScaleType(scaleType);
         imageView.setImageResource(R.drawable.filled_link);
         imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
-        addView(imageView, n6f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setBackground(new vi2(bm.M(20.0f), bm.M(2.4f), -15033089));
-        addView(imageView2, n6f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView2, o6f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
         jo joVar = new jo(context, false, false, false);
         this.d = joVar;
         joVar.setTextColor(-15033089);
@@ -51,14 +51,14 @@ public final class ukb extends FrameLayout {
         io drawable = joVar.getDrawable();
         Point point = bm.q;
         drawable.N = point.x;
-        addView(joVar, n6f.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
+        addView(joVar, o6f.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
         jo joVar2 = new jo(context, false, false, false);
         this.e = joVar2;
         joVar2.setTextColor(-8355712);
         joVar2.setTextSize(bm.M(14.21f));
         joVar2.setEllipsizeByGradient(true);
         joVar2.getDrawable().N = point.x;
-        addView(joVar2, n6f.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
+        addView(joVar2, o6f.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
         int textColor = joVar.getTextColor();
         SpannableString spannableString = new SpannableString("x");
         this.h = spannableString;
@@ -79,7 +79,7 @@ public final class ukb extends FrameLayout {
         imageView3.setImageResource(R.drawable.input_clear);
         imageView3.setScaleType(scaleType);
         imageView3.setBackground(p0c.d0(436207615, 1, bm.M(18.0f)));
-        addView(imageView3, n6f.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+        addView(imageView3, o6f.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
     }
 
     @Override // android.view.View

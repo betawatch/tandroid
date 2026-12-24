@@ -6,7 +6,7 @@ import android.os.Parcelable;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xq8 {
     public static final xq8 H;
@@ -161,7 +161,7 @@ public final class xq8 {
         y4c y4cVar = this.j;
         boolean p = y4cVar.p();
         hla hlaVar = this.c;
-        uaf.p(p || hlaVar.a.b < y4cVar.o());
+        vaf.p(p || hlaVar.a.b < y4cVar.o());
         return new xq8(this.a, this.b, hlaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, y4cVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, dfcVar, this.G);
     }
 
@@ -171,12 +171,12 @@ public final class xq8 {
         y4c y4cVar = this.j;
         boolean p = y4cVar.p();
         hla hlaVar = this.c;
-        uaf.p(p || hlaVar.a.b < y4cVar.o());
+        vaf.p(p || hlaVar.a.b < y4cVar.o());
         return new xq8(this.a, this.b, hlaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, y4cVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, z, i, i2, i3, z2, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
     }
 
     public final xq8 c(y4c y4cVar, hla hlaVar, int i) {
-        uaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
+        vaf.p(y4cVar.p() || hlaVar.a.b < y4cVar.o());
         return new xq8(this.a, this.b, hlaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, y4cVar, i, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
     }
 
@@ -184,7 +184,7 @@ public final class xq8 {
         y4c y4cVar = this.j;
         boolean p = y4cVar.p();
         hla hlaVar = this.c;
-        uaf.p(p || hlaVar.a.b < y4cVar.o());
+        vaf.p(p || hlaVar.a.b < y4cVar.o());
         return new xq8(this.a, this.b, hlaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, y4cVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, bfcVar);
     }
 
@@ -248,7 +248,7 @@ public final class xq8 {
         if (!y4cVar2.p() && a3.a.b >= y4cVar2.o()) {
             z4 = false;
         }
-        uaf.p(z4);
+        vaf.p(z4);
         return new xq8(this.a, this.b, a3, b, b2, this.f, this.g, this.h, this.i, this.l, y4cVar2, this.k, x07Var, f, f2, z00Var, this.p, d73Var, this.s, i, z3, this.v, this.w, this.z, this.A, this.x, this.y, x07Var2, this.C, this.D, this.E, dfcVar, this.G);
     }
 

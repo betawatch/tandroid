@@ -26,7 +26,7 @@ import org.telegram.tlgen.TLMethod_payments_getResaleStarGifts;
 import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class sy0 extends ai9 {
     public final /* synthetic */ byte c;
@@ -703,18 +703,18 @@ public final class sy0 extends ai9 {
                     ImageView imageView = new ImageView(context);
                     gc4Var.c = imageView;
                     imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-                    gc4Var.addView(imageView, n6f.d(28, 28.0f, 0, 25.0f, 12.0f, 16.0f, 0.0f));
+                    gc4Var.addView(imageView, o6f.d(28, 28.0f, 0, 25.0f, 12.0f, 16.0f, 0.0f));
                     TextView textView = new TextView(context);
                     gc4Var.a = textView;
                     textView.setTypeface(bm.o());
                     r1c.X(textView, p0c.A6, k0cVar);
                     textView.setTextSize(1, 14.0f);
-                    gc4Var.addView(textView, n6f.d(-1, -2.0f, 0, 68.0f, 8.0f, 16.0f, 0.0f));
+                    gc4Var.addView(textView, o6f.d(-1, -2.0f, 0, 68.0f, 8.0f, 16.0f, 0.0f));
                     TextView textView2 = new TextView(context);
                     gc4Var.b = textView2;
                     r1c.X(textView2, p0c.s6, k0cVar);
                     textView2.setTextSize(1, 14.0f);
-                    gc4Var.addView(textView2, n6f.d(-1, -2.0f, 0, 68.0f, 28.0f, 16.0f, 8.0f));
+                    gc4Var.addView(textView2, o6f.d(-1, -2.0f, 0, 68.0f, 28.0f, 16.0f, 8.0f));
                     view2 = gc4Var;
                 }
                 return j47.h(view2, view2, -1, -2);
@@ -748,7 +748,7 @@ public final class sy0 extends ai9 {
                     radioButton.setSize(bm.M(20.0f));
                     r1c.O(radioButton, p0c.a7, p0c.b7, k0cVar2);
                     boolean z = wi6.a0;
-                    mz7Var.addView(radioButton, n6f.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? (byte) 20 : (byte) 0, 0.0f));
+                    mz7Var.addView(radioButton, o6f.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? (byte) 20 : (byte) 0, 0.0f));
                     yi2 yi2Var = new yi2(24, k0cVar2, context2);
                     mz7Var.c = yi2Var;
                     int i4 = p0c.X5;
@@ -756,7 +756,7 @@ public final class sy0 extends ai9 {
                     yi2Var.setDrawUnchecked(false);
                     yi2Var.setDrawBackgroundAsArc(3);
                     boolean z2 = wi6.a0;
-                    mz7Var.addView(yi2Var, n6f.d(26, 26.0f, (z2 ? 5 : 3) | 16, z2 ? 0 : 18, 0.0f, z2 ? 18 : 0, 0.0f));
+                    mz7Var.addView(yi2Var, o6f.d(26, 26.0f, (z2 ? 5 : 3) | 16, z2 ? 0 : 18, 0.0f, z2 ? 18 : 0, 0.0f));
                     yi2Var.a(true, false);
                     TextView textView3 = new TextView(context2);
                     mz7Var.a = textView3;
@@ -766,7 +766,7 @@ public final class sy0 extends ai9 {
                     textView3.setEllipsize(TextUtils.TruncateAt.END);
                     textView3.setGravity((wi6.a0 ? 5 : 3) | 16);
                     boolean z3 = wi6.a0;
-                    mz7Var.addView(textView3, n6f.d(-2, -2.0f, (z3 ? (byte) 5 : (byte) 3) | 16, z3 ? 23 : 61, 0.0f, z3 ? 61 : 23, 0.0f));
+                    mz7Var.addView(textView3, o6f.d(-2, -2.0f, (z3 ? (byte) 5 : (byte) 3) | 16, z3 ? 23 : 61, 0.0f, z3 ? 61 : 23, 0.0f));
                     r1c.h(i4, k0cVar2, mz7Var);
                     view3 = mz7Var;
                 } else if (i == 2) {
@@ -805,7 +805,7 @@ public final class sy0 extends ai9 {
                         ex4Var.z = i5;
                         ex4Var.A = p0c.uk;
                         ex4Var.b();
-                        d1cVar.addView(yv8Var.i2, n6f.r(xw7.p2, xw7.p2, 1));
+                        d1cVar.addView(yv8Var.i2, o6f.r(xw7.p2, xw7.p2, 1));
                     } else {
                         if (view6.getParent() != null) {
                             ((ViewGroup) yv8Var.s2.getParent()).removeView(yv8Var.s2);
@@ -828,14 +828,14 @@ public final class sy0 extends ai9 {
                             yv8Var.F2[i6].setGravity(1);
                             r1c.X(yv8Var.F2[i6], p0c.A6, yv8Var.H0);
                             r1c.G(yv8Var.F2[i6], p0c.D6, yv8Var.H0);
-                            yv8Var.E2.addView(yv8Var.F2[i6], n6f.c(-2.0f, -1));
+                            yv8Var.E2.addView(yv8Var.F2[i6], o6f.c(-2.0f, -1));
                             i6++;
                         }
                     }
                     if (yv8Var.E2.getParent() != null) {
                         ((ViewGroup) yv8Var.E2.getParent()).removeView(yv8Var.E2);
                     }
-                    d1cVar.addView(yv8Var.E2, n6f.q(-2, -2, 0.0f, 1, 40, 0, 40, 0));
+                    d1cVar.addView(yv8Var.E2, o6f.q(-2, -2, 0.0f, 1, 40, 0, 40, 0));
                     if (yv8Var.G2 == null) {
                         ud6 ud6Var = new ud6(yv8Var.getContext(), yv8Var.H0);
                         yv8Var.G2 = ud6Var;
@@ -847,7 +847,7 @@ public final class sy0 extends ai9 {
                     if (yv8Var.G2.getParent() != null) {
                         ((ViewGroup) yv8Var.G2.getParent()).removeView(yv8Var.G2);
                     }
-                    d1cVar.addView(yv8Var.G2, n6f.q(-1, -2, 0.0f, 0, 24, 9, 24, 20));
+                    d1cVar.addView(yv8Var.G2, o6f.q(-1, -2, 0.0f, 0, 24, 9, 24, 20));
                     yv8Var.a1(false);
                     yv8Var.h2 = new yb(context3, b2);
                     bm6 bm6Var = new bm6((byte) 13, context3, this);

@@ -33,7 +33,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class l extends FrameLayout implements h0c {
     public int A0;
@@ -622,7 +622,7 @@ public final class l extends FrameLayout implements h0c {
         } else {
             pk7.e1().edit().putInt("voiceoncehint", pk7.e1().getInt("voiceoncehint", 0) + 1).apply();
         }
-        addView(this.b, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 54.0f, 58.0f));
+        addView(this.b, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 0.0f, 54.0f, 58.0f));
         d02 d02Var4 = this.b;
         d02Var4.r0 = new yz1(this, d02Var4, (byte) 3);
         d02Var4.x();

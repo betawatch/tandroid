@@ -18,7 +18,7 @@ import org.telegram.messenger.WearAuthListenerService;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class dx4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -33,28 +33,28 @@ public final class dx4 implements Runnable {
 
     private final void a() {
         IBinder iBinder = (IBinder) this.c;
-        nqf nqfVar = (nqf) this.b;
-        synchronized (nqfVar) {
+        oqf oqfVar = (oqf) this.b;
+        synchronized (oqfVar) {
             if (iBinder == null) {
-                nqfVar.b("Null service connection");
+                oqfVar.b("Null service connection");
                 return;
             }
             try {
-                nqfVar.c = new zob(iBinder);
-                nqfVar.a = (byte) 2;
-                ((ScheduledExecutorService) nqfVar.f.c).execute(new v5f(nqfVar, (byte) 1));
+                oqfVar.c = new zob(iBinder);
+                oqfVar.a = (byte) 2;
+                ((ScheduledExecutorService) oqfVar.f.c).execute(new w5f(oqfVar, (byte) 1));
             } catch (RemoteException e) {
-                nqfVar.b(e.getMessage());
+                oqfVar.b(e.getMessage());
             }
         }
     }
 
     private final void b() {
         guf gufVar = (guf) this.c;
-        nqf nqfVar = (nqf) this.b;
+        oqf oqfVar = (oqf) this.b;
         int i = gufVar.a;
-        synchronized (nqfVar) {
-            SparseArray sparseArray = nqfVar.e;
+        synchronized (oqfVar) {
+            SparseArray sparseArray = oqfVar.e;
             guf gufVar2 = (guf) sparseArray.get(i);
             if (gufVar2 != null) {
                 StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
@@ -63,7 +63,7 @@ public final class dx4 implements Runnable {
                 Log.w("MessengerIpcClient", sb.toString());
                 sparseArray.remove(i);
                 gufVar2.c(new e50("Timed out waiting for response", null));
-                nqfVar.d();
+                oqfVar.d();
             }
         }
     }
@@ -409,7 +409,7 @@ public final class dx4 implements Runnable {
             case 24:
                 sl4 sl4Var = (sl4) this.b;
                 AtomicReference atomicReference = (AtomicReference) sl4Var.d;
-                raf.k(((Thread) atomicReference.getAndSet(Thread.currentThread())) == null);
+                saf.k(((Thread) atomicReference.getAndSet(Thread.currentThread())) == null);
                 try {
                     ((Runnable) this.c).run();
                     atomicReference.set(null);

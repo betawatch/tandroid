@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class cqe extends kqd {
     public static final cqe n = new cqe(null, new Object[0], 0);
@@ -39,7 +39,7 @@ public final class cqe extends kqd {
                     if (obj4 instanceof byte[]) {
                         byte[] bArr = (byte[]) obj4;
                         int length = bArr.length - 1;
-                        int a = elf.a(obj.hashCode());
+                        int a = flf.a(obj.hashCode());
                         while (true) {
                             int i2 = a & length;
                             int i3 = bArr[i2] & 255;
@@ -55,7 +55,7 @@ public final class cqe extends kqd {
                     } else if (obj4 instanceof short[]) {
                         short[] sArr = (short[]) obj4;
                         int length2 = sArr.length - 1;
-                        int a2 = elf.a(obj.hashCode());
+                        int a2 = flf.a(obj.hashCode());
                         while (true) {
                             int i4 = a2 & length2;
                             char c = (char) sArr[i4];
@@ -71,7 +71,7 @@ public final class cqe extends kqd {
                     } else {
                         int[] iArr = (int[]) obj4;
                         int length3 = iArr.length - 1;
-                        int a3 = elf.a(obj.hashCode());
+                        int a3 = flf.a(obj.hashCode());
                         while (true) {
                             int i5 = a3 & length3;
                             int i6 = iArr[i5];

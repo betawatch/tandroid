@@ -11,7 +11,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wo5 extends HorizontalScrollView {
     public static final RectF w = new RectF();
@@ -40,7 +40,7 @@ public final class wo5 extends HorizontalScrollView {
         final byte b2 = 0;
         linearLayout.setLayerType(0, null);
         linearLayout.setOrientation(0);
-        addView(linearLayout, n6f.x(-1, -1, 8388611));
+        addView(linearLayout, o6f.x(-1, -1, 8388611));
         textPaint.setTextSize(bm.M(13.0f));
         textPaint.setTypeface(bm.o());
         gn gnVar = new gn(new Runnable(this) { // from class: vo5
@@ -136,7 +136,7 @@ public final class wo5 extends HorizontalScrollView {
             wbVar.setDrawingCacheEnabled(false);
             wbVar.setOnClickListener(new ue((Object) this, i, (Object) xm7Var, (byte) 8));
             wbVar.setPadding(bm.M(12.0f), bm.M(5.0f), bm.M(12.0f), bm.M(5.0f));
-            LinearLayout.LayoutParams o = n6f.o(-2, -2);
+            LinearLayout.LayoutParams o = o6f.o(-2, -2);
             if (i < arrayList.size() - 1) {
                 o.rightMargin = bm.M(4.0f);
             }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qid extends rid {
     public final transient int r;
@@ -17,7 +17,7 @@ public final class qid extends rid {
 
     @Override // java.util.List
     public final Object get(int i) {
-        dif.a(i, this.s);
+        eif.a(i, this.s);
         return this.w.get(i + this.r);
     }
 
@@ -44,7 +44,7 @@ public final class qid extends rid {
     @Override // rid, java.util.List
     /* renamed from: y, reason: merged with bridge method [inline-methods] */
     public final rid subList(int i, int i2) {
-        dif.b(i, i2, this.s);
+        eif.b(i, i2, this.s);
         int i3 = this.r;
         return this.w.subList(i + i3, i2 + i3);
     }

@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class m88 {
     public static final char[] d = {'\r', '\n'};
@@ -24,11 +24,11 @@ public final class m88 {
 
     public static int b(int i, int i2, int i3, int i4) {
         byte b = (byte) i3;
-        return o4f.c((byte) 0, wgf.a(((i & 7) << 2) | ((i2 & 48) >> 4)), wgf.a(((((byte) i2) & 15) << 4) | ((b & 60) >> 2)), wgf.a(((b & 3) << 6) | (((byte) i4) & 63)));
+        return p4f.c((byte) 0, xgf.a(((i & 7) << 2) | ((i2 & 48) >> 4)), xgf.a(((((byte) i2) & 15) << 4) | ((b & 60) >> 2)), xgf.a(((b & 3) << 6) | (((byte) i4) & 63)));
     }
 
     public static int d(Charset charset) {
-        uaf.h(f.contains(charset), "Unsupported charset: %s", charset);
+        vaf.h(f.contains(charset), "Unsupported charset: %s", charset);
         return (charset.equals(StandardCharsets.UTF_8) || charset.equals(StandardCharsets.US_ASCII)) ? 1 : 2;
     }
 
@@ -106,7 +106,7 @@ public final class m88 {
                 break;
             }
         }
-        return o4f.b(j);
+        return p4f.b(j);
     }
 
     public final long G() {
@@ -203,12 +203,12 @@ public final class m88 {
     }
 
     public final void M(int i) {
-        uaf.f(i >= 0 && i <= this.a.length);
+        vaf.f(i >= 0 && i <= this.a.length);
         this.c = i;
     }
 
     public final void N(int i) {
-        uaf.f(i >= 0 && i <= this.c);
+        vaf.f(i >= 0 && i <= this.c);
         this.b = i;
     }
 
@@ -254,7 +254,7 @@ public final class m88 {
 
     public final int h(Charset charset) {
         int i;
-        uaf.h(f.contains(charset), "Unsupported charset: %s", charset);
+        vaf.h(f.contains(charset), "Unsupported charset: %s", charset);
         if (a() < d(charset)) {
             ad5.j("position=", this.b, ", limit=", this.c);
             return 0;
@@ -330,15 +330,15 @@ public final class m88 {
         int h;
         if (a() >= d(charset) && (h = h(charset)) != 0) {
             long j = h >>> 8;
-            uaf.d(j, "out of range: %s", (j >> 32) == 0);
+            vaf.d(j, "out of range: %s", (j >> 32) == 0);
             int i = (int) j;
             if (!Character.isSupplementaryCodePoint(i)) {
                 long j2 = i;
                 char c = (char) j2;
-                uaf.d(j2, "Out of range: %s", ((long) c) == j2);
+                vaf.d(j2, "Out of range: %s", ((long) c) == j2);
                 for (char c2 : cArr) {
                     if (c2 == c) {
-                        this.b = o4f.b(h & xw7.d4) + this.b;
+                        this.b = p4f.b(h & xw7.d4) + this.b;
                         return c;
                     }
                 }
@@ -366,7 +366,7 @@ public final class m88 {
 
     public final String n(Charset charset) {
         int i;
-        uaf.h(f.contains(charset), "Unsupported charset: %s", charset);
+        vaf.h(f.contains(charset), "Unsupported charset: %s", charset);
         if (a() == 0) {
             return null;
         }

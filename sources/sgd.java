@@ -9,7 +9,7 @@ import j$.util.Objects;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class sgd extends ygd {
     public static boolean i = false;
@@ -51,7 +51,7 @@ public abstract class sgd extends ygd {
 
     private hx5 x(View view) {
         if (Build.VERSION.SDK_INT >= 30) {
-            gic.g("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
+            xhc.g("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
             return null;
         }
         if (!i) {
@@ -187,7 +187,7 @@ public abstract class sgd extends ygd {
             if (i2 != 2) {
                 if (i2 == 8) {
                     hx5[] hx5VarArr = this.d;
-                    i3 = hx5VarArr != null ? hx5VarArr[thf.a(8)] : null;
+                    i3 = hx5VarArr != null ? hx5VarArr[uhf.a(8)] : null;
                     if (i3 != null) {
                         return i3;
                     }

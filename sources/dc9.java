@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class dc9 extends LinearLayout implements h0c {
     public final /* synthetic */ byte a = 0;
@@ -85,12 +85,12 @@ public final class dc9 extends LinearLayout implements h0c {
             i2 = 12;
         }
         int i3 = i2;
-        addView(fd9Var, n6f.t(78, 78, 49, 20, 17, 20, 9));
-        addView(textView, n6f.t(-2, -2, 49, 20, 0, 20, 6));
-        addView(cc9Var, n6f.t(-2, -2, 49, i3, 0, i3, ((cc9) this.e) == null ? 19 : 9));
+        addView(fd9Var, o6f.t(78, 78, 49, 20, 17, 20, 9));
+        addView(textView, o6f.t(-2, -2, 49, 20, 0, 20, 6));
+        addView(cc9Var, o6f.t(-2, -2, 49, i3, 0, i3, ((cc9) this.e) == null ? 19 : 9));
         View view = (cc9) this.e;
         if (view != null) {
-            addView(view, n6f.t(-2, -2, 49, 12, 0, 12, 19));
+            addView(view, o6f.t(-2, -2, 49, 12, 0, 12, 19));
         }
         updateColors();
     }
@@ -158,7 +158,7 @@ public final class dc9 extends LinearLayout implements h0c {
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.t(42, 42, 19, 0, 0, 0, 0));
+        addView(imageView, o6f.t(42, 42, 19, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 16.0f);
@@ -166,9 +166,9 @@ public final class dc9 extends LinearLayout implements h0c {
         this.e = textView2;
         textView2.setTextSize(1, 16.0f);
         textView2.setGravity(5);
-        addView(textView, n6f.t(-2, -2, 19, 8, 0, 0, 0));
-        addView(new Space(context), n6f.p(0, -2, 1.0f, xw7.D1));
-        addView(textView2, n6f.t(-2, -2, 21, 8, 0, 0, 0));
+        addView(textView, o6f.t(-2, -2, 19, 8, 0, 0, 0));
+        addView(new Space(context), o6f.p(0, -2, 1.0f, xw7.D1));
+        addView(textView2, o6f.t(-2, -2, 21, 8, 0, 0, 0));
         imageView.setImageResource(dq9Var.a);
         textView.setText(dq9Var.b);
         textView2.setText((CharSequence) dq9Var.c.get(0));

@@ -50,7 +50,7 @@ import org.telegram.tlgen.TLMethod_auth_signIn;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class fo6 extends uya implements tw7 {
     public final FrameLayout E;
@@ -160,15 +160,15 @@ public final class fo6 extends uya implements tw7 {
             frameLayout.addView(imageView2);
             imageView.setImageResource(R.drawable.login_arrow1);
             imageView2.setImageResource(R.drawable.login_phone1);
-            addView(frameLayout, n6f.t(64, 64, 1, 0, 16, 0, 0));
-            addView(textView2, n6f.t(-2, -2, 49, 0, 8, 0, 0));
+            addView(frameLayout, o6f.t(64, 64, 1, 0, 16, 0, 0));
+            addView(textView2, o6f.t(-2, -2, 49, 0, 8, 0, 0));
             TextView textView3 = new TextView(context);
             this.K = textView3;
             textView3.setTextSize(1, 14.0f);
             textView3.setGravity(1);
             textView3.setLineSpacing(bm.M(2.0f), 1.0f);
             textView3.setText(bm.W2(wi6.M0(2131748075, null)));
-            addView(textView3, n6f.t(-1, -2, 49, 36, 16, 36, 0));
+            addView(textView3, o6f.t(-1, -2, 49, 36, 16, 36, 0));
             co6 co6Var = new co6(this, context, b);
             this.f = co6Var;
             LinearLayout i2 = nu9.i(context, 0);
@@ -179,43 +179,43 @@ public final class fo6 extends uya implements tw7 {
             textView4.setTypeface(bm.o());
             textView4.setPadding(0, 0, 0, 0);
             textView4.setGravity(16);
-            i2.addView(textView4, n6f.t(-2, -1, 16, 0, 0, 4, 0));
-            i2.addView(co6Var, n6f.o(-2, -1));
-            addView(i2, n6f.t(-2, 34, 1, 0, 28, 0, 0));
+            i2.addView(textView4, o6f.t(-2, -1, 16, 0, 0, 4, 0));
+            i2.addView(co6Var, o6f.o(-2, -1));
+            addView(i2, o6f.t(-2, 34, 1, 0, 28, 0, 0));
             TextView textView5 = new TextView(context);
             this.L = textView5;
             textView5.setTextSize(1, 14.0f);
             textView5.setGravity(1);
             textView5.setLineSpacing(bm.M(2.0f), 1.0f);
             textView5.setText(bm.W2(wi6.M0(2131748074, null)));
-            addView(textView5, n6f.t(-1, -2, 49, 36, 28, 36, 12));
+            addView(textView5, o6f.t(-1, -2, 49, 36, 28, 36, 12));
         } else {
             int i3 = 64;
             if (i == 3) {
                 textView.setGravity(1);
                 ViewGroup frameLayout2 = new FrameLayout(context);
-                addView(frameLayout2, n6f.l(1.0f, -1, 0));
+                addView(frameLayout2, o6f.l(1.0f, -1, 0));
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
                 linearLayout.setGravity(1);
-                frameLayout2.addView(linearLayout, n6f.e(-1, -2, 17));
+                frameLayout2.addView(linearLayout, o6f.e(-1, -2, 17));
                 ((FrameLayout.LayoutParams) linearLayout.getLayoutParams()).bottomMargin = bm.S1() ? 0 : bm.m;
                 FrameLayout frameLayout3 = new FrameLayout(context);
-                linearLayout.addView(frameLayout3, n6f.e(-2, -2, 1));
+                linearLayout.addView(frameLayout3, o6f.e(-2, -2, 1));
                 fd9 fd9Var = new fd9(context);
                 this.s = fd9Var;
                 cd9 cd9Var2 = new cd9(R.raw.phone_flash_call, bm.M(64.0f), bm.M(64.0f), true, null);
                 this.a = cd9Var2;
                 fd9Var.setAnimation(cd9Var2);
-                frameLayout3.addView(fd9Var, n6f.c(64.0f, 64));
+                frameLayout3.addView(fd9Var, o6f.c(64.0f, 64));
                 textView2.setText(M0 == null ? wi6.M0(2131742201, null) : M0);
-                linearLayout.addView(textView2, n6f.t(-2, -2, 1, 0, 16, 0, 0));
-                linearLayout.addView(textView, n6f.t(-2, -2, 1, 0, 8, 0, 0));
+                linearLayout.addView(textView2, o6f.t(-2, -2, 1, 0, 16, 0, 0));
+                linearLayout.addView(textView, o6f.t(-2, -2, 1, 0, 8, 0, 0));
                 viewGroup = frameLayout2;
                 if (i != 11) {
                     co6 co6Var2 = new co6(this, context, b2);
                     this.f = co6Var2;
-                    addView(co6Var2, n6f.t(-2, 42, 1, 0, 32, 0, 0));
+                    addView(co6Var2, o6f.t(-2, 42, 1, 0, 32, 0, 0));
                 }
                 if (i != 3 || cp6Var.B1()) {
                     this.f.setVisibility(8);
@@ -295,7 +295,7 @@ public final class fo6 extends uya implements tw7 {
                         }
                     }
                 });
-                addView(dm6Var, n6f.t(-2, -2, 1, 0, 18, 0, 0));
+                addView(dm6Var, o6f.t(-2, -2, 1, 0, 18, 0, 0));
                 dm6Var.setVisibility(8);
                 FrameLayout frameLayout4 = new FrameLayout(context);
                 this.E = frameLayout4;
@@ -372,7 +372,7 @@ public final class fo6 extends uya implements tw7 {
                         }
                     }
                 });
-                frameLayout4.addView(do6Var, n6f.e(-2, -2, 49));
+                frameLayout4.addView(do6Var, o6f.e(-2, -2, 49));
                 mm6 mm6Var = new mm6(context, b2);
                 this.x = mm6Var;
                 if (i == 15) {
@@ -389,8 +389,8 @@ public final class fo6 extends uya implements tw7 {
                     do6Var2.setTextSize(1, 15.0f);
                     do6Var2.setGravity(49);
                     do6Var2.setPadding(bm.M(14.0f), bm.M(8.0f), bm.M(14.0f), bm.M(16.0f));
-                    frameLayout4.addView(do6Var2, n6f.e(-1, -2, 17));
-                    mm6Var.addView(frameLayout4, n6f.e(-2, -2, 17));
+                    frameLayout4.addView(do6Var2, o6f.e(-1, -2, 17));
+                    mm6Var.addView(frameLayout4, o6f.e(-2, -2, 17));
                 } else {
                     Animation loadAnimation3 = AnimationUtils.loadAnimation(context, R.anim.scale_in);
                     Interpolator interpolator2 = a73.f;
@@ -481,11 +481,11 @@ public final class fo6 extends uya implements tw7 {
                             }
                         }
                     });
-                    mm6Var.addView(linearLayout2, n6f.c(52.0f, -1));
+                    mm6Var.addView(linearLayout2, o6f.c(52.0f, -1));
                     fd9 fd9Var2 = new fd9(context);
                     this.H = fd9Var2;
                     fd9Var2.f(R.raw.fragment, 36, 36, null);
-                    linearLayout2.addView(fd9Var2, n6f.t(36, 36, 16, 0, 0, 2, 0));
+                    linearLayout2.addView(fd9Var2, o6f.t(36, 36, 16, 0, 0, 2, 0));
                     TextView textView6 = new TextView(context);
                     textView6.setText(wi6.M0(2131747398, null));
                     textView6.setTextColor(-1);
@@ -501,13 +501,13 @@ public final class fo6 extends uya implements tw7 {
                 textView7.setTextSize(1, 15.0f);
                 textView7.setGravity(49);
                 textView7.setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
-                mm6Var.addView(textView7, n6f.e(-2, -2, 17));
+                mm6Var.addView(textView7, o6f.e(-2, -2, 17));
                 if (viewGroup != null) {
                     FrameLayout frameLayout5 = new FrameLayout(context);
-                    frameLayout5.addView(mm6Var, n6f.d(i == 15 ? -1 : -2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 32.0f));
-                    addView(frameLayout5, n6f.l(1.0f, -1, 0));
+                    frameLayout5.addView(mm6Var, o6f.d(i == 15 ? -1 : -2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 32.0f));
+                    addView(frameLayout5, o6f.l(1.0f, -1, 0));
                 } else {
-                    viewGroup.addView(mm6Var, n6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 32.0f));
+                    viewGroup.addView(mm6Var, o6f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 32.0f));
                 }
                 on9.b(mm6Var);
                 if (i == 15) {
@@ -518,7 +518,7 @@ public final class fo6 extends uya implements tw7 {
             }
             textView.setGravity(49);
             FrameLayout frameLayout6 = new FrameLayout(context);
-            addView(frameLayout6, n6f.t(-2, -2, 49, 0, 16, 0, 0));
+            addView(frameLayout6, o6f.t(-2, -2, 49, 0, 16, 0, 0));
             if (i == 1) {
                 i3 = 128;
                 float f = 128;
@@ -539,14 +539,14 @@ public final class fo6 extends uya implements tw7 {
             if (i == 1 && !bm.Q1()) {
                 fd9Var3.setTranslationY(-bm.M(24.0f));
             }
-            frameLayout6.addView(fd9Var3, n6f.d(i3, i3, 51, 0.0f, 0.0f, 0.0f, (i != 1 || bm.Q1()) ? 0.0f : -bm.M(16.0f)));
+            frameLayout6.addView(fd9Var3, o6f.d(i3, i3, 51, 0.0f, 0.0f, 0.0f, (i != 1 || bm.Q1()) ? 0.0f : -bm.M(16.0f)));
             if (M0 == null) {
                 M0 = wi6.M0(i == 1 ? 2131745156 : 2131745150, null);
             }
             textView2.setText(M0);
-            addView(textView2, n6f.t(-2, -2, 49, 0, 18, 0, 0));
+            addView(textView2, o6f.t(-2, -2, 49, 0, 18, 0, 0));
             int i7 = i == 15 ? 16 : 0;
-            addView(textView, n6f.t(-2, -2, 49, i7, 17, i7, 0));
+            addView(textView, o6f.t(-2, -2, 49, i7, 17, i7, 0));
         }
         viewGroup = null;
         if (i != 11) {
@@ -629,7 +629,7 @@ public final class fo6 extends uya implements tw7 {
                 }
             }
         });
-        addView(dm6Var2, n6f.t(-2, -2, 1, 0, 18, 0, 0));
+        addView(dm6Var2, o6f.t(-2, -2, 1, 0, 18, 0, 0));
         dm6Var2.setVisibility(8);
         FrameLayout frameLayout42 = new FrameLayout(context);
         this.E = frameLayout42;
@@ -706,7 +706,7 @@ public final class fo6 extends uya implements tw7 {
                 }
             }
         });
-        frameLayout42.addView(do6Var3, n6f.e(-2, -2, 49));
+        frameLayout42.addView(do6Var3, o6f.e(-2, -2, 49));
         mm6 mm6Var2 = new mm6(context, b2);
         this.x = mm6Var2;
         if (i == 15) {
@@ -718,7 +718,7 @@ public final class fo6 extends uya implements tw7 {
         textView72.setTextSize(1, 15.0f);
         textView72.setGravity(49);
         textView72.setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
-        mm6Var2.addView(textView72, n6f.e(-2, -2, 17));
+        mm6Var2.addView(textView72, o6f.e(-2, -2, 17));
         if (viewGroup != null) {
         }
         on9.b(mm6Var2);

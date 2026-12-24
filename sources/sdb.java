@@ -13,7 +13,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class sdb extends FrameLayout {
     public final qdb a;
@@ -41,7 +41,7 @@ public abstract class sdb extends FrameLayout {
         this.a = qdbVar;
         setClipChildren(false);
         boolean z = wi6.a0;
-        addView(qdbVar, n6f.d(46, 46.0f, (!z ? 8388611 : 8388613) | 16, !z ? 12.0f : 16.0f, 0.0f, !z ? 16.0f : 12.0f, 0.0f));
+        addView(qdbVar, o6f.d(46, 46.0f, (!z ? 8388611 : 8388613) | 16, !z ? 12.0f : 16.0f, 0.0f, !z ? 16.0f : 12.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         LinearLayout i = nu9.i(context, 0);
@@ -58,13 +58,13 @@ public abstract class sdb extends FrameLayout {
         textView.setTextSize(1, 14.0f);
         textView.setTextColor(-16777216);
         if (wi6.a0) {
-            i.addView(textView, n6f.r(-2, -2, 80));
-            i.addView(rdbVar, n6f.q(0, -2, 1.0f, 0, 16, 0, 0, 0));
+            i.addView(textView, o6f.r(-2, -2, 80));
+            i.addView(rdbVar, o6f.q(0, -2, 1.0f, 0, 16, 0, 0, 0));
         } else {
-            i.addView(rdbVar, n6f.q(0, -2, 1.0f, 0, 0, 0, 16, 0));
-            i.addView(textView, n6f.r(-2, -2, 80));
+            i.addView(rdbVar, o6f.q(0, -2, 1.0f, 0, 0, 0, 16, 0));
+            i.addView(textView, o6f.r(-2, -2, 80));
         }
-        linearLayout.addView(i, n6f.d(-1, -2.0f, 8388659, 0.0f, 7.0f, 0.0f, 0.0f));
+        linearLayout.addView(i, o6f.d(-1, -2.0f, 8388659, 0.0f, 7.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.e = textView2;
         textView2.setTextSize(1, 13.0f);
@@ -83,17 +83,17 @@ public abstract class sdb extends FrameLayout {
         textView4.setGravity(16);
         LinearLayout i2 = nu9.i(context, 0);
         if (wi6.a0) {
-            i2.addView(textView3, n6f.t(-2, -2, 16, 0, 0, 10, 0));
-            i2.addView(textView4, n6f.r(-2, -2, 16));
-            i2.addView(textView2, n6f.q(0, -2, 1.0f, 0, 8, 0, 0, 0));
+            i2.addView(textView3, o6f.t(-2, -2, 16, 0, 0, 10, 0));
+            i2.addView(textView4, o6f.r(-2, -2, 16));
+            i2.addView(textView2, o6f.q(0, -2, 1.0f, 0, 8, 0, 0, 0));
         } else {
-            i2.addView(textView2, n6f.q(0, -2, 1.0f, 0, 0, 0, 8, 0));
-            i2.addView(textView4, n6f.r(-2, -2, 16));
-            i2.addView(textView3, n6f.t(-2, -2, 16, 10, 0, 0, 0));
+            i2.addView(textView2, o6f.q(0, -2, 1.0f, 0, 0, 0, 8, 0));
+            i2.addView(textView4, o6f.r(-2, -2, 16));
+            i2.addView(textView3, o6f.t(-2, -2, 16, 10, 0, 0, 0));
         }
-        linearLayout.addView(i2, n6f.d(-1, -2.0f, 8388659, 0.0f, 3.0f, 0.0f, 9.0f));
+        linearLayout.addView(i2, o6f.d(-1, -2.0f, 8388659, 0.0f, 3.0f, 0.0f, 9.0f));
         boolean z2 = wi6.a0;
-        addView(linearLayout, n6f.d(-1, -2.0f, 0, !z2 ? 72.0f : 18.0f, 0.0f, !z2 ? 18.0f : 72.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 0, !z2 ? 72.0f : 18.0f, 0.0f, !z2 ? 18.0f : 72.0f, 0.0f));
         int i3 = p0c.d5;
         r1c.W(rdbVar, i3, null);
         r1c.X(textView, i3, null);

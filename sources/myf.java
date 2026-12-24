@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class myf extends hqf {
+public final class myf extends iqf {
     public static final myf r = new myf(0, new Object[0]);
     public final transient Object[] h;
     public final transient int n;
@@ -13,7 +13,7 @@ public final class myf extends hqf {
         this.n = i;
     }
 
-    @Override // hqf, dsd
+    @Override // iqf, dsd
     public final int c(Object[] objArr) {
         Object[] objArr2 = this.h;
         int i = this.n;
@@ -23,7 +23,7 @@ public final class myf extends hqf {
 
     @Override // java.util.List
     public final Object get(int i) {
-        zkf.a(i, this.n);
+        alf.a(i, this.n);
         Object obj = this.h[i];
         obj.getClass();
         return obj;

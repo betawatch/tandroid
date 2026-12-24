@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ez extends FrameLayout implements h0c {
     public final mb9 a;
@@ -230,7 +230,7 @@ public final class ez extends FrameLayout implements h0c {
             int i9 = i3 - i;
             int measuredWidth2 = ((((i9 - i8) - gzVar.d) - hzVar.d.getMeasuredWidth()) / 2) + i8;
             if (hzVar.g(rect) && rect.width() < i9) {
-                measuredWidth2 = t7f.b(rect.centerX() - (hzVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i9 - hzVar.d.getMeasuredWidth()));
+                measuredWidth2 = u7f.b(rect.centerX() - (hzVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i9 - hzVar.d.getMeasuredWidth()));
             }
             d22 d22Var2 = hzVar.d;
             d22Var2.layout(measuredWidth2, measuredHeight, d22Var2.getMeasuredWidth() + measuredWidth2, hzVar.d.getMeasuredHeight() + measuredHeight);

@@ -3,7 +3,7 @@
 import android.net.Uri;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ns5 implements x93 {
     public final x93 a;
@@ -13,7 +13,7 @@ public final class ns5 implements x93 {
     public int e;
 
     public ns5(x93 x93Var, int i, b79 b79Var) {
-        uaf.f(i > 0);
+        vaf.f(i > 0);
         this.a = x93Var;
         this.b = i;
         this.c = b79Var;

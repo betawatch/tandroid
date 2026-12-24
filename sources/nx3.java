@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class nx3 extends FrameLayout implements tw7, nya {
     public boolean E;
@@ -90,7 +90,7 @@ public class nx3 extends FrameLayout implements tw7, nya {
             r1c.l(hx3Var, 36, p0c.gg, k0cVar);
             hx3Var.setPadding(wi6.a0 ? bm.M(40.0f) : 0, 0, wi6.a0 ? 0 : bm.M(40.0f), bm.M(11.0f));
             boolean z2 = wi6.a0;
-            addView(hx3Var, n6f.d(-1, -2.0f, 19, z2 ? 11.0f : 0.0f, 1.0f, z2 ? 0.0f : 11.0f, 0.0f));
+            addView(hx3Var, o6f.d(-1, -2.0f, 19, z2 ? 11.0f : 0.0f, 1.0f, z2 ? 0.0f : 11.0f, 0.0f));
         } else if (i == 2 || i == 3) {
             hx3Var.setTextSize(1, 16.0f);
             hx3Var.setMaxLines(8);
@@ -109,7 +109,7 @@ public class nx3 extends FrameLayout implements tw7, nya {
             hx3Var.setTextIsSelectable(true);
             setClipChildren(false);
             setClipToPadding(false);
-            addView(hx3Var, n6f.d(-1, -1.0f, 19, 40.0f, 0.0f, 24.0f, 0.0f));
+            addView(hx3Var, o6f.d(-1, -1.0f, 19, 40.0f, 0.0f, 24.0f, 0.0f));
         } else if (i == 4) {
             hx3Var.setTextSize(1, 18.0f);
             hx3Var.setMaxLines(4);
@@ -118,7 +118,7 @@ public class nx3 extends FrameLayout implements tw7, nya {
             r1c.X(hx3Var, p0c.d5, k0cVar);
             hx3Var.setBackground(null);
             hx3Var.setPadding(0, bm.M(11.0f), 0, bm.M(12.0f));
-            addView(hx3Var, n6f.d(-1, -1.0f, 19, 14.0f, 0.0f, 48.0f, 0.0f));
+            addView(hx3Var, o6f.d(-1, -1.0f, 19, 14.0f, 0.0f, 48.0f, 0.0f));
         } else {
             hx3Var.setTextSize(1, 18.0f);
             hx3Var.setMaxLines(4);
@@ -127,7 +127,7 @@ public class nx3 extends FrameLayout implements tw7, nya {
             r1c.X(hx3Var, p0c.d5, k0cVar);
             hx3Var.setBackground(null);
             hx3Var.setPadding(0, bm.M(11.0f), 0, bm.M(12.0f));
-            addView(hx3Var, n6f.d(-1, -1.0f, 19, 48.0f, 0.0f, 0.0f, 0.0f));
+            addView(hx3Var, o6f.d(-1, -1.0f, 19, 48.0f, 0.0f, 0.0f, 0.0f));
         }
         j51 j51Var = new j51(this, context);
         this.b = j51Var;
@@ -138,23 +138,23 @@ public class nx3 extends FrameLayout implements tw7, nya {
         if (i == 0) {
             r1c.x(this, vl9Var, p0c.Ie, k0cVar, PorterDuff.Mode.MULTIPLY);
             vl9Var.a(R.drawable.smiles_tab_smiles, false);
-            addView(j51Var, n6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 16, 0.0f, 0.0f, 0.0f, 5.0f));
+            addView(j51Var, o6f.d(48, 48.0f, (wi6.a0 ? 3 : 5) | 16, 0.0f, 0.0f, 0.0f, 5.0f));
         } else if (i == 2 || i == 3) {
             vl9Var.setColorFilter(new PorterDuffColorFilter(-1929379841, PorterDuff.Mode.MULTIPLY));
             vl9Var.a(R.drawable.input_smile, false);
-            addView(j51Var, n6f.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(j51Var, o6f.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         } else if (i == 4) {
             r1c.x(this, vl9Var, p0c.Ie, k0cVar, PorterDuff.Mode.MULTIPLY);
             vl9Var.a(R.drawable.input_smile, false);
-            addView(j51Var, n6f.d(48, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(j51Var, o6f.d(48, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
         } else if (i == 5) {
             r1c.x(this, vl9Var, p0c.Z6, k0cVar, PorterDuff.Mode.MULTIPLY);
             vl9Var.a(R.drawable.input_smile, false);
-            addView(j51Var, n6f.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(j51Var, o6f.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         } else {
             r1c.x(this, vl9Var, p0c.Ie, k0cVar, PorterDuff.Mode.MULTIPLY);
             vl9Var.a(R.drawable.input_smile, false);
-            addView(j51Var, n6f.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(j51Var, o6f.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         }
         int i3 = p0c.c6;
         tx9 d0 = p0c.d0(p0c.u0(i3, k0cVar), 1, -1);

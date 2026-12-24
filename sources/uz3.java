@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class uz3 extends FrameLayout implements h0c {
     public final k0c a;
@@ -39,9 +39,9 @@ public final class uz3 extends FrameLayout implements h0c {
         final byte b = 1;
         frameLayout.setClipToOutline(true);
         frameLayout.setOutlineProvider(new sj((byte) 3));
-        addView(frameLayout, n6f.d(-1, 36.0f, xw7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
+        addView(frameLayout, o6f.d(-1, 36.0f, xw7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout.addView(frameLayout2, n6f.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, o6f.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -53,7 +53,7 @@ public final class uz3 extends FrameLayout implements h0c {
         int i2 = p0c.vf;
         z6aVar.a(p0c.u0(i2, k0cVar));
         imageView.setImageDrawable(z6aVar);
-        frameLayout.addView(imageView, n6f.e(36, 36, 51));
+        frameLayout.addView(imageView, o6f.e(36, 36, 51));
         n7 n7Var = new n7((byte) 2, context, this);
         this.e = n7Var;
         n7Var.setTextSize(1, 16.0f);
@@ -72,7 +72,7 @@ public final class uz3 extends FrameLayout implements h0c {
         n7Var.setCursorSize(bm.M(20.0f));
         n7Var.setCursorWidth(1.5f);
         n7Var.setTranslationY(bm.M(-2.0f));
-        frameLayout2.addView(n7Var, n6f.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
+        frameLayout2.addView(n7Var, o6f.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
         n7Var.addTextChangedListener(new d7(this, (byte) 19));
         ImageView imageView2 = new ImageView(context);
         this.r = imageView2;
@@ -121,7 +121,7 @@ public final class uz3 extends FrameLayout implements h0c {
                 }
             }
         });
-        frameLayout.addView(imageView2, n6f.e(36, 36, 53));
+        frameLayout.addView(imageView2, o6f.e(36, 36, 53));
         imageView.setOnClickListener(new View.OnClickListener(this) { // from class: rz3
             public final /* synthetic */ uz3 b;
 
@@ -263,7 +263,7 @@ public final class uz3 extends FrameLayout implements h0c {
                     }
                 }
             });
-            frameLayout.addView(this.h, Math.max(0, frameLayout.getChildCount() - 1), n6f.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
+            frameLayout.addView(this.h, Math.max(0, frameLayout.getChildCount() - 1), o6f.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
         }
     }
 

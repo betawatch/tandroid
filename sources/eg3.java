@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.RandomAccess;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class eg3 {
     public static final h48 l = new vr2(new t23((byte) 4));
@@ -20,7 +20,7 @@ public final class eg3 {
     public bd3 b;
     public xy4 c;
     public final Context d;
-    public final qof e;
+    public final rof e;
     public zf3 f;
     public zf3 g;
     public volatile Thread h;
@@ -28,10 +28,10 @@ public final class eg3 {
     public z00 j;
     public Boolean k;
 
-    public eg3(Context context, qof qofVar) {
+    public eg3(Context context, rof rofVar) {
         zf3 zf3Var = zf3.F0;
         this.d = context != null ? context.getApplicationContext() : null;
-        this.e = qofVar;
+        this.e = rofVar;
         if (zf3Var == null) {
             zf3Var.getClass();
             yf3 yf3Var = new yf3(zf3Var);
@@ -54,7 +54,7 @@ public final class eg3 {
             if (map != null && map.containsKey(tecVar)) {
                 Map map2 = (Map) zf3Var.D0.get(i2);
                 if (map2 != null && map2.get(tecVar) != null) {
-                    gic.e();
+                    xhc.e();
                     return;
                 }
                 z94VarArr[i2] = null;
@@ -84,7 +84,7 @@ public final class eg3 {
             if (yecVar != null) {
                 sec secVar = yecVar.a;
                 lv5 lv5Var = yecVar.b;
-                z94VarArr[i3] = (lv5Var.isEmpty() || tecVarArr[i3].b(secVar) == -1) ? null : new z94(secVar, o4f.e(lv5Var));
+                z94VarArr[i3] = (lv5Var.isEmpty() || tecVarArr[i3].b(secVar) == -1) ? null : new z94(secVar, p4f.e(lv5Var));
             }
         }
     }

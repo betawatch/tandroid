@@ -2,7 +2,7 @@
 
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class nf1 implements wqb {
     public final ArrayDeque a = new ArrayDeque();
@@ -41,7 +41,7 @@ public abstract class nf1 implements wqb {
 
     @Override // dc3
     public final Object d() {
-        uaf.p(this.d == null);
+        vaf.p(this.d == null);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -54,7 +54,7 @@ public abstract class nf1 implements wqb {
     @Override // dc3
     public final void e(Object obj) {
         brb brbVar = (brb) obj;
-        uaf.f(brbVar == this.d);
+        vaf.f(brbVar == this.d);
         lf1 lf1Var = (lf1) brbVar;
         if (!lf1Var.isEndOfStream()) {
             long j = lf1Var.e;

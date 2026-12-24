@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class xq6 extends FrameLayout implements h0c {
     public TLRPC.FileLocation E;
@@ -58,7 +58,7 @@ public final class xq6 extends FrameLayout implements h0c {
         this.a = vq6Var;
         vq6Var.setRoundRadius(bm.M(23.0f));
         boolean z2 = wi6.a0;
-        addView(vq6Var, n6f.d(46, 46.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : i + 7, 8.0f, z2 ? i + 7 : 0.0f, 0.0f));
+        addView(vq6Var, o6f.d(46, 46.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : i + 7, 8.0f, z2 ? i + 7 : 0.0f, 0.0f));
         xxa xxaVar = new xxa(context);
         this.b = xxaVar;
         r1c.W(xxaVar, p0c.A6, k0cVar);
@@ -66,14 +66,14 @@ public final class xq6 extends FrameLayout implements h0c {
         xxaVar.setTypeface(bm.o());
         xxaVar.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z3 = wi6.a0;
-        addView(xxaVar, n6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 46.0f : i2 + 68, 11.5f, z3 ? i2 + 68 : 46.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 46.0f : i2 + 68, 11.5f, z3 ? i2 + 68 : 46.0f, 0.0f));
         xw7.i(xxaVar);
         xxa xxaVar2 = new xxa(context);
         this.c = xxaVar2;
         xxaVar2.setTextSize(14);
         xxaVar2.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z4 = wi6.a0;
-        addView(xxaVar2, n6f.d(-1, 20.0f, (z4 ? 5 : 3) | 48, z4 ? 28.0f : i2 + 68, 34.5f, z4 ? i2 + 68 : 28.0f, 0.0f));
+        addView(xxaVar2, o6f.d(-1, 20.0f, (z4 ? 5 : 3) | 48, z4 ? 28.0f : i2 + 68, 34.5f, z4 ? i2 + 68 : 28.0f, 0.0f));
         if (z) {
             ImageView imageView = new ImageView(context);
             this.f = imageView;
@@ -86,7 +86,7 @@ public final class xq6 extends FrameLayout implements h0c {
             imageView.setImageResource(R.drawable.ic_ab_other);
             r1c.s(imageView, p0c.Di, k0cVar, PorterDuff.Mode.MULTIPLY);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(imageView, n6f.e(60, 64, (wi6.a0 ? 3 : 5) | 48));
+            addView(imageView, o6f.e(60, 64, (wi6.a0 ? 3 : 5) | 48));
             imageView.setOnClickListener(new uf5(this, (byte) 28));
             imageView.setContentDescription(wi6.M0(2131754735, null));
         }
@@ -143,7 +143,7 @@ public final class xq6 extends FrameLayout implements h0c {
             boolean c = this.M.c(this, false);
             imageView.setVisibility(c ? 0 : 4);
             boolean z2 = wi6.a0;
-            xxaVar2.setLayoutParams(n6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? c ? 46 : 28 : b + 68, (charSequence2 == null || charSequence2.length() > 0) ? 11.5f : 20.5f, wi6.a0 ? b + 68 : c ? 46 : 28, 0.0f));
+            xxaVar2.setLayoutParams(o6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? c ? 46 : 28 : b + 68, (charSequence2 == null || charSequence2.length() > 0) ? 11.5f : 20.5f, wi6.a0 ? b + 68 : c ? 46 : 28, 0.0f));
             boolean z3 = wi6.a0;
             int i = (z3 ? 5 : 3) | 48;
             float f3 = z3 ? c ? 46 : 28 : b + 68;
@@ -152,13 +152,13 @@ public final class xq6 extends FrameLayout implements h0c {
             } else {
                 f2 = c ? 46 : 28;
             }
-            xxaVar.setLayoutParams(n6f.d(-1, 20.0f, i, f3, 34.5f, f2, 0.0f));
+            xxaVar.setLayoutParams(o6f.d(-1, 20.0f, i, f3, 34.5f, f2, 0.0f));
         } else {
             ImageView imageView2 = this.h;
             if (imageView2 != null) {
                 boolean z4 = imageView2.getVisibility() == 0;
                 boolean z5 = wi6.a0;
-                xxaVar2.setLayoutParams(n6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? z4 ? 54 : 28 : b + 68, (charSequence2 == null || charSequence2.length() > 0) ? 11.5f : 20.5f, wi6.a0 ? b + 68 : z4 ? 54 : 28, 0.0f));
+                xxaVar2.setLayoutParams(o6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? z4 ? 54 : 28 : b + 68, (charSequence2 == null || charSequence2.length() > 0) ? 11.5f : 20.5f, wi6.a0 ? b + 68 : z4 ? 54 : 28, 0.0f));
                 boolean z6 = wi6.a0;
                 int i2 = (z6 ? 5 : 3) | 48;
                 float f4 = z6 ? z4 ? 54 : 28 : b + 68;
@@ -167,7 +167,7 @@ public final class xq6 extends FrameLayout implements h0c {
                 } else {
                     f = z4 ? 54 : 28;
                 }
-                xxaVar.setLayoutParams(n6f.d(-1, 20.0f, i2, f4, 34.5f, f, 0.0f));
+                xxaVar.setLayoutParams(o6f.d(-1, 20.0f, i2, f4, 34.5f, f, 0.0f));
             }
         }
         this.G = z;
@@ -394,7 +394,7 @@ public final class xq6 extends FrameLayout implements h0c {
         imageView.setImageResource(i);
         this.h.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(this.h, p0c.Vg, this.d, PorterDuff.Mode.MULTIPLY);
-        addView(this.h, n6f.e(52, 64, (wi6.a0 ? 3 : 5) | 48));
+        addView(this.h, o6f.e(52, 64, (wi6.a0 ? 3 : 5) | 48));
     }
 
     public void setDelegate(wq6 wq6Var) {

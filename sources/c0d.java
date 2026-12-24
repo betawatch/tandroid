@@ -22,7 +22,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class c0d extends FrameLayout {
     public float E;
@@ -85,28 +85,28 @@ public class c0d extends FrameLayout {
             if (z4) {
                 TextureView textureView = new TextureView(context);
                 this.e = textureView;
-                addView(textureView, n6f.e(-1, -2, 17));
+                addView(textureView, o6f.e(-1, -2, 17));
             }
             addView(b0dVar);
         } else if (z2) {
             View view = new View(context);
             this.h = view;
             view.setBackgroundColor(-14999773);
-            addView(view, n6f.c(-1.0f, -1));
+            addView(view, o6f.c(-1.0f, -1));
             if (z4) {
                 TextureView textureView2 = new TextureView(context);
                 this.e = textureView2;
-                addView(textureView2, n6f.e(-1, -2, 17));
+                addView(textureView2, o6f.e(-1, -2, 17));
             }
             b0dVar.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
-            addView(b0dVar, n6f.e(-1, -2, 17));
+            addView(b0dVar, o6f.e(-1, -2, 17));
         } else {
             if (z4) {
                 TextureView textureView3 = new TextureView(context);
                 this.e = textureView3;
-                addView(textureView3, n6f.e(-1, -2, 17));
+                addView(textureView3, o6f.e(-1, -2, 17));
             }
-            addView(b0dVar, n6f.e(-1, -2, 17));
+            addView(b0dVar, o6f.e(-1, -2, 17));
         }
         addView(imageView);
         TextureView textureView4 = this.e;
@@ -116,13 +116,13 @@ public class c0d extends FrameLayout {
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.r = frameLayout;
         frameLayout.setBackground(new cp7(false, -14602694, -13935795, -14395293, -14203560));
-        addView(frameLayout, n6f.c(-1.0f, -1));
+        addView(frameLayout, o6f.c(-1.0f, -1));
         frameLayout.setVisibility(8);
         ImageView imageView2 = new ImageView(getContext());
         this.s = imageView2;
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
         imageView2.setImageResource(R.drawable.screencast_big);
-        frameLayout.addView(imageView2, n6f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
+        frameLayout.addView(imageView2, o6f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
         TextView textView = new TextView(getContext());
         this.w = textView;
         textView.setText(wi6.M0(2131742695, null));
@@ -131,7 +131,7 @@ public class c0d extends FrameLayout {
         textView.setTextColor(-1);
         textView.setTextSize(1, 15.0f);
         textView.setTypeface(bm.o());
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
         if (z3) {
             setOutlineProvider(new km0(this, (byte) 9));
             setClipToOutline(true);
@@ -282,7 +282,7 @@ public class c0d extends FrameLayout {
         if (this.n == null) {
             View view = new View(getContext());
             this.n = view;
-            addView(view, n6f.g());
+            addView(view, o6f.g());
         }
         return this.n;
     }

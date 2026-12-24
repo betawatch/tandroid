@@ -10,7 +10,7 @@ import java.util.Map;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class nse implements due {
     public static final int[] j = new int[0];
@@ -422,7 +422,7 @@ public final class nse implements due {
                 case 50:
                     if (unsafe.getObject(obj, j2) != null) {
                         nseVar.w(i4).getClass();
-                        gic.e();
+                        xhc.e();
                         return;
                     }
                     break;
@@ -1196,7 +1196,7 @@ public final class nse implements due {
                         } else if (r != 49) {
                             if (r == 50 && !((tqe) pye.g(obj, s & 1048575)).isEmpty()) {
                                 w(i2).getClass();
-                                gic.e();
+                                xhc.e();
                                 return false;
                             }
                         }
@@ -1952,7 +1952,7 @@ public final class nse implements due {
                 case 50:
                     tqe tqeVar = (tqe) unsafe.getObject(gleVar2, j4);
                     if (nseVar.w(i7) != null) {
-                        gic.e();
+                        xhc.e();
                         return 0;
                     }
                     if (tqeVar.isEmpty()) {
@@ -2211,7 +2211,7 @@ public final class nse implements due {
             Unsafe unsafe = k;
             Object object = unsafe.getObject(obj2, s);
             if (object == null) {
-                tsf.d(this.a[i], obj2);
+                v3f.e(this.a[i], obj2);
                 return;
             }
             due v = v(i);
@@ -2245,7 +2245,7 @@ public final class nse implements due {
             Unsafe unsafe = k;
             Object object = unsafe.getObject(obj2, s);
             if (object == null) {
-                tsf.d(iArr[i], obj2);
+                v3f.e(iArr[i], obj2);
                 return;
             }
             due v = v(i);
@@ -2387,7 +2387,7 @@ public final class nse implements due {
 
     /* JADX WARN: Code restructure failed: missing block: B:529:0x030f, code lost:
     
-        hed.h("Protocol message had invalid UTF-8.");
+        hed.g("Protocol message had invalid UTF-8.");
      */
     /* JADX WARN: Code restructure failed: missing block: B:530:0x0314, code lost:
     
@@ -2407,7 +2407,7 @@ public final class nse implements due {
      */
     /* JADX WARN: Code restructure failed: missing block: B:577:0x02bb, code lost:
     
-        hed.h("Protocol message had invalid UTF-8.");
+        hed.g("Protocol message had invalid UTF-8.");
      */
     /* JADX WARN: Code restructure failed: missing block: B:578:0x02c0, code lost:
     
@@ -2439,7 +2439,7 @@ public final class nse implements due {
     
         r6 = (tqe) r6;
         w(r4).getClass();
-        gic.e();
+        xhc.e();
      */
     /* JADX WARN: Code restructure failed: missing block: B:66:0x0da6, code lost:
     
@@ -2459,7 +2459,7 @@ public final class nse implements due {
      */
     /* JADX WARN: Code restructure failed: missing block: B:75:0x0daf, code lost:
     
-        hed.h("Failed to parse the message.");
+        hed.g("Failed to parse the message.");
      */
     /* JADX WARN: Code restructure failed: missing block: B:76:0x0db2, code lost:
     
@@ -2479,7 +2479,7 @@ public final class nse implements due {
      */
     /* JADX WARN: Code restructure failed: missing block: B:80:0x0db8, code lost:
     
-        hed.h("Failed to parse the message.");
+        hed.g("Failed to parse the message.");
      */
     /* JADX WARN: Code restructure failed: missing block: B:81:0x0dbb, code lost:
     
@@ -2577,7 +2577,7 @@ public final class nse implements due {
                 int i42 = i36 + 1;
                 int i43 = bArr6[i36];
                 if (i43 < 0) {
-                    i42 = tkf.g(i43, bArr6, i42, nt6Var7);
+                    i42 = ukf.g(i43, bArr6, i42, nt6Var7);
                     i43 = nt6Var7.b;
                 }
                 int i44 = i42;
@@ -2653,7 +2653,7 @@ public final class nse implements due {
                                     i8 = i15;
                                     break;
                                 } else {
-                                    pye.c.v(obj5, j2, Double.longBitsToDouble(tkf.l(i13, bArr3)));
+                                    pye.c.v(obj5, j2, Double.longBitsToDouble(ukf.l(i13, bArr3)));
                                     i35 = i2;
                                     nt6Var7 = nt6Var3;
                                     bArr6 = bArr3;
@@ -2689,7 +2689,7 @@ public final class nse implements due {
                                 } else {
                                     i36 = i13 + 4;
                                     i40 = i16 | i51;
-                                    pye.c.w(obj5, j2, Float.intBitsToFloat(tkf.b(bArr3, i13)));
+                                    pye.c.w(obj5, j2, Float.intBitsToFloat(ukf.b(bArr3, i13)));
                                     i35 = i2;
                                     nt6Var7 = nt6Var3;
                                     bArr6 = bArr3;
@@ -2724,7 +2724,7 @@ public final class nse implements due {
                                     break;
                                 } else {
                                     i40 = i16 | i51;
-                                    int i54 = tkf.i(bArr3, i13, nt6Var3);
+                                    int i54 = ukf.i(bArr3, i13, nt6Var3);
                                     unsafe2.putLong(obj5, j2, nt6Var3.a);
                                     i35 = i2;
                                     nt6Var7 = nt6Var3;
@@ -2761,7 +2761,7 @@ public final class nse implements due {
                                     break;
                                 } else {
                                     i40 = i16 | i51;
-                                    int f5 = tkf.f(bArr3, i13, nt6Var3);
+                                    int f5 = ukf.f(bArr3, i13, nt6Var3);
                                     unsafe2.putInt(obj5, j2, nt6Var3.b);
                                     i36 = f5;
                                     nt6Var7 = nt6Var3;
@@ -2800,7 +2800,7 @@ public final class nse implements due {
                                     break;
                                 } else {
                                     obj5 = obj6;
-                                    unsafe5.putLong(obj5, j2, tkf.l(i13, bArr3));
+                                    unsafe5.putLong(obj5, j2, ukf.l(i13, bArr3));
                                     i35 = i2;
                                     nt6Var7 = nt6Var;
                                     bArr6 = bArr3;
@@ -2839,7 +2839,7 @@ public final class nse implements due {
                                     i8 = i15;
                                     break;
                                 } else {
-                                    unsafe3.putInt(obj3, j2, tkf.b(bArr3, i13));
+                                    unsafe3.putInt(obj3, j2, ukf.b(bArr3, i13));
                                     i35 = i2;
                                     nt6Var7 = nt6Var4;
                                     i36 = i13 + 4;
@@ -2879,7 +2879,7 @@ public final class nse implements due {
                                     break;
                                 } else {
                                     int i55 = i16 | i51;
-                                    int i56 = tkf.i(bArr3, i13, nt6Var4);
+                                    int i56 = ukf.i(bArr3, i13, nt6Var4);
                                     pye.c.s(obj3, j2, nt6Var4.a != 0);
                                     i35 = i2;
                                     nt6Var7 = nt6Var4;
@@ -2921,10 +2921,10 @@ public final class nse implements due {
                                 } else {
                                     if ((i49 & TLObject.FLAG_29) != 0) {
                                         int i57 = i16 | i51;
-                                        int f6 = tkf.f(bArr3, i13, nt6Var4);
+                                        int f6 = ukf.f(bArr3, i13, nt6Var4);
                                         int i58 = nt6Var4.b;
                                         if (i58 < 0) {
-                                            hed.h("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                            hed.g("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                             return 0;
                                         }
                                         if (i58 == 0) {
@@ -2967,7 +2967,7 @@ public final class nse implements due {
                                                                 int i64 = i60;
                                                                 if (b2 < -16) {
                                                                     if (i62 >= i64 - 1) {
-                                                                        hed.h("Protocol message had invalid UTF-8.");
+                                                                        hed.g("Protocol message had invalid UTF-8.");
                                                                         return 0;
                                                                     }
                                                                     int i65 = i61 + 1;
@@ -2975,7 +2975,7 @@ public final class nse implements due {
                                                                     byte b4 = bArr3[i62];
                                                                     f6 += 3;
                                                                     byte b5 = bArr3[i66];
-                                                                    if (!tlf.a(b4)) {
+                                                                    if (!ulf.a(b4)) {
                                                                         if (b2 == -32) {
                                                                             if (b4 < -96) {
                                                                                 break;
@@ -2990,7 +2990,7 @@ public final class nse implements due {
                                                                                 b2 = -19;
                                                                             }
                                                                         }
-                                                                        if (tlf.a(b5)) {
+                                                                        if (ulf.a(b5)) {
                                                                             break;
                                                                         } else {
                                                                             cArr[i61] = (char) (((b2 & 15) << 12) | ((b4 & 63) << 6) | (b5 & 63));
@@ -3003,7 +3003,7 @@ public final class nse implements due {
                                                                     }
                                                                 } else {
                                                                     if (i62 >= i64 - 2) {
-                                                                        hed.h("Protocol message had invalid UTF-8.");
+                                                                        hed.g("Protocol message had invalid UTF-8.");
                                                                         return 0;
                                                                     }
                                                                     byte b6 = bArr3[i62];
@@ -3011,7 +3011,7 @@ public final class nse implements due {
                                                                     byte b7 = bArr3[f6 + 2];
                                                                     f6 += 4;
                                                                     byte b8 = bArr3[i67];
-                                                                    if (!tlf.a(b6) && (((b6 + 112) + (b2 << 28)) >> 30) == 0 && !tlf.a(b7) && !tlf.a(b8)) {
+                                                                    if (!ulf.a(b6) && (((b6 + 112) + (b2 << 28)) >> 30) == 0 && !ulf.a(b7) && !ulf.a(b8)) {
                                                                         int i68 = ((b2 & 7) << 18) | ((b6 & 63) << 12) | ((b7 & 63) << 6) | (b8 & 63);
                                                                         cArr[i61] = (char) ((i68 >>> 10) + 55232);
                                                                         cArr[i61 + 1] = (char) ((i68 & 1023) + 56320);
@@ -3021,14 +3021,14 @@ public final class nse implements due {
                                                                 }
                                                             } else {
                                                                 if (i62 >= i60) {
-                                                                    hed.h("Protocol message had invalid UTF-8.");
+                                                                    hed.g("Protocol message had invalid UTF-8.");
                                                                     return 0;
                                                                 }
                                                                 int i69 = i61 + 1;
                                                                 f6 += 2;
                                                                 byte b9 = bArr3[i62];
                                                                 int i70 = i60;
-                                                                if (b2 >= -62 && !tlf.a(b9)) {
+                                                                if (b2 >= -62 && !ulf.a(b9)) {
                                                                     cArr[i61] = (char) (((b2 & 31) << 6) | (b9 & 63));
                                                                     i60 = i70;
                                                                     i61 = i69;
@@ -3055,10 +3055,10 @@ public final class nse implements due {
                                         f = f6;
                                         i20 = i21;
                                     } else {
-                                        f = tkf.f(bArr3, i13, nt6Var4);
+                                        f = ukf.f(bArr3, i13, nt6Var4);
                                         int i72 = nt6Var4.b;
                                         if (i72 < 0) {
-                                            hed.h("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                            hed.g("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                             return 0;
                                         }
                                         i20 = i16 | i51;
@@ -3112,7 +3112,7 @@ public final class nse implements due {
                                     i40 = i17 | i51;
                                     Object x = nseVar.x(q, obj7);
                                     nt6Var7 = nt6Var;
-                                    int k2 = tkf.k(x, nseVar.v(q), bArr, i44, i2, nt6Var7);
+                                    int k2 = ukf.k(x, nseVar.v(q), bArr, i44, i2, nt6Var7);
                                     unsafe6.putObject(obj, nseVar.s(q) & 1048575, x);
                                     nseVar.i(q, obj);
                                     i35 = i2;
@@ -3155,7 +3155,7 @@ public final class nse implements due {
                                     break;
                                 } else {
                                     i19 = i17 | i51;
-                                    a = tkf.a(bArr4, i18, nt6Var5);
+                                    a = ukf.a(bArr4, i18, nt6Var5);
                                     unsafe4.putObject(obj4, j2, nt6Var5.d);
                                     i35 = i2;
                                     obj5 = obj4;
@@ -3198,7 +3198,7 @@ public final class nse implements due {
                                     i8 = i15;
                                     break;
                                 } else {
-                                    a = tkf.f(bArr4, i18, nt6Var5);
+                                    a = ukf.f(bArr4, i18, nt6Var5);
                                     int i73 = nt6Var5.b;
                                     bae u = nseVar.u(q);
                                     if ((i49 & TLObject.FLAG_31) == 0 || u == null || u.a(i73)) {
@@ -3264,7 +3264,7 @@ public final class nse implements due {
                                     break;
                                 } else {
                                     i19 = i17 | i51;
-                                    a = tkf.f(bArr4, i18, nt6Var5);
+                                    a = ukf.f(bArr4, i18, nt6Var5);
                                     int i74 = nt6Var5.b;
                                     unsafe4.putInt(obj4, j2, (i74 >>> 1) ^ (-(i74 & 1)));
                                     i35 = i2;
@@ -3302,7 +3302,7 @@ public final class nse implements due {
                                     break;
                                 } else {
                                     i40 |= i51;
-                                    int i75 = tkf.i(bArr, i44, nt6Var);
+                                    int i75 = ukf.i(bArr, i44, nt6Var);
                                     long j3 = nt6Var.a;
                                     unsafe5.putLong(obj5, j2, (-(j3 & 1)) ^ (j3 >>> 1));
                                     i35 = i2;
@@ -3337,7 +3337,7 @@ public final class nse implements due {
                                     break;
                                 } else {
                                     Object x2 = nseVar.x(q, obj5);
-                                    int j4 = tkf.j(x2, nseVar.v(q), bArr, i44, i2, (i45 << 3) | 4, nt6Var);
+                                    int j4 = ukf.j(x2, nseVar.v(q), bArr, i44, i2, (i45 << 3) | 4, nt6Var);
                                     bArr4 = bArr;
                                     nt6Var5 = nt6Var;
                                     unsafe6.putObject(obj5, nseVar.s(q) & 1048575, x2);
@@ -3377,7 +3377,7 @@ public final class nse implements due {
                                             i26 = i41;
                                             if (i48 == 1) {
                                                 i27 = i24 + 8;
-                                                unsafe.putObject(obj2, j2, Double.valueOf(Double.longBitsToDouble(tkf.l(i24, bArr2))));
+                                                unsafe.putObject(obj2, j2, Double.valueOf(Double.longBitsToDouble(ukf.l(i24, bArr2))));
                                                 unsafe.putInt(obj2, j5, i8);
                                                 i36 = i27;
                                                 if (i36 == i24) {
@@ -3411,7 +3411,7 @@ public final class nse implements due {
                                             i26 = i41;
                                             if (i48 == 5) {
                                                 i27 = i24 + 4;
-                                                unsafe.putObject(obj2, j2, Float.valueOf(Float.intBitsToFloat(tkf.b(bArr2, i24))));
+                                                unsafe.putObject(obj2, j2, Float.valueOf(Float.intBitsToFloat(ukf.b(bArr2, i24))));
                                                 unsafe.putInt(obj2, j5, i8);
                                                 i36 = i27;
                                                 if (i36 == i24) {
@@ -3431,7 +3431,7 @@ public final class nse implements due {
                                             i25 = q;
                                             i26 = i41;
                                             if (i48 == 0) {
-                                                i27 = tkf.i(bArr2, i24, nt6Var2);
+                                                i27 = ukf.i(bArr2, i24, nt6Var2);
                                                 unsafe.putObject(obj2, j2, Long.valueOf(nt6Var2.a));
                                                 unsafe.putInt(obj2, j5, i8);
                                                 i36 = i27;
@@ -3452,7 +3452,7 @@ public final class nse implements due {
                                             i25 = q;
                                             i26 = i41;
                                             if (i48 == 0) {
-                                                i27 = tkf.f(bArr2, i24, nt6Var2);
+                                                i27 = ukf.f(bArr2, i24, nt6Var2);
                                                 unsafe.putObject(obj2, j2, Integer.valueOf(nt6Var2.b));
                                                 unsafe.putInt(obj2, j5, i8);
                                                 i36 = i27;
@@ -3474,7 +3474,7 @@ public final class nse implements due {
                                             i26 = i41;
                                             if (i48 == 1) {
                                                 i27 = i24 + 8;
-                                                unsafe.putObject(obj2, j2, Long.valueOf(tkf.l(i24, bArr2)));
+                                                unsafe.putObject(obj2, j2, Long.valueOf(ukf.l(i24, bArr2)));
                                                 unsafe.putInt(obj2, j5, i8);
                                                 i36 = i27;
                                                 if (i36 == i24) {
@@ -3495,7 +3495,7 @@ public final class nse implements due {
                                             i26 = i41;
                                             if (i48 == 5) {
                                                 i27 = i24 + 4;
-                                                unsafe.putObject(obj2, j2, Integer.valueOf(tkf.b(bArr2, i24)));
+                                                unsafe.putObject(obj2, j2, Integer.valueOf(ukf.b(bArr2, i24)));
                                                 unsafe.putInt(obj2, j5, i8);
                                                 i36 = i27;
                                                 if (i36 == i24) {
@@ -3512,7 +3512,7 @@ public final class nse implements due {
                                             i24 = i22;
                                             i25 = q;
                                             if (i48 == 0) {
-                                                i27 = tkf.i(bArr2, i24, nt6Var2);
+                                                i27 = ukf.i(bArr2, i24, nt6Var2);
                                                 kxeVar = kxeVar2;
                                                 i26 = i41;
                                                 unsafe.putObject(obj2, j2, Boolean.valueOf(nt6Var2.a != 0));
@@ -3534,14 +3534,14 @@ public final class nse implements due {
                                             i24 = i22;
                                             i25 = q;
                                             if (i48 == 2) {
-                                                int f7 = tkf.f(bArr2, i24, nt6Var2);
+                                                int f7 = ukf.f(bArr2, i24, nt6Var2);
                                                 int i76 = nt6Var2.b;
                                                 if (i76 == 0) {
                                                     unsafe.putObject(obj2, j2, "");
                                                 } else {
                                                     int i77 = f7 + i76;
                                                     if ((i49 & TLObject.FLAG_29) != 0 && !eze.d(f7, i77, bArr2)) {
-                                                        hed.h("Protocol message had invalid UTF-8.");
+                                                        hed.g("Protocol message had invalid UTF-8.");
                                                         return 0;
                                                     }
                                                     unsafe.putObject(obj2, j2, new String(bArr2, f7, i76, lme.a));
@@ -3565,7 +3565,7 @@ public final class nse implements due {
                                             if (i48 == 2) {
                                                 Object y = nseVar.y(i8, q, obj2);
                                                 i24 = i22;
-                                                int k3 = tkf.k(y, nseVar.v(q), bArr, i24, i2, nt6Var);
+                                                int k3 = ukf.k(y, nseVar.v(q), bArr, i24, i2, nt6Var);
                                                 unsafe6.putObject(obj2, nseVar.s(q) & 1048575, y);
                                                 pye.h(obj2, iArr[r9] & 1048575, i8);
                                                 bArr2 = bArr;
@@ -3594,7 +3594,7 @@ public final class nse implements due {
                                             i8 = i23;
                                             i28 = i22;
                                             if (i48 == 2) {
-                                                a2 = tkf.a(bArr5, i28, nt6Var6);
+                                                a2 = ukf.a(bArr5, i28, nt6Var6);
                                                 unsafe.putObject(obj2, j2, nt6Var6.d);
                                                 unsafe.putInt(obj2, j5, i8);
                                                 nt6Var2 = nt6Var6;
@@ -3624,7 +3624,7 @@ public final class nse implements due {
                                             i8 = i23;
                                             i28 = i22;
                                             if (i48 == 0) {
-                                                a2 = tkf.f(bArr5, i28, nt6Var6);
+                                                a2 = ukf.f(bArr5, i28, nt6Var6);
                                                 int i78 = nt6Var6.b;
                                                 bae u2 = nseVar.u(q);
                                                 if (u2 == null || u2.a(i78)) {
@@ -3667,7 +3667,7 @@ public final class nse implements due {
                                             i8 = i23;
                                             i28 = i22;
                                             if (i48 == 0) {
-                                                f2 = tkf.f(bArr5, i28, nt6Var6);
+                                                f2 = ukf.f(bArr5, i28, nt6Var6);
                                                 int i79 = nt6Var6.b;
                                                 unsafe.putObject(obj2, j2, Integer.valueOf((i79 >>> 1) ^ (-(i79 & 1))));
                                                 unsafe.putInt(obj2, j5, i8);
@@ -3695,7 +3695,7 @@ public final class nse implements due {
                                             i8 = i23;
                                             i28 = i22;
                                             if (i48 == 0) {
-                                                f2 = tkf.i(bArr5, i28, nt6Var6);
+                                                f2 = ukf.i(bArr5, i28, nt6Var6);
                                                 kxeVar = kxeVar2;
                                                 long j6 = nt6Var6.a;
                                                 unsafe.putObject(obj2, j2, Long.valueOf((j6 >>> 1) ^ (-(j6 & 1))));
@@ -3723,7 +3723,7 @@ public final class nse implements due {
                                             if (i48 == 3) {
                                                 i8 = i23;
                                                 Object y2 = nseVar.y(i8, q, obj2);
-                                                int j7 = tkf.j(y2, nseVar.v(q), bArr, i22, i2, (i41 & (-8)) | 4, nt6Var);
+                                                int j7 = ukf.j(y2, nseVar.v(q), bArr, i22, i2, (i41 & (-8)) | 4, nt6Var);
                                                 unsafe6.putObject(obj2, nseVar.s(q) & 1048575, y2);
                                                 pye.h(obj2, iArr[r9] & 1048575, i8);
                                                 i36 = j7;
@@ -3778,7 +3778,7 @@ public final class nse implements due {
                                             unsafe.putObject(obj, j2, tqeVar);
                                         }
                                         w.getClass();
-                                        gic.e();
+                                        xhc.e();
                                         return 0;
                                     }
                                     obj2 = obj;
@@ -3803,11 +3803,11 @@ public final class nse implements due {
                                         i29 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         if (i48 == 1) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         i36 = i29;
@@ -3833,11 +3833,11 @@ public final class nse implements due {
                                         i29 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         if (i48 == 5) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         i36 = i29;
@@ -3852,11 +3852,11 @@ public final class nse implements due {
                                         i29 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         if (i48 == 0) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         i36 = i29;
@@ -3871,7 +3871,7 @@ public final class nse implements due {
                                         i30 = i44;
                                         i31 = i41;
                                         if (i48 == 2) {
-                                            d = tkf.d(bArr, i30, emeVar3, nt6Var);
+                                            d = ukf.d(bArr, i30, emeVar3, nt6Var);
                                             i41 = i31;
                                             i36 = d;
                                             i29 = i30;
@@ -3881,7 +3881,7 @@ public final class nse implements due {
                                             if (i48 == 0) {
                                                 i41 = i31;
                                                 i29 = i30;
-                                                i36 = tkf.h(i31, bArr, i30, i2, emeVar3, nt6Var);
+                                                i36 = ukf.h(i31, bArr, i30, i2, emeVar3, nt6Var);
                                                 if (i36 != i29) {
                                                 }
                                             }
@@ -3900,11 +3900,11 @@ public final class nse implements due {
                                         i30 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         if (i48 == 1) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         i41 = i31;
@@ -3922,11 +3922,11 @@ public final class nse implements due {
                                         i31 = i41;
                                         if (i48 == 2) {
                                             lle lleVar = (lle) emeVar3;
-                                            f3 = tkf.f(bArr, i30, nt6Var);
+                                            f3 = ukf.f(bArr, i30, nt6Var);
                                             int i80 = nt6Var.b;
                                             int i81 = f3 + i80;
                                             if (i81 > bArr.length) {
-                                                hed.h("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                hed.g("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                 return 0;
                                             }
                                             int i82 = (i80 / 4) + lleVar.c;
@@ -3942,11 +3942,11 @@ public final class nse implements due {
                                                 }
                                             }
                                             while (f3 < i81) {
-                                                lleVar.j(tkf.b(bArr, f3));
+                                                lleVar.j(ukf.b(bArr, f3));
                                                 f3 += 4;
                                             }
                                             if (f3 != i81) {
-                                                hed.h("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                hed.g("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                 return 0;
                                             }
                                             i41 = i31;
@@ -3958,11 +3958,11 @@ public final class nse implements due {
                                             if (i48 == 5) {
                                                 d = i30 + 4;
                                                 lle lleVar2 = (lle) emeVar3;
-                                                lleVar2.j(tkf.b(bArr, i30));
+                                                lleVar2.j(ukf.b(bArr, i30));
                                                 while (d < i2) {
-                                                    int f8 = tkf.f(bArr, d, nt6Var);
+                                                    int f8 = ukf.f(bArr, d, nt6Var);
                                                     if (i31 == nt6Var.b) {
-                                                        lleVar2.j(tkf.b(bArr, f8));
+                                                        lleVar2.j(ukf.b(bArr, f8));
                                                         d = f8 + 4;
                                                     } else {
                                                         i41 = i31;
@@ -3991,11 +3991,11 @@ public final class nse implements due {
                                         i30 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         if (i48 == 0) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         i41 = i31;
@@ -4010,10 +4010,10 @@ public final class nse implements due {
                                         i31 = i41;
                                         if (i48 == 2) {
                                             if ((j8 & 536870912) == 0) {
-                                                f4 = tkf.f(bArr, i30, nt6Var);
+                                                f4 = ukf.f(bArr, i30, nt6Var);
                                                 int i83 = nt6Var.b;
                                                 if (i83 < 0) {
-                                                    hed.h("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                    hed.g("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                     return 0;
                                                 }
                                                 if (i83 == 0) {
@@ -4023,12 +4023,12 @@ public final class nse implements due {
                                                     f4 += i83;
                                                 }
                                                 while (f4 < i2) {
-                                                    int f9 = tkf.f(bArr, f4, nt6Var);
+                                                    int f9 = ukf.f(bArr, f4, nt6Var);
                                                     if (i31 == nt6Var.b) {
-                                                        f4 = tkf.f(bArr, f9, nt6Var);
+                                                        f4 = ukf.f(bArr, f9, nt6Var);
                                                         int i84 = nt6Var.b;
                                                         if (i84 < 0) {
-                                                            hed.h("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                            hed.g("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                             return 0;
                                                         }
                                                         if (i84 == 0) {
@@ -4040,10 +4040,10 @@ public final class nse implements due {
                                                     }
                                                 }
                                             } else {
-                                                f4 = tkf.f(bArr, i30, nt6Var);
+                                                f4 = ukf.f(bArr, i30, nt6Var);
                                                 int i85 = nt6Var.b;
                                                 if (i85 < 0) {
-                                                    hed.h("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                    hed.g("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                     return 0;
                                                 }
                                                 if (i85 == 0) {
@@ -4051,19 +4051,19 @@ public final class nse implements due {
                                                 } else {
                                                     int i86 = f4 + i85;
                                                     if (!eze.d(f4, i86, bArr)) {
-                                                        hed.h("Protocol message had invalid UTF-8.");
+                                                        hed.g("Protocol message had invalid UTF-8.");
                                                         return 0;
                                                     }
                                                     emeVar3.add(new String(bArr, f4, i85, lme.a));
                                                     f4 = i86;
                                                 }
                                                 while (f4 < i2) {
-                                                    int f10 = tkf.f(bArr, f4, nt6Var);
+                                                    int f10 = ukf.f(bArr, f4, nt6Var);
                                                     if (i31 == nt6Var.b) {
-                                                        f4 = tkf.f(bArr, f10, nt6Var);
+                                                        f4 = ukf.f(bArr, f10, nt6Var);
                                                         int i87 = nt6Var.b;
                                                         if (i87 < 0) {
-                                                            hed.h("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                            hed.g("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                             return 0;
                                                         }
                                                         if (i87 == 0) {
@@ -4071,7 +4071,7 @@ public final class nse implements due {
                                                         } else {
                                                             int i88 = f4 + i87;
                                                             if (!eze.d(f4, i88, bArr)) {
-                                                                hed.h("Protocol message had invalid UTF-8.");
+                                                                hed.g("Protocol message had invalid UTF-8.");
                                                                 return 0;
                                                             }
                                                             emeVar3.add(new String(bArr, f4, i87, lme.a));
@@ -4096,7 +4096,7 @@ public final class nse implements due {
                                         i30 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            int c = tkf.c(nseVar.v(q), i41, bArr, i30, i2, emeVar3, nt6Var);
+                                            int c = ukf.c(nseVar.v(q), i41, bArr, i30, i2, emeVar3, nt6Var);
                                             i41 = i41;
                                             i36 = c;
                                             i29 = i30;
@@ -4115,14 +4115,14 @@ public final class nse implements due {
                                         i30 = i44;
                                         i23 = i45;
                                         if (i48 == 2) {
-                                            f3 = tkf.f(bArr, i30, nt6Var);
+                                            f3 = ukf.f(bArr, i30, nt6Var);
                                             int i89 = nt6Var.b;
                                             if (i89 < 0) {
-                                                hed.h("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                hed.g("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                 return 0;
                                             }
                                             if (i89 > bArr.length - f3) {
-                                                hed.h("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                hed.g("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                 return 0;
                                             }
                                             if (i89 == 0) {
@@ -4132,16 +4132,16 @@ public final class nse implements due {
                                                 f3 += i89;
                                             }
                                             while (f3 < i2) {
-                                                int f11 = tkf.f(bArr, f3, nt6Var);
+                                                int f11 = ukf.f(bArr, f3, nt6Var);
                                                 if (i41 == nt6Var.b) {
-                                                    f3 = tkf.f(bArr, f11, nt6Var);
+                                                    f3 = ukf.f(bArr, f11, nt6Var);
                                                     int i90 = nt6Var.b;
                                                     if (i90 < 0) {
-                                                        hed.h("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                                                        hed.g("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                                                         return 0;
                                                     }
                                                     if (i90 > bArr.length - f3) {
-                                                        hed.h("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                        hed.g("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                         return 0;
                                                     }
                                                     if (i90 == 0) {
@@ -4176,13 +4176,13 @@ public final class nse implements due {
                                         i41 = i41;
                                         i29 = i44;
                                         if (i48 == 2) {
-                                            h = tkf.d(bArr, i29, emeVar3, nt6Var);
+                                            h = ukf.d(bArr, i29, emeVar3, nt6Var);
                                             i30 = i29;
                                             i32 = i41;
                                             emeVar = emeVar3;
                                         } else {
                                             if (i48 == 0) {
-                                                h = tkf.h(i41, bArr, i29, i2, emeVar3, nt6Var);
+                                                h = ukf.h(i41, bArr, i29, i2, emeVar3, nt6Var);
                                                 i30 = i29;
                                                 emeVar = emeVar3;
                                                 i32 = i41;
@@ -4253,28 +4253,28 @@ public final class nse implements due {
                                         i29 = i44;
                                         if (i48 == 2) {
                                             lle lleVar3 = (lle) emeVar3;
-                                            i36 = tkf.f(bArr, i29, nt6Var);
+                                            i36 = ukf.f(bArr, i29, nt6Var);
                                             int i93 = nt6Var.b + i36;
                                             while (i36 < i93) {
-                                                int f12 = tkf.f(bArr, i36, nt6Var);
+                                                int f12 = ukf.f(bArr, i36, nt6Var);
                                                 int i94 = nt6Var.b;
                                                 lleVar3.j((i94 >>> 1) ^ (-(i94 & 1)));
                                                 i36 = f12;
                                             }
                                             if (i36 != i93) {
-                                                hed.h("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                                                hed.g("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                                                 return 0;
                                             }
                                         } else {
                                             if (i48 == 0) {
                                                 lle lleVar4 = (lle) emeVar3;
-                                                i36 = tkf.f(bArr, i29, nt6Var);
+                                                i36 = ukf.f(bArr, i29, nt6Var);
                                                 int i95 = nt6Var.b;
                                                 lleVar4.j((i95 >>> 1) ^ (-(i95 & 1)));
                                                 while (i36 < i2) {
-                                                    int f13 = tkf.f(bArr, i36, nt6Var);
+                                                    int f13 = ukf.f(bArr, i36, nt6Var);
                                                     if (i41 == nt6Var.b) {
-                                                        i36 = tkf.f(bArr, f13, nt6Var);
+                                                        i36 = ukf.f(bArr, f13, nt6Var);
                                                         int i96 = nt6Var.b;
                                                         lleVar4.j((i96 >>> 1) ^ (-(i96 & 1)));
                                                     }
@@ -4293,11 +4293,11 @@ public final class nse implements due {
                                     case 48:
                                         i41 = i41;
                                         if (i48 == 2) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         if (i48 == 0) {
-                                            gic.e();
+                                            xhc.e();
                                             return 0;
                                         }
                                         i29 = i44;
@@ -4313,7 +4313,7 @@ public final class nse implements due {
                                             gle zze = v.zze();
                                             int i98 = i44;
                                             i41 = i41;
-                                            int j9 = tkf.j(zze, v, bArr, i98, i2, i97, nt6Var);
+                                            int j9 = ukf.j(zze, v, bArr, i98, i2, i97, nt6Var);
                                             int i99 = i97;
                                             nt6 nt6Var9 = nt6Var;
                                             v.zzf(zze);
@@ -4322,11 +4322,11 @@ public final class nse implements due {
                                             while (true) {
                                                 if (j9 < i2) {
                                                     int i100 = i98;
-                                                    int f14 = tkf.f(bArr, j9, nt6Var9);
+                                                    int f14 = ukf.f(bArr, j9, nt6Var9);
                                                     if (i41 == nt6Var9.b) {
                                                         int i101 = i99;
                                                         gle zze2 = v.zze();
-                                                        j9 = tkf.j(zze2, v, bArr, f14, i2, i101, nt6Var);
+                                                        j9 = ukf.j(zze2, v, bArr, f14, i2, i101, nt6Var);
                                                         i99 = i101;
                                                         nt6Var9 = nt6Var;
                                                         v.zzf(zze2);
@@ -4365,7 +4365,7 @@ public final class nse implements due {
                             }
                             bArr6 = bArr;
                             i35 = i2;
-                            i36 = tkf.c(nseVar.v(q), i41, bArr6, i44, i35, emeVar4, nt6Var);
+                            i36 = ukf.c(nseVar.v(q), i41, bArr6, i44, i35, emeVar4, nt6Var);
                             nt6Var7 = nt6Var;
                             i38 = q;
                             i37 = i45;
@@ -4400,7 +4400,7 @@ public final class nse implements due {
                     nseVar = this;
                     nt6Var7 = nt6Var;
                     i41 = i10;
-                    i36 = tkf.e(i10, bArr2, i9, i2, kxeVar8, nt6Var2);
+                    i36 = ukf.e(i10, bArr2, i9, i2, kxeVar8, nt6Var2);
                     i35 = i2;
                     obj5 = obj2;
                     i37 = i8;

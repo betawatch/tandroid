@@ -18,7 +18,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cc4 extends FrameLayout implements h0c {
     public int E;
@@ -56,26 +56,26 @@ public final class cc4 extends FrameLayout implements h0c {
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
         textView.setSingleLine(true);
-        addView(textView, z ? n6f.i(-2.0f, -2.0f, 8388659, i, 8.0f, 40.0f, 0.0f) : n6f.d(-2, -2.0f, 51, i, 8.0f, 40.0f, 0.0f));
+        addView(textView, z ? o6f.i(-2.0f, -2.0f, 8388659, i, 8.0f, 40.0f, 0.0f) : o6f.d(-2, -2.0f, 51, i, 8.0f, 40.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         r1c.X(textView2, p0c.If, k0cVar);
         textView2.setTextSize(1, 13.0f);
         textView2.setEllipsize(truncateAt);
         textView2.setSingleLine(true);
-        addView(textView2, z ? n6f.i(-2.0f, -2.0f, 8388659, i, 30.0f, 100.0f, 0.0f) : n6f.d(-2, -2.0f, 51, i, 30.0f, 100.0f, 0.0f));
+        addView(textView2, z ? o6f.i(-2.0f, -2.0f, 8388659, i, 30.0f, 100.0f, 0.0f) : o6f.d(-2, -2.0f, 51, i, 30.0f, 100.0f, 0.0f));
         if (z2) {
             w69 w69Var = new w69(context);
             this.d = w69Var;
             r1c.X(w69Var, p0c.Bi, k0cVar);
             w69Var.setText(wi6.M0(2131754479, null));
-            addView(w69Var, z ? n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : n6f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
+            addView(w69Var, z ? o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : o6f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
             TextView textView3 = new TextView(context);
             this.e = textView3;
             textView3.setGravity(17);
             xu2.s(textView3, p0c.Ai, k0cVar, 1, 14.0f);
             textView3.setText(wi6.M0(2131744336, null));
-            addView(textView3, z ? n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : n6f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
+            addView(textView3, z ? o6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : o6f.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
         }
         setWillNotDraw(false);
         updateColors();

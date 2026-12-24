@@ -2,7 +2,7 @@
 
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class dna extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -48,7 +48,7 @@ public final class dna extends lsb implements ow4 {
             case 0:
                 boolean z = this.b;
                 if (!z) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     jq4 data = fnaVar.b.getData();
                     final AtomicReference atomicReference = fnaVar.c;
                     kq4 kq4Var = new kq4() { // from class: cna
@@ -78,20 +78,20 @@ public final class dna extends lsb implements ow4 {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 return emc.a;
             default:
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return obj;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 jq4 data2 = fnaVar.b.getData();
                 this.b = true;
                 Object a = k1f.a(data2, this);

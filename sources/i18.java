@@ -2,7 +2,7 @@
 
 import java.io.EOFException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class i18 {
     public short a;
@@ -89,7 +89,7 @@ public final class i18 {
     */
     public final boolean b(sd3 sd3Var, long j) {
         boolean z;
-        uaf.f(sd3Var.d == sd3Var.e());
+        vaf.f(sd3Var.d == sd3Var.e());
         m88 m88Var = this.g;
         m88Var.K(4);
         while (true) {

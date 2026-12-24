@@ -2,7 +2,7 @@
 
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class he3 extends k84 implements Executor {
     public static final he3 c = new he3();
@@ -14,7 +14,7 @@ public final class he3 extends k84 implements Executor {
         if (64 >= i) {
             i = 64;
         }
-        d = tmcVar.f(jef.b(i, 12, "kotlinx.coroutines.io.parallelism"));
+        d = tmcVar.f(kef.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable

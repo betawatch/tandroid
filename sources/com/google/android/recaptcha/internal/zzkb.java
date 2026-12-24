@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzkb implements zzjt {
     public static final zzkb zza = new zzkb();
@@ -15,7 +15,7 @@ public final class zzkb implements zzjt {
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         int length = zzztVarArr.length;
         if (length < 2) {
-            hed.c(4, 3, null);
+            v3f.d(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -24,7 +24,7 @@ public final class zzkb implements zzjt {
         }
         Method method = (Method) zza2;
         if (method == null) {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -32,7 +32,7 @@ public final class zzkb implements zzjt {
         try {
             zzizVar.zzc().zze(i, method.invoke(zza3, Arrays.copyOf(zzg, zzg.length)));
         } catch (Exception e) {
-            hed.c(6, 15, e);
+            v3f.d(6, 15, e);
         }
     }
 }

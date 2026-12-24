@@ -6,7 +6,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.RemoteException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class te1 extends c4 {
     public final String a;
@@ -52,16 +52,16 @@ public final class te1 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
         iud iudVar = this.c;
-        ucf.f(parcel, 4, iudVar == null ? null : iudVar.b);
-        ucf.k(parcel, 5, this.d, i);
-        ucf.q(parcel, 6, 4);
+        vcf.f(parcel, 4, iudVar == null ? null : iudVar.b);
+        vcf.k(parcel, 5, this.d, i);
+        vcf.q(parcel, 6, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        ucf.q(parcel, 7, 4);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

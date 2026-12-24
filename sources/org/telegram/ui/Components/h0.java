@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class h0 extends FrameLayout {
     public final ImageView a;
@@ -22,13 +22,13 @@ public final class h0 extends FrameLayout {
         this.c = editorAlert;
         View view = new View(context);
         view.setBackgroundDrawable(p0c.Z(bm.M(18.0f), -854795));
-        addView(view, n6f.d(-1, 36.0f, 51, 14.0f, 11.0f, 14.0f, 0.0f));
+        addView(view, o6f.d(-1, 36.0f, 51, 14.0f, 11.0f, 14.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setImageResource(R.drawable.smiles_inputsearch);
         imageView.setColorFilter(new PorterDuffColorFilter(-6182737, PorterDuff.Mode.MULTIPLY));
-        addView(imageView, n6f.d(36, 36.0f, 51, 16.0f, 11.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.d(36, 36.0f, 51, 16.0f, 11.0f, 0.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.a = imageView2;
         imageView2.setScaleType(scaleType);
@@ -38,7 +38,7 @@ public final class h0 extends FrameLayout {
         imageView2.setScaleX(0.1f);
         imageView2.setScaleY(0.1f);
         imageView2.setAlpha(0.0f);
-        addView(imageView2, n6f.d(36, 36.0f, 53, 14.0f, 11.0f, 14.0f, 0.0f));
+        addView(imageView2, o6f.d(36, 36.0f, 53, 14.0f, 11.0f, 14.0f, 0.0f));
         imageView2.setOnClickListener(new wsa(this, (byte) 23));
         f0 f0Var = new f0(this, context);
         this.b = f0Var;
@@ -55,7 +55,7 @@ public final class h0 extends FrameLayout {
         f0Var.setCursorColor(-11491093);
         f0Var.setCursorSize(bm.M(20.0f));
         f0Var.setCursorWidth(1.5f);
-        addView(f0Var, n6f.d(-1, 40.0f, 51, 54.0f, 9.0f, 46.0f, 0.0f));
+        addView(f0Var, o6f.d(-1, 40.0f, 51, 54.0f, 9.0f, 46.0f, 0.0f));
         f0Var.addTextChangedListener(new g0(this));
         f0Var.setOnEditorActionListener(new t6(this, (byte) 27));
     }

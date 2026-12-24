@@ -29,7 +29,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yr1 extends ru1 {
     public final to4 A3;
@@ -1807,7 +1807,7 @@ public final class yr1 extends ru1 {
                     zv1Var = zv1Var2;
                     i = 2;
                 }
-                float a2 = ((float) l1bVar2.m.i) != f17 ? t7f.a(((-W1) - bm.M(20.0f)) / bm.M(30.0f), 0.0f, 1.0f) : 1.0f;
+                float a2 = ((float) l1bVar2.m.i) != f17 ? u7f.a(((-W1) - bm.M(20.0f)) / bm.M(30.0f), 0.0f, 1.0f) : 1.0f;
                 if (a2 == 1.0f) {
                     m1b m1bVar = l1bVar2.m;
                     f7 = 20.0f;

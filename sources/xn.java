@@ -18,7 +18,7 @@ import android.util.AttributeSet;
 import android.util.StateSet;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xn extends Drawable implements Drawable.Callback {
     public static final /* synthetic */ int K = 0;
@@ -74,7 +74,7 @@ public final class xn extends Drawable implements Drawable.Callback {
             throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": invalid animated-selector tag " + name);
         }
         xn xnVar = new xn(null, null);
-        TypedArray d = lgf.d(resources2, theme, attributeSet, sc9.a);
+        TypedArray d = mgf.d(resources2, theme, attributeSet, sc9.a);
         int i = 1;
         xnVar.setVisible(d.getBoolean(1, true), true);
         un unVar = xnVar.F;
@@ -112,7 +112,7 @@ public final class xn extends Drawable implements Drawable.Callback {
             }
             if (next3 == i2 && depth <= depth2) {
                 if (xmlResourceParser.getName().equals("item")) {
-                    TypedArray d2 = lgf.d(resources2, theme, attributeSet, sc9.b);
+                    TypedArray d2 = mgf.d(resources2, theme, attributeSet, sc9.b);
                     int resourceId = d2.getResourceId(z ? 1 : 0, z ? 1 : 0);
                     int resourceId2 = d2.getResourceId(i, -1);
                     Drawable g = resourceId2 > 0 ? po9.d().g(context2, resourceId2) : null;
@@ -154,7 +154,7 @@ public final class xn extends Drawable implements Drawable.Callback {
                     unVar3.H[a] = trimStateSet;
                     unVar3.J.c(a, Integer.valueOf(resourceId));
                 } else if (xmlResourceParser.getName().equals("transition")) {
-                    TypedArray d3 = lgf.d(resources2, theme, attributeSet, sc9.c);
+                    TypedArray d3 = mgf.d(resources2, theme, attributeSet, sc9.c);
                     int resourceId3 = d3.getResourceId(2, -1);
                     int resourceId4 = d3.getResourceId(1, -1);
                     int resourceId5 = d3.getResourceId(z ? 1 : 0, -1);

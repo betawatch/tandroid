@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class w9a {
     public static final w9a c;
@@ -20,8 +20,8 @@ public final class w9a {
     }
 
     public w9a(long j, long j2) {
-        uaf.f(j >= 0);
-        uaf.f(j2 >= 0);
+        vaf.f(j >= 0);
+        vaf.f(j2 >= 0);
         this.a = j;
         this.b = j2;
     }

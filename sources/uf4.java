@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uf4 extends zg0 {
     public static Pattern J;
@@ -1020,7 +1020,7 @@ public final class uf4 extends zg0 {
                                             file3 = B;
                                             if (!fc7.b5(fc7Var4.k) && !fc7Var4.S2() && !fc7Var4.k.noforwards) {
                                                 fc7Var = fc7Var4;
-                                                if (ycf.d(j10 < 0 ? 1 : bf2.V(getMessagesController().M0(Long.valueOf(-j10))) ? 4 : 2, G, fc7Var, this.currentAccount)) {
+                                                if (zcf.d(j10 < 0 ? 1 : bf2.V(getMessagesController().M0(Long.valueOf(-j10))) ? 4 : 2, G, fc7Var, this.currentAccount)) {
                                                     B = i6 == 0 ? B(100) : B(101);
                                                     if (B == null) {
                                                         B = file3;
@@ -1060,7 +1060,7 @@ public final class uf4 extends zg0 {
                                         int i11 = G.c;
                                         if (i11 != 5 && i11 != 13 && i11 != 2) {
                                             fc7Var = null;
-                                            if (ycf.d(j10 < 0 ? 1 : bf2.V(getMessagesController().M0(Long.valueOf(-j10))) ? 4 : 2, G, fc7Var, this.currentAccount)) {
+                                            if (zcf.d(j10 < 0 ? 1 : bf2.V(getMessagesController().M0(Long.valueOf(-j10))) ? 4 : 2, G, fc7Var, this.currentAccount)) {
                                             }
                                         }
                                         if (!TextUtils.isEmpty(D(document))) {

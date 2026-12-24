@@ -3,7 +3,7 @@
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pv3 implements dy3 {
     public final /* synthetic */ byte a;
@@ -114,7 +114,7 @@ public final class pv3 implements dy3 {
         switch (this.a) {
             case 0:
                 if (this.b) {
-                    uaf.p(this.c != -9223372036854775807L);
+                    vaf.p(this.c != -9223372036854775807L);
                     for (wec wecVar : (wec[]) this.g) {
                         wecVar.a(this.c, 1, this.e, 0, null);
                     }
@@ -125,7 +125,7 @@ public final class pv3 implements dy3 {
             default:
                 ((wec) this.g).getClass();
                 if (this.b && (i = this.d) != 0 && this.e == i) {
-                    uaf.p(this.c != -9223372036854775807L);
+                    vaf.p(this.c != -9223372036854775807L);
                     ((wec) this.g).a(this.c, 1, this.d, 0, null);
                     this.b = false;
                     break;

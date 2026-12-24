@@ -20,7 +20,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class g81 extends oa {
     public final /* synthetic */ byte d;
@@ -407,12 +407,12 @@ public final class g81 extends oa {
                             paint4.setStrokeCap(cap);
                             g19 g19Var = new g19((byte) 12, context, ahbVar);
                             ahbVar.f = g19Var;
-                            ahbVar.addView(g19Var, n6f.c(-2.0f, -1));
+                            ahbVar.addView(g19Var, o6f.c(-2.0f, -1));
                             LinearLayout linearLayout = new LinearLayout(context);
                             linearLayout.setOrientation(1);
-                            ahbVar.addView(linearLayout, n6f.c(-2.0f, -1));
+                            ahbVar.addView(linearLayout, o6f.c(-2.0f, -1));
                             y19 y19Var = new y19(context, (byte) 13);
-                            linearLayout.addView(y19Var, n6f.k(21.0f, 40.0f, 21.0f, 16.0f, -1, -2));
+                            linearLayout.addView(y19Var, o6f.k(21.0f, 40.0f, 21.0f, 16.0f, -1, -2));
                             TextView textView = new TextView(context);
                             ahbVar.w = textView;
                             int i2 = p0c.s6;
@@ -453,19 +453,19 @@ public final class g81 extends oa {
                             textView5.setCompoundDrawablePadding(bm.M(6.0f));
                             textView3.setCompoundDrawablesWithIntrinsicBounds(p0c.I(bm.M(10.0f), ahbVar.y), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView3.setCompoundDrawablePadding(bm.M(6.0f));
-                            y19Var.addView(textView, n6f.c(-2.0f, -2));
-                            y19Var.addView(textView3, n6f.c(-2.0f, -2));
-                            y19Var.addView(textView2, n6f.c(-2.0f, -2));
-                            y19Var.addView(textView5, n6f.c(-2.0f, -2));
-                            y19Var.addView(textView4, n6f.c(-2.0f, -2));
+                            y19Var.addView(textView, o6f.c(-2.0f, -2));
+                            y19Var.addView(textView3, o6f.c(-2.0f, -2));
+                            y19Var.addView(textView2, o6f.c(-2.0f, -2));
+                            y19Var.addView(textView5, o6f.c(-2.0f, -2));
+                            y19Var.addView(textView4, o6f.c(-2.0f, -2));
                             View view3 = new View(ahbVar.getContext());
                             ahbVar.x = view3;
-                            linearLayout.addView(view3, n6f.t(-1, -2, 0, 21, 0, 0, 0));
+                            linearLayout.addView(view3, o6f.t(-1, -2, 0, 21, 0, 0, 0));
                             view3.getLayoutParams().height = 1;
                             r1c.h(p0c.X6, null, view3);
                             fzb fzbVar = new fzb(ahbVar.getContext());
                             ahbVar.E = fzbVar;
-                            linearLayout.addView(fzbVar, n6f.o(-1, -2));
+                            linearLayout.addView(fzbVar, o6f.o(-1, -2));
                             view = ahbVar;
                             break;
                         case 3:
@@ -610,7 +610,7 @@ public final class g81 extends oa {
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
                         r1c.s(imageView, p0c.p6, notificationsCustomSettingsActivity.getResourceProvider(), PorterDuff.Mode.SRC_IN);
                         imageView.setImageResource(R.drawable.msg_expand);
-                        cz7Var.addView(imageView, n6f.d(24, 24.0f, (wi6.a0 ? 3 : 5) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+                        cz7Var.addView(imageView, o6f.d(24, 24.0f, (wi6.a0 ? 3 : 5) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
                         iy7Var = cz7Var;
                         break;
                 }

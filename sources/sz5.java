@@ -29,7 +29,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sz5 implements Runnable {
     public final /* synthetic */ byte a;
@@ -310,7 +310,7 @@ public final /* synthetic */ class sz5 implements Runnable {
                             if (sb2.length() > 0) {
                                 sb2.append(',');
                             }
-                            sb2.append(xef.c(intValue));
+                            sb2.append(yef.c(intValue));
                         }
                         Log.i("tmessages", "DEBUG_THEME keys on screen (" + r.size() + "): " + ((Object) sb2));
                         break;

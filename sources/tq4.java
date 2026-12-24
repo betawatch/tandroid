@@ -3,7 +3,7 @@
 import java.io.Serializable;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tq4 implements kq4 {
     public final /* synthetic */ byte a = 0;
@@ -64,7 +64,7 @@ public final class tq4 implements kq4 {
                             Object obj5 = sq4Var.b;
                             i = sq4Var.d;
                             if (i != 0) {
-                                icf.b(obj5);
+                                jcf.b(obj5);
                                 kq4 kq4Var = this.b;
                                 sq4Var.a = this;
                                 sq4Var.d = 1;
@@ -80,7 +80,7 @@ public final class tq4 implements kq4 {
                                     return null;
                                 }
                                 tq4 tq4Var2 = sq4Var.a;
-                                icf.b(obj5);
+                                jcf.b(obj5);
                                 this = tq4Var2;
                             }
                             return obj3;
@@ -105,7 +105,7 @@ public final class tq4 implements kq4 {
                         obj2 = yq4Var.b;
                         i2 = yq4Var.c;
                         if (i2 != 0) {
-                            icf.b(obj2);
+                            jcf.b(obj2);
                             la3 la3Var = (la3) this.c;
                             yq4Var.a = this;
                             yq4Var.e = obj;
@@ -120,7 +120,7 @@ public final class tq4 implements kq4 {
                                     return null;
                                 }
                                 tq4 tq4Var3 = yq4Var.a;
-                                icf.b(obj2);
+                                jcf.b(obj2);
                                 tq4Var = tq4Var3;
                                 if (z) {
                                     return obj3;
@@ -129,7 +129,7 @@ public final class tq4 implements kq4 {
                             }
                             obj = yq4Var.e;
                             tq4 tq4Var4 = yq4Var.a;
-                            icf.b(obj2);
+                            jcf.b(obj2);
                             r9 = tq4Var4;
                         }
                         if (!((Boolean) obj2).booleanValue()) {

@@ -7,7 +7,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cd2 extends FrameLayout implements h0c {
     public final k9a a;
@@ -24,12 +24,12 @@ public final class cd2 extends FrameLayout implements h0c {
         k9a k9aVar = new k9a(this, context);
         this.a = k9aVar;
         k9aVar.setWillNotDraw(false);
-        addView(k9aVar, n6f.e(36, 36, 17));
+        addView(k9aVar, o6f.e(36, 36, 17));
         RadialProgressView radialProgressView = new RadialProgressView(context, k0cVar);
         this.b = radialProgressView;
         radialProgressView.setSize(bm.M(28.0f));
         radialProgressView.setProgressColor(p0c.u0(p0c.g1(k0cVar) ? p0c.Ea : p0c.Tc, k0cVar));
-        k9aVar.addView(radialProgressView, n6f.e(32, 32, 17));
+        k9aVar.addView(radialProgressView, o6f.e(32, 32, 17));
     }
 
     @Override // android.widget.FrameLayout, android.view.View

@@ -5,7 +5,7 @@ import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class jla implements Comparator {
     public final /* synthetic */ byte a;
@@ -108,7 +108,7 @@ public final /* synthetic */ class jla implements Comparator {
             case 13:
                 return Integer.compare(((o0c) obj).W, ((o0c) obj2).W);
             case 14:
-                return String.valueOf(xef.c(((Integer) obj).intValue())).compareTo(String.valueOf(xef.c(((Integer) obj2).intValue())));
+                return String.valueOf(yef.c(((Integer) obj).intValue())).compareTo(String.valueOf(yef.c(((Integer) obj2).intValue())));
             case 15:
                 i4c i4cVar = (i4c) obj;
                 i4c i4cVar2 = (i4c) obj2;

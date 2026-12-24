@@ -6,7 +6,7 @@ import android.graphics.Bitmap;
 import android.os.Build;
 import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ex7 extends tx7 {
     public IconCompat e;
@@ -21,7 +21,7 @@ public final class ex7 extends tx7 {
         IconCompat iconCompat = this.e;
         if (iconCompat != null) {
             if (Build.VERSION.SDK_INT >= 31) {
-                dx7.a(bigContentTitle, d4f.a(iconCompat, context));
+                dx7.a(bigContentTitle, e4f.a(iconCompat, context));
             } else if (iconCompat.i() == 1) {
                 bigContentTitle = bigContentTitle.bigPicture(this.e.f());
             }
@@ -31,7 +31,7 @@ public final class ex7 extends tx7 {
             if (iconCompat2 == null) {
                 bigContentTitle.bigLargeIcon((Bitmap) null);
             } else {
-                cx7.a(bigContentTitle, d4f.a(iconCompat2, context));
+                cx7.a(bigContentTitle, e4f.a(iconCompat2, context));
             }
         }
         if (this.d) {

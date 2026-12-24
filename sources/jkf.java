@@ -1,16 +1,33 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class jkf {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, g3e g3eVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(g3eVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(g3eVar) != obj && atomicReferenceFieldUpdater.get(g3eVar) != obj) {
-                return false;
-            }
-        }
-        return true;
+    public s2e a(w7e w7eVar) {
+        return (s2e) x2e.d.getAndSet(w7eVar, s2e.d);
+    }
+
+    public a3e b(w7e w7eVar) {
+        return (a3e) x2e.c.getAndSet(w7eVar, a3e.c);
+    }
+
+    public void c(a3e a3eVar, a3e a3eVar2) {
+        x2e.b.lazySet(a3eVar, a3eVar2);
+    }
+
+    public void d(a3e a3eVar, Thread thread) {
+        x2e.a.lazySet(a3eVar, thread);
+    }
+
+    public boolean e(w7e w7eVar, s2e s2eVar, s2e s2eVar2) {
+        return kkf.a(x2e.d, w7eVar, s2eVar, s2eVar2);
+    }
+
+    public boolean f(g3e g3eVar, Object obj, Object obj2) {
+        return kkf.a(x2e.e, g3eVar, obj, obj2);
+    }
+
+    public boolean g(g3e g3eVar, a3e a3eVar, a3e a3eVar2) {
+        return kkf.a(x2e.c, g3eVar, a3eVar, a3eVar2);
     }
 }

@@ -6,7 +6,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class oo7 extends FutureTask {
     public final /* synthetic */ ly a;
@@ -35,9 +35,9 @@ public final class oo7 extends FutureTask {
             }
             lyVar.b(null);
         } catch (ExecutionException e2) {
-            gic.h("An error occurred while executing doInBackground()", e2.getCause());
+            xhc.h("An error occurred while executing doInBackground()", e2.getCause());
         } catch (Throwable th) {
-            gic.h("An error occurred while executing doInBackground()", th);
+            xhc.h("An error occurred while executing doInBackground()", th);
         }
     }
 }

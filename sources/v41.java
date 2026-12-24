@@ -13,7 +13,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class v41 implements kw4 {
     public final /* synthetic */ byte a;
@@ -304,7 +304,7 @@ public final /* synthetic */ class v41 implements kw4 {
             case 8:
                 so5 so5Var = (so5) obj;
                 so5Var.f();
-                return lv5.q(e7f.b(so5Var.Z.b, new v41(b2)));
+                return lv5.q(f7f.b(so5Var.Z.b, new v41(b2)));
             case 9:
                 xob xobVar = (xob) obj;
                 xobVar.getClass();
@@ -431,9 +431,9 @@ public final /* synthetic */ class v41 implements kw4 {
                         if (j08Var2.c != 0) {
                             i5 = -1;
                             while (i5 >= 0) {
-                                uaf.j(i5, j08Var2.c);
+                                vaf.j(i5, j08Var2.c);
                                 Object obj3 = j08Var2.a[i5];
-                                uaf.j(i5, j08Var2.c);
+                                vaf.j(i5, j08Var2.c);
                                 tv5Var.c(j08Var2.b[i5], obj3);
                                 i5++;
                                 if (i5 >= j08Var2.c) {
@@ -466,7 +466,7 @@ public final /* synthetic */ class v41 implements kw4 {
             case 15:
                 return Long.valueOf(((f73) obj).c);
             case 16:
-                return lv5.q(e7f.b(((h17) obj).s().b, new v41(b2)));
+                return lv5.q(f7f.b(((h17) obj).s().b, new v41(b2)));
             case 17:
                 Bundle bundle8 = (Bundle) obj;
                 is4 is4Var = is4.Z;
@@ -600,7 +600,7 @@ public final /* synthetic */ class v41 implements kw4 {
                 sec secVar = new sec(bundle12.getString(sec.g, ""), (is4[]) b.toArray(new is4[0]));
                 int[] intArray = bundle11.getIntArray(yec.d);
                 intArray.getClass();
-                return new yec(secVar, o4f.a(intArray));
+                return new yec(secVar, p4f.a(intArray));
             default:
                 cfc cfcVar = (cfc) obj;
                 cfcVar.getClass();

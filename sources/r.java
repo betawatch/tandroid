@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r implements dqc {
     public final /* synthetic */ byte a;
@@ -149,7 +149,7 @@ public final /* synthetic */ class r implements dqc {
                 }
                 if (num.intValue() == 5) {
                     zArr[0] = false;
-                    haf.c(R.raw.permission_request_location, 2131746895, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new w85((Object) l78Var, (Object) a78Var, (byte) 21), z), c3 == true ? 1 : 0));
+                    iaf.c(R.raw.permission_request_location, 2131746895, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new w85((Object) l78Var, (Object) a78Var, (byte) 21), z), c3 == true ? 1 : 0));
                     return Boolean.FALSE;
                 }
                 if (num.intValue() == 6) {
@@ -239,7 +239,7 @@ public final /* synthetic */ class r implements dqc {
                 textView.setBackground(Z);
                 r1c.j(textView, Z, K, null, k0cVar2);
                 textView.setText(fbb.S0(fbb.L0(l.longValue()) + " 💎", 0.75f));
-                bdf.a(textView);
+                cdf.a(textView);
                 textView.setOnClickListener(new b09((EditTextBoldCursor) obj2, l, (byte) 17));
                 return textView;
         }

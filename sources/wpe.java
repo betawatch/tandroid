@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wpe extends yme {
     public final transient Object[] r;
@@ -17,7 +17,7 @@ public final class wpe extends yme {
 
     @Override // java.util.List
     public final Object get(int i) {
-        ykf.a(i, this.w);
+        zkf.a(i, this.w);
         Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
         obj.getClass();
         return obj;

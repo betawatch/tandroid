@@ -18,7 +18,7 @@ import org.telegram.tlgen.TLMethod_phone_deleteConferenceCallParticipants;
 import org.telegram.tlgen.TLMethod_phone_getGroupCallChainBlocks;
 import org.telegram.tlgen.TLMethod_phone_sendConferenceCallBroadcast;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class ConferenceCall {
     public static final int PERMISSION_ADD = 1;
@@ -45,7 +45,7 @@ public class ConferenceCall {
     private final Runnable pollRunnable = new eu2(this, 2);
     private final int[] pollRequestId = new int[2];
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static final class CallParticipant {
         int permissions;
         long public_key_id;
@@ -59,7 +59,7 @@ public class ConferenceCall {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static final class CallState {
         int height;
         CallParticipant[] participants;
@@ -97,7 +97,7 @@ public class ConferenceCall {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static final class CallVerificationState {
         byte[] emoji_hash;
         int height;
@@ -116,7 +116,7 @@ public class ConferenceCall {
         }
     }
 
-    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+    /* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
     public static final class CallVerificationWords {
         int height;
         String[] words;

@@ -47,7 +47,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class yja implements gf9, im9, w79 {
     public static yja f;
@@ -638,7 +638,7 @@ public final class yja implements gf9, im9, w79 {
                     emc emcVar = emc.a;
                     j03 j03Var = j03.a;
                     if (i != 0) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         if (!(((es2) this.c).v() instanceof dw5)) {
                             return emcVar;
                         }
@@ -655,7 +655,7 @@ public final class yja implements gf9, im9, w79 {
                             or7Var2 = r2aVar.b;
                             yjaVar = r2aVar.a;
                             try {
-                                icf.b(obj);
+                                jcf.b(obj);
                                 ((es2) yjaVar.c).B(emcVar);
                                 or7Var2.f(null);
                                 return emcVar;
@@ -667,7 +667,7 @@ public final class yja implements gf9, im9, w79 {
                         }
                         or7 or7Var3 = r2aVar.b;
                         yja yjaVar2 = r2aVar.a;
-                        icf.b(obj);
+                        jcf.b(obj);
                         or7Var = or7Var3;
                         this = yjaVar2;
                     }
@@ -805,7 +805,7 @@ public final class yja implements gf9, im9, w79 {
         HashMap hashMap = (HashMap) this.d;
         ArrayList h2 = h(list);
         if (h2.size() < 2) {
-            return (gi0) s4f.a(h2, null);
+            return (gi0) t4f.a(h2, null);
         }
         Collections.sort(h2, new wa((byte) 8));
         ArrayList arrayList = new ArrayList();
@@ -837,7 +837,7 @@ public final class yja implements gf9, im9, w79 {
         int i6 = 0;
         while (true) {
             if (i >= subList.size()) {
-                gi0Var = (gi0) s4f.b(subList);
+                gi0Var = (gi0) t4f.b(subList);
                 break;
             }
             gi0Var = (gi0) subList.get(i);
@@ -921,7 +921,7 @@ public final class yja implements gf9, im9, w79 {
     public final a50 i() {
         f77 f77Var;
         if (!((y4c) this.d).p() && (f77Var = (f77) this.e) != null) {
-            uaf.f(((y4c) this.d).b(f77Var.a) != -1);
+            vaf.f(((y4c) this.d).b(f77Var.a) != -1);
         }
         return new a50(this);
     }
@@ -990,7 +990,7 @@ public final class yja implements gf9, im9, w79 {
                 Object obj = fa3Var.b;
                 i = fa3Var.d;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     List list = (List) this.d;
                     j03 j03Var = j03.a;
                     if (list == null || list.isEmpty()) {
@@ -1008,7 +1008,7 @@ public final class yja implements gf9, im9, w79 {
                 }
                 if (i == 1) {
                     this = fa3Var.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                     a93Var = (a93) obj;
                 } else {
                     if (i != 2) {
@@ -1016,7 +1016,7 @@ public final class yja implements gf9, im9, w79 {
                         return null;
                     }
                     this = fa3Var.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                     a93Var = (a93) obj;
                 }
                 ((eb3) this.e).h.W(a93Var);
@@ -1077,7 +1077,7 @@ public final class yja implements gf9, im9, w79 {
                 IconCompat a = zw7Var.a();
                 boolean z = zw7Var.d;
                 Bundle bundle2 = zw7Var.a;
-                Notification.Action.Builder a2 = vx7.a(a != null ? d4f.a(a, null) : null, zw7Var.h, zw7Var.i);
+                Notification.Action.Builder a2 = vx7.a(a != null ? e4f.a(a, null) : null, zw7Var.h, zw7Var.i);
                 Bundle bundle3 = new Bundle(bundle2);
                 bundle3.putBoolean("android.support.allowGeneratedReplies", z);
                 int i2 = Build.VERSION.SDK_INT;

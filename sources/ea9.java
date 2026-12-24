@@ -14,7 +14,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class ea9 extends FrameLayout implements tw7 {
     public static final long[] L = {5449505950283078474L, 5420315771991497307L, 5373141891321699086L, 5373026167722876724L, 5435957248314579621L, 5440354006335495210L, 5436040291507247633L, 5445284980978621387L, 5442983582882601962L, 5409008750893734809L, 5371017798065592581L, 5472030678633684592L, 5467583879948803288L, 5471952986970267163L, 5415696465945173620L, 5397915559037785261L, 5283020991981693429L, 5283051451889756068L, 5282816560128336499L, 5465449362807070392L, 5470012829983580233L};
@@ -70,10 +70,10 @@ public abstract class ea9 extends FrameLayout implements tw7 {
         z99Var.setVerticalScrollBarEnabled(false);
         z99Var.setClipToPadding(false);
         z99Var.l(new eq7(qa9Var, (byte) 10));
-        addView(z99Var, n6f.c(-1.0f, -1));
+        addView(z99Var, o6f.c(-1.0f, -1));
         da9 da9Var = new da9(qa9Var, activity);
         this.h = da9Var;
-        addView(da9Var, n6f.e(-1, 36, 48));
+        addView(da9Var, o6f.e(-1, 36, 48));
         e();
     }
 

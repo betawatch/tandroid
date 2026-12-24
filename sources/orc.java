@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class orc {
     public final pt a;
@@ -80,19 +80,19 @@ public abstract class orc {
         try {
             return (qrc) c(readString).invoke(null, a());
         } catch (ClassNotFoundException e) {
-            gic.h("VersionedParcel encountered ClassNotFoundException", e);
+            xhc.h("VersionedParcel encountered ClassNotFoundException", e);
             return null;
         } catch (IllegalAccessException e2) {
-            gic.h("VersionedParcel encountered IllegalAccessException", e2);
+            xhc.h("VersionedParcel encountered IllegalAccessException", e2);
             return null;
         } catch (NoSuchMethodException e3) {
-            gic.h("VersionedParcel encountered NoSuchMethodException", e3);
+            xhc.h("VersionedParcel encountered NoSuchMethodException", e3);
             return null;
         } catch (InvocationTargetException e4) {
             if (e4.getCause() instanceof RuntimeException) {
                 throw ((RuntimeException) e4.getCause());
             }
-            gic.h("VersionedParcel encountered InvocationTargetException", e4);
+            xhc.h("VersionedParcel encountered InvocationTargetException", e4);
             return null;
         }
     }
@@ -129,19 +129,19 @@ public abstract class orc {
                     parcel.setDataPosition(dataPosition);
                 }
             } catch (ClassNotFoundException e) {
-                gic.h("VersionedParcel encountered ClassNotFoundException", e);
+                xhc.h("VersionedParcel encountered ClassNotFoundException", e);
             } catch (IllegalAccessException e2) {
-                gic.h("VersionedParcel encountered IllegalAccessException", e2);
+                xhc.h("VersionedParcel encountered IllegalAccessException", e2);
             } catch (NoSuchMethodException e3) {
-                gic.h("VersionedParcel encountered NoSuchMethodException", e3);
+                xhc.h("VersionedParcel encountered NoSuchMethodException", e3);
             } catch (InvocationTargetException e4) {
                 if (e4.getCause() instanceof RuntimeException) {
                     throw ((RuntimeException) e4.getCause());
                 }
-                gic.h("VersionedParcel encountered InvocationTargetException", e4);
+                xhc.h("VersionedParcel encountered InvocationTargetException", e4);
             }
         } catch (ClassNotFoundException e5) {
-            gic.h(qrcVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
+            xhc.h(qrcVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
         }
     }
 }

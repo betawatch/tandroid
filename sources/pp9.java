@@ -16,7 +16,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tlgen.TLMethod_messages_composeRichMessageWithAI;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pp9 extends sz0 {
     public final int O1;
@@ -49,12 +49,12 @@ public final class pp9 extends sz0 {
         int i3 = p0c.A6;
         r1c.X(textView, i3, k0cVar);
         textView.setGravity(19);
-        frameLayout.addView(textView, n6f.d(-1, 56.0f, 51, 22.0f, 6.0f, 56.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-1, 56.0f, 51, 22.0f, 6.0f, 56.0f, 0.0f));
         this.y1 = bm.M(-8.0f);
         ImageView k = ho4.k(context, R.drawable.ic_close_white);
         k.setScaleType(ImageView.ScaleType.CENTER);
         r1c.s(k, i3, k0cVar, PorterDuff.Mode.SRC_IN);
-        bdf.a(k);
+        cdf.a(k);
         final byte b2 = 0;
         k.setOnClickListener(new View.OnClickListener(this) { // from class: np9
             public final /* synthetic */ pp9 b;
@@ -101,7 +101,7 @@ public final class pp9 extends sz0 {
                 }
             }
         });
-        frameLayout.addView(k, n6f.d(48, 48.0f, 53, 0.0f, 10.0f, 12.0f, 0.0f));
+        frameLayout.addView(k, o6f.d(48, 48.0f, 53, 0.0f, 10.0f, 12.0f, 0.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.S1 = frameLayout2;
         su9 su9Var = new su9(i, k0cVar, context);
@@ -113,7 +113,7 @@ public final class pp9 extends sz0 {
         n1c M2 = r1c.M(i4);
         su9Var.setBackground(Z);
         r1c.j(su9Var, Z, M2, null, k0cVar);
-        frameLayout2.addView(su9Var, n6f.c(-2.0f, -1));
+        frameLayout2.addView(su9Var, o6f.c(-2.0f, -1));
         frameLayout2.setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), 0);
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.U1 = frameLayout3;
@@ -127,7 +127,7 @@ public final class pp9 extends sz0 {
         bx3Var.setBackground(Z2);
         r1c.j(bx3Var, Z2, M3, null, k0cVar);
         ax3Var.addTextChangedListener(new op9(this));
-        frameLayout3.addView(bx3Var, n6f.c(-2.0f, -1));
+        frameLayout3.addView(bx3Var, o6f.c(-2.0f, -1));
         frameLayout3.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
         l61 i5 = m0c.i(24, k0cVar, context, true);
         this.W1 = i5;
@@ -177,7 +177,7 @@ public final class pp9 extends sz0 {
                 }
             }
         });
-        this.b.addView(i5, n6f.d(-1, 48.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
+        this.b.addView(i5, o6f.d(-1, 48.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
         ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).leftMargin += this.s0;
         ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).rightMargin += this.s0;
         qe3 qe3Var = new qe3();

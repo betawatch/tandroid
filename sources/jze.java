@@ -5,7 +5,7 @@ import java.io.Closeable;
 import java.io.EOFException;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jze implements Closeable {
     public final ByteArrayInputStream a;
@@ -25,7 +25,7 @@ public final class jze implements Closeable {
         h();
         long g = g();
         if (g < 0) {
-            gic.g("the maximum supported array length is 9223372036854775807");
+            xhc.g("the maximum supported array length is 9223372036854775807");
             return 0L;
         }
         if (g > 0) {
@@ -51,7 +51,7 @@ public final class jze implements Closeable {
         if (g >= 0) {
             return z ? g : ~g;
         }
-        gic.g("the maximum supported unsigned/negative integer is 9223372036854775807");
+        xhc.g("the maximum supported unsigned/negative integer is 9223372036854775807");
         return 0L;
     }
 
@@ -66,7 +66,7 @@ public final class jze implements Closeable {
         h();
         long g = g();
         if (g < 0 || g > 4611686018427387903L) {
-            gic.g("the maximum supported map length is 4611686018427387903L");
+            xhc.g("the maximum supported map length is 4611686018427387903L");
             return 0L;
         }
         if (g > 0) {
@@ -228,7 +228,7 @@ public final class jze implements Closeable {
         h();
         long g = g();
         if (g < 0 || g > 2147483647L) {
-            gic.g("the maximum supported byte/text string length is 2147483647 bytes");
+            xhc.g("the maximum supported byte/text string length is 2147483647 bytes");
             return null;
         }
         if (this.a.available() < g) {

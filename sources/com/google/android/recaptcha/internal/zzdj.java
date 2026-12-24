@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzdj {
     private Object zza;
@@ -32,7 +32,7 @@ public final class zzdj {
                     Object obj2 = zzdgVar.zzb;
                     i = zzdgVar.zzd;
                     if (i != 0) {
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         mr7 mr7Var = this.zzb;
                         zzdgVar.zze = (zzmc) obj;
                         zzdgVar.zza = mr7Var;
@@ -50,7 +50,7 @@ public final class zzdj {
                         }
                         ?? r5 = (mr7) zzdgVar.zza;
                         zzmc zzmcVar = zzdgVar.zze;
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         or7Var = r5;
                         obj = zzmcVar;
                     }
@@ -88,7 +88,7 @@ public final class zzdj {
                     Object obj = zzdhVar.zzb;
                     i = zzdhVar.zzd;
                     if (i != 0) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         mr7 mr7Var = this.zzb;
                         zzdhVar.zze = (zzmc[]) objArr;
                         zzdhVar.zza = mr7Var;
@@ -106,7 +106,7 @@ public final class zzdj {
                         }
                         ?? r5 = (mr7) zzdhVar.zza;
                         zzmc[] zzmcVarArr = zzdhVar.zze;
-                        icf.b(obj);
+                        jcf.b(obj);
                         or7Var = r5;
                         objArr = zzmcVarArr;
                     }
@@ -144,7 +144,7 @@ public final class zzdj {
                     Object obj2 = zzdiVar.zzb;
                     i = zzdiVar.zzd;
                     if (i != 0) {
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         mr7 mr7Var = this.zzb;
                         zzdiVar.zze = (zzmc) obj;
                         zzdiVar.zza = mr7Var;
@@ -162,7 +162,7 @@ public final class zzdj {
                         }
                         ?? r5 = (mr7) zzdiVar.zza;
                         zzmc zzmcVar = zzdiVar.zze;
-                        icf.b(obj2);
+                        jcf.b(obj2);
                         or7Var = r5;
                         obj = zzmcVar;
                     }

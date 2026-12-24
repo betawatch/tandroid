@@ -2,7 +2,7 @@
 
 import java.io.File;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class m90 {
     public final l90 a;
@@ -12,7 +12,7 @@ public final class m90 {
     public m90(l90 l90Var, String str, File file) {
         this.a = l90Var;
         if (str == null) {
-            hed.f("Null sessionId");
+            hed.e("Null sessionId");
             throw null;
         }
         this.b = str;

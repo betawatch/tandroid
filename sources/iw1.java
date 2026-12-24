@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class iw1 extends FrameLayout {
     public final hw1 a;
@@ -45,7 +45,7 @@ public abstract class iw1 extends FrameLayout {
                 yr1Var.setPadding(0, i, 0, 0);
             }
             hw1Var.Fa();
-            addView(this.c, n6f.c(-1.0f, -1));
+            addView(this.c, o6f.c(-1.0f, -1));
             if (this.e) {
                 hw1Var.onResume();
             }

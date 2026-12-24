@@ -11,7 +11,7 @@ import android.view.View;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ah6 extends View {
     public final Drawable a;
@@ -27,7 +27,7 @@ public final class ah6 extends View {
         Paint paint2 = new Paint(1);
         this.c = paint2;
         this.d = new gn(this, 0L, 320L, a73.h);
-        bdf.a(this);
+        cdf.a(this);
         this.a = context.getResources().getDrawable(R.drawable.media_live_on).mutate();
         Paint.Style style = Paint.Style.STROKE;
         paint2.setStyle(style);

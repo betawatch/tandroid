@@ -14,9 +14,9 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class df1 implements dic {
+public final class df1 implements eic {
     public final pr4 a;
     public final ConnectivityManager b;
     public final Context c;
@@ -146,7 +146,7 @@ public final class df1 implements dic {
             try {
                 i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
             } catch (PackageManager.NameNotFoundException e) {
-                f7f.b("CctTransportBackend", "Unable to find version code for package", e);
+                g7f.b("CctTransportBackend", "Unable to find version code for package", e);
             }
             c.a("application_build", Integer.toString(i2));
             return c.b();

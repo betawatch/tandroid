@@ -3,7 +3,7 @@
 import java.util.concurrent.CancellationException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class m0f {
     /* JADX WARN: Code restructure failed: missing block: B:24:0x008b, code lost:
@@ -35,7 +35,7 @@ public abstract class m0f {
                     i = lq4Var.f;
                     j03 j03Var = j03.a;
                     if (i != 0) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         if (kq4Var instanceof d4c) {
                             throw ((d4c) kq4Var).a;
                         }
@@ -61,7 +61,7 @@ public abstract class m0f {
                         e21Var2 = lq4Var.c;
                         fz8Var = lq4Var.b;
                         kq4Var2 = lq4Var.a;
-                        icf.b(obj);
+                        jcf.b(obj);
                         kq4 kq4Var3 = kq4Var2;
                         e21Var = e21Var2;
                         kq4Var = kq4Var3;
@@ -104,7 +104,7 @@ public abstract class m0f {
                     e21Var2 = lq4Var.c;
                     fz8Var = lq4Var.b;
                     kq4Var2 = lq4Var.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                     if (!((Boolean) obj).booleanValue()) {
                     }
                 }

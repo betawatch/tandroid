@@ -1,11 +1,54 @@
 // default package
 
-import android.os.Build;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class maf {
-    public static boolean a() {
-        return Build.VERSION.SDK_INT >= 26;
+public final class maf extends caf {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // caf
+    public final void a(q6f q6fVar, q6f q6fVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) mjf.l(q6fVar2, j);
+        int size = list.size();
+        List list2 = (List) mjf.l(q6fVar, j);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof haf ? new s9f(size) : ((list2 instanceof bff) && (list2 instanceof n8f)) ? ((n8f) list2).zza(size) : new ArrayList(size);
+            mjf.d(j, q6fVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                mjf.d(j, q6fVar, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof xif) {
+                xif xifVar = (xif) list2;
+                s9f s9fVar = new s9f(xifVar.a.size() + size);
+                s9fVar.addAll(xifVar);
+                mjf.d(j, q6fVar, s9fVar);
+                arrayList = s9fVar;
+            } else if ((list2 instanceof bff) && (list2 instanceof n8f)) {
+                n8f n8fVar = (n8f) list2;
+                if (!n8fVar.zza()) {
+                    list2 = n8fVar.zza(list2.size() + size);
+                    mjf.d(j, q6fVar, list2);
+                }
+            }
+            list2 = arrayList;
+        }
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        mjf.d(j, q6fVar, list);
     }
 }

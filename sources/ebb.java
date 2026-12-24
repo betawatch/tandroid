@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class ebb extends LinearLayout implements tw7 {
     public final int a;
@@ -33,8 +33,8 @@ public final class ebb extends LinearLayout implements tw7 {
         r1c.h(p0c.X6, k0cVar, view);
         if (bwaVar == null) {
             this.d = null;
-            addView(n, n6f.o(-1, 48));
-            addView(view, new LinearLayout.LayoutParams(n6f.z(-1.0f), n6f.z(1.0f / bm.p)));
+            addView(n, o6f.o(-1, 48));
+            addView(view, new LinearLayout.LayoutParams(o6f.z(-1.0f), o6f.z(1.0f / bm.p)));
             setBackgroundColor(p0c.u0(p0c.b5, k0cVar));
         } else {
             setClipChildren(false);
@@ -42,9 +42,9 @@ public final class ebb extends LinearLayout implements tw7 {
             FrameLayout frameLayout = new FrameLayout(context);
             this.d = frameLayout;
             frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-            frameLayout.addView(n, n6f.e(-1, 48, 48));
+            frameLayout.addView(n, o6f.e(-1, 48, 48));
         }
-        addView(owcVar, n6f.o(-1, -1));
+        addView(owcVar, o6f.o(-1, -1));
     }
 
     public final void a(boolean z) {

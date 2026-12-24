@@ -34,7 +34,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 @Deprecated
 /* loaded from: classes2.dex */
 public class UndoView extends FrameLayout implements h0c {
@@ -103,7 +103,7 @@ public class UndoView extends FrameLayout implements h0c {
         int i2 = p0c.pj;
         r1c.G(dg1Var, i2, k0cVar);
         dg1Var.setMovementMethod(new bmc(this));
-        addView(dg1Var, n6f.d(-2, -2.0f, 51, 45.0f, 13.0f, 0.0f, 0.0f));
+        addView(dg1Var, o6f.d(-2, -2.0f, 51, 45.0f, 13.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 13.0f);
@@ -113,7 +113,7 @@ public class UndoView extends FrameLayout implements h0c {
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setMovementMethod(new xl((byte) 0));
-        addView(textView, n6f.d(-2, -2.0f, 51, 58.0f, 27.0f, 8.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, 51, 58.0f, 27.0f, 8.0f, 0.0f));
         fd9 fd9Var = new fd9(context);
         this.f = fd9Var;
         fd9Var.setScaleType(ImageView.ScaleType.CENTER);
@@ -133,27 +133,27 @@ public class UndoView extends FrameLayout implements h0c {
         i(i, "luc2", false);
         i(i, "luc1", false);
         i(i, "Oval", false);
-        addView(fd9Var, n6f.d(54, -2.0f, 19, 3.0f, 0.0f, 0.0f, 0.0f));
+        addView(fd9Var, o6f.d(54, -2.0f, 19, 3.0f, 0.0f, 0.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.h = mf0Var;
         mf0Var.setRoundRadius(bm.M(15.0f));
-        addView(mf0Var, n6f.d(30, 30.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(30, 30.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.n = linearLayout;
         linearLayout.setOrientation(0);
         linearLayout.setBackground(p0c.W(p0c.u0(i2, k0cVar) & 587202559, bm.M(2.0f), bm.M(2.0f)));
-        addView(linearLayout, n6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        addView(linearLayout, o6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
         linearLayout.setOnClickListener(new zlc(this, (byte) 0));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(R.drawable.chats_undo);
         r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView, n6f.t(-2, -2, 19, 4, 4, 0, 4));
+        linearLayout.addView(imageView, o6f.t(-2, -2, 19, 4, 4, 0, 4));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         xu2.r(textView2, 1, 14.0f);
         vu8.y(textView2, i2, k0cVar, null, 2131743362);
-        linearLayout.addView(textView2, n6f.t(-2, -2, 19, 6, 4, 8, 4));
+        linearLayout.addView(textView2, o6f.t(-2, -2, 19, 6, 4, 8, 4));
         this.G = new RectF(bm.M(15.0f), bm.M(15.0f), bm.M(33.0f), bm.M(33.0f));
         Paint paint = new Paint(1);
         this.F = paint;

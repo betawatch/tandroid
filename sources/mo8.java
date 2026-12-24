@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mo8 implements y97 {
     public int E;
@@ -72,7 +72,7 @@ public final class mo8 implements y97 {
         frameLayout.setBackground(p0c.d0(p0c.p1(0.12f, p0c.u0(p0c.y8, this.r)), 2, -1));
         frameLayout.setMinimumWidth(bm.M(220.0f));
         frameLayout.setOnClickListener(new lo8(this, runnable, (byte) 0));
-        this.s.a(frameLayout, n6f.o(-1, i));
+        this.s.a(frameLayout, o6f.o(-1, i));
         this.G = bm.M(i) + this.G;
     }
 

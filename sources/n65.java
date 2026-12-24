@@ -8,7 +8,7 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Collections;
 import java.util.Set;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class n65 {
     public final Context a;
@@ -24,11 +24,11 @@ public abstract class n65 {
     public final t65 k;
 
     public n65(Context context, ap apVar, xo xoVar, m65 m65Var) {
-        raf.i(context, "Null context is not permitted.");
-        raf.i(apVar, "Api must not be null.");
-        raf.i(m65Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");
+        saf.i(context, "Null context is not permitted.");
+        saf.i(apVar, "Api must not be null.");
+        saf.i(m65Var, "Settings must not be null; use Settings.DEFAULT_SETTINGS instead.");
         Context applicationContext = context.getApplicationContext();
-        raf.i(applicationContext, "The provided context did not have an application context.");
+        saf.i(applicationContext, "The provided context did not have an application context.");
         this.a = applicationContext;
         int i = Build.VERSION.SDK_INT;
         String attributionTag = (i < 30 || i < 30) ? null : context.getAttributionTag();
@@ -63,9 +63,9 @@ public abstract class n65 {
     }
 
     public final Task b(xq4 xq4Var) {
-        raf.i(((lld) xq4Var.b).a.b, "Listener has already been released.");
+        saf.i(((lld) xq4Var.b).a.b, "Listener has already been released.");
         awb awbVar = (awb) xq4Var.c;
-        raf.i((df6) awbVar.b, "Listener has already been released.");
+        saf.i((df6) awbVar.b, "Listener has already been released.");
         lld lldVar = (lld) xq4Var.b;
         t65 t65Var = this.k;
         t65Var.getClass();
@@ -78,7 +78,7 @@ public abstract class n65 {
     }
 
     public final Task c(df6 df6Var, int i) {
-        raf.i(df6Var, "Listener key cannot be null.");
+        saf.i(df6Var, "Listener key cannot be null.");
         t65 t65Var = this.k;
         t65Var.getClass();
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();

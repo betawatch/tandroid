@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class sea extends ai9 {
     public final ArrayList c = new ArrayList();
@@ -293,11 +293,11 @@ public final class sea extends ai9 {
                         n1c g = r1c.g(i3, 30);
                         y19Var.setBackground(h0);
                         r1c.j(y19Var, h0, M2, g, k0cVar);
-                        bdf.b(y19Var, 0.05f, 1.5f);
+                        cdf.b(y19Var, 0.05f, 1.5f);
                         y19Var.addView(textView);
                         d1c d1cVar = o42Var.a;
                         d1cVar.setClipChildren(false);
-                        d1cVar.addView(y19Var, n6f.t(-2, -2, 1, 0, 28, 0, 4));
+                        d1cVar.addView(y19Var, o6f.t(-2, -2, 1, 0, 28, 0, 4));
                     }
                     ud6Var.setText(spannableStringBuilder);
                 } else {

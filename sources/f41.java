@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f41 implements Runnable {
     public final /* synthetic */ byte a;
@@ -356,7 +356,7 @@ public final /* synthetic */ class f41 implements Runnable {
                         nb nbVar = new nb(pj1Var.getParentActivity(), new ij1(pj1Var, b2), false, 0);
                         nbVar.a(tL_messages_chats.chats.get(i11), i11 == tL_messages_chats.chats.size() - 1);
                         arrayList3.add(nbVar);
-                        pj1Var.M.addView(nbVar, n6f.o(-1, 72));
+                        pj1Var.M.addView(nbVar, o6f.o(-1, 72));
                         i11++;
                     }
                     pj1Var.m0();

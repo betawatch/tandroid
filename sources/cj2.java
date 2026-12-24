@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.p;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cj2 extends LinearLayout {
     public final /* synthetic */ byte a;
@@ -37,52 +37,52 @@ public final class cj2 extends LinearLayout {
                 frameLayout.setClipChildren(false);
                 frameLayout.setClipToPadding(false);
                 fub fubVar = new fub(context, 70, 0);
-                frameLayout.addView(fubVar, n6f.c(-1.0f, -1));
+                frameLayout.addView(fubVar, o6f.c(-1.0f, -1));
                 y5d y5dVar = new y5d(xw7.z2, context, false);
                 this.b = y5dVar;
                 y5dVar.setStarParticlesView(fubVar);
-                frameLayout.addView(y5dVar, n6f.d(xw7.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+                frameLayout.addView(y5dVar, o6f.d(xw7.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
                 y5dVar.setPaused(false);
-                addView(frameLayout, n6f.c(180.0f, -1));
+                addView(frameLayout, o6f.c(180.0f, -1));
                 TextView textView = new TextView(context);
                 this.c = textView;
                 xu2.r(textView, 1, 20.0f);
                 int i = p0c.d5;
                 r1c.X(textView, i, k0cVar);
                 textView.setGravity(17);
-                addView(textView, n6f.t(-2, -2, 1, 0, 2, 0, 0));
+                addView(textView, o6f.t(-2, -2, 1, 0, 2, 0, 0));
                 TextView textView2 = new TextView(context);
                 this.d = textView2;
                 textView2.setTextSize(1, 14.0f);
                 r1c.X(textView2, i, k0cVar);
                 textView2.setGravity(17);
-                addView(textView2, n6f.t(-2, -2, 1, 0, 9, 0, 18));
+                addView(textView2, o6f.t(-2, -2, 1, 0, 9, 0, 18));
                 break;
             default:
                 setOrientation(1);
                 FrameLayout frameLayout2 = new FrameLayout(context);
                 frameLayout2.setClipChildren(false);
                 frameLayout2.setClipToPadding(false);
-                frameLayout2.addView(new lab(context, 70, 0), n6f.c(-1.0f, -1));
+                frameLayout2.addView(new lab(context, 70, 0), o6f.c(-1.0f, -1));
                 mf0 mf0Var = new mf0(context);
                 this.b = mf0Var;
                 mf0Var.setRoundRadius(bm.M(50.0f));
-                frameLayout2.addView(mf0Var, n6f.d(100, 100.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-                addView(frameLayout2, n6f.c(150.0f, -1));
+                frameLayout2.addView(mf0Var, o6f.d(100, 100.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+                addView(frameLayout2, o6f.c(150.0f, -1));
                 TextView textView3 = new TextView(context);
                 this.c = textView3;
                 xu2.r(textView3, 1, 20.0f);
                 int i2 = p0c.d5;
                 r1c.X(textView3, i2, k0cVar);
                 textView3.setGravity(17);
-                addView(textView3, n6f.t(-2, -2, 1, 0, 2, 0, 0));
+                addView(textView3, o6f.t(-2, -2, 1, 0, 2, 0, 0));
                 ud6 ud6Var = new ud6(context, k0cVar);
                 this.d = ud6Var;
                 r1c.G(ud6Var, p0c.Rc, k0cVar);
                 ud6Var.setTextSize(1, 14.0f);
                 r1c.X(ud6Var, i2, k0cVar);
                 ud6Var.setGravity(17);
-                addView(ud6Var, n6f.t(-2, -2, 1, 0, 9, 0, 18));
+                addView(ud6Var, o6f.t(-2, -2, 1, 0, 9, 0, 18));
                 break;
         }
     }
@@ -192,19 +192,19 @@ public final class cj2 extends LinearLayout {
         r1c.x(this, mutate, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
         view.setBackground(mutate);
         if (wi6.a0) {
-            addView(view, n6f.t(16, 16, 16, 11, 0, 3, 0));
-            addView(joVar, n6f.t(-2, 16, 16, 0, 0, ((ImageView) this.b) != null ? 3 : 11, 0));
+            addView(view, o6f.t(16, 16, 16, 11, 0, 3, 0));
+            addView(joVar, o6f.t(-2, 16, 16, 0, 0, ((ImageView) this.b) != null ? 3 : 11, 0));
             View view2 = (ImageView) this.b;
             if (view2 != null) {
-                addView(view2, n6f.t(16, 16, 16, 0, 0, 11, 0));
+                addView(view2, o6f.t(16, 16, 16, 0, 0, 11, 0));
             }
         } else {
             View view3 = (ImageView) this.b;
             if (view3 != null) {
-                addView(view3, n6f.t(16, 16, 16, 11, 0, 3, 0));
+                addView(view3, o6f.t(16, 16, 16, 11, 0, 3, 0));
             }
-            addView(joVar, n6f.t(-2, 16, 16, ((ImageView) this.b) == null ? 11 : 0, 0, 3, 0));
-            addView(view, n6f.t(16, 16, 16, 0, 0, 11, 0));
+            addView(joVar, o6f.t(-2, 16, 16, ((ImageView) this.b) == null ? 11 : 0, 0, 3, 0));
+            addView(view, o6f.t(16, 16, 16, 0, 0, 11, 0));
         }
         int i3 = p0c.c6;
         Drawable W = p0c.W(p0c.u0(i3, k0cVar), 16, 16);
@@ -239,14 +239,14 @@ public final class cj2 extends LinearLayout {
         imageView.setBackground(c);
         imageView.setForeground(new InsetDrawable((Drawable) p0c.g0(bm.M(52.0f), 0, fp2.p(-1, 51)), bm.M(3.0f)));
         imageView.setColorFilter(-1);
-        addView(imageView, n6f.t(58, 58, 1, 0, 3, 0, 0));
+        addView(imageView, o6f.t(58, 58, 1, 0, 3, 0, 0));
         TextView textView = new TextView(launchActivity);
         this.d = textView;
         textView.setTextColor(-1);
         textView.setTextSize(1, 12.0f);
         textView.setSingleLine(true);
         textView.setGravity(1);
-        addView(textView, n6f.t(-2, -2, 1, 0, 6, 0, 0));
+        addView(textView, o6f.t(-2, -2, 1, 0, 6, 0, 0));
         imageView.setImageResource(i);
         textView.setText(str);
         setContentDescription(str);
@@ -263,19 +263,19 @@ public final class cj2 extends LinearLayout {
                 mf0 mf0Var = new mf0(context);
                 this.b = mf0Var;
                 mf0Var.setRoundRadius(bm.M(35.0f));
-                addView(mf0Var, n6f.r(70, 70, 1));
+                addView(mf0Var, o6f.r(70, 70, 1));
                 TextView textView = new TextView(context);
                 this.c = textView;
                 textView.setTypeface(bm.o());
                 textView.setTextSize(1, 20.0f);
                 textView.setGravity(17);
-                addView(textView, n6f.s(-1, -2, 0, 0.0f, 11.33f, 0.0f, 7.0f));
+                addView(textView, o6f.s(-1, -2, 0, 0.0f, 11.33f, 0.0f, 7.0f));
                 TextView textView2 = new TextView(context);
                 this.d = textView2;
                 textView2.setTextSize(1, 14.0f);
                 textView2.setLineSpacing(bm.M(2.0f), 1.0f);
                 textView2.setGravity(17);
-                addView(textView2, n6f.o(-1, -2));
+                addView(textView2, o6f.o(-1, -2));
                 break;
             default:
                 break;

@@ -21,7 +21,7 @@ import java.util.HashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout {
     public final HashMap E;
@@ -86,7 +86,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         if ((i2 & 1) > 0) {
             tt8 tt8Var = new tt8(context, k0cVar);
             this.K = tt8Var;
-            addView(tt8Var, n6f.c(-2.0f, -2));
+            addView(tt8Var, o6f.c(-2.0f, -2));
         }
         if ((i2 & 4) == 0) {
             try {
@@ -96,9 +96,9 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                 scrollView.setVerticalScrollBarEnabled(false);
                 tt8 tt8Var2 = this.K;
                 if (tt8Var2 != null) {
-                    tt8Var2.addView(scrollView, n6f.e(-2, -2, this.w ? 80 : 48));
+                    tt8Var2.addView(scrollView, o6f.e(-2, -2, this.w ? 80 : 48));
                 } else {
-                    addView(scrollView, n6f.c(-2.0f, -2));
+                    addView(scrollView, o6f.c(-2.0f, -2));
                 }
             } catch (Throwable th) {
                 zf4.g(th, true);
@@ -114,9 +114,9 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         }
         tt8 tt8Var3 = this.K;
         if (tt8Var3 != null) {
-            tt8Var3.addView(d1cVar, n6f.e(-2, -2, this.w ? 80 : 48));
+            tt8Var3.addView(d1cVar, o6f.e(-2, -2, this.w ? 80 : 48));
         } else {
-            addView(d1cVar, n6f.c(-2.0f, -2));
+            addView(d1cVar, o6f.c(-2.0f, -2));
         }
     }
 
@@ -130,7 +130,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
     }
 
     public final int b(View view) {
-        FrameLayout.LayoutParams e = n6f.e(-2, -2, this.w ? 80 : 48);
+        FrameLayout.LayoutParams e = o6f.e(-2, -2, this.w ? 80 : 48);
         this.K.addView(view, e);
         return r2.getChildCount() - 1;
     }

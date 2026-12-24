@@ -7,7 +7,7 @@ import java.util.Arrays;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class nve extends c4 {
     public static final Parcelable.Creator<nve> CREATOR = new t0f((byte) 4);
@@ -37,7 +37,7 @@ public final class nve extends c4 {
             }
             return jSONObject;
         } catch (JSONException e) {
-            gic.h("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            xhc.h("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
             return null;
         }
     }
@@ -47,7 +47,7 @@ public final class nve extends c4 {
             return false;
         }
         nve nveVar = (nve) obj;
-        return this.a == nveVar.a && o9f.a(this.b, nveVar.b);
+        return this.a == nveVar.a && p9f.a(this.b, nveVar.b);
     }
 
     public final int hashCode() {
@@ -60,11 +60,11 @@ public final class nve extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 1, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
         ste steVar = this.b;
-        ucf.c(parcel, 2, steVar == null ? null : steVar.p());
-        ucf.s(parcel, r);
+        vcf.c(parcel, 2, steVar == null ? null : steVar.p());
+        vcf.s(parcel, r);
     }
 }

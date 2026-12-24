@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bi6 extends FrameLayout {
     public final int a;
@@ -16,7 +16,7 @@ public final class bi6 extends FrameLayout {
         this.a = i2;
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         radialProgressView.setSize(i);
-        addView(radialProgressView, n6f.e(-2, -2, 17));
+        addView(radialProgressView, o6f.e(-2, -2, 17));
     }
 
     @Override // android.widget.FrameLayout, android.view.View

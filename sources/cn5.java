@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cn5 extends FrameLayout implements h0c {
     public final gn E;
@@ -51,7 +51,7 @@ public final class cn5 extends FrameLayout implements h0c {
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(27.0f));
-        addView(mf0Var, n6f.d(54, 54.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(54, 54.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
         ac acVar = new ac(context, (byte) 21);
         this.b = acVar;
         xw7.i(acVar);
@@ -61,10 +61,10 @@ public final class cn5 extends FrameLayout implements h0c {
         acVar.setGravity(49);
         acVar.setLines(1);
         acVar.setEllipsize(TextUtils.TruncateAt.END);
-        addView(acVar, n6f.d(-1, -2.0f, 51, 6.0f, 64.0f, 6.0f, 0.0f));
+        addView(acVar, o6f.d(-1, -2.0f, 51, 6.0f, 64.0f, 6.0f, 0.0f));
         s03 s03Var = new s03(context, k0cVar);
         this.s = s03Var;
-        addView(s03Var, n6f.d(-1, 28.0f, 48, 0.0f, 4.0f, 0.0f, 0.0f));
+        addView(s03Var, o6f.d(-1, 28.0f, 48, 0.0f, 4.0f, 0.0f, 0.0f));
         int i = p0c.Q8;
         int i2 = p0c.O8;
         r03 r03Var = s03Var.a;
@@ -78,7 +78,7 @@ public final class cn5 extends FrameLayout implements h0c {
             yi2Var.setDrawUnchecked(false);
             yi2Var.setDrawBackgroundAsArc(4);
             yi2Var.setProgressDelegate(new c45((Object) this, (byte) 11));
-            addView(yi2Var, n6f.d(24, 24.0f, 49, 19.0f, 42.0f, 0.0f, 0.0f));
+            addView(yi2Var, o6f.d(24, 24.0f, 49, 19.0f, 42.0f, 0.0f, 0.0f));
             yi2Var.a(false, false);
             setWillNotDraw(false);
         }

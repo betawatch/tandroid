@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tlgen.TLMethod_messages_translateText;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class lg8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -135,27 +135,27 @@ public final /* synthetic */ class lg8 implements View.OnClickListener {
                 jibVar2.k(storyItem2.dialogId, storyItem2);
                 long currentTimeMillis = System.currentTimeMillis();
                 hg8 hg8Var = new hg8(qg8Var, (byte) 0);
-                aic aicVar = pk7.u1(vg8Var10.d2).l4;
+                bic bicVar = pk7.u1(vg8Var10.d2).l4;
                 TL_stories.StoryItem storyItem3 = ug8Var2.a;
                 hu huVar = new hu(hg8Var, currentTimeMillis, (byte) 26);
-                HashSet hashSet = aicVar.L;
+                HashSet hashSet = bicVar.L;
                 if (storyItem3 != null) {
-                    yhc yhcVar = new yhc();
+                    zhc zhcVar = new zhc();
                     String D0 = qgc.D0();
                     if (storyItem3.translatedText != null && TextUtils.equals(storyItem3.translatedLng, D0)) {
                         huVar.run();
-                    } else if (hashSet.contains(yhcVar)) {
+                    } else if (hashSet.contains(zhcVar)) {
                         huVar.run();
                     } else {
-                        hashSet.add(yhcVar);
+                        hashSet.add(zhcVar);
                         TLMethod_messages_translateText tLMethod_messages_translateText = new TLMethod_messages_translateText();
                         tLMethod_messages_translateText.flags |= 2;
                         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
                         tL_textWithEntities.text = storyItem3.caption;
                         tL_textWithEntities.entities = storyItem3.entities;
                         tLMethod_messages_translateText.text.add(tL_textWithEntities);
-                        tLMethod_messages_translateText.to_lang = aic.E(D0);
-                        aicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new to0((Object) aicVar, (Object) storyItem3, (Object) D0, (Object) yhcVar, (Object) huVar, (Object) tL_textWithEntities, (byte) 7));
+                        tLMethod_messages_translateText.to_lang = bic.E(D0);
+                        bicVar.getConnectionsManager().sendRequest(tLMethod_messages_translateText, new to0((Object) bicVar, (Object) storyItem3, (Object) D0, (Object) zhcVar, (Object) huVar, (Object) tL_textWithEntities, (byte) 7));
                     }
                 }
                 vg8Var10.W0(false);

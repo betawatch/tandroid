@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ContactsActivity extends org.telegram.ui.ActionBar.e implements nb4, tw7, pq6, xfd {
     public boolean E;
@@ -252,7 +252,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements nb4
                 this.c.e(true, false);
                 this.c.d.setText(wi6.M0(2131747764, null));
                 this.c.e.setText(wi6.M0(2131745397, null));
-                this.x.addView(this.c, n6f.d(-1, -1.0f, xw7.D1, 12.0f, 12.0f, 12.0f, 0.0f));
+                this.x.addView(this.c, o6f.d(-1, -1.0f, xw7.D1, 12.0f, 12.0f, 12.0f, 0.0f));
                 qe3 qe3Var = new qe3();
                 qe3Var.C = false;
                 qe3Var.n(150L);
@@ -268,7 +268,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements nb4
                 this.d.setAdapter(this.b);
                 this.d.setClipToPadding(false);
                 this.e = new q37(this.d, this.f);
-                this.x.addView(this.d, n6f.c(-1.0f, -1));
+                this.x.addView(this.d, o6f.c(-1.0f, -1));
                 this.d.setEmptyView(this.c);
                 bi9 bi9Var2 = this.d;
                 bi9Var2.X1 = true;
@@ -332,7 +332,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements nb4
         this.c.e(true, false);
         this.c.d.setText(wi6.M0(2131747764, null));
         this.c.e.setText(wi6.M0(2131745397, null));
-        this.x.addView(this.c, n6f.d(-1, -1.0f, xw7.D1, 12.0f, 12.0f, 12.0f, 0.0f));
+        this.x.addView(this.c, o6f.d(-1, -1.0f, xw7.D1, 12.0f, 12.0f, 12.0f, 0.0f));
         qe3 qe3Var2 = new qe3();
         qe3Var2.C = false;
         qe3Var2.n(150L);
@@ -348,7 +348,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements nb4
         this.d.setAdapter(this.b);
         this.d.setClipToPadding(false);
         this.e = new q37(this.d, this.f);
-        this.x.addView(this.d, n6f.c(-1.0f, -1));
+        this.x.addView(this.d, o6f.c(-1.0f, -1));
         this.d.setEmptyView(this.c);
         bi9 bi9Var22 = this.d;
         bi9Var22.X1 = true;

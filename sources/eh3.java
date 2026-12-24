@@ -26,7 +26,7 @@ import org.telegram.tlgen.TLMethod_messages_search;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class eh3 extends sz0 {
     public jmc O1;
@@ -172,7 +172,7 @@ public final class eh3 extends sz0 {
         l61Var.f();
         l61Var.setText(wi6.M0(2131751469, null));
         l61Var.setOnClickListener(new u81(this, (byte) 29));
-        this.b.addView(l61Var, n6f.f(48.0f, -1, 87, bm.M(10.0f) + this.s0, 0, bm.M(10.0f) + this.s0, bm.M(10.0f)));
+        this.b.addView(l61Var, o6f.f(48.0f, -1, 87, bm.M(10.0f) + this.s0, 0, bm.M(10.0f) + this.s0, bm.M(10.0f)));
         this.P1 = chat;
         this.R1 = bf2.c0(chat);
         this.S1 = arrayList;
@@ -578,7 +578,7 @@ public final class eh3 extends sz0 {
                     ((mf0) m91Var.b).g(M02, new ad0(M02));
                     m91Var.setBackground(p0c.L0(z2));
                     m91Var.setOnClickListener(new xg(deVarArr, zg3Var, longValue, (byte) 0));
-                    i3.addView(m91Var, n6f.o(-1, -2));
+                    i3.addView(m91Var, o6f.o(-1, -2));
                     deVar = deVar2;
                     b4 = z2;
                     z3 = true;

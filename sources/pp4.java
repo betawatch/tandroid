@@ -4,7 +4,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class pp4 extends qz4 {
     public float a;
@@ -146,7 +146,7 @@ public final class pp4 extends qz4 {
             layoutParams.y = (int) rawY;
             tp4Var.v();
             if (tp4Var.d) {
-                tp4Var.j.setAlpha(1.0f - (t7f.a(tp4Var.h() / (tp4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
+                tp4Var.j.setAlpha(1.0f - (u7f.a(tp4Var.h() / (tp4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
             }
         }
         return true;

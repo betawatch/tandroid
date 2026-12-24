@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class u73 {
     public qm0 A;
@@ -88,12 +88,12 @@ public final class u73 {
         byte b2 = 20;
         q73Var.setOnLongPressedListener(new cq6(hf9Var, b2));
         byte b3 = 16;
-        q73Var.setOnRecentClearedListener(new qof(b3));
+        q73Var.setOnRecentClearedListener(new rof(b3));
         q73Var.setRecentReactions(arrayList);
         q73Var.setSelectedReactions((HashSet<vf9>) hashSet);
         q73Var.setDrawBackground(false);
         q73Var.q(null);
-        t73Var.addView(q73Var, n6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        t73Var.addView(q73Var, o6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
         if (i == 5) {
             t73Var.setClipChildren(false);
             t73Var.setClipToPadding(false);
@@ -102,7 +102,7 @@ public final class u73 {
             b3 = 2;
         }
         float f = b3;
-        k9aVar.addView(t73Var, n6f.d(-1, -1.0f, i == 5 ? 85 : 48, f, f, f, 16.0f));
+        k9aVar.addView(t73Var, o6f.d(-1, -1.0f, i == 5 ? 85 : 48, f, f, f, 16.0f));
         k9aVar.setClipChildren(false);
         if (i == 1 || (hf9Var.getDelegate() != null && hf9Var.getDelegate().B())) {
             q73Var.setBackgroundDelegate(new g92((Object) this, (Object) hf9Var, (byte) 15));

@@ -20,7 +20,7 @@ import org.telegram.tlgen.TLMethod_messages_getChatInviteImporters;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class oc6 extends LinearLayout {
     public boolean E;
@@ -70,13 +70,13 @@ public class oc6 extends LinearLayout {
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         final byte b = 0;
         imageView.setPadding(bm.M(16.0f), 0, 0, 0);
-        frameLayout.addView(imageView, n6f.e(56, -1, 21));
-        addView(frameLayout, n6f.t(-1, -2, 0, 4, 0, 4, 0));
+        frameLayout.addView(imageView, o6f.e(56, -1, 21));
+        addView(frameLayout, o6f.t(-1, -2, 0, 4, 0, 4, 0));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         TextView textView2 = new TextView(context);
         this.e = textView2;
-        bdf.b(textView2, 0.025f, 1.2f);
+        cdf.b(textView2, 0.025f, 1.2f);
         textView2.setGravity(17);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) "..").setSpan(new gp2(0, context.getDrawable(R.drawable.msg_copy_filled)), 0, 1, 0);
@@ -88,9 +88,9 @@ public class oc6 extends LinearLayout {
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(bm.o());
         textView2.setSingleLine(true);
-        TextView j = nu9.j(linearLayout, textView2, n6f.q(0, 42, 1.0f, 0, 4, 0, 4, 0), context);
+        TextView j = nu9.j(linearLayout, textView2, o6f.q(0, 42, 1.0f, 0, 4, 0, 4, 0), context);
         this.f = j;
-        bdf.b(j, 0.025f, 1.2f);
+        cdf.b(j, 0.025f, 1.2f);
         j.setGravity(17);
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
         spannableStringBuilder2.append((CharSequence) "..").setSpan(new gp2(0, context.getDrawable(R.drawable.msg_share_filled)), 0, 1, 0);
@@ -102,9 +102,9 @@ public class oc6 extends LinearLayout {
         j.setTextSize(1, 14.0f);
         j.setTypeface(bm.o());
         j.setSingleLine(true);
-        TextView j2 = nu9.j(linearLayout, j, n6f.m(1.0f, 0, 42, 4, 4, 0), context);
+        TextView j2 = nu9.j(linearLayout, j, o6f.m(1.0f, 0, 42, 4, 4, 0), context);
         this.h = j2;
-        bdf.b(j2, 0.025f, 1.2f);
+        cdf.b(j2, 0.025f, 1.2f);
         j2.setGravity(17);
         SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder();
         spannableStringBuilder3.append((CharSequence) "..").setSpan(new gp2(0, context.getDrawable(R.drawable.msg_delete_filled)), 0, 1, 0);
@@ -116,15 +116,15 @@ public class oc6 extends LinearLayout {
         j2.setTextSize(1, 14.0f);
         j2.setTypeface(bm.o());
         j2.setSingleLine(true);
-        linearLayout.addView(j2, n6f.m(1.0f, 0, 42, 4, 4, 0));
+        linearLayout.addView(j2, o6f.m(1.0f, 0, 42, 4, 4, 0));
         linearLayout.setClickable(true);
         byte b2 = 8;
         j2.setVisibility(8);
-        addView(linearLayout, n6f.k(0.0f, 12.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, o6f.k(0.0f, 12.0f, 0.0f, 0.0f, -1, -2));
         m91 m91Var = new m91(this, context);
         this.w = m91Var;
         ((mc6) m91Var.c).setAvatarsTextSize(bm.M(18.0f));
-        addView(m91Var, n6f.k(0.0f, 12.0f, 0.0f, 0.0f, -1, 44));
+        addView(m91Var, o6f.k(0.0f, 12.0f, 0.0f, 0.0f, -1, 44));
         textView2.setOnClickListener(new p25(this, ry0Var, eVar, (byte) 6));
         if (z) {
             m91Var.setOnClickListener(new gc6(this, (byte) 3));

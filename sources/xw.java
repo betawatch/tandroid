@@ -10,7 +10,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ArticleViewer$WindowView;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class xw implements Runnable {
     public final /* synthetic */ byte a;
@@ -101,7 +101,7 @@ public final class xw implements Runnable {
                                     oVar.D0.setTypeface(bm.o());
                                     oVar.D0.setText(wi6.M0(2131751723, null).toUpperCase());
                                     oVar.D0.setOnClickListener(new vt(oVar, (byte) 5));
-                                    oVar.C0.addView(oVar.D0, n6f.c(48.0f, -2));
+                                    oVar.C0.addView(oVar.D0, o6f.c(48.0f, -2));
                                     o8 o8Var2 = new o8(oVar.C0, -2, -2);
                                     oVar.I = o8Var2;
                                     o8Var2.b = false;

@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tlgen.TLMethod_phone_saveDefaultSendAs;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class qf8 implements xz1 {
     public final /* synthetic */ vg8 a;
@@ -37,7 +37,7 @@ public final class qf8 implements xz1 {
             rf8 rf8Var = new rf8(vg8Var, vg8Var.getContext(), vg8Var.c1, vg8Var.k0.f, vg8Var.c0);
             vg8Var.E2 = rf8Var;
             rf8Var.p(new sf8(vg8Var));
-            vg8Var.addView(vg8Var.E2, n6f.e(-1, -1, 83));
+            vg8Var.addView(vg8Var.E2, o6f.e(-1, -1, 83));
         }
         if (vg8Var.E2.getAdapter() != null) {
             vg8Var.E2.setDialogId(vg8Var.c1);
@@ -177,7 +177,7 @@ public final class qf8 implements xz1 {
             jn5 jn5Var = new jn5(9, vg8Var.c0, vg8Var.getContext(), false);
             vg8Var.x2 = jn5Var;
             jn5Var.setVisibility(8);
-            vg8Var.addView(vg8Var.x2, n6f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
+            vg8Var.addView(vg8Var.x2, o6f.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
         }
         long j = vg8Var.c1;
         int i = vg8Var.d2;
@@ -239,7 +239,7 @@ public final class qf8 implements xz1 {
         boolean z2 = false;
         if (vg8Var.k2 == null && CameraView.isCameraAllowed()) {
             vg8Var.k2 = new r(vg8Var.getContext(), new yf8(vg8Var), vg8Var.c0, false);
-            vg8Var.addView(vg8Var.k2, Math.min(vg8Var.indexOfChild(vg8Var.C1.getRecordCircle()), vg8Var.indexOfChild(vg8Var.C1.D2)), n6f.e(-1, -1, 51));
+            vg8Var.addView(vg8Var.k2, Math.min(vg8Var.indexOfChild(vg8Var.C1.getRecordCircle()), vg8Var.indexOfChild(vg8Var.C1.D2)), o6f.e(-1, -1, 51));
         }
         r rVar = vg8Var.k2;
         if (rVar != null) {

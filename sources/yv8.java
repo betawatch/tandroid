@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class yv8 extends sz0 implements tw7 {
     public boolean A2;
@@ -104,10 +104,10 @@ public class yv8 extends sz0 implements tw7 {
         PremiumPreviewFragment.x0("profile");
         on4 on4Var = new on4(getContext());
         this.f2 = on4Var;
-        this.c.addView(on4Var, n6f.c(-1.0f, -1));
+        this.c.addView(on4Var, o6f.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.D2 = frameLayout;
-        this.b.addView(frameLayout, n6f.e(-1, xw7.V1, 87));
+        this.b.addView(frameLayout, o6f.e(-1, xw7.V1, 87));
     }
 
     @Override // sz0
@@ -151,15 +151,15 @@ public class yv8 extends sz0 implements tw7 {
         this.C2 = new FrameLayout(getContext());
         View view = new View(getContext());
         r1c.h(p0c.X6, this.H0, view);
-        this.C2.addView(view, n6f.c(1.0f, -1));
+        this.C2.addView(view, o6f.c(1.0f, -1));
         view.getLayoutParams().height = 1;
         bm.X3(view, true, 1.0f, true, false);
         if (znc.h(this.P1).p() || (this instanceof pw8)) {
             return;
         }
-        this.C2.addView(cv8Var, n6f.d(-1, 48.0f, 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        this.C2.addView(cv8Var, o6f.d(-1, 48.0f, 16, 16.0f, 0.0f, 16.0f, 0.0f));
         r1c.h(p0c.b5, this.H0, this.C2);
-        oyaVar.addView(this.C2, n6f.e(-1, 68, 80));
+        oyaVar.addView(this.C2, o6f.e(-1, 68, 80));
     }
 
     @Override // ry0
@@ -224,7 +224,7 @@ public class yv8 extends sz0 implements tw7 {
     }
 
     public void V0(d1c d1cVar) {
-        d1cVar.addView(this.s2, n6f.q(xw7.V1, xw7.V1, 1.0f, 17, 10, 10, 10, 10));
+        d1cVar.addView(this.s2, o6f.q(xw7.V1, xw7.V1, 1.0f, 17, 10, 10, 10, 10));
     }
 
     public int W0() {

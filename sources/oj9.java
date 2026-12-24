@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class oj9 implements Iterable {
     public final boolean a;
@@ -52,7 +52,7 @@ public final class oj9 implements Iterable {
                 arrayList.add(new WeakReference(obj));
                 z = true;
             }
-            zbf.a(this.c, obj);
+            acf.a(this.c, obj);
             return z;
         }
     }
@@ -71,7 +71,7 @@ public final class oj9 implements Iterable {
                     if (!this.c.contains(reference)) {
                         this.c.add(reference);
                     }
-                    zbf.a(this.d, reference.get());
+                    acf.a(this.d, reference.get());
                 }
             } else {
                 arrayList.clear();
@@ -154,7 +154,7 @@ public final class oj9 implements Iterable {
                 if (!this.c.contains(reference)) {
                     this.c.add(reference);
                 }
-                zbf.a(this.d, reference.get());
+                acf.a(this.d, reference.get());
             } else {
                 arrayList.remove(indexOf);
             }

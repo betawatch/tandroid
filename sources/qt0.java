@@ -15,7 +15,7 @@ import org.telegram.tlgen.TLMethod_messages_getPreparedInlineMessage;
 import org.telegram.ui.ActionBar.e;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qt0 extends sz0 {
     public final int O1;
@@ -289,20 +289,20 @@ public final class qt0 extends sz0 {
         lt0Var.setDelegate(new mt0());
         lt0Var.L3(pt0Var, null, false, false, false, false);
         LinearLayout i5 = nu9.i(context, r11);
-        i5.addView(im1Var, n6f.o(-1, -2));
-        i5.addView(lt0Var, n6f.o(-1, -2));
+        i5.addView(im1Var, o6f.o(-1, -2));
+        i5.addView(lt0Var, o6f.o(-1, -2));
         nt0 nt0Var = new nt0(context, null);
         this.R1 = nt0Var;
         nt0Var.P(cx8.d(null, i2, j, p0c.I.o()));
-        nt0Var.addView(i5, n6f.d(-1, -1.0f, xw7.D1, 4.0f, 8.0f, 4.0f, 8.0f));
+        nt0Var.addView(i5, o6f.d(-1, -1.0f, xw7.D1, 4.0f, 8.0f, 4.0f, 8.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         l61 i6 = m0c.i(24, k0cVar, context, r11);
         i6.i(wi6.M0(2131752953, null), false, r11);
         i6.setOnClickListener(new dt0(this, tL_messages_preparedInlineMessage, pVar, i2, j, gv0Var));
-        frameLayout.addView(i6, n6f.d(-1, 48.0f, xw7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
+        frameLayout.addView(i6, o6f.d(-1, 48.0f, xw7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
         ViewGroup viewGroup = this.b;
         int i7 = this.s0;
-        viewGroup.addView(frameLayout, n6f.f(-2.0f, -1, 87, i7, 0, i7, 0));
+        viewGroup.addView(frameLayout, o6f.f(-2.0f, -1, 87, i7, 0, i7, 0));
         bi9 bi9Var = this.j1;
         int i8 = this.s0;
         bi9Var.setPadding(i8, 0, i8, bm.M(68.0f) + r11);

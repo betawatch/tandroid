@@ -10,7 +10,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class m17 extends c4 {
     public static final Parcelable.Creator<m17> CREATOR = new nzd((byte) 12);
@@ -63,7 +63,7 @@ public final class m17 extends c4 {
             return false;
         }
         m17 m17Var = (m17) obj;
-        return this.a == m17Var.a && TextUtils.equals(this.b, m17Var.b) && o9f.a(this.c, m17Var.c) && o9f.a(this.d, m17Var.d) && this.e == m17Var.e;
+        return this.a == m17Var.a && TextUtils.equals(this.b, m17Var.b) && p9f.a(this.c, m17Var.c) && p9f.a(this.d, m17Var.d) && this.e == m17Var.e;
     }
 
     public final int hashCode() {
@@ -72,18 +72,18 @@ public final class m17 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         int i2 = this.a;
-        ucf.q(parcel, 2, 4);
+        vcf.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        ucf.l(parcel, 3, this.b);
+        vcf.l(parcel, 3, this.b);
         ArrayList arrayList = this.c;
-        ucf.p(parcel, 4, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        vcf.p(parcel, 4, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
         ArrayList arrayList2 = this.d;
-        ucf.p(parcel, 5, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
+        vcf.p(parcel, 5, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
         double d = this.e;
-        ucf.q(parcel, 6, 8);
+        vcf.q(parcel, 6, 8);
         parcel.writeDouble(d);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

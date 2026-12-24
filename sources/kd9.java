@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class kd9 extends FrameLayout {
     public final TextView a;
@@ -24,7 +24,7 @@ public final class kd9 extends FrameLayout {
         radioButton.setSize(bm.M(20.0f));
         r1c.O(radioButton, p0c.x5, p0c.y5, k0cVar);
         boolean z = wi6.a0;
-        addView(radioButton, n6f.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
+        addView(radioButton, o6f.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, p0c.d5, k0cVar);
@@ -32,7 +32,7 @@ public final class kd9 extends FrameLayout {
         textView.setSingleLine(true);
         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
         boolean z2 = wi6.a0;
-        addView(textView, n6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         r1c.X(textView2, p0c.s6, k0cVar);
@@ -40,7 +40,7 @@ public final class kd9 extends FrameLayout {
         textView2.setGravity((wi6.a0 ? 5 : 3) | 16);
         textView2.setVisibility(8);
         boolean z3 = wi6.a0;
-        addView(textView2, n6f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
     }
 
     public final void a(int i, int i2) {

@@ -36,7 +36,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -510,7 +510,7 @@ public final /* synthetic */ class t implements View.OnClickListener {
                         p30Var.E2 = a30Var;
                         a30Var.setExtraTranslationY(bm.M(6.0f));
                         p30Var.E2.setText(wi6.M0(2131744750, null));
-                        p30Var.t1.addView(p30Var.E2, n6f.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
+                        p30Var.t1.addView(p30Var.E2, o6f.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
                         p30Var.E2.c(p30Var.K1);
                     }
                 }

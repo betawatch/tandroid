@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class pic extends ry0 {
     public final int h1;
@@ -24,7 +24,7 @@ public class pic extends ry0 {
         this.h1 = bm.M(12.0f);
         this.i1 = new GradientDrawable();
         oic oicVar = new oic(this, context);
-        oicVar.addView(djcVar, n6f.c(-1.0f, -1));
+        oicVar.addView(djcVar, o6f.c(-1.0f, -1));
         this.b = oicVar;
         this.j1 = djcVar;
         djcVar.setParentFragment(eVar);

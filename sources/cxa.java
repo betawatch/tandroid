@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cxa extends FrameLayout {
     public final xxa[] a;
@@ -82,7 +82,7 @@ public final class cxa extends FrameLayout {
         xxaVar.setGravity(17);
         xxaVar.setTextSize(14);
         xxaVar.setTextColor(this.w.q0);
-        addView(xxaVar, n6f.e(-2, -2, 51));
+        addView(xxaVar, o6f.e(-2, -2, 51));
         return xxaVar;
     }
 
@@ -105,7 +105,7 @@ public final class cxa extends FrameLayout {
         if (this.n != 0) {
             a(i);
         }
-        addView(xxaVar, 0, n6f.e(-2, -2, 51));
+        addView(xxaVar, 0, o6f.e(-2, -2, 51));
     }
 
     public final void e(CharSequence charSequence) {

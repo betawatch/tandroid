@@ -2,7 +2,7 @@
 
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class ds3 extends jwb {
     public int c;
@@ -57,7 +57,7 @@ public abstract class ds3 extends jwb {
                 if (f26Var != null && !f26Var.isActive()) {
                     CancellationException cancellationException = f26Var.getCancellationException();
                     c(cancellationException);
-                    oz2Var.resumeWith(icf.a(cancellationException));
+                    oz2Var.resumeWith(jcf.a(cancellationException));
                 } else if (f != null) {
                     oz2Var.resumeWith(new ap9(f));
                 } else {

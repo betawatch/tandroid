@@ -10,7 +10,7 @@ import android.util.Log;
 import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class m75 {
     public static m75 b;
@@ -22,11 +22,11 @@ public final class m75 {
 
     public static m75 a(Context context) {
         m75 m75Var;
-        raf.h(context);
+        saf.h(context);
         synchronized (m75.class) {
             m75Var = b;
             if (m75Var == null) {
-                iof.a(context);
+                jof.a(context);
                 m75Var = new m75(context);
                 b = m75Var;
             }
@@ -51,7 +51,7 @@ public final class m75 {
                 z = (applicationInfo == null || (applicationInfo.flags & xw7.M1) == 0) ? false : true;
             }
             try {
-                vqdVar = z ? ylf.c : ylf.b;
+                vqdVar = z ? zlf.c : zlf.b;
                 int i2 = Build.VERSION.SDK_INT;
                 if (i2 < 28) {
                     Signature[] signatureArr = packageInfo.signatures;
@@ -62,7 +62,7 @@ public final class m75 {
                     if (bArr != null) {
                         mpd mpdVar = fqd.n;
                         Object[] objArr = {bArr};
-                        rif.a(1, objArr);
+                        sif.a(1, objArr);
                         vqdVar2 = new vqd(1, objArr);
                     } else {
                         mpd mpdVar2 = fqd.n;
@@ -114,7 +114,7 @@ public final class m75 {
                 }
             } catch (IllegalArgumentException unused) {
                 Log.i("GoogleSignatureVerifier", "package info is not set correctly");
-                if ((z ? c(packageInfo, ylf.a) : c(packageInfo, ylf.a[0])) != null) {
+                if ((z ? c(packageInfo, zlf.a) : c(packageInfo, zlf.a[0])) != null) {
                 }
             }
             if (vqdVar2.isEmpty()) {
@@ -137,17 +137,17 @@ public final class m75 {
         return false;
     }
 
-    public static y5f c(PackageInfo packageInfo, y5f... y5fVarArr) {
+    public static z5f c(PackageInfo packageInfo, z5f... z5fVarArr) {
         Signature[] signatureArr = packageInfo.signatures;
         if (signatureArr != null) {
             if (signatureArr.length != 1) {
                 Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
                 return null;
             }
-            fbf fbfVar = new fbf(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < y5fVarArr.length; i++) {
-                if (y5fVarArr[i].equals(fbfVar)) {
-                    return y5fVarArr[i];
+            gbf gbfVar = new gbf(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < z5fVarArr.length; i++) {
+                if (z5fVarArr[i].equals(gbfVar)) {
+                    return z5fVarArr[i];
                 }
             }
         }

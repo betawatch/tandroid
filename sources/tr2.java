@@ -3,7 +3,7 @@
 import j$.util.Objects;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class tr2 extends n3 {
     public final Object b;
@@ -22,7 +22,7 @@ public final class tr2 extends n3 {
         int i = this.c;
         Object obj = this.b;
         ur2 ur2Var = this.d;
-        if (i == -1 || i >= ur2Var.size() || !n9f.a(obj, ur2Var.g(this.c))) {
+        if (i == -1 || i >= ur2Var.size() || !o9f.a(obj, ur2Var.g(this.c))) {
             Object obj2 = ur2.w;
             this.c = ur2Var.f(obj);
         }

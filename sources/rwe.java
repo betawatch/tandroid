@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rwe implements m08 {
     public static final rwe a = new rwe();
@@ -11,10 +11,10 @@ public final class rwe implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        smf smfVar = (smf) obj;
+        tmf tmfVar = (tmf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, smfVar.a);
-        n08Var.a(c, smfVar.b);
+        n08Var.a(b, tmfVar.a);
+        n08Var.a(c, tmfVar.b);
         n08Var.a(d, null);
         n08Var.a(e, null);
     }

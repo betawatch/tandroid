@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class h2d implements nn7 {
     public final String a;
@@ -93,21 +93,21 @@ public final class h2d implements nn7 {
         String str2 = this.b;
         switch (c) {
             case 0:
-                Integer f = o4f.f(str2);
+                Integer f = p4f.f(str2);
                 if (f != null) {
                     v07Var.p = f;
                     break;
                 }
                 break;
             case 1:
-                Integer f2 = o4f.f(str2);
+                Integer f2 = p4f.f(str2);
                 if (f2 != null) {
                     v07Var.E = f2;
                     break;
                 }
                 break;
             case 2:
-                Integer f3 = o4f.f(str2);
+                Integer f3 = p4f.f(str2);
                 if (f3 != null) {
                     v07Var.o = f3;
                     break;
@@ -129,7 +129,7 @@ public final class h2d implements nn7 {
                 v07Var.C = str2;
                 break;
             case '\b':
-                Integer f4 = o4f.f(str2);
+                Integer f4 = p4f.f(str2);
                 if (f4 != null) {
                     v07Var.D = f4;
                     break;

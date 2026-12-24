@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class h81 extends FrameLayout implements tw7 {
     public c81 a;
@@ -35,7 +35,7 @@ public final class h81 extends FrameLayout implements tw7 {
         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
         r1c.X(textView, p0c.A6, k0cVar);
         boolean z = wi6.a0;
-        addView(textView, n6f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 72.0f, 0.0f, z ? 72.0f : 21.0f, 0.0f));
+        addView(textView, o6f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 72.0f, 0.0f, z ? 72.0f : 21.0f, 0.0f));
         jo joVar = new jo(context, true, true, !wi6.a0);
         this.d = joVar;
         joVar.b(0.55f, 320L, a73.h);
@@ -43,11 +43,11 @@ public final class h81 extends FrameLayout implements tw7 {
         joVar.setGravity((wi6.a0 ? 3 : 5) | 16);
         r1c.U(joVar, p0c.C6, k0cVar);
         boolean z2 = wi6.a0;
-        addView(joVar, n6f.d(-2, -1.0f, (z2 ? 3 : 5) | 48, z2 ? 21.0f : 72.0f, 0.0f, z2 ? 72.0f : 21.0f, 0.0f));
+        addView(joVar, o6f.d(-2, -1.0f, (z2 ? 3 : 5) | 48, z2 ? 21.0f : 72.0f, 0.0f, z2 ? 72.0f : 21.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.getAvatarDrawable().p = 0.8f;
-        addView(mf0Var, n6f.d(38, 38.0f, (wi6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+        addView(mf0Var, o6f.d(38, 38.0f, (wi6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
     @Override // tw7

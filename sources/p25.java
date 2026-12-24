@@ -25,7 +25,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.SaveToGallerySettingsActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p25 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -498,12 +498,12 @@ public final /* synthetic */ class p25 implements View.OnClickListener {
                 break;
             case 25:
                 bt1 bt1Var = (bt1) this.b;
-                aic aicVar = (aic) this.c;
+                bic bicVar = (bic) this.c;
                 o8 o8Var2 = (o8) this.d;
                 long j2 = bt1Var.b;
-                aicVar.K(j2, true, false);
+                bicVar.K(j2, true, false);
                 TLRPC.Chat M02 = pk7.u1(bt1Var.a).M0(Long.valueOf(-j2));
-                j41.b0(bt1Var.c).K(R.raw.msg_translate, bm.W2(M02 != null ? bf2.V(M02) ? wi6.M0(2131743427, null) : wi6.M0(2131743425, null) : wi6.M0(2131743426, null)), wi6.M0(2131743362, null), new pfc(bt1Var, aicVar, b)).j();
+                j41.b0(bt1Var.c).K(R.raw.msg_translate, bm.W2(M02 != null ? bf2.V(M02) ? wi6.M0(2131743427, null) : wi6.M0(2131743425, null) : wi6.M0(2131743426, null)), wi6.M0(2131743362, null), new pfc(bt1Var, bicVar, b)).j();
                 o8Var2.d(true);
                 break;
             case 26:

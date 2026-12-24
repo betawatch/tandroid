@@ -13,7 +13,7 @@ import android.widget.LinearLayout;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class v58 extends LinearLayout {
     public final fd9[] a;
@@ -56,7 +56,7 @@ public final class v58 extends LinearLayout {
             Object[] objArr2 = i == list2.size() + 1;
             fd9 fd9Var = new fd9(getContext());
             fd9Var.setPadding(bm.M(objArr != false ? 0.0f : 8.0f), bm.M(8.0f), bm.M(objArr2 != false ? 0.0f : 8.0f), bm.M(8.0f));
-            fd9Var.setLayoutParams(n6f.l(1.0f, 0, 40));
+            fd9Var.setLayoutParams(o6f.l(1.0f, 0, 40));
             fd9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
             fd9VarArr[i2] = fd9Var;
             if (i == 0) {

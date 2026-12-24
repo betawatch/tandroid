@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class a45 extends sz0 implements tw7 {
     public g55 A2;
@@ -133,21 +133,21 @@ public final class a45 extends sz0 implements tw7 {
         b6Var.setClipToPadding(false);
         lab labVar = new lab(context, 70, 0);
         this.m2 = labVar;
-        b6Var.addView(labVar, n6f.c(-1.0f, -1));
+        b6Var.addView(labVar, o6f.c(-1.0f, -1));
         mf0Var.setRoundRadius(bm.M(42.0f));
-        b6Var.addView(mf0Var, n6f.d(84, 84.0f, 17, 0.0f, 15.0f, 0.0f, 17.0f));
-        bdf.a(mf0Var);
+        b6Var.addView(mf0Var, o6f.d(84, 84.0f, 17, 0.0f, 15.0f, 0.0f, 17.0f));
+        cdf.a(mf0Var);
         mf0Var.setOnClickListener(new xz(this, j, (byte) 2));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, n6f.e(-1, -2, 55));
+        frameLayout.addView(linearLayout, o6f.e(-1, -2, 55));
         TextView textView = new TextView(context);
         this.o2 = textView;
         xu2.r(textView, 1, 20.0f);
         int i5 = p0c.d5;
         r1c.X(textView, i5, this.H0);
         textView.setGravity(17);
-        linearLayout.addView(textView, n6f.t(-1, -2, 1, 4, 0, 4, 0));
+        linearLayout.addView(textView, o6f.t(-1, -2, 1, 4, 0, 4, 0));
         textView.setMaxWidth(in5.a(textView.getText(), textView.getPaint()));
         ud6 ud6Var = new ud6(context, this.H0);
         int i6 = p0c.Rc;
@@ -156,7 +156,7 @@ public final class a45 extends sz0 implements tw7 {
         r1c.X(ud6Var, i5, this.H0);
         ud6Var.setGravity(17);
         ud6Var.setLineSpacing(bm.M(2.33f), 1.0f);
-        linearLayout.addView(ud6Var, n6f.t(-1, -2, 1, 4, 4, 4, 12));
+        linearLayout.addView(ud6Var, o6f.t(-1, -2, 1, 4, 4, 4, 12));
         textView.setText(wi6.M0(2131749986, null));
         ud6Var.setText(TextUtils.concat(bm.W2(wi6.a0(null, null, 2131749985, str)), " ", bm.H2(bm.m2(wi6.M0(2131749984, null), new fp3((byte) 8)), true)));
         ud6Var.setMaxWidth(in5.a(ud6Var.getText(), ud6Var.getPaint()));
@@ -168,7 +168,7 @@ public final class a45 extends sz0 implements tw7 {
         xu2.r(textView2, 1, 20.0f);
         r1c.X(textView2, i5, this.H0);
         textView2.setGravity(17);
-        linearLayout2.addView(textView2, n6f.t(-1, -2, 1, 4, 0, 4, 0));
+        linearLayout2.addView(textView2, o6f.t(-1, -2, 1, 4, 0, 4, 0));
         h31 h31Var = new h31(context, this.H0, (byte) 3);
         this.a2 = h31Var;
         r1c.G(h31Var, i6, this.H0);
@@ -186,25 +186,25 @@ public final class a45 extends sz0 implements tw7 {
         h31Var2.setScaleX(0.85f);
         h31Var2.setScaleY(0.85f);
         FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.addView(h31Var, n6f.d(-1, -2.0f, 49, 26.0f, 0.0f, 26.0f, 0.0f));
-        frameLayout2.addView(h31Var2, n6f.d(-1, -2.0f, 49, 26.0f, 0.0f, 26.0f, 0.0f));
+        frameLayout2.addView(h31Var, o6f.d(-1, -2.0f, 49, 26.0f, 0.0f, 26.0f, 0.0f));
+        frameLayout2.addView(h31Var2, o6f.d(-1, -2.0f, 49, 26.0f, 0.0f, 26.0f, 0.0f));
         textView2.setText(wi6.M0(j < 0 ? 2131749865 : z2 ? 2131749856 : 2131749866, null));
         byte b2 = 9;
         int i7 = xw7.M3;
         if (z2) {
-            linearLayout2.addView(frameLayout2, n6f.t(-2, -2, 1, 0, 9, 0, 4));
+            linearLayout2.addView(frameLayout2, o6f.t(-2, -2, 1, 0, 9, 0, 4));
             ud6 ud6Var2 = new ud6(context, this.H0);
             r1c.G(ud6Var2, i6, this.H0);
             ud6Var2.setTextSize(1, 14.0f);
             r1c.X(ud6Var2, i5, this.H0);
             ud6Var2.setGravity(17);
-            linearLayout2.addView(ud6Var2, n6f.t(-2, -2, 1, 26, 4, 26, 6));
+            linearLayout2.addView(ud6Var2, o6f.t(-2, -2, 1, 26, 4, 26, 6));
             h31Var.setText(wi6.M0(2131749855, null));
             ud6Var2.setText(wi6.M0(2131749854, null));
             this.n2 = ud6Var2;
         } else {
             if (j >= 0) {
-                linearLayout2.addView(frameLayout2, n6f.t(-1, -2, 1, 0, 9, 0, 6));
+                linearLayout2.addView(frameLayout2, o6f.t(-1, -2, 1, 0, 9, 0, 6));
                 r8b D = a9b.v(i, false).D(j, true);
                 i2 = i7;
                 b = 8;
@@ -343,16 +343,16 @@ public final class a45 extends sz0 implements tw7 {
                                 i11.setClipToPadding(false);
                                 mf0 mf0Var3 = new mf0(context2);
                                 fbb.g1(mf0Var3.getImageReceiver(), starGift, xw7.p2);
-                                i11.addView(mf0Var3, n6f.t(xw7.p2, xw7.p2, 17, 0, -8, 0, 10));
+                                i11.addView(mf0Var3, o6f.t(xw7.p2, xw7.p2, 17, 0, -8, 0, 10));
                                 TextView textView3 = new TextView(context2);
                                 xu2.s(textView3, p0c.d5, k0cVar, 1, 20.0f);
                                 nu9.q(textView3, 17, null, 2131749869);
-                                TextView j3 = nu9.j(i11, textView3, n6f.t(-1, -2, 17, 20, 0, 20, 4), context2);
+                                TextView j3 = nu9.j(i11, textView3, o6f.t(-1, -2, 17, 20, 0, 20, 4), context2);
                                 j3.setTextSize(1, 14.0f);
                                 j3.setTypeface(bm.o());
                                 j3.setGravity(17);
                                 vu8.y(j3, p0c.k7, k0cVar, null, 2131749870);
-                                i11.addView(j3, n6f.t(-1, -2, 17, 20, 0, 20, 4));
+                                i11.addView(j3, o6f.t(-1, -2, 17, 20, 0, 20, 4));
                                 vvb vvbVar = new vvb(context2, k0cVar);
                                 if (starGift.first_sale_date != 0) {
                                     vvbVar.h(starGift.first_sale_date, wi6.M0(2131749872, null));
@@ -364,10 +364,10 @@ public final class a45 extends sz0 implements tw7 {
                                 if (starGift.limited) {
                                     fbb.D0(vvbVar, i9, starGift, k0cVar);
                                 }
-                                i11.addView(vvbVar, n6f.k(0.0f, 17.0f, 0.0f, 12.0f, -1, -2));
+                                i11.addView(vvbVar, o6f.k(0.0f, 17.0f, 0.0f, 12.0f, -1, -2));
                                 l61 l61Var = new l61(k0cVar, context2, true);
                                 l61Var.i(wi6.M0(2131747424, null), false, true);
-                                i11.addView(l61Var, n6f.o(-1, 48));
+                                i11.addView(l61Var, o6f.o(-1, 48));
                                 g.N = i11;
                                 ry0[] ry0VarArr = {g};
                                 ry0VarArr[0].R0 = false;
@@ -402,7 +402,7 @@ public final class a45 extends sz0 implements tw7 {
                 FrameLayout frameLayout3 = (FrameLayout) this.b;
                 View view = new View(context);
                 this.t2 = view;
-                frameLayout3.addView(view, n6f.e(-1, 0, 48));
+                frameLayout3.addView(view, o6f.e(-1, 0, 48));
                 View view2 = this.t2;
                 int i8 = this.s0;
                 bm.z3(view2, i8, 0, i8, 0);
@@ -425,9 +425,9 @@ public final class a45 extends sz0 implements tw7 {
                 this.w2.setDelegate(new gm3(this, b));
                 k9a k9aVar = new k9a(this, context, new TextPaint(1), (byte) 17);
                 this.v2 = k9aVar;
-                k9aVar.addView(this.w2, n6f.e(-2, 52, 51));
+                k9aVar.addView(this.w2, o6f.e(-2, 52, 51));
                 this.v2.setVisibility(b);
-                frameLayout3.addView(this.v2, n6f.e(-1, 52, 48));
+                frameLayout3.addView(this.v2, o6f.e(-1, 52, 48));
                 k9a k9aVar2 = this.v2;
                 int i10 = this.s0;
                 bm.z3(k9aVar2, i10, 0, i10, 0);
@@ -448,13 +448,13 @@ public final class a45 extends sz0 implements tw7 {
                 c2.s(bm.M(23.0f));
                 c2.r(bm.M(6.0f));
                 jn9Var.setBackground(c2);
-                bdf.a(jn9Var);
+                cdf.a(jn9Var);
                 jn9Var.setOnClickListener(new p25(this, frameLayout3, jn9Var, (byte) 1));
-                this.r2.addView(jn9Var, n6f.e(-2, 58, 5));
+                this.r2.addView(jn9Var, o6f.e(-2, 58, 5));
                 x45Var.i(this.b);
                 this.P1.O(false);
             }
-            linearLayout2.addView(frameLayout2, n6f.t(-2, -2, 1, 0, 9, 0, 4));
+            linearLayout2.addView(frameLayout2, o6f.t(-2, -2, 1, 0, 9, 0, 4));
             xw7.i(h31Var);
             h31Var.setText(sy3.m(bm.W2(wi6.a0(null, null, 2131749864, str)), h31Var.getPaint().getFontMetricsInt(), false, null, 0));
         }
@@ -588,16 +588,16 @@ public final class a45 extends sz0 implements tw7 {
                         i112.setClipToPadding(false);
                         mf0 mf0Var3 = new mf0(context2);
                         fbb.g1(mf0Var3.getImageReceiver(), starGift, xw7.p2);
-                        i112.addView(mf0Var3, n6f.t(xw7.p2, xw7.p2, 17, 0, -8, 0, 10));
+                        i112.addView(mf0Var3, o6f.t(xw7.p2, xw7.p2, 17, 0, -8, 0, 10));
                         TextView textView3 = new TextView(context2);
                         xu2.s(textView3, p0c.d5, k0cVar, 1, 20.0f);
                         nu9.q(textView3, 17, null, 2131749869);
-                        TextView j3 = nu9.j(i112, textView3, n6f.t(-1, -2, 17, 20, 0, 20, 4), context2);
+                        TextView j3 = nu9.j(i112, textView3, o6f.t(-1, -2, 17, 20, 0, 20, 4), context2);
                         j3.setTextSize(1, 14.0f);
                         j3.setTypeface(bm.o());
                         j3.setGravity(17);
                         vu8.y(j3, p0c.k7, k0cVar, null, 2131749870);
-                        i112.addView(j3, n6f.t(-1, -2, 17, 20, 0, 20, 4));
+                        i112.addView(j3, o6f.t(-1, -2, 17, 20, 0, 20, 4));
                         vvb vvbVar = new vvb(context2, k0cVar);
                         if (starGift.first_sale_date != 0) {
                             vvbVar.h(starGift.first_sale_date, wi6.M0(2131749872, null));
@@ -609,10 +609,10 @@ public final class a45 extends sz0 implements tw7 {
                         if (starGift.limited) {
                             fbb.D0(vvbVar, i92, starGift, k0cVar);
                         }
-                        i112.addView(vvbVar, n6f.k(0.0f, 17.0f, 0.0f, 12.0f, -1, -2));
+                        i112.addView(vvbVar, o6f.k(0.0f, 17.0f, 0.0f, 12.0f, -1, -2));
                         l61 l61Var = new l61(k0cVar, context2, true);
                         l61Var.i(wi6.M0(2131747424, null), false, true);
-                        i112.addView(l61Var, n6f.o(-1, 48));
+                        i112.addView(l61Var, o6f.o(-1, 48));
                         g.N = i112;
                         ry0[] ry0VarArr = {g};
                         ry0VarArr[0].R0 = false;
@@ -646,7 +646,7 @@ public final class a45 extends sz0 implements tw7 {
         FrameLayout frameLayout32 = (FrameLayout) this.b;
         View view4 = new View(context);
         this.t2 = view4;
-        frameLayout32.addView(view4, n6f.e(-1, 0, 48));
+        frameLayout32.addView(view4, o6f.e(-1, 0, 48));
         View view22 = this.t2;
         int i82 = this.s0;
         bm.z3(view22, i82, 0, i82, 0);
@@ -669,9 +669,9 @@ public final class a45 extends sz0 implements tw7 {
         this.w2.setDelegate(new gm3(this, b));
         k9a k9aVar3 = new k9a(this, context, new TextPaint(1), (byte) 17);
         this.v2 = k9aVar3;
-        k9aVar3.addView(this.w2, n6f.e(-2, 52, 51));
+        k9aVar3.addView(this.w2, o6f.e(-2, 52, 51));
         this.v2.setVisibility(b);
-        frameLayout32.addView(this.v2, n6f.e(-1, 52, 48));
+        frameLayout32.addView(this.v2, o6f.e(-1, 52, 48));
         k9a k9aVar22 = this.v2;
         int i102 = this.s0;
         bm.z3(k9aVar22, i102, 0, i102, 0);
@@ -692,9 +692,9 @@ public final class a45 extends sz0 implements tw7 {
         c22.s(bm.M(23.0f));
         c22.r(bm.M(6.0f));
         jn9Var2.setBackground(c22);
-        bdf.a(jn9Var2);
+        cdf.a(jn9Var2);
         jn9Var2.setOnClickListener(new p25(this, frameLayout32, jn9Var2, (byte) 1));
-        this.r2.addView(jn9Var2, n6f.e(-2, 58, 5));
+        this.r2.addView(jn9Var2, o6f.e(-2, 58, 5));
         x45Var2.i(this.b);
         this.P1.O(false);
     }

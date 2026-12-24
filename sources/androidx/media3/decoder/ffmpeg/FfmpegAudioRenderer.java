@@ -8,7 +8,7 @@ import android.os.Trace;
 import androidx.media3.decoder.SimpleDecoderOutputBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class FfmpegAudioRenderer extends ei0 implements eu6, cc3 {
     public final vj2 K;
@@ -80,7 +80,7 @@ public final class FfmpegAudioRenderer extends ei0 implements eu6, cc3 {
             int A = A(fn4Var, this.M, 2);
             if (A != -5) {
                 if (A == -4) {
-                    uaf.p(this.M.isEndOfStream());
+                    vaf.p(this.M.isEndOfStream());
                     this.c0 = true;
                     try {
                         this.d0 = true;
@@ -677,7 +677,7 @@ public final class FfmpegAudioRenderer extends ei0 implements eu6, cc3 {
         g50 g50Var = this.L;
         if (z3) {
             zc3 zc3Var = (zc3) g50Var;
-            uaf.p(zc3Var.S);
+            vaf.p(zc3Var.S);
             if (!zc3Var.Y) {
                 zc3Var.Y = true;
                 zc3Var.v();

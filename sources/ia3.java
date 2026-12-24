@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ia3 extends lsb implements aw4 {
     public Object a;
@@ -65,7 +65,7 @@ public final class ia3 extends lsb implements aw4 {
         eb3 eb3Var = this.n;
         j03 j03Var = j03.a;
         if (b2 == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             or7Var = new or7();
             jj9Var = new jj9();
             mj9Var = new mj9();
@@ -89,13 +89,13 @@ public final class ia3 extends lsb implements aw4 {
                     }
                     hashCode = this.f;
                     obj3 = this.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                     return new a93(hashCode, ((Number) obj).intValue(), obj3);
                 }
                 Object obj4 = (mr7) this.c;
                 mj9Var4 = (mj9) this.b;
                 jj9Var3 = (jj9) this.a;
-                icf.b(obj);
+                jcf.b(obj);
                 obj2 = obj4;
                 try {
                     jj9Var3.a = true;
@@ -125,7 +125,7 @@ public final class ia3 extends lsb implements aw4 {
             mj9Var3 = (mj9) this.c;
             jj9Var2 = (jj9) this.b;
             mr7Var = (mr7) this.a;
-            icf.b(obj);
+            jcf.b(obj);
             while (it.hasNext()) {
                 ow4 ow4Var = (ow4) it.next();
                 this.a = mr7Var;
@@ -174,7 +174,7 @@ public final class ia3 extends lsb implements aw4 {
         mj9Var2 = (mj9) this.c;
         jj9Var = (jj9) this.b;
         or7Var = (mr7) this.a;
-        icf.b(obj);
+        jcf.b(obj);
         mj9Var.a = ((a93) obj).b;
         ha3 ha3Var2 = new ha3(or7Var, jj9Var, mj9Var2, eb3Var);
         List list = (List) yjaVar.d;

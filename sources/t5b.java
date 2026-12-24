@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class t5b {
     public final TL_stars.TL_starGiftUnique a;
@@ -57,14 +57,14 @@ public final class t5b {
         TLObject Z1 = j >= 0 ? pk7.u1(i).Z1(Long.valueOf(j)) : pk7.u1(i).M0(Long.valueOf(-j));
         LinearLayout i2 = nu9.i(context, 1);
         s5b s5bVar = new s5b(this, context);
-        s5bVar.addView(i2, n6f.c(-2.0f, -1));
+        s5bVar.addView(i2, o6f.c(-2.0f, -1));
         if (z2) {
             this.i = null;
             TextView textView = new TextView(context);
             r1c.X(textView, p0c.s6, k0cVar);
             xu2.p(14.0f, 1, 2131750189, textView, null);
             textView.setGravity(17);
-            i2.addView(textView, n6f.t(-2, -2, 17, 24, 4, 24, 4));
+            i2.addView(textView, o6f.t(-2, -2, 17, 24, 4, 24, 4));
         } else {
             wo5 wo5Var = new wo5(context, k0cVar);
             this.i = wo5Var;
@@ -72,14 +72,14 @@ public final class t5b {
             arrayList.add(wi6.M0(2131750191, null));
             arrayList.add(wi6.M0(2131750190, null));
             wo5Var.b(arrayList, new jg1(this, (byte) 6));
-            i2.addView(wo5Var, n6f.t(-2, -2, 1, 18, 0, 18, 12));
+            i2.addView(wo5Var, o6f.t(-2, -2, 1, 18, 0, 18, 12));
         }
-        i2.addView(new p5b(context, tL_starGiftUnique, Z1), n6f.t(-1, -2, 48, 0, -4, 0, 0));
+        i2.addView(new p5b(context, tL_starGiftUnique, Z1), o6f.t(-1, -2, 48, 0, -4, 0, 0));
         TextView textView2 = new TextView(context);
         this.j = textView2;
         r1c.X(textView2, p0c.d5, k0cVar);
         textView2.setTextSize(1, 16.0f);
-        i2.addView(textView2, n6f.t(-1, -2, 48, 24, 4, 24, 4));
+        i2.addView(textView2, o6f.t(-1, -2, 48, 24, 4, 24, 4));
         if (z) {
             vvb vvbVar = new vvb(context, k0cVar);
             o6b.W0(vvbVar, a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class));
@@ -89,7 +89,7 @@ public final class t5b {
                 mj0.h();
                 vvbVar.g(wi6.M0(2131749281, null), o40.j("~", mj0.f(tL_starGiftUnique.value_currency, mj0.h().g(tL_starGiftUnique.value_currency), tL_starGiftUnique.value_amount, true)), null, null);
             }
-            i2.addView(vvbVar, n6f.t(-1, -2, 48, 23, 16, 23, 4));
+            i2.addView(vvbVar, o6f.t(-1, -2, 48, 23, 16, 23, 4));
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
         alertDialog$Builder.n(s5bVar);
@@ -196,7 +196,7 @@ public final class t5b {
             in5Var.x();
             this.u = in5Var;
             in5Var.setPadding(bm.M(7.33f), 0, bm.M(7.33f), 0);
-            this.n.addView(this.u, n6f.d(-2, 100.0f, 48, 0.0f, 26.0f, 0.0f, 0.0f));
+            this.n.addView(this.u, o6f.d(-2, 100.0f, 48, 0.0f, 26.0f, 0.0f, 0.0f));
         }
         a(false);
     }

@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzlw extends lsb implements ow4 {
     Object zza;
@@ -27,7 +27,7 @@ final class zzlw extends lsb implements ow4 {
 
     /* JADX WARN: Code restructure failed: missing block: B:14:0x003b, code lost:
     
-        if (yef.a(20000, r12, r11) != r3) goto L16;
+        if (zef.a(20000, r12, r11) != r3) goto L16;
      */
     /* JADX WARN: Code restructure failed: missing block: B:15:0x006d, code lost:
     
@@ -46,20 +46,20 @@ final class zzlw extends lsb implements ow4 {
         j03 j03Var = j03.a;
         try {
             if (i == 0) {
-                icf.b(obj);
+                jcf.b(obj);
                 zzly zzlyVar = this.zzc;
                 this.zzb = 1;
             } else {
                 if (i != 1) {
                     if (i == 2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return emc.a;
                     }
                     zzcg zzcgVar = (zzcg) this.zza;
-                    icf.b(obj);
+                    jcf.b(obj);
                     throw zzcgVar;
                 }
-                icf.b(obj);
+                jcf.b(obj);
             }
             zzlv zzlvVar = new zzlv(this.zzc, this.zzd, null);
             this.zzb = 2;

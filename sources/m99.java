@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class m99 extends ry0 {
     public final Bitmap h1;
@@ -55,15 +55,15 @@ public class m99 extends ry0 {
         fd9Var.setScaleType(ImageView.ScaleType.FIT_CENTER);
         fd9Var.setBackgroundColor(-1);
         l99 l99Var = new l99(this, context, j51Var);
-        l99Var.addView(j51Var, n6f.c(-1.0f, -1));
-        l99Var.addView(fd9Var, n6f.e(60, 60, 17));
-        linearLayout.addView(l99Var, n6f.t(xw7.w3, xw7.w3, 1, 30, 0, 30, 0));
+        l99Var.addView(j51Var, o6f.c(-1.0f, -1));
+        l99Var.addView(fd9Var, o6f.e(60, 60, 17));
+        linearLayout.addView(l99Var, o6f.t(xw7.w3, xw7.w3, 1, 30, 0, 30, 0));
         TextView textView = new TextView(context);
         this.i1 = textView;
         textView.setTextSize(1, 14.0f);
         textView.setText(str3);
         textView.setGravity(1);
-        linearLayout.addView(textView, n6f.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
+        linearLayout.addView(textView, o6f.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
         TextView textView2 = new TextView(context);
         this.j1 = textView2;
         textView2.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
@@ -72,7 +72,7 @@ public class m99 extends ry0 {
         textView2.setTypeface(bm.o());
         textView2.setText(wi6.M0(2131745032, null));
         textView2.setOnClickListener(new b09(this, context, b));
-        linearLayout.addView(textView2, n6f.t(-1, 48, 80, 16, 15, 16, 3));
+        linearLayout.addView(textView2, o6f.t(-1, 48, 80, 16, 15, 16, 3));
         if (z) {
             TextView textView3 = new TextView(context);
             this.k1 = textView3;
@@ -81,7 +81,7 @@ public class m99 extends ry0 {
             textView3.setTextSize(1, 14.0f);
             textView3.setText(wi6.M0(2131745042, null));
             textView3.setOnClickListener(new b09(str2, context, (byte) 5));
-            linearLayout.addView(textView3, n6f.t(-1, 48, 80, 16, 3, 16, 16));
+            linearLayout.addView(textView3, o6f.t(-1, 48, 80, 16, 3, 16, 16));
         }
         updateColors();
         ScrollView scrollView = new ScrollView(context);

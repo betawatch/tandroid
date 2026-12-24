@@ -38,7 +38,7 @@ import org.telegram.ui.g0;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpReceiver;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class n2a implements NativeLifecycleLock.NativePointerRunnable, u2a, vd, rz6, QuickAckDelegate, vm7, qh9, cw2, qe7, rh9, is8, a69, sh9, ftb {
     public final /* synthetic */ byte a;
@@ -70,7 +70,7 @@ public final /* synthetic */ class n2a implements NativeLifecycleLock.NativePoin
         arb arbVar = (arb) this.b;
         AtomicLong atomicLong = (AtomicLong) this.c;
         f73 f73Var = (f73) obj;
-        zqb zqbVar = new zqb(f73Var.b, klf.l3(f73Var.a, f73Var.c));
+        zqb zqbVar = new zqb(f73Var.b, llf.l3(f73Var.a, f73Var.c));
         arbVar.c.add(zqbVar);
         long j = f73Var.d;
         if (j != -9223372036854775807L) {

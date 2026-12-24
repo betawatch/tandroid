@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class sm4 {
     public final String a;
@@ -18,7 +18,7 @@ public final class sm4 {
 
     public sm4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
         int i = ipb.a;
-        raf.j("ApplicationId must be set.", !(str == null || str.trim().isEmpty()));
+        saf.j("ApplicationId must be set.", !(str == null || str.trim().isEmpty()));
         this.b = str;
         this.a = str2;
         this.c = str3;

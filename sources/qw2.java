@@ -27,7 +27,7 @@ import org.telegram.tlgen.TLMethod_users_suggestBirthday;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class qw2 extends e implements tw7, uu5 {
     public gxb E;
@@ -162,19 +162,19 @@ public final class qw2 extends e implements tw7, uu5 {
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.setRoundRadius(bm.M(32.0f));
-        this.W.addView(this.e, n6f.d(64, 64.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        this.W.addView(this.e, o6f.d(64, 64.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         Paint paint = new Paint(1);
         paint.setColor(1426063360);
         k91 k91Var = new k91(this, context, paint, (byte) 5);
         this.w = k91Var;
-        this.W.addView(k91Var, n6f.d(64, 64.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        this.W.addView(k91Var, o6f.d(64, 64.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.s = radialProgressView;
         radialProgressView.setSize(bm.M(30.0f));
         this.s.setProgressColor(-1);
         final byte b2 = 0;
         this.s.setNoProgress(false);
-        this.W.addView(this.s, n6f.d(64, 64.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        this.W.addView(this.s, o6f.d(64, 64.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         i0(false, false);
         TextView textView = new TextView(context);
         this.f = textView;
@@ -191,7 +191,7 @@ public final class qw2 extends e implements tw7, uu5 {
         FrameLayout frameLayout3 = this.W;
         TextView textView3 = this.f;
         boolean z2 = wi6.a0;
-        TextView m = vu8.m(frameLayout3, textView3, n6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 94.0f, 25.66f, z2 ? 94.0f : 0.0f, 0.0f), context);
+        TextView m = vu8.m(frameLayout3, textView3, o6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 94.0f, 25.66f, z2 ? 94.0f : 0.0f, 0.0f), context);
         this.h = m;
         r1c.X(m, p0c.u6, k0cVar);
         this.h.setTextSize(1, 14.0f);
@@ -203,7 +203,7 @@ public final class qw2 extends e implements tw7, uu5 {
         FrameLayout frameLayout4 = this.W;
         TextView textView4 = this.h;
         boolean z3 = wi6.a0;
-        frameLayout4.addView(textView4, n6f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 94.0f, 49.66f, z3 ? 94.0f : 0.0f, 0.0f));
+        frameLayout4.addView(textView4, o6f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 94.0f, 49.66f, z3 ? 94.0f : 0.0f, 0.0f));
         bx3 bx3Var = new bx3(context, wi6.M0(2131750645, null), false, false, -1, this.r);
         this.b = bx3Var;
         bx3Var.d.setImeOptions(5);
@@ -551,7 +551,7 @@ public final class qw2 extends e implements tw7, uu5 {
                 this.n = ad0Var;
             }
             this.V.g(Z1.photo, ad0Var);
-            this.F.addView(this.V, n6f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+            this.F.addView(this.V, o6f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
             this.F.k(wi6.M0(2131745677, null), false);
             this.F.getImageView().setVisibility(0);
             this.F.setBackground(p0c.K0(k0cVar, true));
@@ -580,7 +580,7 @@ public final class qw2 extends e implements tw7, uu5 {
         pmcVar.z1();
         this.X.setSectionsDrawBackground(true);
         this.X.setOnScrollListener(new lk1(this, frameLayout, b3));
-        frameLayout.addView(this.X, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(this.X, o6f.e(-1, -1, xw7.D1));
         if (this.J && this.L) {
             this.Y = true;
         }

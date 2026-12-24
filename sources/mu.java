@@ -40,7 +40,7 @@ import org.webrtc.PeerConnection;
 import org.webrtc.PeerConnectionFactory;
 import org.webrtc.SSLCertificateVerifier;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mu implements vd, im3, bk, OnFailureListener, bg3, sz7, rz6, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, ym7, wpc, lj0, l18 {
     public final /* synthetic */ byte a;
@@ -246,17 +246,17 @@ public final /* synthetic */ class mu implements vd, im3, bk, OnFailureListener,
         Float f = (Float) obj;
         LinearLayout i = nu9.i(context, 1);
         LinearLayout linearLayout = new LinearLayout(context);
-        i.addView(linearLayout, n6f.t(-2, -2, 1, 0, 0, 0, 0));
+        i.addView(linearLayout, o6f.t(-2, -2, 1, 0, 0, 0, 0));
         ImageView imageView = new ImageView(context);
         imageView.setImageResource(iArr[num.intValue() - 1]);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        linearLayout.addView(imageView, n6f.o(24, 24));
+        linearLayout.addView(imageView, o6f.o(24, 24));
         if (num.intValue() == 7) {
             for (int i2 = 0; i2 < 2; i2++) {
                 ImageView imageView2 = new ImageView(context);
                 imageView2.setImageResource(iArr[num.intValue() - 1]);
                 imageView2.setScaleType(ImageView.ScaleType.CENTER);
-                linearLayout.addView(imageView2, n6f.o(24, 24));
+                linearLayout.addView(imageView2, o6f.o(24, 24));
             }
         }
         TextView textView = new TextView(context);
@@ -272,7 +272,7 @@ public final /* synthetic */ class mu implements vd, im3, bk, OnFailureListener,
         textView.setText(sb.toString());
         textView.setTextSize(1, 13.0f);
         textView.setGravity(17);
-        i.addView(textView, n6f.k(0.0f, 3.0f, 0.0f, 0.0f, -1, -2));
+        i.addView(textView, o6f.k(0.0f, 3.0f, 0.0f, 0.0f, -1, -2));
         return new svb(vvbVar, i, false);
     }
 

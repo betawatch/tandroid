@@ -20,7 +20,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ff9 extends FrameLayout {
     public int E;
@@ -71,9 +71,9 @@ public final class ff9 extends FrameLayout {
         ef9Var.getImageReceiver().v0 = false;
         ef9 ef9Var3 = new ef9(this, context, (byte) 2);
         this.c = ef9Var3;
-        addView(ef9Var, n6f.e(34, 34, 17));
-        addView(ef9Var3, n6f.e(34, 34, 17));
-        addView(ef9Var2, n6f.e(34, 34, 17));
+        addView(ef9Var, o6f.e(34, 34, 17));
+        addView(ef9Var3, o6f.e(34, 34, 17));
+        addView(ef9Var2, o6f.e(34, 34, 17));
         if (hf9Var.N0 == 4) {
             LayoutTransition layoutTransition = new LayoutTransition();
             layoutTransition.setDuration(100L);
@@ -209,7 +209,7 @@ public final class ff9 extends FrameLayout {
             this.f = qv8Var;
             qv8Var.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
             this.f.setImageReceiver(ef9Var.getImageReceiver());
-            addView(this.f, n6f.d(18, 18.0f, 17, 8.0f, 8.0f, 0.0f, 0.0f));
+            addView(this.f, o6f.d(18, 18.0f, 17, 8.0f, 8.0f, 0.0f, 0.0f));
         }
         qv8 qv8Var2 = this.f;
         if (qv8Var2 != null) {

@@ -2,7 +2,7 @@
 
 import android.media.MediaFormat;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class k94 implements ksc, yq8 {
     public ksc a;
@@ -42,7 +42,7 @@ public final class k94 implements ksc, yq8 {
             if (i != 10000 || obj == null) {
                 return;
             }
-            gic.e();
+            xhc.e();
         }
     }
 }

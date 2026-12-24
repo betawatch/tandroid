@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.Logging;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class d1 extends Handler {
     public final /* synthetic */ byte a;
@@ -277,7 +277,7 @@ public final class d1 extends Handler {
                     return;
                 }
                 if (i5 != 3) {
-                    gic.f(message, "Unknown message ");
+                    xhc.f(message, "Unknown message ");
                     return;
                 }
                 mz4 mz4Var = oz4Var.h;
@@ -307,7 +307,7 @@ public final class d1 extends Handler {
                     return;
                 }
                 if (i6 != 3) {
-                    gic.f(message, "Unknown message ");
+                    xhc.f(message, "Unknown message ");
                     return;
                 }
                 qz4 qz4Var2 = pz4Var.g;

@@ -2,7 +2,7 @@
 
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mc3 {
     public final String a;
@@ -13,8 +13,8 @@ public final class mc3 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public mc3(String str, is4 is4Var, is4 is4Var2, int i, int i2) {
-        uaf.f(i == 0 || i2 == 0);
-        uaf.f(!TextUtils.isEmpty(str));
+        vaf.f(i == 0 || i2 == 0);
+        vaf.f(!TextUtils.isEmpty(str));
         this.a = str;
         is4Var.getClass();
         this.b = is4Var;

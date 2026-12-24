@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class m9 extends sz0 implements j05 {
     public final ykc O1;
@@ -47,7 +47,7 @@ public final class m9 extends sz0 implements j05 {
             h05 h05Var = (h05) obj;
             l9 l9Var = new l9(context, h05Var);
             l9Var.a.setOnClickListener(new c0(this, context, h05Var, b));
-            linearLayout.addView(l9Var, n6f.o(-1, -2));
+            linearLayout.addView(l9Var, o6f.o(-1, -2));
             this.P1.put(h05Var.b, l9Var);
         }
         c(arrayList);

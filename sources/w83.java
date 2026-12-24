@@ -2,7 +2,7 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class w83 extends y4c {
     public final long e;
@@ -17,7 +17,7 @@ public final class w83 extends y4c {
     public final j07 n;
 
     public w83(long j, long j2, long j3, int i, long j4, long j5, long j6, p83 p83Var, p07 p07Var, j07 j07Var) {
-        uaf.p(p83Var.d == (j07Var != null));
+        vaf.p(p83Var.d == (j07Var != null));
         this.e = j;
         this.f = j2;
         this.g = j3;
@@ -43,7 +43,7 @@ public final class w83 extends y4c {
     public final v4c f(int i, v4c v4cVar, boolean z) {
         String str;
         Integer num;
-        uaf.j(i, h());
+        vaf.j(i, h());
         p83 p83Var = this.l;
         if (z) {
             str = p83Var.b(i).a;
@@ -66,7 +66,7 @@ public final class w83 extends y4c {
 
     @Override // y4c
     public final Object l(int i) {
-        uaf.j(i, h());
+        vaf.j(i, h());
         return Integer.valueOf(this.h + i);
     }
 
@@ -77,7 +77,7 @@ public final class w83 extends y4c {
         boolean z2;
         long j3;
         z83 c;
-        uaf.j(i, 1);
+        vaf.j(i, 1);
         p83 p83Var = this.l;
         boolean z3 = p83Var.d;
         long j4 = this.k;

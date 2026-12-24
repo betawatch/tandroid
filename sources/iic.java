@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class iic {
     public static volatile k83 e;
@@ -46,7 +46,7 @@ public final class iic {
         }
     }
 
-    public final fic c(z61 z61Var) {
+    public final gic c(z61 z61Var) {
         byte[] bytes;
         Set unmodifiableSet = vu8.B(z61Var) ? DesugarCollections.unmodifiableSet(z61.d) : Collections.singleton(new m64("proto"));
         b57 a = cc0.a();
@@ -63,6 +63,6 @@ public final class iic {
             bytes = ho4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
         }
         a.c = bytes;
-        return new fic(unmodifiableSet, a.l(), this);
+        return new gic(unmodifiableSet, a.l(), this);
     }
 }

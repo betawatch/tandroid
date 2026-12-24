@@ -41,7 +41,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class k9a extends FrameLayout {
     public static final int[] d = {xw7.E1, 76, xw7.x2, 96, xw7.V1, 76, xw7.T2, xw7.u1};
@@ -68,7 +68,7 @@ public final class k9a extends FrameLayout {
                 r1c.U(joVar, i2, k0cVar);
                 joVar.setTextSize(bm.M(17.0f));
                 joVar.setTypeface(bm.o());
-                i.addView(joVar, n6f.r(-2, 23, 1));
+                i.addView(joVar, o6f.r(-2, 23, 1));
                 TextView textView = new TextView(context);
                 this.c = textView;
                 textView.setTextSize(1, 11.0f);
@@ -76,8 +76,8 @@ public final class k9a extends FrameLayout {
                 textView.setSingleLine();
                 textView.setMaxLines(1);
                 textView.setEllipsize(TextUtils.TruncateAt.END);
-                i.addView(textView, n6f.r(-2, -2, 1));
-                addView(i, n6f.e(-2, -2, 17));
+                i.addView(textView, o6f.r(-2, -2, 1));
+                addView(i, o6f.e(-2, -2, 17));
                 break;
         }
     }
@@ -538,7 +538,7 @@ public final class k9a extends FrameLayout {
     public final void f(float f) {
         jo joVar = (jo) this.b;
         joVar.a();
-        joVar.c(String.format("%d%%", Integer.valueOf((int) Math.ceil(t7f.a(f, 0.0f, 1.0f) * 100.0f))), !wi6.a0, true);
+        joVar.c(String.format("%d%%", Integer.valueOf((int) Math.ceil(u7f.a(f, 0.0f, 1.0f) * 100.0f))), !wi6.a0, true);
         b81 b81Var = (b81) this.c;
         b81Var.c = f;
         b81Var.invalidate();
@@ -1324,8 +1324,8 @@ public final class k9a extends FrameLayout {
         textView2.setTextColor(-1);
         textView2.setGravity(1);
         textView2.setText(wi6.M0(2131742728, null));
-        addView(textView, n6f.d(-1, -2.0f, 3, 0.0f, 24.0f, 0.0f, 0.0f));
-        addView(textView2, n6f.d(-1, -2.0f, 3, 0.0f, 50.0f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 3, 0.0f, 24.0f, 0.0f, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 3, 0.0f, 50.0f, 0.0f, 0.0f));
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -1417,7 +1417,7 @@ public final class k9a extends FrameLayout {
         textView.setTextColor(i);
         textView.setSingleLine(true);
         textView.setGravity(16);
-        addView(textView, n6f.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
+        addView(textView, o6f.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.O(1.66f));
         paint.setColor(i2);

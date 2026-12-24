@@ -18,7 +18,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zc3 implements g50 {
     public long A;
@@ -144,7 +144,7 @@ public final class zc3 implements g50 {
                 i2 = i10 + i9;
             }
             int i13 = byteBuffer.get(i2 + 26) + 27 + i2;
-            return (int) ((u9f.b(byteBuffer.get(i13), byteBuffer.limit() - i13 > 1 ? byteBuffer.get(i13 + 1) : (byte) 0) * 48000) / 1000000);
+            return (int) ((v9f.b(byteBuffer.get(i13), byteBuffer.limit() - i13 > 1 ? byteBuffer.get(i13 + 1) : (byte) 0) * 48000) / 1000000);
         }
         if (i != 30) {
             switch (i) {
@@ -329,7 +329,7 @@ public final class zc3 implements g50 {
         float f;
         double max;
         double d;
-        uaf.p(this.N == null);
+        vaf.p(this.N == null);
         if (byteBuffer.hasRemaining()) {
             if (this.p.d()) {
                 int b0 = (int) spc.b0(spc.T(20L), ((z10) this.p.e).b, 1000000L, RoundingMode.UP);
@@ -539,13 +539,13 @@ public final class zc3 implements g50 {
                 bq8Var = this.x;
                 xza xzaVar = (xza) b57Var.d;
                 float f = bq8Var.a;
-                uaf.f(f > 0.0f);
+                vaf.f(f > 0.0f);
                 if (xzaVar.b != f) {
                     xzaVar.b = f;
                     xzaVar.h = true;
                 }
                 float f2 = bq8Var.b;
-                uaf.f(f2 > 0.0f);
+                vaf.f(f2 > 0.0f);
                 if (xzaVar.c != f2) {
                     xzaVar.c = f2;
                     xzaVar.h = true;
@@ -604,14 +604,14 @@ public final class zc3 implements g50 {
         int i3 = is4Var2.N;
         int i4 = is4Var2.Q;
         if ("audio/raw".equals(str)) {
-            uaf.f(spc.N(i4));
+            vaf.f(spc.N(i4));
             int u = spc.u(i4) * i3;
             iv5 iv5Var = new iv5(4);
             iv5Var.d(this.g);
             iv5Var.c(this.e);
             w30[] w30VarArr = (w30[]) this.b.b;
             int length = w30VarArr.length;
-            i9f.a(length, w30VarArr);
+            j9f.a(length, w30VarArr);
             iv5Var.e(length);
             System.arraycopy(w30VarArr, 0, iv5Var.a, iv5Var.b, length);
             iv5Var.b += length;
@@ -635,7 +635,7 @@ public final class zc3 implements g50 {
                     w30 w30Var = (w30) gk9Var.get(i7);
                     s30 e = w30Var.e(s30Var);
                     if (w30Var.isActive()) {
-                        uaf.p(!e.equals(s30.e));
+                        vaf.p(!e.equals(s30.e));
                         s30Var = e;
                     }
                 }
@@ -731,7 +731,7 @@ public final class zc3 implements g50 {
             yj2 yj2Var = this.p;
             if (g) {
                 if (!yj2Var.d()) {
-                    uaf.p(this.N == this.L);
+                    vaf.p(this.N == this.L);
                     this.C = ((this.D * this.M) - this.F) + this.C;
                     this.F = 0L;
                 }
@@ -741,7 +741,7 @@ public final class zc3 implements g50 {
             if (yj2Var.d() || remaining2 <= 0) {
                 return;
             }
-            uaf.p(this.E > 0);
+            vaf.p(this.E > 0);
             long b0 = spc.b0(this.E - this.N.remaining(), this.M * this.D, this.E, RoundingMode.CEILING);
             this.C += b0 - this.F;
             this.F = b0;
@@ -879,7 +879,7 @@ public final class zc3 implements g50 {
         }
         long bufferSizeInFrames = this.t.a.getBufferSizeInFrames();
         int b = gze.b(((z10) this.p.e).a);
-        uaf.p(b != -2147483647);
+        vaf.p(b != -2147483647);
         return spc.b0(bufferSizeInFrames, 1000000L, b, RoundingMode.DOWN);
     }
 
@@ -1010,7 +1010,7 @@ public final class zc3 implements g50 {
     public final boolean m(long j, int i, ByteBuffer byteBuffer) {
         long j2;
         ByteBuffer byteBuffer2 = this.L;
-        uaf.f(byteBuffer2 == null || byteBuffer == byteBuffer2);
+        vaf.f(byteBuffer2 == null || byteBuffer == byteBuffer2);
         if (this.o != null) {
             if (e()) {
                 if (this.t != null) {
@@ -1066,7 +1066,7 @@ public final class zc3 implements g50 {
             }
         }
         if (this.L == null) {
-            uaf.f(byteBuffer.order() == ByteOrder.LITTLE_ENDIAN);
+            vaf.f(byteBuffer.order() == ByteOrder.LITTLE_ENDIAN);
             if (byteBuffer.hasRemaining()) {
                 if (!this.p.d() && this.D == 0) {
                     int k = k(((z10) this.p.e).a, byteBuffer);

@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class v27 extends dq {
     public s37 E;
@@ -32,9 +32,9 @@ public final class v27 extends dq {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public v27(Context context) {
-        super(r3, r0 == 0 ? d8f.e(r3) : r0);
-        ContextThemeWrapper a = d8f.a(context, false);
-        int g = d8f.g(a, R.attr.mediaRouteTheme);
+        super(r3, r0 == 0 ? e8f.e(r3) : r0);
+        ContextThemeWrapper a = e8f.a(context, false);
+        int g = e8f.g(a, R.attr.mediaRouteTheme);
         this.r = m37.c;
         this.H = new d1(this, (byte) 8);
         Context context2 = getContext();
@@ -109,7 +109,7 @@ public final class v27 extends dq {
         setContentView(R.layout.mr_picker_dialog);
         View decorView = getWindow().getDecorView();
         Context context = this.n;
-        decorView.setBackgroundColor(context.getColor(d8f.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
+        decorView.setBackgroundColor(context.getColor(e8f.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
         this.s = new ArrayList();
         ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new h6(this, (byte) 9));
         this.w = new u27(this);
@@ -117,7 +117,7 @@ public final class v27 extends dq {
         this.x = recyclerView;
         recyclerView.setAdapter(this.w);
         this.x.setLayoutManager(new cc6());
-        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : c8f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : d8f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
     }
 
     @Override // android.app.Dialog, android.view.Window.Callback

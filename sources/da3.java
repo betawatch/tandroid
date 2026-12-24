@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class da3 {
     public static final /* synthetic */ int i = 0;
@@ -25,9 +25,9 @@ public final class da3 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public da3(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
-        uaf.f(j >= 0);
-        uaf.f(j >= 0);
-        uaf.f(j2 > 0 || j2 == -1);
+        vaf.f(j >= 0);
+        vaf.f(j >= 0);
+        vaf.f(j2 > 0 || j2 == -1);
         uri.getClass();
         this.a = uri;
         this.b = i2;

@@ -2,7 +2,7 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class yz0 implements j18 {
     public long a;
@@ -11,7 +11,7 @@ public final class yz0 implements j18 {
     public Object d;
 
     public yz0(long j, int i) {
-        uaf.p(((hk) this.c) == null);
+        vaf.p(((hk) this.c) == null);
         this.a = j;
         this.b = j + i;
     }
@@ -75,7 +75,7 @@ public final class yz0 implements j18 {
 
     @Override // j18
     public final v9a x() {
-        uaf.p(this.a != -1);
+        vaf.p(this.a != -1);
         return new zd0((bo4) this.c, this.a, (byte) 1);
     }
 

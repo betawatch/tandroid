@@ -9,7 +9,7 @@ import java.util.logging.Logger;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class nzf implements vzf {
     public static final int[] h = new int[0];
@@ -114,7 +114,7 @@ public final class nzf implements vzf {
         int i30;
         char charAt13;
         if (!(uzfVar instanceof uzf)) {
-            gic.e();
+            xhc.e();
             return null;
         }
         String str2 = uzfVar.b;
@@ -715,7 +715,7 @@ public final class nzf implements vzf {
                             if (unsafe.getObject(obj, j) == null) {
                                 break;
                             } else {
-                                gic.e();
+                                xhc.e();
                                 return;
                             }
                     }
@@ -1174,11 +1174,11 @@ public final class nzf implements vzf {
                     Object g = i0g.g(obj, j);
                     Object g2 = i0g.g(obj2, j);
                     if (g != null) {
-                        gic.e();
+                        xhc.e();
                         return;
                     } else {
                         g2.getClass();
-                        gic.e();
+                        xhc.e();
                         return;
                     }
                 case xw7.n0 /* 51 */:
@@ -1228,7 +1228,7 @@ public final class nzf implements vzf {
      */
     /* JADX WARN: Code restructure failed: missing block: B:261:0x0655, code lost:
     
-        r8 = odf.e(r12 << 3, 8, r8);
+        r8 = pdf.e(r12 << 3, 8, r8);
      */
     /* JADX WARN: Code restructure failed: missing block: B:263:0x05ab, code lost:
     
@@ -1236,7 +1236,7 @@ public final class nzf implements vzf {
      */
     /* JADX WARN: Code restructure failed: missing block: B:264:0x0698, code lost:
     
-        r8 = odf.e(r12 << 3, 4, r8);
+        r8 = pdf.e(r12 << 3, 4, r8);
      */
     /* JADX WARN: Code restructure failed: missing block: B:290:0x064c, code lost:
     
@@ -1324,7 +1324,7 @@ public final class nzf implements vzf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = odf.e(i13 << 3, 8, i11);
+                    i11 = pdf.e(i13 << 3, 8, i11);
                     i9 += 3;
                     i7 = 1048575;
                 case 1:
@@ -1333,7 +1333,7 @@ public final class nzf implements vzf {
                     if (nzfVar.v(xxfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = jxf.p(unsafe.getLong(xxfVar2, j2));
-                        i11 = odf.e(i4, p, i11);
+                        i11 = pdf.e(i4, p, i11);
                     }
                     nzfVar = this;
                     i9 += 3;
@@ -1342,7 +1342,7 @@ public final class nzf implements vzf {
                     if (nzfVar.v(xxfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = jxf.p(unsafe.getLong(xxfVar2, j2));
-                        i11 = odf.e(i4, p, i11);
+                        i11 = pdf.e(i4, p, i11);
                     }
                     nzfVar = this;
                     i9 += 3;
@@ -1351,7 +1351,7 @@ public final class nzf implements vzf {
                     if (nzfVar.v(xxfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = jxf.m(unsafe.getInt(xxfVar2, j2));
-                        i11 = odf.e(i4, p, i11);
+                        i11 = pdf.e(i4, p, i11);
                     }
                     nzfVar = this;
                     i9 += 3;
@@ -1362,7 +1362,7 @@ public final class nzf implements vzf {
                     break;
                 case 7:
                     if (nzfVar.v(xxfVar2, i9, i8, i10, i3)) {
-                        i11 = odf.e(i13 << 3, 1, i11);
+                        i11 = pdf.e(i13 << 3, 1, i11);
                     }
                     nzfVar = this;
                     xxfVar2 = xxfVar;
@@ -1376,10 +1376,10 @@ public final class nzf implements vzf {
                             Logger logger = jxf.e;
                             j = ((zwf) object).j();
                             o = jxf.o(j);
-                            i11 = odf.e(i4, o + j, i11);
+                            i11 = pdf.e(i4, o + j, i11);
                         } else {
                             p = jxf.n((String) object);
-                            i11 = odf.e(i4, p, i11);
+                            i11 = pdf.e(i4, p, i11);
                         }
                     }
                     nzfVar = this;
@@ -1394,7 +1394,7 @@ public final class nzf implements vzf {
                         Logger logger2 = jxf.e;
                         a = ((lwf) object2).a(o9);
                         o2 = jxf.o(a);
-                        i11 = odf.e(i5, o2 + a, i11);
+                        i11 = pdf.e(i5, o2 + a, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -1408,7 +1408,7 @@ public final class nzf implements vzf {
                         Logger logger3 = jxf.e;
                         j = zwfVar.j();
                         o = jxf.o(j);
-                        i11 = odf.e(i4, o + j, i11);
+                        i11 = pdf.e(i4, o + j, i11);
                     }
                     nzfVar = this;
                     i9 += 3;
@@ -1417,7 +1417,7 @@ public final class nzf implements vzf {
                     if (nzfVar.v(xxfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = jxf.o(unsafe.getInt(xxfVar2, j2));
-                        i11 = odf.e(i4, p, i11);
+                        i11 = pdf.e(i4, p, i11);
                     }
                     nzfVar = this;
                     i9 += 3;
@@ -1426,7 +1426,7 @@ public final class nzf implements vzf {
                     if (nzfVar.v(xxfVar2, i9, i8, i10, i3)) {
                         i4 = i13 << 3;
                         p = jxf.m(unsafe.getInt(xxfVar2, j2));
-                        i11 = odf.e(i4, p, i11);
+                        i11 = pdf.e(i4, p, i11);
                     }
                     nzfVar = this;
                     i9 += 3;
@@ -1438,7 +1438,7 @@ public final class nzf implements vzf {
                 case 15:
                     if (nzfVar.v(xxfVar2, i9, i8, i10, i3)) {
                         int i17 = unsafe.getInt(xxfVar2, j2);
-                        i11 = odf.e((i17 << 1) ^ (i17 >> 31), jxf.o(i13 << 3), i11);
+                        i11 = pdf.e((i17 << 1) ^ (i17 >> 31), jxf.o(i13 << 3), i11);
                     }
                     nzfVar = this;
                     i9 += 3;
@@ -1550,7 +1550,7 @@ public final class nzf implements vzf {
                                 Object b2 = uyfVar.b(i18);
                                 if (b2 instanceof zwf) {
                                     int j4 = ((zwf) b2).j();
-                                    o6 = odf.e(j4, j4, o6);
+                                    o6 = pdf.e(j4, j4, o6);
                                 } else {
                                     o6 = jxf.n((String) b2) + o6;
                                 }
@@ -1560,7 +1560,7 @@ public final class nzf implements vzf {
                                 Object obj = list5.get(i19);
                                 if (obj instanceof zwf) {
                                     int j5 = ((zwf) obj).j();
-                                    o6 = odf.e(j5, j5, o6);
+                                    o6 = pdf.e(j5, j5, o6);
                                 } else {
                                     o6 = jxf.n((String) obj) + o6;
                                 }
@@ -1583,7 +1583,7 @@ public final class nzf implements vzf {
                         o6 = jxf.o(i13 << 3) * size5;
                         for (int i20 = 0; i20 < size5; i20++) {
                             int a3 = ((lwf) list6.get(i20)).a(o11);
-                            o6 = odf.e(a3, a3, o6);
+                            o6 = pdf.e(a3, a3, o6);
                         }
                         i11 += o6;
                         i9 += 3;
@@ -1601,7 +1601,7 @@ public final class nzf implements vzf {
                         o4 = jxf.o(i13 << 3) * size6;
                         for (int i21 = 0; i21 < list7.size(); i21++) {
                             int j6 = ((zwf) list7.get(i21)).j();
-                            o4 = odf.e(j6, j6, o4);
+                            o4 = pdf.e(j6, j6, o4);
                         }
                         i11 += o4;
                         i9 += 3;
@@ -1890,10 +1890,10 @@ public final class nzf implements vzf {
                     Object obj2 = nzfVar.b[(i9 / 3) << 1];
                     if (object3 == null) {
                         obj2.getClass();
-                        gic.e();
+                        xhc.e();
                         break;
                     } else {
-                        gic.e();
+                        xhc.e();
                         break;
                     }
                 case xw7.n0 /* 51 */:
@@ -1901,7 +1901,7 @@ public final class nzf implements vzf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = odf.e(i13 << 3, 8, i11);
+                    i11 = pdf.e(i13 << 3, 8, i11);
                     i9 += 3;
                     i7 = 1048575;
                 case xw7.o0 /* 52 */:
@@ -1909,14 +1909,14 @@ public final class nzf implements vzf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = odf.e(i13 << 3, 4, i11);
+                    i11 = pdf.e(i13 << 3, 4, i11);
                     i9 += 3;
                     i7 = 1048575;
                 case xw7.p0 /* 53 */:
                     if (nzfVar.i(i13, i9, xxfVar2)) {
                         i5 = i13 << 3;
                         p2 = jxf.p(n(j2, xxfVar2));
-                        i11 = odf.e(i5, p2, i11);
+                        i11 = pdf.e(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -1927,7 +1927,7 @@ public final class nzf implements vzf {
                     if (nzfVar.i(i13, i9, xxfVar2)) {
                         i5 = i13 << 3;
                         p2 = jxf.p(n(j2, xxfVar2));
-                        i11 = odf.e(i5, p2, i11);
+                        i11 = pdf.e(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -1938,7 +1938,7 @@ public final class nzf implements vzf {
                     if (nzfVar.i(i13, i9, xxfVar2)) {
                         i5 = i13 << 3;
                         p2 = jxf.m(k(j2, xxfVar2));
-                        i11 = odf.e(i5, p2, i11);
+                        i11 = pdf.e(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -1950,7 +1950,7 @@ public final class nzf implements vzf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = odf.e(i13 << 3, 8, i11);
+                    i11 = pdf.e(i13 << 3, 8, i11);
                     i9 += 3;
                     i7 = 1048575;
                 case xw7.t0 /* 57 */:
@@ -1958,12 +1958,12 @@ public final class nzf implements vzf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = odf.e(i13 << 3, 4, i11);
+                    i11 = pdf.e(i13 << 3, 4, i11);
                     i9 += 3;
                     i7 = 1048575;
                 case xw7.u0 /* 58 */:
                     if (nzfVar.i(i13, i9, xxfVar2)) {
-                        i11 = odf.e(i13 << 3, 1, i11);
+                        i11 = pdf.e(i13 << 3, 1, i11);
                     }
                     i9 += 3;
                     i7 = 1048575;
@@ -1975,12 +1975,12 @@ public final class nzf implements vzf {
                             Logger logger6 = jxf.e;
                             a = ((zwf) object4).j();
                             o2 = jxf.o(a);
-                            i11 = odf.e(i5, o2 + a, i11);
+                            i11 = pdf.e(i5, o2 + a, i11);
                             i9 += 3;
                             i7 = 1048575;
                         } else {
                             p2 = jxf.n((String) object4);
-                            i11 = odf.e(i5, p2, i11);
+                            i11 = pdf.e(i5, p2, i11);
                             i9 += 3;
                             i7 = 1048575;
                         }
@@ -1997,7 +1997,7 @@ public final class nzf implements vzf {
                         Logger logger7 = jxf.e;
                         a = ((lwf) object5).a(o13);
                         o2 = jxf.o(a);
-                        i11 = odf.e(i5, o2 + a, i11);
+                        i11 = pdf.e(i5, o2 + a, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -2011,7 +2011,7 @@ public final class nzf implements vzf {
                         Logger logger8 = jxf.e;
                         a = zwfVar2.j();
                         o2 = jxf.o(a);
-                        i11 = odf.e(i5, o2 + a, i11);
+                        i11 = pdf.e(i5, o2 + a, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -2022,7 +2022,7 @@ public final class nzf implements vzf {
                     if (nzfVar.i(i13, i9, xxfVar2)) {
                         i5 = i13 << 3;
                         p2 = jxf.o(k(j2, xxfVar2));
-                        i11 = odf.e(i5, p2, i11);
+                        i11 = pdf.e(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -2033,7 +2033,7 @@ public final class nzf implements vzf {
                     if (nzfVar.i(i13, i9, xxfVar2)) {
                         i5 = i13 << 3;
                         p2 = jxf.m(k(j2, xxfVar2));
-                        i11 = odf.e(i5, p2, i11);
+                        i11 = pdf.e(i5, p2, i11);
                         i9 += 3;
                         i7 = 1048575;
                     } else {
@@ -2045,7 +2045,7 @@ public final class nzf implements vzf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = odf.e(i13 << 3, 4, i11);
+                    i11 = pdf.e(i13 << 3, 4, i11);
                     i9 += 3;
                     i7 = 1048575;
                 case 65:
@@ -2053,13 +2053,13 @@ public final class nzf implements vzf {
                         i9 += 3;
                         i7 = 1048575;
                     }
-                    i11 = odf.e(i13 << 3, 8, i11);
+                    i11 = pdf.e(i13 << 3, 8, i11);
                     i9 += 3;
                     i7 = 1048575;
                 case xw7.C0 /* 66 */:
                     if (nzfVar.i(i13, i9, xxfVar2)) {
                         int k = k(j2, xxfVar2);
-                        i11 = odf.e((k << 1) ^ (k >> 31), jxf.o(i13 << 3), i11);
+                        i11 = pdf.e((k << 1) ^ (k >> 31), jxf.o(i13 << 3), i11);
                     }
                     i9 += 3;
                     i7 = 1048575;
@@ -2501,7 +2501,7 @@ public final class nzf implements vzf {
                         } else if (l != 49) {
                             if (l == 50) {
                                 i0g.g(obj, m & 1048575).getClass();
-                                gic.e();
+                                xhc.e();
                                 return false;
                             }
                         }
@@ -2918,7 +2918,7 @@ public final class nzf implements vzf {
                 case 50:
                     if (unsafe.getObject(obj, j) != null) {
                         nzfVar.b[(i4 / 3) << 1].getClass();
-                        gic.e();
+                        xhc.e();
                         return;
                     } else {
                         continue;
@@ -3135,7 +3135,7 @@ public final class nzf implements vzf {
             Unsafe unsafe = i;
             Object object = unsafe.getObject(obj2, m);
             if (object == null) {
-                tsf.d(this.a[i2], obj2);
+                v3f.e(this.a[i2], obj2);
                 return;
             }
             vzf o = o(i2);
@@ -3169,7 +3169,7 @@ public final class nzf implements vzf {
             Unsafe unsafe = i;
             Object object = unsafe.getObject(obj2, m);
             if (object == null) {
-                tsf.d(iArr[i2], obj2);
+                v3f.e(iArr[i2], obj2);
                 return;
             }
             vzf o = o(i2);

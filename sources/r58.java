@@ -13,7 +13,7 @@ import java.util.List;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class r58 extends FrameLayout implements tw7 {
     public static final List x = Arrays.asList(new o58(0, 1, 20, 0), new o58(0, 2, 20, 40), new o58(1, 0, 0, 20), new o58(1, 2, 60, 40), new o58(2, 0, 40, 20), new o58(2, 1, 40, 60));
@@ -66,7 +66,7 @@ public final class r58 extends FrameLayout implements tw7 {
                 }
             }
         });
-        addView(view, n6f.d(24, 24.0f, 48, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView(view, o6f.d(24, 24.0f, 48, 0.0f, 0.0f, 16.0f, 0.0f));
         fd9 fd9Var = new fd9(context);
         this.b = fd9Var;
         fd9Var.f(R.raw.photo_text_allign, 24, 24, null);
@@ -108,7 +108,7 @@ public final class r58 extends FrameLayout implements tw7 {
             }
         });
         fd9Var.setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
-        addView(fd9Var, n6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView(fd9Var, o6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setImageResource(R.drawable.msg_text_outlined);
@@ -144,7 +144,7 @@ public final class r58 extends FrameLayout implements tw7 {
                 }
             }
         });
-        addView(imageView, n6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView, o6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.d = imageView2;
         imageView2.setImageResource(R.drawable.msg_add);
@@ -182,7 +182,7 @@ public final class r58 extends FrameLayout implements tw7 {
             }
         });
         imageView2.setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
-        addView(imageView2, n6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        addView(imageView2, o6f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
         q58 q58Var = new q58(context);
         this.f = q58Var;
         q58Var.setCurrent(true);
@@ -217,7 +217,7 @@ public final class r58 extends FrameLayout implements tw7 {
                 }
             }
         });
-        addView(q58Var, n6f.p(-2, -2, 0.0f, 21));
+        addView(q58Var, o6f.p(-2, -2, 0.0f, 21));
     }
 
     public final void a(int i) {

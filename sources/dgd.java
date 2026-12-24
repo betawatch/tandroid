@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
     public final /* synthetic */ byte a;
@@ -42,10 +42,10 @@ public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
         ko2 ko2Var = (ko2) this.b;
         ko2.J(ko2Var, z0gVar);
         o0g o0gVar = (o0g) ko2Var.e;
-        raf.h(o0gVar);
+        saf.h(o0gVar);
         o0gVar.a((we1) zjaVar);
         o0g o0gVar2 = (o0g) ko2Var.e;
-        raf.h(o0gVar2);
+        saf.h(o0gVar2);
         String str2 = o0gVar2.k;
         if (str2 == null) {
             o0gVar2.k = str;
@@ -63,10 +63,10 @@ public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
         ko2 ko2Var = (ko2) this.b;
         ko2.J(ko2Var, z0gVar);
         o0g o0gVar = (o0g) ko2Var.e;
-        raf.h(o0gVar);
+        saf.h(o0gVar);
         o0gVar.a((we1) zjaVar);
         o0g o0gVar2 = (o0g) ko2Var.e;
-        raf.h(o0gVar2);
+        saf.h(o0gVar2);
         String str2 = o0gVar2.k;
         if (str2 == null) {
             o0gVar2.k = str;
@@ -103,7 +103,7 @@ public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
                 }
             case 4:
                 zhe zheVar = new zhe((TaskCompletionSource) obj2, (byte) 0);
-                svf svfVar = (svf) ((rqf) obj).k();
+                svf svfVar = (svf) ((sqf) obj).k();
                 x89 x89Var = (x89) this.b;
                 Parcel obtain = Parcel.obtain();
                 obtain.writeInterfaceToken(svfVar.b);
@@ -135,28 +135,28 @@ public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
                 ((hq5) jq5Var).a(obtain3, 6);
                 return;
             default:
-                ebf ebfVar = new ebf((TaskCompletionSource) obj2, (byte) 2);
-                sqd sqdVar = (sqd) ((gof) obj).k();
+                fbf fbfVar = new fbf((TaskCompletionSource) obj2, (byte) 2);
+                sqd sqdVar = (sqd) ((hof) obj).k();
                 String[] strArr = (String[]) this.b;
                 Parcel R = sqdVar.R();
-                ozd.d(R, ebfVar);
+                ozd.d(R, fbfVar);
                 R.writeStringArray(strArr);
                 sqdVar.W(R, 7);
                 return;
         }
     }
 
-    public final void b(int i, Object obj, zff zffVar) {
+    public final void b(int i, Object obj, agf agfVar) {
         n2f n2fVar = (n2f) this.b;
         swe sweVar = (swe) obj;
         n2fVar.c(i, 2);
         int c = sweVar.c();
         if (c == -1) {
-            c = zffVar.zzb(sweVar);
+            c = agfVar.zzb(sweVar);
             sweVar.b(c);
         }
         n2fVar.g(c);
-        zffVar.g(sweVar, n2fVar.a);
+        agfVar.g(sweVar, n2fVar.a);
     }
 
     @Override // cld
@@ -198,10 +198,10 @@ public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
         ko2Var.L();
     }
 
-    public final void g(int i, Object obj, zff zffVar) {
+    public final void g(int i, Object obj, agf agfVar) {
         n2f n2fVar = (n2f) this.b;
         n2fVar.c(i, 3);
-        zffVar.g((swe) obj, n2fVar.a);
+        agfVar.g((swe) obj, n2fVar.a);
         n2fVar.c(i, 4);
     }
 
@@ -213,7 +213,7 @@ public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
         cp8Var.c = Boolean.valueOf(((upd) ko2Var.c).c == 2);
         ko2.J(ko2Var, new z0g(cp8Var));
         o0g o0gVar = (o0g) ko2Var.e;
-        raf.h(o0gVar);
+        saf.h(o0gVar);
         o0gVar.a(we1Var);
         we1Var.l = (rdd) ko2Var.f;
     }
@@ -254,7 +254,7 @@ public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
         ko2 ko2Var = (ko2) this.b;
         ko2.J(ko2Var, z0gVar);
         o0g o0gVar = (o0g) ko2Var.e;
-        raf.h(o0gVar);
+        saf.h(o0gVar);
         o0gVar.a((we1) zjaVar);
     }
 
@@ -287,7 +287,7 @@ public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
         ko2 ko2Var = (ko2) this.b;
         ko2.J(ko2Var, z0gVar);
         o0g o0gVar = (o0g) ko2Var.e;
-        raf.h(o0gVar);
+        saf.h(o0gVar);
         o0gVar.a((we1) zjaVar);
     }
 
@@ -365,7 +365,7 @@ public final class dgd implements pk9, cld, OnFailureListener, ef6, u9, gla {
 
     public dgd(n2f n2fVar) {
         this.a = (byte) 11;
-        Charset charset = i7f.a;
+        Charset charset = j7f.a;
         this.b = n2fVar;
         n2fVar.a = this;
     }

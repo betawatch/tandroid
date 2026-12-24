@@ -73,7 +73,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
     public static final int[] f2 = {0, 1, 2, 4};
@@ -596,7 +596,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     f3 = 2.0f;
                 } else {
                     f3 = 2.0f;
-                    r12.e.addView(imageView, n6f.e(48, 56, 85));
+                    r12.e.addView(imageView, o6f.e(48, 56, 85));
                     fd9 fd9Var = new fd9(context2);
                     r12.g0 = fd9Var;
                     fd9Var.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
@@ -605,7 +605,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     fd9Var.getAnimatedDrawable().h = true;
                     r1c.s(fd9Var, p0c.s8, k0cVar2, PorterDuff.Mode.SRC_IN);
                     fd9Var.setVisibility(8);
-                    r12.e.addView(fd9Var, n6f.e(48, 56, 85));
+                    r12.e.addView(fd9Var, o6f.e(48, 56, 85));
                 }
                 imageView.setOnClickListener(new pqa(r12, (byte) 0));
                 kxaVar = r12.h;
@@ -645,7 +645,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                 numberTextView.setTextSize(18);
                 numberTextView.setTypeface(bm.o());
                 numberTextView.setTextColor(r12.d0(i24));
-                linearLayout.addView(numberTextView, n6f.m(1.0f, 0, -1, 18, 0, 0));
+                linearLayout.addView(numberTextView, o6f.m(1.0f, 0, -1, 18, 0, 0));
                 r12.B0.add(numberTextView);
                 if (!qi3.B(r12.Z0)) {
                     if (!r12.y0()) {
@@ -722,7 +722,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     textView.setGravity(17);
                     r1c.R(textView, p0c.c0(p0c.p1(0.15f, r12.d0(i26)), 3), null, r1c.K(0.15f, i26), k0cVar2);
                     textView.setPadding(bm.M(19.0f), 0, bm.M(19.0f), 0);
-                    r12.e.addView(textView, n6f.e(-2, 56, 85));
+                    r12.e.addView(textView, o6f.e(-2, 56, 85));
                     textView.setOnClickListener(new pqa(r12, (byte) 3));
                     textView.setVisibility(8);
                     textView.setAlpha(0.0f);
@@ -768,7 +768,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                             i11 = i27;
                             i9 = -1;
                             qra qraVar = new qra(r12, context2);
-                            r12.addView(qraVar, n6f.d(-1, -1.0f, 51, 0.0f, r12.O0(), 0.0f, 0.0f));
+                            r12.addView(qraVar, o6f.d(-1, -1.0f, 51, 0.0f, r12.O0(), 0.0f, 0.0f));
                             if (i10 == r14) {
                                 qraVar.setTranslationX(bm.q.x);
                             }
@@ -795,7 +795,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                             r12.V[i10].h.setSectionsType(2);
                             r12.V[i10].h.setLayoutManager(rraVar2);
                             gta gtaVar3 = r12.V[i10];
-                            gtaVar3.addView(gtaVar3.h, n6f.c(-1.0f, -1));
+                            gtaVar3.addView(gtaVar3.h, o6f.c(-1.0f, -1));
                             r12.V[i10].h.i(new ura(r12, qraVar));
                             on9 on9Var = new on9((kua) r12, qraVar);
                             pc5 pc5Var = new pc5(qraVar.h, on9Var, h2);
@@ -820,7 +820,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                             gtaVar4.w = new asa(context2, gtaVar4.h);
                             r12.V[i10].w.setVisibility(8);
                             gta gtaVar5 = r12.V[i10];
-                            gtaVar5.h.K0(gtaVar5.w, n6f.c(-1.0f, -1));
+                            gtaVar5.h.K0(gtaVar5.w, o6f.c(-1.0f, -1));
                             r12.V[i10].n = new bsa(r12, context2, k0cVar2, qraVar);
                             gta[] gtaVarArr2 = r12.V;
                             gtaVarArr2[i10].n.x = false;
@@ -835,7 +835,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                             r12.V[i10].r.setAnimateLayoutChange(true);
                             r12.V[i10].r.a.addOnLayoutChangeListener(new yl1(r12, (byte) 11));
                             gta gtaVar7 = r12.V[i10];
-                            gtaVar7.addView(gtaVar7.r, n6f.c(-1.0f, -1));
+                            gtaVar7.addView(gtaVar7.r, o6f.c(-1.0f, -1));
                             r12.V[i10].r.setOnTouchListener(new s52((byte) 21));
                             r12.V[i10].r.e(true, false);
                             r12.V[i10].r.d.setText(wi6.M0(2131747764, "NoResult"));
@@ -843,7 +843,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                             r12.V[i10].r.e.setText(wi6.L0(2131745397));
                             r12.V[i10].r.f.setVisibility(8);
                             gta gtaVar8 = r12.V[i10];
-                            gtaVar8.r.addView(gtaVar8.n, n6f.d(-1, -1.0f, xw7.D1, 12.0f, 60.0f, 12.0f, 12.0f));
+                            gtaVar8.r.addView(gtaVar8.n, o6f.d(-1, -1.0f, xw7.D1, 12.0f, 60.0f, 12.0f, 12.0f));
                             gta gtaVar9 = r12.V[i10];
                             gtaVar9.h.setEmptyView(gtaVar9.r);
                             r12.V[i10].h.x1(0, true);
@@ -857,7 +857,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     }
                     i11 = i27;
                     qra qraVar2 = new qra(r12, context2);
-                    r12.addView(qraVar2, n6f.d(-1, -1.0f, 51, 0.0f, r12.O0(), 0.0f, 0.0f));
+                    r12.addView(qraVar2, o6f.d(-1, -1.0f, 51, 0.0f, r12.O0(), 0.0f, 0.0f));
                     if (i10 == r14) {
                     }
                     r12.V[i10] = qraVar2;
@@ -883,7 +883,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     r12.V[i10].h.setSectionsType(2);
                     r12.V[i10].h.setLayoutManager(rraVar22);
                     gta gtaVar32 = r12.V[i10];
-                    gtaVar32.addView(gtaVar32.h, n6f.c(-1.0f, -1));
+                    gtaVar32.addView(gtaVar32.h, o6f.c(-1.0f, -1));
                     r12.V[i10].h.i(new ura(r12, qraVar2));
                     on9 on9Var2 = new on9((kua) r12, qraVar2);
                     pc5 pc5Var2 = new pc5(qraVar2.h, on9Var2, h2);
@@ -905,7 +905,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     gtaVar42.w = new asa(context2, gtaVar42.h);
                     r12.V[i10].w.setVisibility(8);
                     gta gtaVar52 = r12.V[i10];
-                    gtaVar52.h.K0(gtaVar52.w, n6f.c(-1.0f, -1));
+                    gtaVar52.h.K0(gtaVar52.w, o6f.c(-1.0f, -1));
                     r12.V[i10].n = new bsa(r12, context2, k0cVar2, qraVar2);
                     gta[] gtaVarArr22 = r12.V;
                     gtaVarArr22[i10].n.x = false;
@@ -919,7 +919,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     r12.V[i10].r.setAnimateLayoutChange(true);
                     r12.V[i10].r.a.addOnLayoutChangeListener(new yl1(r12, (byte) 11));
                     gta gtaVar72 = r12.V[i10];
-                    gtaVar72.addView(gtaVar72.r, n6f.c(-1.0f, -1));
+                    gtaVar72.addView(gtaVar72.r, o6f.c(-1.0f, -1));
                     r12.V[i10].r.setOnTouchListener(new s52((byte) 21));
                     r12.V[i10].r.e(true, false);
                     r12.V[i10].r.d.setText(wi6.M0(2131747764, "NoResult"));
@@ -927,7 +927,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     r12.V[i10].r.e.setText(wi6.L0(2131745397));
                     r12.V[i10].r.f.setVisibility(8);
                     gta gtaVar82 = r12.V[i10];
-                    gtaVar82.r.addView(gtaVar82.n, n6f.d(-1, -1.0f, xw7.D1, 12.0f, 60.0f, 12.0f, 12.0f));
+                    gtaVar82.r.addView(gtaVar82.n, o6f.d(-1, -1.0f, xw7.D1, 12.0f, 60.0f, 12.0f, 12.0f));
                     gta gtaVar92 = r12.V[i10];
                     gtaVar92.h.setEmptyView(gtaVar92.r);
                     r12.V[i10].h.x1(0, true);
@@ -940,7 +940,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                 }
                 praVar = r12.M;
                 if (praVar != null) {
-                    r12.addView(praVar, n6f.d(-1, 42.0f, 48, 0.0f, 48.0f, 0.0f, 0.0f));
+                    r12.addView(praVar, o6f.d(-1, 42.0f, 48, 0.0f, 48.0f, 0.0f, 0.0f));
                 }
                 im1 im1Var = new im1(context2);
                 r12.y0 = im1Var;
@@ -948,7 +948,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                 im1Var.setAlpha(0.0f);
                 im1Var.setOverrideBackgroundColor(p0c.hd);
                 im1Var.setTranslationY(-bm.M(48.0f));
-                r12.addView(im1Var, n6f.d(-2, -2.0f, 49, 0.0f, 52.0f, 0.0f, 0.0f));
+                r12.addView(im1Var, o6f.d(-2, -2.0f, 49, 0.0f, 52.0f, 0.0f, 0.0f));
                 for (gta gtaVar11 : r12.V) {
                     ?? fastScroll = gtaVar11.h.getFastScroll();
                     if (fastScroll != 0) {
@@ -975,7 +975,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     r12.F0 = esaVar;
                     frameLayout.addView(esaVar);
                     rm3Var.setCallFragmentContextView(esaVar);
-                    r12.addView(rm3Var, n6f.d(-1, -2.0f, 48, -5.0f, 0.0f, -5.0f, 0.0f));
+                    r12.addView(rm3Var, o6f.d(-1, -2.0f, 48, -5.0f, 0.0f, -5.0f, 0.0f));
                     esaVar.setDelegate(new rqa(r12));
                     qm0 b2 = r8.b(r12.w0, m);
                     vu8.s(b2, bm.M(18.0f), 6.666f);
@@ -984,7 +984,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     r12.w0.setBackground(null);
                     r12.w0.setBlurredBackground(b2);
                     r12.w0.setOpen(false);
-                    r12.addView(r12.w0, n6f.d(-2, 50.0f, 49, -0.6659999f, 0.0f, -0.6659999f, 0.0f));
+                    r12.addView(r12.w0, o6f.d(-2, 50.0f, 49, -0.6659999f, 0.0f, -0.6659999f, 0.0f));
                     Context context3 = r12.getContext();
                     e eVar4 = r12.h1;
                     ?? fsaVar3 = new fsa(r12, context3, eVar4, eVar4.getCurrentAccount(), r12.k0() ? 0L : r12.Z0, k0cVar);
@@ -992,14 +992,14 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                     r13.x0 = fsaVar3;
                     fsaVar3.d(r8, m);
                     fsaVar3.setShown(0.0f);
-                    r13.addView(fsaVar3, n6f.d(-1, 38.0f, 51, 0.0f, 4.0f, 0.0f, 0.0f));
+                    r13.addView(fsaVar3, o6f.d(-1, 38.0f, 51, 0.0f, 4.0f, 0.0f, 0.0f));
                     if (r13.f == null) {
                         qm0 b3 = r8.b(r13.p0, m);
                         vu8.s(b3, bm.M(18.0f), 6.666f);
                         r13.p0.setBackground(b3);
                         z2 = false;
                         r13.p0.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                        r13.addView(r13.p0, n6f.e(-1, 50, 51));
+                        r13.addView(r13.p0, o6f.e(-1, 50, 51));
                     } else {
                         z2 = false;
                     }
@@ -1142,7 +1142,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
         numberTextView2.setTextSize(18);
         numberTextView2.setTypeface(bm.o());
         numberTextView2.setTextColor(r12.d0(i242));
-        linearLayout2.addView(numberTextView2, n6f.m(1.0f, 0, -1, 18, 0, 0));
+        linearLayout2.addView(numberTextView2, o6f.m(1.0f, 0, -1, 18, 0, 0));
         r12.B0.add(numberTextView2);
         if (!qi3.B(r12.Z0)) {
         }
@@ -1206,7 +1206,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
             r12.V[i10].r.setAnimateLayoutChange(true);
             r12.V[i10].r.a.addOnLayoutChangeListener(new yl1(r12, (byte) 11));
             gta gtaVar722 = r12.V[i10];
-            gtaVar722.addView(gtaVar722.r, n6f.c(-1.0f, -1));
+            gtaVar722.addView(gtaVar722.r, o6f.c(-1.0f, -1));
             r12.V[i10].r.setOnTouchListener(new s52((byte) 21));
             r12.V[i10].r.e(true, false);
             r12.V[i10].r.d.setText(wi6.M0(2131747764, "NoResult"));
@@ -1214,7 +1214,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
             r12.V[i10].r.e.setText(wi6.L0(2131745397));
             r12.V[i10].r.f.setVisibility(8);
             gta gtaVar822 = r12.V[i10];
-            gtaVar822.r.addView(gtaVar822.n, n6f.d(-1, -1.0f, xw7.D1, 12.0f, 60.0f, 12.0f, 12.0f));
+            gtaVar822.r.addView(gtaVar822.n, o6f.d(-1, -1.0f, xw7.D1, 12.0f, 60.0f, 12.0f, 12.0f));
             gta gtaVar922 = r12.V[i10];
             gtaVar922.h.setEmptyView(gtaVar922.r);
             r12.V[i10].h.x1(0, true);
@@ -1234,7 +1234,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
         im1Var2.setAlpha(0.0f);
         im1Var2.setOverrideBackgroundColor(p0c.hd);
         im1Var2.setTranslationY(-bm.M(48.0f));
-        r12.addView(im1Var2, n6f.d(-2, -2.0f, 49, 0.0f, 52.0f, 0.0f, 0.0f));
+        r12.addView(im1Var2, o6f.d(-2, -2.0f, 49, 0.0f, 52.0f, 0.0f, 0.0f));
         while (r4 < r2) {
         }
         if (r12.I()) {
@@ -1493,7 +1493,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
         n1c M2 = r1c.M(i5);
         y19Var.setBackground(Z);
         r1c.j(y19Var, Z, M2, null, null);
-        y19Var.addView(textView, n6f.d(-2, -2.0f, 16, 46.0f, 8.0f, 8.0f, 8.0f));
+        y19Var.addView(textView, o6f.d(-2, -2.0f, 16, 46.0f, 8.0f, 8.0f, 8.0f));
         nqa nqaVar = new nqa(context);
         nqaVar.a = new Random();
         Paint paint = new Paint(1);
@@ -1514,9 +1514,9 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
         nqaVar.e = paint4;
         paint4.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(4.0f), new int[]{0, -1}, new float[]{0.0f, 1.0f}, tileMode));
         paint4.setXfermode(new PorterDuffXfermode(mode));
-        y19Var.addView(nqaVar, n6f.d(29, 32.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
+        y19Var.addView(nqaVar, o6f.d(29, 32.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
         gtaVar.E = y19Var;
-        gtaVar.addView(y19Var, n6f.c(-2.0f, -2));
+        gtaVar.addView(y19Var, o6f.c(-2.0f, -2));
         gtaVar.E.setAlpha(0.0f);
         gtaVar.E.setScaleX(0.8f);
         gtaVar.E.setScaleY(0.8f);
@@ -2304,7 +2304,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
                                 }
                                 if (rsaVar.getParent() != gtaVarArr2[z ? 1 : 0]) {
                                     bm.F2(rsaVar);
-                                    gtaVarArr2[z ? 1 : 0].addView(rsaVar, n6f.d(-1, -1.0f, xw7.D1, 0.0f, 56.0f, 0.0f, 0.0f));
+                                    gtaVarArr2[z ? 1 : 0].addView(rsaVar, o6f.d(-1, -1.0f, xw7.D1, 0.0f, 56.0f, 0.0f, 0.0f));
                                     q1(bm.M(56.0f) + this.P1, rsaVar);
                                 }
                             } else if (i14 == 13) {
@@ -3623,7 +3623,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
         float f = z ? 0.0f : 12.0f;
         float f3 = (z ? 8 : 12) + 48;
         float f4 = z ? 0.0f : 12.0f;
-        FrameLayout.LayoutParams d = n6f.d(-1, -1.0f, xw7.D1, f, f3, f4, f4);
+        FrameLayout.LayoutParams d = o6f.d(-1, -1.0f, xw7.D1, f, f3, f4, f4);
         d.topMargin = Y(gtaVar.y) + d.topMargin;
         ViewGroup.LayoutParams layoutParams = gtaVar.n.getLayoutParams();
         if (layoutParams instanceof FrameLayout.LayoutParams) {
@@ -5906,7 +5906,7 @@ public abstract class kua extends FrameLayout implements h0c, tw7, ei3, vh9 {
 
     public final void f(View view) {
         gta[] gtaVarArr = this.V;
-        addView(view, Math.max(indexOfChild(gtaVarArr[0]), indexOfChild(gtaVarArr[1])) + 1, n6f.e(-1, 0, 48));
+        addView(view, Math.max(indexOfChild(gtaVarArr[0]), indexOfChild(gtaVarArr[1])) + 1, o6f.e(-1, 0, 48));
         view.getLayoutParams().height = 0;
     }
 

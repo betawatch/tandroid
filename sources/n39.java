@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class n39 extends FrameLayout implements h0c {
     public final k0c a;
@@ -36,13 +36,13 @@ public abstract class n39 extends FrameLayout implements h0c {
         k0c resourceProvider = eVar.getResourceProvider();
         this.a = resourceProvider;
         LinearLayout i = nu9.i(context, 0);
-        addView(i, n6f.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
+        addView(i, o6f.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTypeface(bm.o());
         textView.setTextSize(1, 14.0f);
         textView.setText(wi6.M0(2131746277, null));
-        i.addView(textView, n6f.r(-2, -2, 51));
+        i.addView(textView, o6f.r(-2, -2, 51));
         ol2 ol2Var = new ol2(context);
         this.c = ol2Var;
         ol2Var.getDrawable().r(true, true);
@@ -51,14 +51,14 @@ public abstract class n39 extends FrameLayout implements h0c {
         ol2Var.setTextSize(bm.M(11.0f));
         ol2Var.setPadding(bm.M(4.33f), 0, bm.M(4.33f), 0);
         ol2Var.setGravity(3);
-        i.addView(ol2Var, n6f.t(-1, 17, 51, 4, 1, 4, 0));
+        i.addView(ol2Var, o6f.t(-1, 17, 51, 4, 1, 4, 0));
         ii3 ii3Var = new ii3(null, context, true, znc.t0, resourceProvider);
         this.d = ii3Var;
         ii3Var.setBackgroundColor(0);
         ii3Var.setDialogCellDelegate(new k39((d29) this, eVar, context));
         ii3Var.H = (byte) 15;
         ii3Var.I = (byte) 83;
-        addView(ii3Var, n6f.e(-1, -2, 87));
+        addView(ii3Var, o6f.e(-1, -2, 87));
         updateColors();
         setWillNotDraw(false);
         ci6 ci6Var = new ci6();

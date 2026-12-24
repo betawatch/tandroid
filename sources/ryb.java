@@ -12,7 +12,7 @@ import android.util.SparseArray;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class ryb extends czb {
     public final SparseArray p0 = new SparseArray();
@@ -232,9 +232,9 @@ public abstract class ryb extends czb {
         this.u = i;
         this.v = i2;
         v();
-        tef tefVar = this.D;
-        if (tefVar != null) {
-            tefVar.a(true);
+        uef uefVar = this.D;
+        if (uefVar != null) {
+            uefVar.a(true);
         }
         this.g = 0.0f;
         this.f = 0.0f;

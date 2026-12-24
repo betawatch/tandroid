@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wt0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -65,7 +65,7 @@ public final /* synthetic */ class wt0 implements RequestDelegate {
                 bm.g3(new zt0((sbc) obj3, tLObject, this.c, this.b, (HashSet) obj2, (w40) obj));
                 break;
             default:
-                bm.g3(new xt0((aic) obj3, (whc) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
+                bm.g3(new xt0((bic) obj3, (whc) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
                 break;
         }
     }

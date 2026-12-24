@@ -31,7 +31,7 @@ import org.telegram.ui.Wallet.c;
 import org.webrtc.VideoFileRenderer;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class djb implements Runnable {
     public final /* synthetic */ byte a;
@@ -310,12 +310,12 @@ public final /* synthetic */ class djb implements Runnable {
                 }
                 break;
             case 18:
-                aic aicVar = (aic) this.b;
+                bic bicVar = (bic) this.b;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.c;
-                yhc yhcVar = (yhc) this.d;
+                zhc zhcVar = (zhc) this.d;
                 storyItem.detectedLng = "und";
-                aicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
-                aicVar.K.remove(yhcVar);
+                bicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
+                bicVar.K.remove(zhcVar);
                 break;
             case 19:
                 cjc cjcVar = (cjc) this.b;

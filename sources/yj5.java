@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yj5 extends ai9 {
     public final Context c;
@@ -107,7 +107,7 @@ public final class yj5 extends ai9 {
             r1c.X(textView, p0c.A6, null);
             textView.setTextSize(1, 16.0f);
             textView.setGravity((wi6.a0 ? 5 : 3) | 16);
-            fxbVar.addView(textView, n6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 48, 23.0f, 10.0f, 23.0f, 10.0f));
+            fxbVar.addView(textView, o6f.d(-1, -2.0f, (wi6.a0 ? 5 : 3) | 48, 23.0f, 10.0f, 23.0f, 10.0f));
             r1c.h(p0c.X5, null, fxbVar);
             frameLayout = fxbVar;
         } else {

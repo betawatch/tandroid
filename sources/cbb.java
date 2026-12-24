@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import android.widget.FrameLayout;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class cbb extends FrameLayout implements tw7 {
     public final pmc a;
@@ -28,7 +28,7 @@ public final class cbb extends FrameLayout implements tw7 {
         this.h = new abb(i2, i, j, z);
         pmc pmcVar = new pmc(context, i2, i3, true, new bbb(this, (byte) 0), new eea(this, (byte) 15), null, k0cVar);
         this.a = pmcVar;
-        addView(pmcVar, n6f.c(-1.0f, -1));
+        addView(pmcVar, o6f.c(-1.0f, -1));
         pmcVar.setOnScrollListener(new kab(this, (byte) 1));
     }
 

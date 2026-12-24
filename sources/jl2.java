@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jl2 extends ry0 {
     public final Drawable h1;
@@ -71,7 +71,7 @@ public final class jl2 extends ry0 {
         gl2 gl2Var = new gl2(this, activity);
         this.j1 = gl2Var;
         gl2Var.setOrientation(1);
-        fl2Var.addView(gl2Var, n6f.x(-1, -2, 80));
+        fl2Var.addView(gl2Var, o6f.x(-1, -2, 80));
         this.N = gl2Var;
         znc.h(this.a).e();
         pk7.u1(this.a);
@@ -80,11 +80,11 @@ public final class jl2 extends ry0 {
         fd9Var.f(R.raw.utyan_private, xw7.E1, xw7.E1, null);
         fd9Var.setPadding(0, bm.M(20.0f), 0, 0);
         fd9Var.d();
-        gl2Var.addView(fd9Var, n6f.t(xw7.p2, xw7.p2, 49, 17, 0, 17, 0));
+        gl2Var.addView(fd9Var, o6f.t(xw7.p2, xw7.p2, 49, 17, 0, 17, 0));
         TextView textView = new TextView(activity);
         vu8.w(textView, 1, 24.0f);
         vu8.y(textView, p0c.d5, null, null, 2131753855);
-        gl2Var.addView(textView, n6f.t(-2, -2, 49, 17, 18, 17, 0));
+        gl2Var.addView(textView, o6f.t(-2, -2, 49, 17, 18, 17, 0));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
         r1c.X(textView2, p0c.l5, null);
@@ -94,17 +94,17 @@ public final class jl2 extends ry0 {
         } else {
             textView2.setText(wi6.M0(2131753857, null));
         }
-        gl2Var.addView(textView2, n6f.t(-2, -2, 49, 30, 22, 30, 20));
+        gl2Var.addView(textView2, o6f.t(-2, -2, 49, 30, 22, 30, 20));
         rya ryaVar = new rya(activity, null);
         ryaVar.setCallback(new hl2(this, fl2Var));
         ryaVar.b(i, null, wi6.M0(2131753835, null), wi6.M0(2131753865, null), wi6.M0(2131753864, null), wi6.M0(2131753866, null));
-        gl2Var.addView(ryaVar, n6f.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
+        gl2Var.addView(ryaVar, o6f.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
         FrameLayout frameLayout = new FrameLayout(activity);
         jp2 jp2Var = new jp2(new ColorDrawable(p0c.u0(p0c.U6, this.H0)), p0c.X0(activity, R.drawable.greydivider_bottom, p0c.V6));
         jp2Var.x = true;
         frameLayout.setBackgroundDrawable(jp2Var);
         arrayList.add(jp2Var);
-        gl2Var.addView(frameLayout, n6f.o(-1, -2));
+        gl2Var.addView(frameLayout, o6f.o(-1, -2));
         wxb wxbVar = new wxb(activity, null);
         wxbVar.setText(wi6.M0(2131753838, null));
         frameLayout.addView(wxbVar);

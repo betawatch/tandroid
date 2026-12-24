@@ -13,7 +13,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class th1 extends FrameLayout {
     public final int a;
@@ -34,7 +34,7 @@ public final class th1 extends FrameLayout {
         mf0 mf0Var = new mf0(context);
         this.c = mf0Var;
         mf0Var.setRoundRadius(bm.M(46.0f));
-        addView(mf0Var, n6f.d(46, 46.0f, 19, 13.0f, 0.0f, 13.0f, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, 19, 13.0f, 0.0f, 13.0f, 0.0f));
         View view = new View(context);
         this.d = view;
         int M = bm.M(11.0f);
@@ -43,7 +43,7 @@ public final class th1 extends FrameLayout {
         n1c M2 = r1c.M(i2);
         view.setBackground(I);
         r1c.j(view, I, M2, null, k0cVar);
-        addView(view, n6f.d(22, 22.0f, 19, 40.0f, 15.0f, 0.0f, 0.0f));
+        addView(view, o6f.d(22, 22.0f, 19, 40.0f, 15.0f, 0.0f, 0.0f));
         View view2 = new View(context);
         this.e = view2;
         int M3 = bm.M(9.665f);
@@ -52,15 +52,15 @@ public final class th1 extends FrameLayout {
         n1c M4 = r1c.M(i3);
         view2.setBackground(I2);
         r1c.j(view2, I2, M4, null, k0cVar);
-        addView(view2, n6f.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
+        addView(view2, o6f.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setScaleX(0.6f);
         imageView.setScaleY(0.6f);
-        addView(imageView, n6f.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
+        addView(imageView, o6f.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, n6f.d(-1, -2.0f, 55, 66.0f, 8.66f, 10.0f, 0.0f));
+        addView(linearLayout, o6f.d(-1, -2.0f, 55, 66.0f, 8.66f, 10.0f, 0.0f));
         TextView textView = new TextView(context);
         this.h = textView;
         textView.setMaxLines(1);
@@ -71,20 +71,20 @@ public final class th1 extends FrameLayout {
         textView.setTextSize(1, 16.0f);
         r1c.X(textView, p0c.A6, k0cVar);
         xw7.i(textView);
-        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 55, 6, 0, 24, 0), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.t(-1, -2, 55, 6, 0, 24, 0), context);
         this.n = j;
         j.setMaxLines(1);
         j.setSingleLine(true);
         j.setEllipsize(truncateAt);
         j.setTextSize(1, 14.0f);
         r1c.X(j, p0c.t6, k0cVar);
-        linearLayout.addView(j, n6f.t(-1, -2, 55, 6, 1, 24, 0));
+        linearLayout.addView(j, o6f.t(-1, -2, 55, 6, 1, 24, 0));
         ImageView imageView2 = new ImageView(context);
         this.r = imageView2;
         r1c.s(imageView2, p0c.G6, k0cVar, PorterDuff.Mode.SRC_IN);
         imageView2.setImageResource(R.drawable.msg_arrowright);
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView2, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        addView(imageView2, o6f.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.View

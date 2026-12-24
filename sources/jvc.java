@@ -3,7 +3,7 @@
 import android.app.Application;
 import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jvc extends nm5 {
     public static jvc H;
@@ -21,7 +21,7 @@ public final class jvc extends nm5 {
         if (application != null) {
             return l(cls, application);
         }
-        gic.g("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        xhc.g("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
         return null;
     }
 
@@ -36,7 +36,7 @@ public final class jvc extends nm5 {
             return l(cls, application);
         }
         if (!cm.class.isAssignableFrom(cls)) {
-            return i5f.a(cls);
+            return j5f.a(cls);
         }
         vi6.i("CreationExtras must have an application by `APPLICATION_KEY`");
         return null;
@@ -44,7 +44,7 @@ public final class jvc extends nm5 {
 
     public final hvc l(Class cls, Application application) {
         if (!cm.class.isAssignableFrom(cls)) {
-            return i5f.a(cls);
+            return j5f.a(cls);
         }
         try {
             hvc hvcVar = (hvc) cls.getConstructor(Application.class).newInstance(application);

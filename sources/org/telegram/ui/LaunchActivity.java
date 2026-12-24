@@ -140,7 +140,7 @@ import org.telegram.ui.SecretMediaViewer;
 import org.telegram.ui.o;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class LaunchActivity extends di0 implements pr5, tw7, im3 {
     public static final String G1 = UUID.randomUUID().toString();
@@ -461,7 +461,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             View view = (View) xrbVar2.a;
             ArrayList arrayList = xrbVar2.b;
             if (arrayList.size() < 7) {
-                float max = (Math.max(Math.max(s7f.a(0.0f, 0.0f, f, f2), s7f.a(view.getWidth(), 0.0f, f, f2)), Math.max(s7f.a(0.0f, view.getHeight(), f, f2), s7f.a(view.getWidth(), view.getHeight(), f, f2))) * 2.0f) / (bm.p * 1200.0f);
+                float max = (Math.max(Math.max(t7f.a(0.0f, 0.0f, f, f2), t7f.a(view.getWidth(), 0.0f, f, f2)), Math.max(t7f.a(0.0f, view.getHeight(), f, f2), t7f.a(view.getWidth(), view.getHeight(), f, f2))) * 2.0f) / (bm.p * 1200.0f);
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, max);
                 wrb wrbVar = new wrb(f, f2, f3);
                 ofFloat.addUpdateListener(new wgb(xrbVar2, wrbVar, (byte) 1));
@@ -1916,7 +1916,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                                                                                 LaunchActivity launchActivity6 = LaunchActivity.this;
                                                                                 int i43 = launchActivity6.P;
                                                                                 Long l14 = l13;
-                                                                                ndf.c(i43, l14.longValue());
+                                                                                odf.c(i43, l14.longValue());
                                                                                 TLRPC.TL_attachMenuBot tL_attachMenuBot2 = tL_attachMenuBot;
                                                                                 tL_attachMenuBot2.inactive = false;
                                                                                 AtomicBoolean atomicBoolean2 = atomicBoolean;
@@ -2639,15 +2639,15 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             this.s0 = h96Var;
             gu3 gu3Var = this.y0;
             if (indexOfChild != -1) {
-                gu3Var.addView(h96Var, indexOfChild, n6f.c(-1.0f, -1));
+                gu3Var.addView(h96Var, indexOfChild, o6f.c(-1.0f, -1));
             } else {
-                gu3Var.addView(h96Var, n6f.c(-1.0f, -1));
+                gu3Var.addView(h96Var, o6f.c(-1.0f, -1));
             }
             ha1 ha1Var = new ha1(this, null);
             this.u0 = ha1Var;
             ha1Var.setOccupyStatusBar(false);
             this.u0.P(p0c.q0());
-            this.s0.addView(this.u0, n6f.w(-1, -1));
+            this.s0.addView(this.u0, o6f.w(-1, -1));
             ViewGroup viewGroup = (ViewGroup) this.p0.getView().getParent();
             if (viewGroup != null) {
                 viewGroup.removeView(this.p0.getView());
@@ -3272,7 +3272,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                             int i3 = p0c.C5;
                             r1c.R(e66Var2, p0c.d0(p0c.v0(null, i3, false), 2, -1), null, r1c.M(i3), null);
                             e66VarArr[i2].a.a(i2 == 0, false);
-                            linearLayout.addView(e66VarArr[i2], n6f.o(-1, 50));
+                            linearLayout.addView(e66VarArr[i2], o6f.o(-1, 50));
                             e66VarArr[i2].setOnClickListener(new sy5(ti6VarArr2, e66VarArr, (byte) 5));
                             i2++;
                             z3 = true;
@@ -3291,7 +3291,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                         e66Var3.setBackground(d0);
                         r1c.j(e66Var3, d0, null, M, null);
                         e66Var3.setOnClickListener(new uf5(this, (byte) 20));
-                        linearLayout.addView(e66Var3, n6f.o(-1, 50));
+                        linearLayout.addView(e66Var3, o6f.o(-1, 50));
                         alertDialog$Builder.n(linearLayout);
                         alertDialog$Builder.g(wi6.M0(2131747424, null), new t64(this, ti6VarArr2, (byte) 15));
                         this.G0 = G0(alertDialog$Builder);
@@ -3336,7 +3336,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             e66Var32.setBackground(d02);
             r1c.j(e66Var32, d02, null, M2, null);
             e66Var32.setOnClickListener(new uf5(this, (byte) 20));
-            linearLayout2.addView(e66Var32, n6f.o(-1, 50));
+            linearLayout2.addView(e66Var32, o6f.o(-1, 50));
             alertDialog$Builder2.n(linearLayout2);
             alertDialog$Builder2.g(wi6.M0(2131747424, null), new t64(this, ti6VarArr22, (byte) 15));
             this.G0 = G0(alertDialog$Builder2);
@@ -3564,12 +3564,12 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             linearLayout.setOrientation(1);
             ImageView imageView = new ImageView(this);
             imageView.setImageResource(R.drawable.logo_middle);
-            linearLayout.addView(imageView, n6f.t(-2, -2, 3, 0, 28, 0, 0));
+            linearLayout.addView(imageView, o6f.t(-2, -2, 3, 0, 28, 0, 0));
             TextView textView = new TextView(this);
             int i2 = p0c.A6;
             xu2.s(textView, i2, null, 1, 17.0f);
             textView.setText(wi6.M0(2131746376, null));
-            linearLayout.addView(textView, n6f.t(-2, -2, 3, 0, 20, 0, 0));
+            linearLayout.addView(textView, o6f.t(-2, -2, 3, 0, 20, 0, 0));
             ud6 ud6Var = new ud6(this, null);
             cxbVar.a = ud6Var;
             r1c.X(ud6Var, i2, null);
@@ -3578,21 +3578,21 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             ud6Var.setOnLinkPressListener(new sv8(cxbVar, b));
             ud6Var.setGravity(51);
             ud6Var.setLineSpacing(bm.M(2.0f), 1.0f);
-            linearLayout.addView(ud6Var, n6f.t(-1, -2, 3, 0, 15, 0, 15));
+            linearLayout.addView(ud6Var, o6f.t(-1, -2, 3, 0, 15, 0, 15));
             ScrollView scrollView = new ScrollView(this);
             cxbVar.d = scrollView;
             scrollView.setVerticalScrollBarEnabled(false);
             scrollView.setOverScrollMode(2);
             scrollView.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
-            cxbVar.addView(scrollView, n6f.c(-1.0f, -1));
+            cxbVar.addView(scrollView, o6f.c(-1.0f, -1));
             LinearLayout linearLayout2 = new LinearLayout(this);
             linearLayout2.setOrientation(0);
-            cxbVar.addView(linearLayout2, n6f.e(-1, -2, 80));
+            cxbVar.addView(linearLayout2, o6f.e(-1, -2, 80));
             l61 l61Var = new l61(null, this, true);
             l61Var.e();
             l61Var.setRoundRadius(24);
             l61Var.i(wi6.M0(2131751560, null), false, true);
-            linearLayout2.addView(l61Var, n6f.m(1.0f, 0, 48, 0, 8, 0));
+            linearLayout2.addView(l61Var, o6f.m(1.0f, 0, 48, 0, 8, 0));
             final Object[] objArr2 = objArr == true ? 1 : 0;
             l61Var.setOnClickListener(new View.OnClickListener() { // from class: zwb
                 @Override // android.view.View.OnClickListener
@@ -3632,7 +3632,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             l61 l61Var2 = new l61(null, this, true);
             l61Var2.setRoundRadius(24);
             l61Var2.i(wi6.M0(2131754712, null), false, true);
-            linearLayout2.addView(l61Var2, n6f.m(1.0f, 0, 48, 8, 0, 0));
+            linearLayout2.addView(l61Var2, o6f.m(1.0f, 0, 48, 8, 0, 0));
             l61Var2.setOnClickListener(new View.OnClickListener() { // from class: zwb
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
@@ -3678,7 +3678,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             uuc.i(cxbVar, muVar);
             this.B0 = cxbVar;
             cxbVar.setAlpha(0.0f);
-            this.y0.addView(this.B0, n6f.c(-1.0f, -1));
+            this.y0.addView(this.B0, o6f.c(-1.0f, -1));
             this.B0.setDelegate(new w86(this));
         }
         TLRPC.TL_help_termsOfService tL_help_termsOfService2 = znc.h(i).a0;
@@ -3985,7 +3985,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
     /* JADX WARN: Type inference failed for: r3v3, types: [org.telegram.ui.ActionBar.ActionBarLayout] */
     /* JADX WARN: Type inference failed for: r3v6, types: [org.telegram.ui.ActionBar.ActionBarLayout] */
     /* JADX WARN: Type inference failed for: r43v69, types: [byte[]] */
-    /* JADX WARN: Type inference failed for: r4v104, types: [jsf, lwb] */
+    /* JADX WARN: Type inference failed for: r4v104, types: [ksf, lwb] */
     /* JADX WARN: Type inference failed for: r4v91 */
     /* JADX WARN: Type inference failed for: r4v93 */
     /* JADX WARN: Type inference failed for: r4v97 */
@@ -4780,12 +4780,12 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                             }
                             ko2 ko2Var = new ko2((byte) 1);
                             String stringExtra3 = intent.getStringExtra("actions.fulfillment.extra.ACTION_TOKEN");
-                            raf.h(stringExtra3);
+                            saf.h(stringExtra3);
                             ko2Var.f = stringExtra3;
                             ko2Var.e = "http://schema.org/CompletedActionStatus";
                             l0e m = ko2Var.m();
                             m.e.a = 2;
-                            lxf.a(launchActivity7).a.e(1, new jsf(new l0e[]{m}));
+                            lxf.a(launchActivity7).a.e(1, new ksf(new l0e[]{m}));
                             intent.removeExtra("actions.fulfillment.extra.ACTION_TOKEN");
                             return true;
                         }
@@ -5280,7 +5280,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                                                                                 boolean z42 = z20;
                                                                                 ko2 ko2Var2 = new ko2((byte) 1);
                                                                                 String stringExtra4 = intent2.getStringExtra(str57);
-                                                                                raf.h(stringExtra4);
+                                                                                saf.h(stringExtra4);
                                                                                 ko2Var2.f = stringExtra4;
                                                                                 ko2Var2.e = !z42 ? "http://schema.org/CompletedActionStatus" : "http://schema.org/FailedActionStatus";
                                                                                 l0e m2 = ko2Var2.m();
@@ -5290,11 +5290,11 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                                                                                 l0e[] l0eVarArr = {m2};
                                                                                 m2.e.a = i48;
                                                                                 ?? r2 = a.a;
-                                                                                ?? jsfVar = new jsf(l0eVarArr);
+                                                                                ?? ksfVar = new ksf(l0eVarArr);
                                                                                 i50 = 1;
-                                                                                r2.e(1, jsfVar);
+                                                                                r2.e(1, ksfVar);
                                                                                 intent2.removeExtra(str57);
-                                                                                str69 = jsfVar;
+                                                                                str69 = ksfVar;
                                                                             }
                                                                         } else {
                                                                             str68 = str67;
@@ -5303,7 +5303,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                                                                         boolean z422 = z20;
                                                                         ko2 ko2Var22 = new ko2((byte) 1);
                                                                         String stringExtra42 = intent2.getStringExtra(str57);
-                                                                        raf.h(stringExtra42);
+                                                                        saf.h(stringExtra42);
                                                                         ko2Var22.f = stringExtra42;
                                                                         ko2Var22.e = !z422 ? "http://schema.org/CompletedActionStatus" : "http://schema.org/FailedActionStatus";
                                                                         l0e m22 = ko2Var22.m();
@@ -5313,11 +5313,11 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                                                                         l0e[] l0eVarArr2 = {m22};
                                                                         m22.e.a = i48;
                                                                         ?? r22 = a2.a;
-                                                                        ?? jsfVar2 = new jsf(l0eVarArr2);
+                                                                        ?? ksfVar2 = new ksf(l0eVarArr2);
                                                                         i50 = 1;
-                                                                        r22.e(1, jsfVar2);
+                                                                        r22.e(1, ksfVar2);
                                                                         intent2.removeExtra(str57);
-                                                                        str69 = jsfVar2;
+                                                                        str69 = ksfVar2;
                                                                     }
                                                                     if (str38 == null || znc.h(launchActivity2.P).o()) {
                                                                         if (str30 == null || str29 != null) {
@@ -16440,7 +16440,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                 cd9 animatedDrawable = fd9Var != null ? fd9Var.getAnimatedDrawable() : null;
                 c5 = 3;
                 try {
-                    this.v0.addView(this.n0, 1, n6f.c(-1.0f, -1));
+                    this.v0.addView(this.n0, 1, o6f.c(-1.0f, -1));
                     this.o0.setVisibility(8);
                     if (fd9Var != null) {
                         q3c q3cVar = this.n0;
@@ -17691,7 +17691,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
         ((ViewGroup) getWindow().getDecorView()).addView(ltbVar.c);
         Context context = org.telegram.messenger.a.b;
         final zm8 zm8Var = new zm8(c, (byte) 7);
-        if (jaf.a == null) {
+        if (kaf.a == null) {
             AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
             final String packageName = context.getPackageName();
             ?? r7 = new AppOpsManager.OnOpChangedListener() { // from class: yo8
@@ -17702,11 +17702,11 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     }
                 }
             };
-            jaf.a = r7;
+            kaf.a = r7;
             try {
                 appOpsManager.startWatchingMode("android:system_alert_window", packageName, r7);
                 if (i3 >= 26) {
-                    appOpsManager.startWatchingMode("android:picture_in_picture", packageName, jaf.a);
+                    appOpsManager.startWatchingMode("android:picture_in_picture", packageName, kaf.a);
                 }
             } catch (Exception e) {
                 zf4.g(e, true);
@@ -17721,11 +17721,11 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
         this.y0.addOnLayoutChangeListener(new c96());
         this.y0.setClipChildren(false);
         this.y0.setClipToPadding(false);
-        this.v0.addView(this.y0, n6f.c(-1.0f, -1));
+        this.v0.addView(this.y0, o6f.c(-1.0f, -1));
         j51 j51Var = new j51((Context) this, (byte) 3);
         this.o0 = j51Var;
         j51Var.setScaleType(ImageView.ScaleType.CENTER);
-        this.v0.addView(this.o0, n6f.c(48.0f, 48));
+        this.v0.addView(this.o0, o6f.c(48.0f, 48));
         this.o0.setVisibility(8);
         kd kdVar2 = this.v0;
         lz0 lz0Var = new lz0(this);
@@ -17960,11 +17960,11 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     fm4Var.a();
                     wze.b(true);
                     int i5 = Build.VERSION.SDK_INT;
-                    if (i5 >= 28 && ((ActivityManager) getSystemService("activity")).isBackgroundRestricted() && System.currentTimeMillis() - ldf.a.getLong("last_checked", j42) >= 86400000 && ldf.a.getInt("dismissed_count", 0) < 3) {
+                    if (i5 >= 28 && ((ActivityManager) getSystemService("activity")).isBackgroundRestricted() && System.currentTimeMillis() - mdf.a.getLong("last_checked", j42) >= 86400000 && mdf.a.getInt("dismissed_count", 0) < 3) {
                         Pattern pattern = dk.a;
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
                         alertDialog$Builder.a.S = wi6.M0(2131754268, null);
-                        alertDialog$Builder.a.U = bm.W2(wi6.M0(t9f.a() ? i5 >= 31 ? 2131754266 : 2131754265 : 2131754267, null));
+                        alertDialog$Builder.a.U = bm.W2(wi6.M0(u9f.a() ? i5 >= 31 ? 2131754266 : 2131754265 : 2131754267, null));
                         int i6 = p0c.F5;
                         alertDialog$Builder.l(R.raw.permission_request_apk, 72, p0c.v0(null, i6, false), null);
                         alertDialog$Builder.m(i6, null);
@@ -17972,7 +17972,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                         alertDialog$Builder.g(wi6.M0(2131751728, null), null);
                         alertDialog$Builder.a.setOnDismissListener(new h5((byte) 2));
                         alertDialog$Builder.a.show();
-                        ldf.a.edit().putLong("last_checked", System.currentTimeMillis()).apply();
+                        mdf.a.edit().putLong("last_checked", System.currentTimeMillis()).apply();
                     }
                     if (i5 >= 31) {
                         getWindow().getDecorView().addOnAttachStateChangeListener(new e96(this));
@@ -18390,7 +18390,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
         if (hycVar != null) {
             boolean isInteractive = ((PowerManager) hycVar.b.getSystemService("power")).isInteractive();
             boolean canDrawOverlays = Settings.canDrawOverlays(hycVar.b);
-            boolean z = canDrawOverlays || jaf.a(hycVar.b);
+            boolean z = canDrawOverlays || kaf.a(hycVar.b);
             if (hycVar.D0 && VoIPService.getSharedInstance() != null && !VoIPService.getSharedInstance().isConverting() && canDrawOverlays) {
                 int measuredHeight = hyc.m1.u0.getMeasuredHeight();
                 hyc hycVar2 = hyc.m1;
@@ -18769,7 +18769,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     fd9Var.getAnimatedDrawable().G(1);
                     fd9Var.setScaleType(ImageView.ScaleType.CENTER);
                     fd9Var.setPadding(0, 0, 0, bm.M(14.0f));
-                    frameLayout.addView(fd9Var, n6f.d(-2, -2.0f, 17, 0.0f, i9, 0.0f, 0.0f));
+                    frameLayout.addView(fd9Var, o6f.d(-2, -2.0f, 17, 0.0f, i9, 0.0f, 0.0f));
                     fd9Var.setOnClickListener(new am0(bm0Var));
                     FrameLayout frameLayout2 = new FrameLayout(this);
                     ScrollView scrollView = new ScrollView(this);
@@ -18777,7 +18777,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     bm.y3(scrollView, p0c.v0(null, p0c.m8, false));
                     scrollView.setPadding(0, bm.M(16.0f), 0, bm.M(16.0f));
                     scrollView.setClipToPadding(false);
-                    bm0Var.addView(scrollView, n6f.d(-1, -1.0f, 51, 27.0f, i9 + xw7.H2, 27.0f, 130.0f));
+                    bm0Var.addView(scrollView, o6f.d(-1, -1.0f, 51, 27.0f, i9 + xw7.H2, 27.0f, 130.0f));
                     scrollView.addView(frameLayout2);
                     TextView textView = new TextView(this);
                     int i10 = p0c.A6;
@@ -18786,7 +18786,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     textView.setGravity(49);
                     textView.setTypeface(bm.o());
                     textView.setText(wi6.M0(2131743293, null));
-                    frameLayout2.addView(textView, n6f.e(-2, -2, 49));
+                    frameLayout2.addView(textView, o6f.e(-2, -2, 49));
                     TextView textView2 = new TextView(this);
                     bm0Var.a = textView2;
                     r1c.X(textView2, i10, null);
@@ -18795,13 +18795,13 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     textView2.setMovementMethod(new xl(b));
                     textView2.setGravity(49);
                     textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-                    frameLayout2.addView(textView2, n6f.d(-2, -2.0f, 51, 0.0f, 44.0f, 0.0f, 0.0f));
+                    frameLayout2.addView(textView2, o6f.d(-2, -2.0f, 51, 0.0f, 44.0f, 0.0f, 0.0f));
                     kd kdVar = new kd(this, b2);
                     bm0Var.d = kdVar;
                     kdVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                     kdVar.setBackgroundDrawable(g0c.f(p0c.xi, 4.0f));
                     kdVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
-                    bm0Var.addView(kdVar, n6f.d(-2, 46.0f, 81, 0.0f, 0.0f, 0.0f, 45.0f));
+                    bm0Var.addView(kdVar, o6f.d(-2, 46.0f, 81, 0.0f, 0.0f, 0.0f, 45.0f));
                     kdVar.setOnClickListener(new am0(bm0Var, this));
                     TextView textView3 = new TextView(this);
                     bm0Var.b = textView3;
@@ -18809,7 +18809,7 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     textView3.setTypeface(bm.o());
                     textView3.setTextColor(-1);
                     textView3.setTextSize(1, 14.0f);
-                    kdVar.addView(textView3, n6f.e(-2, -2, 17));
+                    kdVar.addView(textView3, o6f.e(-2, -2, 17));
                     kd kdVar2 = new kd((byte) 4, (Context) this, (Object) bm0Var);
                     bm0Var.c = kdVar2;
                     kdVar2.setWillNotDraw(false);
@@ -18821,9 +18821,9 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
                     bm0Var.e = hd9Var;
                     hd9Var.d(null, true, false);
                     hd9Var.o = -1;
-                    kdVar.addView(kdVar2, n6f.e(36, 36, 17));
+                    kdVar.addView(kdVar2, o6f.e(36, 36, 17));
                     this.C0 = bm0Var;
-                    this.y0.addView(bm0Var, n6f.c(-1.0f, -1));
+                    this.y0.addView(bm0Var, o6f.c(-1.0f, -1));
                 }
                 bm0 bm0Var2 = this.C0;
                 bm0Var2.w = 0;
@@ -19170,11 +19170,11 @@ public class LaunchActivity extends di0 implements pr5, tw7, im3 {
             int i4 = 0;
             if (z) {
                 while (i4 < jArr2.length) {
-                    i4 = odf.c(i4, 1, jArr2[i4], arrayList3);
+                    i4 = pdf.c(i4, 1, jArr2[i4], arrayList3);
                 }
             } else {
                 while (i4 < jArr2.length) {
-                    i4 = odf.c(i4, 1, jArr2[i4], arrayList2);
+                    i4 = pdf.c(i4, 1, jArr2[i4], arrayList2);
                 }
             }
             if (!arrayList3.isEmpty() && z) {

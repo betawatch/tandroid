@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ulc extends FrameLayout implements h0c {
     public final LinearLayout a;
@@ -33,35 +33,35 @@ public final class ulc extends FrameLayout implements h0c {
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(bm.o());
         textView.setText(wi6.M0(2131743368, null));
-        linearLayout.addView(textView, n6f.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
+        linearLayout.addView(textView, o6f.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
         TextView textView2 = new TextView(activity);
         this.c = textView2;
         textView2.setGravity(17);
         textView2.setTextSize(1, 13.0f);
         textView2.setLineSpacing(bm.O(2.0f), 1.0f);
-        linearLayout.addView(textView2, n6f.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
+        linearLayout.addView(textView2, o6f.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
         LinearLayout linearLayout2 = new LinearLayout(activity);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(17);
-        linearLayout2.addView(new Space(activity), n6f.p(-2, 1, 17.0f, 1));
+        linearLayout2.addView(new Space(activity), o6f.p(-2, 1, 17.0f, 1));
         tlc tlcVar = new tlc(activity);
         this.d = tlcVar;
         tlcVar.setPadding(bm.M(10.0f), bm.M(5.0f), bm.M(10.0f), bm.M(7.0f));
         tlcVar.setTypeface(bm.o());
         tlcVar.setTextSize(1, 14.22f);
         tlcVar.setText(wi6.M0(2131743387, null));
-        linearLayout2.addView(tlcVar, n6f.o(-2, 30));
-        linearLayout2.addView(new Space(activity), n6f.p(-2, 1, 17.0f, 1));
+        linearLayout2.addView(tlcVar, o6f.o(-2, 30));
+        linearLayout2.addView(new Space(activity), o6f.p(-2, 1, 17.0f, 1));
         tlc tlcVar2 = new tlc(activity);
         this.e = tlcVar2;
         tlcVar2.setPadding(bm.M(10.0f), bm.M(5.0f), bm.M(10.0f), bm.M(7.0f));
         tlcVar2.setTypeface(bm.o());
         tlcVar2.setTextSize(1, 14.22f);
         tlcVar2.setText(wi6.M0(2131743377, null));
-        linearLayout2.addView(tlcVar2, n6f.o(-2, 30));
-        linearLayout2.addView(new Space(activity), n6f.p(-2, 1, 17.0f, 1));
-        linearLayout.addView(linearLayout2, n6f.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
-        addView(linearLayout, n6f.e(-1, -1, xw7.D1));
+        linearLayout2.addView(tlcVar2, o6f.o(-2, 30));
+        linearLayout2.addView(new Space(activity), o6f.p(-2, 1, 17.0f, 1));
+        linearLayout.addView(linearLayout2, o6f.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
+        addView(linearLayout, o6f.e(-1, -1, xw7.D1));
         updateColors();
     }
 

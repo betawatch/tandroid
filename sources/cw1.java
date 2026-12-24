@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class cw1 extends FrameLayout implements nb4, h0c {
     public final mn0 a;
@@ -120,7 +120,7 @@ public final class cw1 extends FrameLayout implements nb4, h0c {
             ImageView imageView = new ImageView(getContext());
             this.c = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, n6f.e(i2, i2, 17));
+            addView(this.c, o6f.e(i2, i2, 17));
             a();
         }
         this.c.setImageResource(i);

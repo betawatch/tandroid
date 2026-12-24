@@ -27,7 +27,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class k7a extends FrameLayout implements tw7 {
     public static de I;
@@ -71,7 +71,7 @@ public abstract class k7a extends FrameLayout implements tw7 {
         this.e = sy0Var;
         r6aVar.setAdapter(sy0Var);
         r6aVar.setOverScrollMode(2);
-        addView(r6aVar, n6f.c(-1.0f, -1));
+        addView(r6aVar, o6f.c(-1.0f, -1));
         r6aVar.setOnItemClickListener(new tv8(this, i, eVar, b));
         r6aVar.setOnItemLongClickListener(new ao((Object) this, i, (Object) eVar, (Object) k0cVar, (byte) 9));
         d7a d7aVar = new d7a();
@@ -133,8 +133,8 @@ public abstract class k7a extends FrameLayout implements tw7 {
         r1c.X(textView, i2, k0cVar);
         textView.setTextSize(1, 16.0f);
         textView.setText(wi6.M0(2131745470, null));
-        i3.addView(textView, n6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        i3.addView(e7aVar, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        i3.addView(textView, o6f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        i3.addView(e7aVar, o6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         ieVar.n(i3);
         deVar.a = bm.M(292.0f);
         ieVar.j(wi6.M0(2131745536, null), new wf((Object) e7aVar, i, (Object) reaction, (byte) 15));
@@ -382,7 +382,7 @@ public abstract class k7a extends FrameLayout implements tw7 {
             this.f = linearLayout2;
             linearLayout2.setOnClickListener(new aw8(this, (byte) 21));
             this.f.setOrientation(0);
-            bdf.b(this.f, 0.03f, 1.25f);
+            cdf.b(this.f, 0.03f, 1.25f);
             c7a c7aVar = new c7a(this, getContext());
             int i5 = p0c.i6;
             k0c k0cVar = this.c;
@@ -422,11 +422,11 @@ public abstract class k7a extends FrameLayout implements tw7 {
             spannableStringBuilder2.append((CharSequence) spannableString2);
             textView.setText(spannableStringBuilder2);
             textView.setPadding(bm.M(5.66f), bm.M(4.0f), bm.M(9.0f), bm.M(4.0f));
-            this.f.addView(c7aVar, n6f.r(-2, -2, 16));
-            this.f.addView(textView, n6f.r(-2, -2, 16));
+            this.f.addView(c7aVar, o6f.r(-2, -2, 16));
+            this.f.addView(textView, o6f.r(-2, -2, 16));
             this.f.setPadding(bm.M(7.0f), 0, 0, 0);
             this.f.setClipToPadding(false);
-            addView(this.f, n6f.d(-2, -1.0f, 19, 5.0f, 0.0f, 5.0f, 0.0f));
+            addView(this.f, o6f.d(-2, -1.0f, 19, 5.0f, 0.0f, 5.0f, 0.0f));
         }
         if (z) {
             return;

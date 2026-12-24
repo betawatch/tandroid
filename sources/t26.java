@@ -7,7 +7,7 @@ import java.util.Set;
 import java.util.concurrent.CancellationException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class t26 implements f26, kj2 {
     public static final /* synthetic */ long a;
@@ -289,7 +289,7 @@ public abstract class t26 implements f26, kj2 {
     }
 
     public final boolean O(m26 m26Var, ij2 ij2Var, Object obj) {
-        while (x4f.c(ij2Var.e, false, new l26(this, m26Var, ij2Var, obj)) == ew7.a) {
+        while (y4f.c(ij2Var.e, false, new l26(this, m26Var, ij2Var, obj)) == ew7.a) {
             ij2Var = E(ij2Var);
             if (ij2Var == null) {
                 return false;
@@ -444,9 +444,9 @@ public abstract class t26 implements f26, kj2 {
                 return ltd.a(v);
             }
         } while (K(v) < 0);
-        k26 k26Var = new k26(l4f.a(nz2Var), this);
+        k26 k26Var = new k26(m4f.a(nz2Var), this);
         k26Var.s();
-        k26Var.v(new bc1(x4f.c(this, true, new hp9(k26Var)), (byte) 2));
+        k26Var.v(new bc1(y4f.c(this, true, new hp9(k26Var)), (byte) 2));
         return k26Var.q();
     }
 
@@ -587,13 +587,13 @@ public abstract class t26 implements f26, kj2 {
             boolean z = v instanceof dw5;
             emcVar = emc.a;
             if (!z) {
-                x4f.a(nz2Var.getContext());
+                y4f.a(nz2Var.getContext());
                 return emcVar;
             }
         } while (K(v) < 0);
-        gc1 gc1Var = new gc1(1, l4f.a(nz2Var));
+        gc1 gc1Var = new gc1(1, m4f.a(nz2Var));
         gc1Var.s();
-        gc1Var.v(new bc1(x4f.c(this, true, new ip9(gc1Var)), (byte) 2));
+        gc1Var.v(new bc1(y4f.c(this, true, new ip9(gc1Var)), (byte) 2));
         Object q = gc1Var.q();
         j03 j03Var = j03.a;
         if (q != j03Var) {

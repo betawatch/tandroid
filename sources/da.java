@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class da extends c4 {
     public static final Parcelable.Creator<da> CREATOR = new psd((byte) 19);
@@ -71,19 +71,19 @@ public final class da extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 2, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.q(parcel, 4, 8);
+        vcf.l(parcel, 3, this.b);
+        vcf.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        ucf.q(parcel, 5, 4);
+        vcf.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        ucf.m(parcel, 6, this.e);
-        ucf.q(parcel, 7, 4);
+        vcf.m(parcel, 6, this.e);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        ucf.q(parcel, 8, 4);
+        vcf.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

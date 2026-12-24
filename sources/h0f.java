@@ -2,7 +2,7 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class h0f extends gle {
     private static final h0f zzb;
@@ -42,17 +42,17 @@ public final class h0f extends gle {
                 }
                 throw new xme(e2.getMessage(), e2);
             } catch (IndexOutOfBoundsException unused) {
-                hed.h("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                hed.g("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                 return null;
             } catch (xwe e3) {
-                hed.h(e3.getMessage());
+                hed.g(e3.getMessage());
                 return null;
             }
         }
         if (h0fVar == null || gle.c(h0fVar, true)) {
             return h0fVar;
         }
-        hed.h(new xwe().getMessage());
+        hed.g(new xwe().getMessage());
         return null;
     }
 
@@ -66,13 +66,13 @@ public final class h0f extends gle {
         h0fVar.zzd |= 2;
     }
 
-    public static /* synthetic */ void r(h0f h0fVar, h7f h7fVar) {
-        h0fVar.zzf = h7fVar;
+    public static /* synthetic */ void r(h0f h0fVar, i7f i7fVar) {
+        h0fVar.zzf = i7fVar;
         h0fVar.zze = 7;
     }
 
-    public static /* synthetic */ void s(h0f h0fVar, faf fafVar) {
-        h0fVar.zzf = fafVar;
+    public static /* synthetic */ void s(h0f h0fVar, gaf gafVar) {
+        h0fVar.zzf = gafVar;
         h0fVar.zze = 6;
     }
 
@@ -92,7 +92,7 @@ public final class h0f extends gle {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new xte(zzb, "\u0004\u0006\u0001\u0001\u0001\u0007\u0006\u0000\u0000\u0000\u0001᠌\u0000\u0002ဉ\u0001\u0004<\u0000\u0005᠌\u0002\u0006<\u0000\u0007<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", bae.c, "zzh", n5f.class, "zzi", bae.e, faf.class, h7f.class});
+            return new xte(zzb, "\u0004\u0006\u0001\u0001\u0001\u0007\u0006\u0000\u0000\u0000\u0001᠌\u0000\u0002ဉ\u0001\u0004<\u0000\u0005᠌\u0002\u0006<\u0000\u0007<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", bae.c, "zzh", o5f.class, "zzi", bae.e, gaf.class, i7f.class});
         }
         if (i2 == 3) {
             return new h0f();
@@ -106,7 +106,7 @@ public final class h0f extends gle {
         throw null;
     }
 
-    public final h7f o() {
-        return this.zze == 7 ? (h7f) this.zzf : h7f.o();
+    public final i7f o() {
+        return this.zze == 7 ? (i7f) this.zzf : i7f.o();
     }
 }

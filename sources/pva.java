@@ -3,7 +3,7 @@
 import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
 import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pva implements Callable {
     public final /* synthetic */ byte a = 0;
@@ -24,11 +24,11 @@ public final class pva implements Callable {
             case 0:
                 return (rva) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
             default:
-                int i = lif.a;
-                klf.M3();
-                int i2 = glf.a;
-                klf.M3();
-                int i3 = lif.a;
+                int i = mif.a;
+                llf.M3();
+                int i2 = hlf.a;
+                llf.M3();
+                int i3 = mif.a;
                 return ((jo7) obj2).b.h((fx5) obj);
         }
     }

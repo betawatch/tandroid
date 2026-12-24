@@ -25,7 +25,7 @@ import java.util.zip.GZIPOutputStream;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class im4 {
     public static final Pattern d = Pattern.compile("[0-9]+s");
@@ -98,7 +98,7 @@ public final class im4 {
     }
 
     public static long d(String str) {
-        raf.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        saf.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
         if (str == null || str.length() == 0) {
             return 0L;
         }

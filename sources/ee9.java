@@ -19,7 +19,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ee9 extends FrameLayout implements h0c {
     public static final ld7 I;
@@ -74,7 +74,7 @@ public class ee9 extends FrameLayout implements h0c {
         this.c = de9Var;
         float f3 = i3;
         de9Var.setRoundRadius(bm.M(f3));
-        addView(de9Var, n6f.i(f3, f3, 8388627, 10.0f, 0.0f, 0.0f, 0.0f));
+        addView(de9Var, o6f.i(f3, f3, 8388627, 10.0f, 0.0f, 0.0f, 0.0f));
         if (i == 1) {
             setClipChildren(false);
         }
@@ -96,7 +96,7 @@ public class ee9 extends FrameLayout implements h0c {
             f2 = 55.0f;
         }
         float f4 = f2;
-        addView(og0Var, n6f.i(-1.0f, -2.0f, 55, f4, f, 12.0f, 0.0f));
+        addView(og0Var, o6f.i(-1.0f, -2.0f, 55, f4, f, 12.0f, 0.0f));
         vdb vdbVar = new vdb(this);
         this.w = vdbVar;
         og0Var.setDrawablePadding(bm.M(3.0f));
@@ -108,20 +108,20 @@ public class ee9 extends FrameLayout implements h0c {
         xxaVar.setEllipsizeByGradient(true);
         xxaVar.setImportantForAccessibility(2);
         xxaVar.setTranslationX(wi6.a0 ? bm.M(30.0f) : 0.0f);
-        addView(xxaVar, n6f.i(-1.0f, -2.0f, 55, f4, i == 1 ? 24.0f : 19.0f, 20.0f, 0.0f));
+        addView(xxaVar, o6f.i(-1.0f, -2.0f, 55, f4, i == 1 ? 24.0f : 19.0f, 20.0f, 0.0f));
         if (z2) {
             mf0 mf0Var = new mf0(context);
             this.f = mf0Var;
-            addView(mf0Var, n6f.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+            addView(mf0Var, o6f.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
             mf0 mf0Var2 = new mf0(context);
             this.h = mf0Var2;
-            addView(mf0Var2, n6f.i(22.0f, 35.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+            addView(mf0Var2, o6f.i(22.0f, 35.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
         }
         if (z) {
             View view = new View(context);
             this.s = view;
             view.setBackground(p0c.L0(false));
-            addView(view, n6f.c(-1.0f, -1));
+            addView(view, o6f.c(-1.0f, -1));
         }
     }
 

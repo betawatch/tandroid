@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class o0g {
     public static final ql6 n = new ql6("SessionFlowSummary", null);
@@ -29,9 +29,9 @@ public final class o0g {
     public String m;
 
     public o0g(jpe jpeVar, String str) {
-        kif kifVar = kif.F;
+        lif lifVar = lif.F;
         gz2 gz2Var = new gz2((byte) 2);
-        gz2Var.c = kifVar;
+        gz2Var.c = lifVar;
         this.a = gz2Var;
         this.b = DesugarCollections.synchronizedList(new ArrayList());
         this.c = DesugarCollections.synchronizedList(new ArrayList());
@@ -50,7 +50,7 @@ public final class o0g {
             b(2);
             return;
         }
-        raf.e("Must be called from the main thread.");
+        saf.e("Must be called from the main thread.");
         CastDevice castDevice = we1Var.k;
         if (castDevice == null) {
             b(3);

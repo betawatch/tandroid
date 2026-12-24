@@ -37,7 +37,7 @@ import java.util.Iterator;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class qva {
     public static volatile nva a;
@@ -262,7 +262,7 @@ public abstract class qva {
      */
     /* JADX WARN: Code restructure failed: missing block: B:33:0x0113, code lost:
     
-        gic.e();
+        xhc.e();
      */
     /* JADX WARN: Code restructure failed: missing block: B:34:0x0116, code lost:
     
@@ -389,7 +389,7 @@ public abstract class qva {
         Iterator it = ((ArrayList) j(context)).iterator();
         if (it.hasNext()) {
             if (it.next() != null) {
-                gic.e();
+                xhc.e();
             } else {
                 Collections.singletonList(str);
                 throw null;

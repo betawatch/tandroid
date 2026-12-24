@@ -2,7 +2,7 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class e21 implements l2d {
     public Object a = h21.p;
@@ -68,7 +68,7 @@ public final class e21 implements l2d {
                         zk1Var3 = zk1Var;
                     } else {
                         if (C == h21.n) {
-                            gc1 a = o9e.a(l4f.a(lq4Var));
+                            gc1 a = o9e.a(m4f.a(lq4Var));
                             try {
                                 this.b = a;
                                 Object C2 = f21Var.C(zk1Var, i2, andIncrement, this);

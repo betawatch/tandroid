@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gz5 extends e implements tw7, View.OnClickListener, nb4, xfd {
     public final HashMap E;
@@ -130,7 +130,7 @@ public final class gz5 extends e implements tw7, View.OnClickListener, nb4, xfd 
         this.e.setClipToPadding(false);
         fz5 fz5Var = new fz5(this, context);
         this.f = fz5Var;
-        this.e.addView(fz5Var, n6f.c(-2.0f, -1));
+        this.e.addView(fz5Var, o6f.c(-2.0f, -1));
         this.d = new ez5(this, context);
         po4 po4Var = new po4(context, null);
         po4Var.setViewType(6);
@@ -153,7 +153,7 @@ public final class gz5 extends e implements tw7, View.OnClickListener, nb4, xfd 
         this.h.setLayoutManager(this.n);
         this.h.setVerticalScrollBarEnabled(false);
         this.h.setVerticalScrollbarPosition(wi6.a0 ? 1 : 2);
-        kdVar.addView(this.h, n6f.c(-1.0f, -1));
+        kdVar.addView(this.h, o6f.c(-1.0f, -1));
         kdVar.addView(this.r);
         this.h.setOnItemClickListener(new wk4(this, (byte) 7));
         this.h.setOnScrollListener(new zq2(this, (byte) 23));
@@ -170,7 +170,7 @@ public final class gz5 extends e implements tw7, View.OnClickListener, nb4, xfd 
         if (dz5Var != null && !this.y) {
             this.r.setVisibility(dz5Var.b() != 2 ? (byte) 4 : (byte) 0);
         }
-        kdVar.addView(this.d, n6f.d(-1, -2.0f, 48, 6.0f, 0.0f, 6.0f, 0.0f));
+        kdVar.addView(this.d, o6f.d(-1, -2.0f, 48, 6.0f, 0.0f, 6.0f, 0.0f));
         kdVar.addView(this.b, wt4.b());
         LaunchActivity launchActivity = LaunchActivity.L1;
         if (launchActivity != null) {

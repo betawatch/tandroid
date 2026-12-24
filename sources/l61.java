@@ -21,7 +21,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class l61 extends FrameLayout implements rh6, h0c {
     public int E;
@@ -85,10 +85,10 @@ public class l61 extends FrameLayout implements rh6, h0c {
         this.h0 = xw7.d4;
         this.s = z;
         this.a = k0cVar;
-        bdf.b(this, 0.02f, 1.2f);
+        cdf.b(this, 0.02f, 1.2f);
         View view = new View(context);
         this.r = view;
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
         if (z) {
             int M = bm.M(8.0f);
             int i = p0c.xi;

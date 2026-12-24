@@ -7,7 +7,7 @@ import j$.util.Objects;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class yq9 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -74,14 +74,14 @@ public final /* synthetic */ class yq9 implements View.OnClickListener {
                         if (indexOfChild < 0) {
                             indexOfChild = sr9Var2.P.getChildCount();
                         }
-                        FrameLayout.LayoutParams e = n6f.e(-1, sr9Var2.g0(), 87);
+                        FrameLayout.LayoutParams e = o6f.e(-1, sr9Var2.g0(), 87);
                         e.bottomMargin = sr9Var2.U0;
                         sr9Var2.P.addView(sr9Var2.B0, indexOfChild, e);
                     }
                     int g0 = sr9Var2.g0();
                     FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) sr9Var2.B0.getLayoutParams();
                     if (layoutParams == null) {
-                        layoutParams = n6f.e(-1, g0, 87);
+                        layoutParams = o6f.e(-1, g0, 87);
                     } else {
                         layoutParams.height = g0;
                     }

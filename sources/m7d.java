@@ -11,7 +11,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class m7d extends FrameLayout {
     public boolean E;
@@ -41,7 +41,7 @@ public final class m7d extends FrameLayout {
         this.e = e3dVar;
         this.f = e3dVar3;
         setWillNotDraw(false);
-        addView(view, n6f.e(-2, 40, 51));
+        addView(view, o6f.e(-2, 40, 51));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.b = editTextBoldCursor;
         editTextBoldCursor.setSingleLine(true);
@@ -59,7 +59,7 @@ public final class m7d extends FrameLayout {
         editTextBoldCursor.setEnabled(false);
         editTextBoldCursor.setOnEditorActionListener(new hpc(this, (byte) 1));
         editTextBoldCursor.addTextChangedListener(new fn6(e3dVar2, (byte) 27));
-        addView(editTextBoldCursor, n6f.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
+        addView(editTextBoldCursor, o6f.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
         View view2 = new View(context);
         this.c = view2;
         view2.setContentDescription(wi6.M0(2131745426, null));
@@ -69,7 +69,7 @@ public final class m7d extends FrameLayout {
         view2.setBackground(d0);
         r1c.j(view2, d0, null, M, k0cVar);
         view2.setOnClickListener(new umc(this, (byte) 4));
-        addView(view2, n6f.e(40, 40, 53));
+        addView(view2, o6f.e(40, 40, 53));
     }
 
     public static float c(float f, float f2, float f3) {

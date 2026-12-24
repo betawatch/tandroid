@@ -35,7 +35,7 @@ public final class wce {
         Class cls2;
         Charset charset = k2e.a;
         if (cls == null) {
-            hed.f("messageType");
+            hed.e("messageType");
             return null;
         }
         ConcurrentHashMap concurrentHashMap = this.b;

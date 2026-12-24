@@ -7,7 +7,7 @@ import java.util.Map;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class gle extends vae {
     private static final Map zzb = new ConcurrentHashMap();
@@ -68,7 +68,7 @@ public abstract class gle extends vae {
         try {
             return method.invoke(gleVar, objArr);
         } catch (IllegalAccessException e) {
-            gic.h("Couldn't use Java reflection to implement protocol message reflection.", e);
+            xhc.h("Couldn't use Java reflection to implement protocol message reflection.", e);
             return null;
         } catch (InvocationTargetException e2) {
             Throwable cause = e2.getCause();
@@ -78,7 +78,7 @@ public abstract class gle extends vae {
             if (cause instanceof Error) {
                 throw ((Error) cause);
             }
-            gic.h("Unexpected exception thrown by generated accessor method.", cause);
+            xhc.h("Unexpected exception thrown by generated accessor method.", cause);
             return null;
         }
     }

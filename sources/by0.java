@@ -46,7 +46,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class by0 extends Dialog implements tw7, iz0 {
     public static final HashSet b1 = new HashSet();
@@ -195,14 +195,14 @@ public final class by0 extends Dialog implements tw7, iz0 {
         ay0 ay0Var = new ay0(this, context);
         this.f = ay0Var;
         ay0Var.setDelegate(new cx0(this, b));
-        FrameLayout.LayoutParams e = n6f.e(-1, -1, 49);
+        FrameLayout.LayoutParams e = o6f.e(-1, -1, 49);
         this.y = e;
         ay0Var.addView(sx0Var, e);
         xx0 xx0Var = new xx0(this, getContext(), k0cVar);
         this.n0 = xx0Var;
         xx0Var.setOnButtonClickListener(new dx0(this, b));
         xx0Var.setOnResizeListener(new ax0(this, (byte) 3));
-        ay0Var.addView(xx0Var, n6f.e(-1, -2, 81));
+        ay0Var.addView(xx0Var, o6f.e(-1, -2, 81));
         fr0 fr0Var = new fr0(getContext());
         this.o0 = fr0Var;
         fr0Var.setAlpha(0.0f);
@@ -211,13 +211,13 @@ public final class by0 extends Dialog implements tw7, iz0 {
         boolean z = !pk7.u1(this.I).n4.U1.f && hqa.o() >= 2;
         this.g0 = z;
         fr0Var.setParentRenderNode(z ? sx0Var.getRenderNode() : null);
-        ay0Var.addView(fr0Var, n6f.e(-1, -1, xw7.D1));
+        ay0Var.addView(fr0Var, o6f.e(-1, -1, xw7.D1));
         fr0Var.setOnCloseClickListener(new ax0(this, (byte) 4));
         fr0Var.setOnCollapseClickListener(new ax0(this, (byte) 5));
         fr0Var.setOnMenuClickListener(new ax0(this, (byte) 6));
         FrameLayout frameLayout = new FrameLayout(context);
         this.r0 = frameLayout;
-        FrameLayout.LayoutParams e2 = n6f.e(-1, xw7.d3, 55);
+        FrameLayout.LayoutParams e2 = o6f.e(-1, xw7.d3, 55);
         this.s0 = e2;
         ay0Var.addView(frameLayout, e2);
         this.a0 = getContext().getDrawable(R.drawable.header_shadow).mutate();
@@ -228,21 +228,21 @@ public final class by0 extends Dialog implements tw7, iz0 {
         F();
         yx0Var.setActionBarMenuOnItemClick(new lx0(this, b2));
         yx0Var.setAlpha(0.0f);
-        FrameLayout.LayoutParams e3 = n6f.e(-1, -2, 49);
+        FrameLayout.LayoutParams e3 = o6f.e(-1, -2, 49);
         this.Z = e3;
         ay0Var.addView(yx0Var, e3);
         zx0 zx0Var = new zx0(context, k0cVar);
         this.F = zx0Var;
-        ay0Var.addView(zx0Var, n6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
+        ay0Var.addView(zx0Var, o6f.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
         tx0Var.setWebViewProgressListener(new dx(this, b2));
-        sx0Var.addView(tx0Var, n6f.c(-1.0f, -1));
+        sx0Var.addView(tx0Var, o6f.c(-1.0f, -1));
         sx0Var.setScrollListener(new ax0(this, (byte) 7));
         sx0Var.setScrollEndListener(new ax0(this, b3));
         sx0Var.setDelegate(new bx0(this));
         sx0Var.setIsKeyboardVisible(new bx0(this));
         n98 n98Var = new n98(context);
         this.u0 = n98Var;
-        ay0Var.addView(n98Var, n6f.c(-1.0f, -1));
+        ay0Var.addView(n98Var, o6f.c(-1.0f, -1));
         setContentView(ay0Var, new ViewGroup.LayoutParams(-1, -1));
         I();
         LaunchActivity launchActivity = LaunchActivity.L1;
@@ -885,7 +885,7 @@ public final class by0 extends Dialog implements tw7, iz0 {
         if (this.Z0 == null) {
             zw zwVar = new zw(getContext());
             this.Z0 = zwVar;
-            this.x.addView(zwVar, n6f.c(-1.0f, -1));
+            this.x.addView(zwVar, o6f.c(-1.0f, -1));
             this.Z0.setTranslationY(-1.0f);
             this.Z0.h.setOnClickListener(new fx0(this, (byte) 0));
             this.Z0.setBackgroundColor(this.R.getColor());
@@ -1337,9 +1337,9 @@ public final class by0 extends Dialog implements tw7, iz0 {
                         i3 = M.j0;
                         if (i3 <= 0) {
                             c8Var.setMinimumWidth(bm.M(i3));
-                            M.r(c8Var, n6f.o(M.j0, -2));
+                            M.r(c8Var, o6f.o(M.j0, -2));
                         } else {
-                            M.r(c8Var, n6f.o(-1, -2));
+                            M.r(c8Var, o6f.o(-1, -2));
                         }
                     } else {
                         intValue = p0c.u0(p0c.y8, k0cVar);

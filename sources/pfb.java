@@ -13,7 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pfb extends FrameLayout {
     public final TextView a;
@@ -53,12 +53,12 @@ public final class pfb extends FrameLayout {
             textView.setTextAlignment(4);
         }
         if (z2) {
-            d = n6f.i(-2.0f, -2.0f, 8388659, z ? 5.0f : 15.0f, 5.0f, z ? 15.0f : 25.0f, 0.0f);
+            d = o6f.i(-2.0f, -2.0f, 8388659, z ? 5.0f : 15.0f, 5.0f, z ? 15.0f : 25.0f, 0.0f);
         } else {
-            d = n6f.d(-2, -2.0f, 51, z ? 5.0f : 15.0f, 5.0f, z ? 15.0f : 25.0f, 0.0f);
+            d = o6f.d(-2, -2.0f, 51, z ? 5.0f : 15.0f, 5.0f, z ? 15.0f : 25.0f, 0.0f);
         }
         addView(linearLayout, d);
-        TextView j = nu9.j(linearLayout, textView, n6f.p(-2, -2, 1.0f, 16), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.p(-2, -2, 1.0f, 16), context);
         this.c = j;
         r1c.Y(j, z3 ? r1c.g(p0c.Fl, xw7.i2) : r1c.M(p0c.Ff), k0cVar);
         j.setTextSize(1, 11.0f);
@@ -90,8 +90,8 @@ public final class pfb extends FrameLayout {
         r1c.j(j, h0, K, K2, k0cVar);
         j.setGravity(17);
         j.setSingleLine(true);
-        bdf.a(j);
-        linearLayout.addView(j, n6f.q(-2, -2, 0.0f, 16, 5, 1, 0, 0));
+        cdf.a(j);
+        linearLayout.addView(j, o6f.q(-2, -2, 0.0f, 16, 5, 1, 0, 0));
         j.setVisibility(8);
         TextView textView2 = new TextView(context);
         this.b = textView2;
@@ -100,7 +100,7 @@ public final class pfb extends FrameLayout {
         textView2.setEllipsize(truncateAt);
         textView2.setSingleLine(true);
         textView2.setVisibility(4);
-        addView(textView2, z2 ? n6f.i(-2.0f, -2.0f, 8388661, 12.0f, 6.0f, 17.0f, 0.0f) : n6f.d(-2, -2.0f, 53, 12.0f, 6.0f, 17.0f, 0.0f));
+        addView(textView2, z2 ? o6f.i(-2.0f, -2.0f, 8388661, 12.0f, 6.0f, 17.0f, 0.0f) : o6f.d(-2, -2.0f, 53, 12.0f, 6.0f, 17.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -120,9 +120,9 @@ public final class pfb extends FrameLayout {
         imageView.setBackground(d0);
         r1c.j(imageView, d0, null, M2, k0cVar);
         if (z2) {
-            d2 = n6f.i(24.0f, 24.0f, 8388661, 0.0f, 0.0f, z ? 0.0f : 10.0f, 0.0f);
+            d2 = o6f.i(24.0f, 24.0f, 8388661, 0.0f, 0.0f, z ? 0.0f : 10.0f, 0.0f);
         } else {
-            d2 = n6f.d(24, 24.0f, 53, 0.0f, 0.0f, z ? 0.0f : 10.0f, 0.0f);
+            d2 = o6f.d(24, 24.0f, 53, 0.0f, 0.0f, z ? 0.0f : 10.0f, 0.0f);
         }
         imageView.setTranslationY(bm.M(4.0f));
         addView(imageView, d2);

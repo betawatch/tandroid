@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class sd4 extends ViewGroup implements tw7 {
     public static View P;
@@ -143,7 +143,7 @@ public class sd4 extends ViewGroup implements tw7 {
                         nd4Var.setCompoundDrawablesRelative(oy3Var2, null, null, null);
                         nd4Var.setCompoundDrawablePadding(bm.M(5.0f));
                     }
-                    bdf.a(nd4Var);
+                    cdf.a(nd4Var);
                     nd4Var.setContentDescription(m);
                     this.d.add(nd4Var);
                     addView(nd4Var);
@@ -176,7 +176,7 @@ public class sd4 extends ViewGroup implements tw7 {
             nd4Var2.setPadding(bm.M(oy3Var2 == null ? 8.0f : 11.0f), 0, bm.M(11.0f), 0);
             if (oy3Var2 != null) {
             }
-            bdf.a(nd4Var2);
+            cdf.a(nd4Var2);
             nd4Var2.setContentDescription(m2);
             this.d.add(nd4Var2);
             addView(nd4Var2);

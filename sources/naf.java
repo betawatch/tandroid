@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
-public final class naf {
-    public final Long a;
-    public final acf b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+import android.os.Build;
 
-    public /* synthetic */ naf(ko2 ko2Var) {
-        this.a = (Long) ko2Var.b;
-        this.b = (acf) ko2Var.c;
-        this.c = (Boolean) ko2Var.d;
-        this.d = (Boolean) ko2Var.e;
-        this.e = (Boolean) ko2Var.f;
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
+public abstract class naf {
+    public static boolean a() {
+        return Build.VERSION.SDK_INT >= 26;
     }
 }

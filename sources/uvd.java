@@ -15,7 +15,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class uvd implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class uvd implements Runnable {
 
     public /* synthetic */ uvd(uxf uxfVar) {
         this.a = (byte) 8;
-        rof rofVar = rof.b;
+        sof sofVar = sof.b;
         this.b = uxfVar;
     }
 
@@ -118,53 +118,53 @@ public final /* synthetic */ class uvd implements Runnable {
                 }
                 throw null;
             case 3:
-                gbf gbfVar = (gbf) this.b;
-                pff pffVar = gbfVar.g;
-                if (pffVar != null) {
-                    gbfVar.a.a((bnf) gbfVar.c.b(pffVar).a(), xw7.z3);
+                hbf hbfVar = (hbf) this.b;
+                qff qffVar = hbfVar.g;
+                if (qffVar != null) {
+                    hbfVar.a.a((cnf) hbfVar.c.b(qffVar).a(), xw7.z3);
                 }
-                gbfVar.e();
+                hbfVar.e();
                 return;
             case 4:
-                kof kofVar = (kof) this.b;
-                HashSet hashSet = kofVar.f;
-                SharedPreferences sharedPreferences = kofVar.b;
-                HashSet hashSet2 = kofVar.g;
+                lof lofVar = (lof) this.b;
+                HashSet hashSet = lofVar.f;
+                SharedPreferences sharedPreferences = lofVar.b;
+                HashSet hashSet2 = lofVar.g;
                 if (hashSet.isEmpty()) {
                     return;
                 }
                 long j2 = true != hashSet2.equals(hashSet) ? 86400000L : 172800000L;
                 long currentTimeMillis = System.currentTimeMillis();
-                long j3 = kofVar.h;
+                long j3 = lofVar.h;
                 if (j3 == 0 || currentTimeMillis - j3 >= j2) {
-                    kof.i.b("Upload the feature usage report.", new Object[0]);
-                    imf l = lmf.l();
-                    String str2 = kof.j;
+                    lof.i.b("Upload the feature usage report.", new Object[0]);
+                    jmf l = mmf.l();
+                    String str2 = lof.j;
                     l.c();
-                    lmf.n((lmf) l.b, str2);
-                    String str3 = kofVar.c;
+                    mmf.n((mmf) l.b, str2);
+                    String str3 = lofVar.c;
                     l.c();
-                    lmf.m((lmf) l.b, str3);
-                    lmf lmfVar = (lmf) l.a();
+                    mmf.m((mmf) l.b, str3);
+                    mmf mmfVar = (mmf) l.a();
                     ArrayList arrayList = new ArrayList();
                     arrayList.addAll(hashSet);
-                    plf l2 = slf.l();
+                    qlf l2 = tlf.l();
                     l2.c();
-                    slf.n((slf) l2.b, arrayList);
+                    tlf.n((tlf) l2.b, arrayList);
                     l2.c();
-                    slf.m((slf) l2.b, lmfVar);
-                    slf slfVar = (slf) l2.a();
-                    zmf m = bnf.m();
+                    tlf.m((tlf) l2.b, mmfVar);
+                    tlf tlfVar = (tlf) l2.a();
+                    anf m = cnf.m();
                     m.c();
-                    bnf.s((bnf) m.b, slfVar);
-                    kofVar.a.a((bnf) m.a(), xw7.R3);
+                    cnf.s((cnf) m.b, tlfVar);
+                    lofVar.a.a((cnf) m.a(), xw7.R3);
                     SharedPreferences.Editor edit = sharedPreferences.edit();
                     if (!hashSet2.equals(hashSet)) {
                         hashSet2.clear();
                         hashSet2.addAll(hashSet);
                         Iterator it = hashSet2.iterator();
                         while (it.hasNext()) {
-                            String num = Integer.toString(((mkf) it.next()).a);
+                            String num = Integer.toString(((nkf) it.next()).a);
                             String j4 = o40.j("feature_usage_timestamp_reported_feature_", num);
                             if (!sharedPreferences.contains(j4)) {
                                 j4 = o40.j("feature_usage_timestamp_detected_feature_", num);
@@ -181,16 +181,16 @@ public final /* synthetic */ class uvd implements Runnable {
                             }
                         }
                     }
-                    kofVar.h = currentTimeMillis;
+                    lofVar.h = currentTimeMillis;
                     edit.putLong("feature_usage_last_report_time", currentTimeMillis).apply();
                     return;
                 }
                 return;
             case 5:
-                cnf cnfVar = (cnf) this.b;
-                gcf gcfVar = gcf.f;
-                HashMap hashMap = cnfVar.j;
-                oqd oqdVar = (oqd) hashMap.get(gcfVar);
+                dnf dnfVar = (dnf) this.b;
+                hcf hcfVar = hcf.f;
+                HashMap hashMap = dnfVar.j;
+                oqd oqdVar = (oqd) hashMap.get(hcfVar);
                 if (oqdVar != null) {
                     oqd oqdVar2 = oqdVar;
                     iod iodVar = oqdVar2.a;
@@ -210,7 +210,7 @@ public final /* synthetic */ class uvd implements Runnable {
                         List list2 = (List) obj2;
                         ArrayList arrayList2 = new ArrayList(list2 instanceof RandomAccess ? new pod(oqdVar, next, list2, null) : new m3(oqdVar, next, list2, (m3) null));
                         Collections.sort(arrayList2);
-                        j8f j8fVar = new j8f();
+                        k8f k8fVar = new k8f();
                         int size = arrayList2.size();
                         long j8 = 0;
                         int i2 = 0;
@@ -219,25 +219,25 @@ public final /* synthetic */ class uvd implements Runnable {
                             i2++;
                             j8 = ((Long) obj3).longValue() + j8;
                         }
-                        j8fVar.c = Long.valueOf((j8 / arrayList2.size()) & Long.MAX_VALUE);
-                        j8fVar.a = Long.valueOf(cnf.a(arrayList2, 100.0d) & Long.MAX_VALUE);
-                        j8fVar.f = Long.valueOf(cnf.a(arrayList2, d2) & Long.MAX_VALUE);
-                        j8fVar.e = Long.valueOf(cnf.a(arrayList2, 50.0d) & Long.MAX_VALUE);
-                        j8fVar.d = Long.valueOf(cnf.a(arrayList2, 25.0d) & Long.MAX_VALUE);
-                        j8fVar.b = Long.valueOf(cnf.a(arrayList2, 0.0d) & Long.MAX_VALUE);
-                        v8f v8fVar = new v8f(j8fVar);
+                        k8fVar.c = Long.valueOf((j8 / arrayList2.size()) & Long.MAX_VALUE);
+                        k8fVar.a = Long.valueOf(dnf.a(arrayList2, 100.0d) & Long.MAX_VALUE);
+                        k8fVar.f = Long.valueOf(dnf.a(arrayList2, d2) & Long.MAX_VALUE);
+                        k8fVar.e = Long.valueOf(dnf.a(arrayList2, 50.0d) & Long.MAX_VALUE);
+                        k8fVar.d = Long.valueOf(dnf.a(arrayList2, 25.0d) & Long.MAX_VALUE);
+                        k8fVar.b = Long.valueOf(dnf.a(arrayList2, 0.0d) & Long.MAX_VALUE);
+                        w8f w8fVar = new w8f(k8fVar);
                         int size2 = arrayList2.size();
                         eq eqVar = new eq();
-                        eqVar.c = vbf.b;
+                        eqVar.c = wbf.b;
                         b0e b0eVar = new b0e((byte) 4);
                         b0eVar.c = Integer.valueOf(size2 & ConnectionsManager.DEFAULT_DATACENTER_ID);
                         b0eVar.b = (f8e) next;
-                        b0eVar.d = v8fVar;
+                        b0eVar.d = w8fVar;
                         eqVar.f = new r8e(b0eVar);
-                        m0c.c(1, new ne1(cnfVar, new oy(eqVar, 0), gcfVar, cnfVar.b(), (byte) 4));
+                        m0c.c(1, new ne1(dnfVar, new oy(eqVar, 0), hcfVar, dnfVar.b(), (byte) 4));
                         d2 = 75.0d;
                     }
-                    hashMap.remove(gcfVar);
+                    hashMap.remove(hcfVar);
                     return;
                 }
                 return;
@@ -251,19 +251,19 @@ public final /* synthetic */ class uvd implements Runnable {
                 return;
             default:
                 uxf uxfVar = (uxf) this.b;
-                rof rofVar = rof.O1;
+                sof sofVar = sof.O1;
                 HashMap hashMap2 = uxfVar.j;
-                x0g x0gVar = (x0g) hashMap2.get(rofVar);
+                x0g x0gVar = (x0g) hashMap2.get(sofVar);
                 if (x0gVar != null) {
                     x0g x0gVar2 = x0gVar;
-                    zif zifVar = x0gVar2.a;
-                    if (zifVar == null) {
+                    ajf ajfVar = x0gVar2.a;
+                    if (ajfVar == null) {
                         x0g x0gVar3 = x0gVar2;
-                        zif zifVar2 = new zif(x0gVar3, x0gVar3.c);
-                        x0gVar2.a = zifVar2;
-                        zifVar = zifVar2;
+                        ajf ajfVar2 = new ajf(x0gVar3, x0gVar3.c);
+                        x0gVar2.a = ajfVar2;
+                        ajfVar = ajfVar2;
                     }
-                    Iterator it3 = zifVar.iterator();
+                    Iterator it3 = ajfVar.iterator();
                     while (it3.hasNext()) {
                         Object next2 = it3.next();
                         Object obj4 = (Collection) x0gVar.c.get(next2);
@@ -273,7 +273,7 @@ public final /* synthetic */ class uvd implements Runnable {
                         List list3 = (List) obj4;
                         ArrayList arrayList3 = new ArrayList(list3 instanceof RandomAccess ? new cuf(x0gVar, next2, list3, m3Var) : new m3(x0gVar, next2, list3, m3Var));
                         Collections.sort(arrayList3);
-                        j8f j8fVar2 = new j8f();
+                        k8f k8fVar2 = new k8f();
                         int size3 = arrayList3.size();
                         long j9 = 0;
                         int i4 = 0;
@@ -282,31 +282,31 @@ public final /* synthetic */ class uvd implements Runnable {
                             i4++;
                             j9 = ((Long) obj5).longValue() + j9;
                         }
-                        j8fVar2.c = Long.valueOf((j9 / arrayList3.size()) & Long.MAX_VALUE);
-                        j8fVar2.a = Long.valueOf(uxf.a(arrayList3, 100.0d) & Long.MAX_VALUE);
-                        j8fVar2.f = Long.valueOf(uxf.a(arrayList3, 75.0d) & Long.MAX_VALUE);
-                        j8fVar2.e = Long.valueOf(uxf.a(arrayList3, d) & Long.MAX_VALUE);
-                        j8fVar2.d = Long.valueOf(uxf.a(arrayList3, 25.0d) & Long.MAX_VALUE);
-                        j8fVar2.b = Long.valueOf(uxf.a(arrayList3, 0.0d) & Long.MAX_VALUE);
-                        fmf fmfVar = new fmf(j8fVar2);
+                        k8fVar2.c = Long.valueOf((j9 / arrayList3.size()) & Long.MAX_VALUE);
+                        k8fVar2.a = Long.valueOf(uxf.a(arrayList3, 100.0d) & Long.MAX_VALUE);
+                        k8fVar2.f = Long.valueOf(uxf.a(arrayList3, 75.0d) & Long.MAX_VALUE);
+                        k8fVar2.e = Long.valueOf(uxf.a(arrayList3, d) & Long.MAX_VALUE);
+                        k8fVar2.d = Long.valueOf(uxf.a(arrayList3, 25.0d) & Long.MAX_VALUE);
+                        k8fVar2.b = Long.valueOf(uxf.a(arrayList3, 0.0d) & Long.MAX_VALUE);
+                        gmf gmfVar = new gmf(k8fVar2);
                         int size4 = arrayList3.size();
                         qac qacVar = new qac((byte) 4);
-                        qacVar.d = xnf.b;
+                        qacVar.d = ynf.b;
                         b0e b0eVar2 = new b0e((byte) 6);
                         b0eVar2.c = Integer.valueOf(size4 & ConnectionsManager.DEFAULT_DATACENTER_ID);
                         b0eVar2.b = (lbe) next2;
-                        b0eVar2.d = fmfVar;
+                        b0eVar2.d = gmfVar;
                         qacVar.h = new vbe(b0eVar2);
                         uxf uxfVar2 = uxfVar;
-                        rof rofVar2 = rofVar;
-                        m0c.c(1, new ne1(uxfVar2, new oy(qacVar, 0), rofVar2, uxfVar.c(), (byte) 5));
-                        rofVar = rofVar2;
+                        sof sofVar2 = sofVar;
+                        m0c.c(1, new ne1(uxfVar2, new oy(qacVar, 0), sofVar2, uxfVar.c(), (byte) 5));
+                        sofVar = sofVar2;
                         uxfVar = uxfVar2;
                         d = 50.0d;
                         i = 3;
                         m3Var = null;
                     }
-                    hashMap2.remove(rofVar);
+                    hashMap2.remove(sofVar);
                     return;
                 }
                 return;

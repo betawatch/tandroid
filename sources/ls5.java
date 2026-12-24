@@ -26,7 +26,7 @@ import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ls5 {
     public static final String[] e0 = {"models/star.binobj"};
@@ -144,9 +144,9 @@ public final class ls5 {
             try {
                 dataInputStream = new DataInputStream(new BufferedInputStream(context.getAssets().open(strArr[i9]), TLObject.FLAG_14));
                 try {
-                    float[] a = h9f.a(dataInputStream);
-                    float[] a2 = h9f.a(dataInputStream);
-                    float[] a3 = h9f.a(dataInputStream);
+                    float[] a = i9f.a(dataInputStream);
+                    float[] a2 = i9f.a(dataInputStream);
+                    float[] a3 = i9f.a(dataInputStream);
                     int readInt = dataInputStream.readInt();
                     c2 = c3;
                     int i10 = readInt * 3;

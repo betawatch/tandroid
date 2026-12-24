@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.os.Parcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class lv2 {
     public static final String l;
@@ -134,7 +134,7 @@ public final class lv2 {
         bundle.putBundle(str3, mq8Var2.b());
         bundle.putBundle(u, this.e);
         bundle.putBundle(v, this.f);
-        bundle.putBundle(w, this.g.e(e8f.a(mq8Var, mq8Var2), false, false).f(i));
+        bundle.putBundle(w, this.g.e(f8f.a(mq8Var, mq8Var2), false, false).f(i));
         bundle.putInt(x, 10);
         MediaSession.Token token = this.j;
         if (token != null) {

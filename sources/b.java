@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -92,7 +92,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 int p1 = p0c.p1(0.45f, u0);
                 PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
                 imageView.setColorFilter(new PorterDuffColorFilter(p1, mode));
-                frameLayout.addView(imageView, n6f.d(18, 18.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+                frameLayout.addView(imageView, o6f.d(18, 18.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(b1Var2.getContext());
                 editTextBoldCursor.setTextSize(1, 16.0f);
                 editTextBoldCursor.setTextColor(u0);
@@ -109,7 +109,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 editTextBoldCursor.setImeOptions(268435459);
                 editTextBoldCursor.setGravity(19);
                 editTextBoldCursor.setOnEditorActionListener(new j(editTextBoldCursor, (byte) 0));
-                frameLayout.addView(editTextBoldCursor, n6f.d(-1, -1.0f, xw7.D1, 42.0f, 0.0f, 40.0f, 0.0f));
+                frameLayout.addView(editTextBoldCursor, o6f.d(-1, -1.0f, xw7.D1, 42.0f, 0.0f, 40.0f, 0.0f));
                 ImageView imageView2 = new ImageView(b1Var2.getContext());
                 imageView2.setScaleType(ImageView.ScaleType.CENTER);
                 imageView2.setImageResource(R.drawable.ic_close_white);
@@ -118,8 +118,8 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 imageView2.setContentDescription(wi6.M0(2131752055, null));
                 imageView2.setVisibility(8);
                 imageView2.setOnClickListener(new k(editTextBoldCursor, (byte) 0));
-                frameLayout.addView(imageView2, n6f.d(36, 36.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
-                linearLayout3.addView(frameLayout, n6f.o(-1, 48));
+                frameLayout.addView(imageView2, o6f.d(36, 36.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+                linearLayout3.addView(frameLayout, o6f.o(-1, 48));
                 View view2 = new View(b1Var2.getContext());
                 view2.setBackgroundColor(p0c.p1(0.1f, u0));
                 linearLayout3.addView(view2, new LinearLayout.LayoutParams(-1, Math.max(1, bm.M(0.66f))));
@@ -130,7 +130,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 textView.setGravity(17);
                 textView.setText(wi6.M0(2131747764, null));
                 textView.setVisibility(8);
-                linearLayout2.addView(textView, n6f.o(-1, 96));
+                linearLayout2.addView(textView, o6f.o(-1, 96));
                 I.r(linearLayout3, new LinearLayout.LayoutParams(bm.M(196.0f), min));
                 I.p = new l(editTextBoldCursor, (byte) 0);
                 I.o(false);
@@ -146,7 +146,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 z0Var.updateColors();
                 z0Var.a("❌", M0, null);
                 z0Var.setOnClickListener(new w0(mVar, childCount, (byte) 1));
-                x0Var.addView(z0Var, n6f.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() == 1 ? 0 : -1, 1.0f, xw7.D1));
+                x0Var.addView(z0Var, o6f.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() == 1 ? 0 : -1, 1.0f, xw7.D1));
                 ArrayList arrayList = b1Var2.n2.b;
                 int size = arrayList.size();
                 int i = 0;
@@ -178,8 +178,8 @@ public final /* synthetic */ class b implements View.OnClickListener {
                     layoutParams.leftMargin = (bm.M(8.0f) - actionBarPopupWindow$ActionBarPopupWindowLayout.getPadding().right) - actionBarPopupWindow$ActionBarPopupWindowLayout2.getPadding().left;
                     actionBarPopupWindow$ActionBarPopupWindowLayout2.setLayoutParams(layoutParams);
                 }
-                ArrayList o = aic.o(null);
-                ArrayList n = aic.n();
+                ArrayList o = bic.o(null);
+                ArrayList n = bic.n();
                 int childCount2 = linearLayout2.getChildCount();
                 if (TextUtils.isEmpty(b1Var2.j2)) {
                     linearLayout = linearLayout2;
@@ -219,7 +219,7 @@ public final /* synthetic */ class b implements View.OnClickListener {
                 }
                 View l8Var = new l8(b1Var2.getContext(), b1Var2.H0);
                 l8Var.setTag(R.id.fit_width_tag, 1);
-                linearLayout.addView(l8Var, n6f.o(-1, 8));
+                linearLayout.addView(l8Var, o6f.o(-1, 8));
                 int childCount3 = linearLayout.getChildCount();
                 int size3 = n.size();
                 int i3 = 0;

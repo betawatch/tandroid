@@ -13,7 +13,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yd extends ce {
     public wd k;
@@ -58,7 +58,7 @@ public final class yd extends ce {
         this.k = new wd(deVar.getContext());
         FrameLayout frameLayout = new FrameLayout(deVar.getContext());
         this.l = frameLayout;
-        this.k.addView(frameLayout, n6f.c(-1.0f, -1));
+        this.k.addView(frameLayout, o6f.c(-1.0f, -1));
         final byte b = 0;
         this.k.setOnClickListener(new View.OnClickListener(this) { // from class: xd
             public final /* synthetic */ yd b;
@@ -89,7 +89,7 @@ public final class yd extends ce {
         if (deVar.X0 == null) {
             rf0 rf0Var = new rf0(znc.t0, deVar.P0, deVar.getContext());
             deVar.X0 = rf0Var;
-            bdf.a(rf0Var);
+            cdf.a(rf0Var);
             final byte b2 = 1;
             deVar.X0.setOnClickListener(new View.OnClickListener(this) { // from class: xd
                 public final /* synthetic */ yd b;
@@ -123,9 +123,9 @@ public final class yd extends ce {
         FrameLayout frameLayout2 = new FrameLayout(deVar.getContext());
         this.m = frameLayout2;
         frameLayout2.setClipChildren(false);
-        this.m.addView(deVar.X0, n6f.c(-2.0f, -2));
-        this.l.addView(deVar.Y0, n6f.e(-2, -2, 17));
-        this.l.addView(this.m, n6f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+        this.m.addView(deVar.X0, o6f.c(-2.0f, -2));
+        this.l.addView(deVar.Y0, o6f.e(-2, -2, 17));
+        this.l.addView(this.m, o6f.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
         wd wdVar = this.k;
         m0 m0Var = new m0(this, (byte) 8);
         WeakHashMap weakHashMap = cvc.a;
@@ -164,7 +164,7 @@ public final class yd extends ce {
             Window window2 = X.getWindow();
             wh8 wh8Var = new wh8(window2.getDecorView());
             int i = Build.VERSION.SDK_INT;
-            whf fhdVar = i >= 35 ? new fhd(window2, wh8Var) : i >= 30 ? new ehd(window2, wh8Var) : i >= 26 ? new dhd(window2, wh8Var) : new chd(window2, wh8Var);
+            xhf fhdVar = i >= 35 ? new fhd(window2, wh8Var) : i >= 30 ? new ehd(window2, wh8Var) : i >= 26 ? new dhd(window2, wh8Var) : new chd(window2, wh8Var);
             boolean z2 = true;
             bm.r3(window, fhdVar.c() || (window2.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0);
             if (!fhdVar.b() && !bm.Q0(window2)) {

@@ -1,31 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
-/* loaded from: classes.dex */
-public final class rff {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final myf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ rff(rbf rbfVar) {
-        this.a = rbfVar.a;
-        this.b = rbfVar.b;
-        this.c = rbfVar.c;
-        this.d = rbfVar.d;
-        this.e = (myf) rbfVar.k;
-        this.f = rbfVar.e;
-        this.g = rbfVar.f;
-        this.h = rbfVar.g;
-        this.i = rbfVar.h;
-        this.j = rbfVar.i;
-        this.k = rbfVar.j;
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
+/* loaded from: classes.dex */
+public final class rff extends c4 {
+    public static final Parcelable.Creator<rff> CREATOR = new fjf((byte) 3);
+    public final int a;
+
+    public rff(int i) {
+        this.a = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        vcf.s(parcel, r);
     }
 }

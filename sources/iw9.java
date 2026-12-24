@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class iw9 extends sp9 implements h0c, pyb {
     public final k0c n;
@@ -35,7 +35,7 @@ public final class iw9 extends sp9 implements h0c, pyb {
         wq9Var.setHint(wi6.M0(2131754005, null));
         wq9Var.setListener(new hm8(this, (byte) 12));
         wq9Var.setDelegate(new gh9((Object) this, (byte) 10));
-        addView(wq9Var, n6f.e(-1, -2, 51));
+        addView(wq9Var, o6f.e(-1, -2, 51));
         updateColors();
     }
 

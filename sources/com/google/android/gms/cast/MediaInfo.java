@@ -14,7 +14,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class MediaInfo extends c4 implements ReflectedParcelable {
     public static final Parcelable.Creator<MediaInfo> CREATOR;
@@ -118,7 +118,7 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
                         int i11 = i10 + 1;
                         int length = objArr.length;
                         if (length < i11) {
-                            objArr = Arrays.copyOf(objArr, flf.a(length, i11));
+                            objArr = Arrays.copyOf(objArr, glf.a(length, i11));
                         }
                         objArr[i10] = optString3;
                         i9++;
@@ -482,34 +482,34 @@ public class MediaInfo extends c4 implements ReflectedParcelable {
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.I;
         this.n = jSONObject == null ? null : jSONObject.toString();
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         String str = this.a;
         if (str == null) {
             str = "";
         }
-        ucf.l(parcel, 2, str);
-        ucf.q(parcel, 3, 4);
+        vcf.l(parcel, 2, str);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.k(parcel, 5, this.d, i);
-        ucf.q(parcel, 6, 8);
+        vcf.l(parcel, 4, this.c);
+        vcf.k(parcel, 5, this.d, i);
+        vcf.q(parcel, 6, 8);
         parcel.writeLong(this.e);
-        ucf.p(parcel, 7, this.f);
-        ucf.k(parcel, 8, this.h, i);
-        ucf.l(parcel, 9, this.n);
+        vcf.p(parcel, 7, this.f);
+        vcf.k(parcel, 8, this.h, i);
+        vcf.l(parcel, 9, this.n);
         ArrayList arrayList = this.r;
-        ucf.p(parcel, 10, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        vcf.p(parcel, 10, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
         ArrayList arrayList2 = this.s;
-        ucf.p(parcel, 11, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
-        ucf.l(parcel, 12, this.w);
-        ucf.k(parcel, 13, this.x, i);
-        ucf.q(parcel, 14, 8);
+        vcf.p(parcel, 11, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
+        vcf.l(parcel, 12, this.w);
+        vcf.k(parcel, 13, this.x, i);
+        vcf.q(parcel, 14, 8);
         parcel.writeLong(this.y);
-        ucf.l(parcel, 15, this.E);
-        ucf.l(parcel, 16, this.F);
-        ucf.l(parcel, 17, this.G);
-        ucf.l(parcel, 18, this.H);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 15, this.E);
+        vcf.l(parcel, 16, this.F);
+        vcf.l(parcel, 17, this.G);
+        vcf.l(parcel, 18, this.H);
+        vcf.s(parcel, r);
     }
 
     public MediaInfo(String str, int i, String str2, w07 w07Var, long j, ArrayList arrayList, izb izbVar, String str3, ArrayList arrayList2, ArrayList arrayList3, String str4, qqc qqcVar, long j2, String str5, String str6, String str7, String str8) {

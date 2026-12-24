@@ -56,7 +56,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.PhotoViewer;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListener, pk9 {
     public static on9 e;
@@ -193,13 +193,13 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
 
     public final void C(f75 f75Var) {
         try {
-            mff mffVar = (mff) this.c;
+            nff nffVar = (nff) this.c;
             wnd wndVar = new wnd(f75Var);
-            Parcel R = mffVar.R();
+            Parcel R = nffVar.R();
             xzd.c(R, wndVar);
-            mffVar.V(R, 9);
+            nffVar.V(R, 9);
         } catch (RemoteException e2) {
-            hed.g(e2);
+            hed.f(e2);
         }
     }
 
@@ -220,7 +220,7 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
             isInstance = nkc.g(num.intValue(), hvcVar);
         } else {
             if (cls.isPrimitive()) {
-                cls = e5f.a(pj9.a(cls));
+                cls = f5f.a(pj9.a(cls));
             }
             isInstance = cls.isInstance(hvcVar);
         }
@@ -232,14 +232,14 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
                 if (ea6Var != null) {
                     op opVar = q4aVar.e;
                     opVar.getClass();
-                    u6f.a(hvcVar, opVar, ea6Var);
+                    v6f.a(hvcVar, opVar, ea6Var);
                 }
             }
             hvcVar.getClass();
             return hvcVar;
         }
         fr7 fr7Var = new fr7((t43) this.d);
-        ((LinkedHashMap) fr7Var.a).put(kif.e, str);
+        ((LinkedHashMap) fr7Var.a).put(lif.e, str);
         try {
             g = kvcVar.g(uk2Var, fr7Var);
         } catch (Error unused) {
@@ -505,7 +505,7 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
         j96 j96Var = (j96) this.d;
         n0g n0gVar = (n0g) obj;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        raf.j("Not connected to device", fydVar.G == 2);
+        saf.j("Not connected to device", fydVar.G == 2);
         cqd cqdVar = (cqd) n0gVar.k();
         Parcel R = cqdVar.R();
         R.writeString(str);
@@ -532,8 +532,8 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
     @Override // vqb
     public final long e(int i) {
         long[] jArr = (long[]) this.d;
-        uaf.f(i >= 0);
-        uaf.f(i < jArr.length);
+        vaf.f(i >= 0);
+        vaf.f(i < jArr.length);
         return jArr[i];
     }
 
@@ -572,11 +572,11 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
     public final Object get() {
         switch (this.a) {
             case 6:
-                return new ue3(((lx5) this.b).a, ((w79) this.c).get(), ((klf) this.d).get(), (byte) 14);
+                return new ue3(((lx5) this.b).a, ((w79) this.c).get(), ((llf) this.d).get(), (byte) 14);
             case 7:
                 return new fna((a03) ((kx5) this.b).a, (q4c) ((v79) this.c).get(), (ea3) ((v79) this.d).get());
             default:
-                return new iic(new gpe(), new klf((byte) 28), (jf3) ((ko2) this.b).get(), (kb0) ((gt2) this.c).get(), (xcd) ((yja) this.d).get());
+                return new iic(new gpe(), new llf((byte) 28), (jf3) ((ko2) this.b).get(), (kb0) ((gt2) this.c).get(), (xcd) ((yja) this.d).get());
         }
     }
 
@@ -940,10 +940,10 @@ public class on9 implements j0a, w79, v79, oc5, sc5, rjb, vqb, OnCompleteListene
         this.c = new AtomicLong((af1.b.nextLong() & 65535) * 10000);
     }
 
-    public on9(k9a k9aVar, mff mffVar) {
+    public on9(k9a k9aVar, nff nffVar) {
         this.a = (byte) 23;
-        this.c = mffVar;
-        raf.h(k9aVar);
+        this.c = nffVar;
+        saf.h(k9aVar);
         this.b = k9aVar;
     }
 

@@ -3,7 +3,7 @@
 import java.util.NoSuchElementException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class k1f {
     /* JADX WARN: Removed duplicated region for block: B:14:0x0061 A[RETURN] */
@@ -31,7 +31,7 @@ public abstract class k1f {
                 i = ar4Var.d;
                 kf3Var = hud.c;
                 if (i != 0) {
-                    icf.b(obj2);
+                    jcf.b(obj2);
                     mj9 mj9Var2 = new mj9();
                     mj9Var2.a = kf3Var;
                     zq4 zq4Var2 = new zq4(mj9Var2, (byte) 0);
@@ -64,7 +64,7 @@ public abstract class k1f {
                     zq4Var = ar4Var.b;
                     mj9Var = ar4Var.a;
                     try {
-                        icf.b(obj2);
+                        jcf.b(obj2);
                     } catch (j1 e4) {
                         e = e4;
                         if (e.a != zq4Var) {
@@ -112,7 +112,7 @@ public abstract class k1f {
                 Object obj = br4Var.c;
                 i = br4Var.d;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     mj9 mj9Var2 = new mj9();
                     zq4 zq4Var2 = new zq4(mj9Var2, (byte) 1);
                     try {
@@ -141,7 +141,7 @@ public abstract class k1f {
                     zq4Var = br4Var.b;
                     mj9Var = br4Var.a;
                     try {
-                        icf.b(obj);
+                        jcf.b(obj);
                     } catch (j1 e4) {
                         e = e4;
                         if (e.a != zq4Var) {

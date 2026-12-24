@@ -13,7 +13,7 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class ActionMenuItemView extends sr implements la7, View.OnClickListener, f9 {
     public boolean E;
@@ -90,9 +90,9 @@ public class ActionMenuItemView extends sr implements la7, View.OnClickListener,
         }
         CharSequence charSequence2 = this.n.r;
         if (TextUtils.isEmpty(charSequence2)) {
-            xff.a(this, z3 ? null : this.n.e);
+            yff.a(this, z3 ? null : this.n.e);
         } else {
-            xff.a(this, charSequence2);
+            yff.a(this, charSequence2);
         }
     }
 

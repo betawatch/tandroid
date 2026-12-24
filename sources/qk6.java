@@ -17,7 +17,7 @@ import org.telegram.tlgen.TLMethod_channels_readMessageContents;
 import org.telegram.tlgen.TLMethod_messages_editMessage;
 import org.telegram.tlgen.TLMethod_messages_readMessageContents;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qk6 extends zg0 implements tw7, kq5, lq5 {
     public static volatile qk6[] P = new qk6[4];
@@ -172,7 +172,7 @@ public final class qk6 extends zg0 implements tw7, kq5, lq5 {
 
     public static void q() {
         try {
-            if (haf.d("android.permission.ACCESS_COARSE_LOCATION") || haf.d("android.permission.ACCESS_FINE_LOCATION")) {
+            if (iaf.d("android.permission.ACCESS_COARSE_LOCATION") || iaf.d("android.permission.ACCESS_FINE_LOCATION")) {
                 a.b.startService(new Intent(a.b, (Class<?>) LocationSharingService.class));
             } else {
                 LocationSharingService.b();

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class lyf extends dsd implements List, RandomAccess {
     public static final uvf f = new uvf(u0g.r, 0);
@@ -103,7 +103,7 @@ public abstract class lyf extends dsd implements List, RandomAccess {
     @Override // java.util.List
     /* renamed from: l, reason: merged with bridge method [inline-methods] */
     public lyf subList(int i, int i2) {
-        mmf.b(i, i2, size());
+        nmf.b(i, i2, size());
         int i3 = i2 - i;
         return i3 == size() ? this : i3 == 0 ? u0g.r : new nxf(this, i, i3);
     }
@@ -133,7 +133,7 @@ public abstract class lyf extends dsd implements List, RandomAccess {
         if (i >= 0 && i <= size) {
             return isEmpty() ? f : new uvf(this, i);
         }
-        xu3.e(mmf.c(i, size, "index"));
+        xu3.e(nmf.c(i, size, "index"));
         return null;
     }
 

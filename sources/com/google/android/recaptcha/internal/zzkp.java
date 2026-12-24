@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzkp implements zzjt {
     public static final zzkp zza = new zzkp();
@@ -14,7 +14,7 @@ public final class zzkp implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 2) {
-            hed.c(4, 3, null);
+            v3f.d(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -22,7 +22,7 @@ public final class zzkp implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -32,7 +32,7 @@ public final class zzkp implements zzjt {
         if (zza3 != null) {
             zzizVar.zzc().zze(i, zzb(zza2, zza3));
         } else {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
         }
     }
 
@@ -107,7 +107,7 @@ public final class zzkp implements zzjt {
             ArrayList arrayList6 = new ArrayList(length4);
             int i3 = 0;
             while (i3 < length4) {
-                i3 = odf.c(i3, 1, jArr[i3] ^ ((Number) obj).longValue(), arrayList6);
+                i3 = pdf.c(i3, 1, jArr[i3] ^ ((Number) obj).longValue(), arrayList6);
             }
             return arrayList6.toArray(new Long[0]);
         }
@@ -147,7 +147,7 @@ public final class zzkp implements zzjt {
             ArrayList arrayList10 = new ArrayList(length6);
             int i5 = 0;
             while (i5 < length6) {
-                i5 = odf.c(i5, 1, jArr2[i5] ^ ((Number) obj2).longValue(), arrayList10);
+                i5 = pdf.c(i5, 1, jArr2[i5] ^ ((Number) obj2).longValue(), arrayList10);
             }
             return arrayList10.toArray(new Long[0]);
         }
@@ -156,7 +156,7 @@ public final class zzkp implements zzjt {
             int length7 = bArr3.length;
             byte[] bArr4 = (byte[]) obj2;
             zzjs.zza(this, length7, bArr4.length);
-            fy5 a = tbf.a(0, length7);
+            fy5 a = ubf.a(0, length7);
             ArrayList arrayList11 = new ArrayList(eo2.c(a, 10));
             Iterator it = a.iterator();
             while (true) {
@@ -172,7 +172,7 @@ public final class zzkp implements zzjt {
             int length8 = sArr3.length;
             short[] sArr4 = (short[]) obj2;
             zzjs.zza(this, length8, sArr4.length);
-            fy5 a2 = tbf.a(0, length8);
+            fy5 a2 = ubf.a(0, length8);
             ArrayList arrayList12 = new ArrayList(eo2.c(a2, 10));
             Iterator it2 = a2.iterator();
             while (true) {
@@ -188,7 +188,7 @@ public final class zzkp implements zzjt {
             int length9 = iArr3.length;
             int[] iArr4 = (int[]) obj2;
             zzjs.zza(this, length9, iArr4.length);
-            fy5 a3 = tbf.a(0, length9);
+            fy5 a3 = ubf.a(0, length9);
             ArrayList arrayList13 = new ArrayList(eo2.c(a3, 10));
             Iterator it3 = a3.iterator();
             while (true) {
@@ -201,14 +201,14 @@ public final class zzkp implements zzjt {
             }
         } else {
             if (!z8 || !(obj2 instanceof long[])) {
-                hed.c(4, 5, null);
+                v3f.d(4, 5, null);
                 return null;
             }
             long[] jArr3 = (long[]) obj;
             int length10 = jArr3.length;
             long[] jArr4 = (long[]) obj2;
             zzjs.zza(this, length10, jArr4.length);
-            fy5 a4 = tbf.a(0, length10);
+            fy5 a4 = ubf.a(0, length10);
             ArrayList arrayList14 = new ArrayList(eo2.c(a4, 10));
             Iterator it4 = a4.iterator();
             while (true) {

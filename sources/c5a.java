@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class c5a {
     public static final Class a;
@@ -226,7 +226,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof nn0) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -256,7 +256,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof rs3) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -286,7 +286,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof cy5) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -315,7 +315,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof cy5) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -345,7 +345,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof gp6) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -375,7 +375,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof qo4) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -405,7 +405,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof cy5) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -434,7 +434,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof gp6) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -463,7 +463,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof cy5) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -493,7 +493,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof gp6) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -523,7 +523,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof cy5) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -555,7 +555,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof gp6) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -587,7 +587,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof cy5) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;
@@ -616,7 +616,7 @@ public abstract class c5a {
         }
         hn2 hn2Var = (hn2) mndVar.b;
         if (list instanceof gp6) {
-            gic.e();
+            xhc.e();
             return;
         }
         int i2 = 0;

@@ -11,7 +11,7 @@ import android.view.animation.PathInterpolator;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class q8d {
     public final u22 a;
@@ -146,7 +146,7 @@ public final class q8d {
         y5dVar2.setContinuousRotation(540.0f);
         y5dVar2.c(y5dVar);
         y5dVar2.setAlpha(0.0f);
-        o8dVar.addView(y5dVar2, n6f.e(60, 60, 51));
+        o8dVar.addView(y5dVar2, o6f.e(60, 60, 51));
         viewGroup.addView(o8dVar, new ViewGroup.LayoutParams(-1, -1));
         c(a.centerX(), a.centerY(), a.width());
         y5dVar2.l(new Runnable(this) { // from class: n8d

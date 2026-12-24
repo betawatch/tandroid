@@ -63,7 +63,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ck6 extends e implements tw7 {
     public Location A0;
@@ -308,7 +308,7 @@ public class ck6 extends e implements tw7 {
                 c75Var.b(xq5Var);
             }
             if (this.q0 == xj6Var.a) {
-                this.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
+                this.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
             }
         }
         if (this.J0 == null && this.H0 == null && this.F != null) {
@@ -320,10 +320,10 @@ public class ck6 extends e implements tw7 {
             if (!this.K0) {
                 this.A0 = new Location(location);
                 if (this.L0) {
-                    this.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xq5Var2));
+                    this.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xq5Var2));
                 } else {
                     this.L0 = true;
-                    this.F.h(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xq5Var2, this.F.e() - 4.0f));
+                    this.F.h(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xq5Var2, this.F.e() - 4.0f));
                 }
             }
         } else {
@@ -341,12 +341,12 @@ public class ck6 extends e implements tw7 {
             LatLng latLng = new LatLng(latitude, longitude);
             hk2Var.getClass();
             try {
-                q5f q5fVar = (q5f) hk2Var.a;
-                Parcel R = q5fVar.R();
+                r5f r5fVar = (r5f) hk2Var.a;
+                Parcel R = r5fVar.R();
                 xzd.b(R, latLng);
-                q5fVar.V(R, 3);
+                r5fVar.V(R, 3);
             } catch (RemoteException e) {
-                hed.g(e);
+                hed.f(e);
                 return;
             }
         }
@@ -364,7 +364,7 @@ public class ck6 extends e implements tw7 {
         c.s(bm.M(23.0f));
         c.r(bm.M(6.0f));
         view.setBackground(c);
-        bdf.a(view);
+        cdf.a(view);
     }
 
     public final void H0(fc7 fc7Var) {
@@ -641,7 +641,7 @@ public class ck6 extends e implements tw7 {
             c75 c75Var = this.D0;
             int i = R.drawable.map_pin_circle;
             if (c75Var == null) {
-                gm3 gm3Var = (gm3) ((kif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
+                gm3 gm3Var = (gm3) ((lif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
                 ((bt6) gm3Var.b).a = new LatLng(this.z0.getLatitude(), this.z0.getLongitude());
                 bt6 bt6Var = (bt6) gm3Var.b;
                 bt6Var.r = true;
@@ -760,7 +760,7 @@ public class ck6 extends e implements tw7 {
             }
             I0(xj6Var);
             try {
-                gm3 gm3Var = (gm3) ((kif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
+                gm3 gm3Var = (gm3) ((lif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
                 bt6 bt6Var = (bt6) gm3Var.b;
                 bt6 bt6Var2 = (bt6) gm3Var.b;
                 bt6Var.a = new LatLng(d, d2);
@@ -771,7 +771,7 @@ public class ck6 extends e implements tw7 {
                     bt6Var2.f = 0.8010882f;
                     xj6Var.e = this.F.a(gm3Var);
                     if (!moc.D(xj6Var.c)) {
-                        gm3 gm3Var2 = (gm3) ((kif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
+                        gm3 gm3Var2 = (gm3) ((lif) org.telegram.messenger.a.j()).onCreateMarkerOptions();
                         ((bt6) gm3Var2.b).a = new LatLng(d, d2);
                         bt6 bt6Var3 = (bt6) gm3Var2.b;
                         bt6Var3.r = true;
@@ -823,10 +823,10 @@ public class ck6 extends e implements tw7 {
                 xzd.b(R2, latLng2);
                 t0gVar2.V(R2, 3);
                 if (this.q0 == xj6Var.a) {
-                    this.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
+                    this.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
                 }
             } catch (RemoteException e3) {
-                hed.g(e3);
+                hed.f(e3);
                 return null;
             }
         }
@@ -981,9 +981,9 @@ public class ck6 extends e implements tw7 {
         b6Var.setBackgroundDrawable(new jc1(t0()));
         FrameLayout frameLayout = new FrameLayout(context);
         this.X = frameLayout;
-        this.P.addView(frameLayout, n6f.e(-1, -2, 51));
+        this.P.addView(frameLayout, o6f.e(-1, -2, 51));
         this.Y = new FrameLayout(context);
-        FrameLayout.LayoutParams e = n6f.e(-1, -2, 83);
+        FrameLayout.LayoutParams e = o6f.e(-1, -2, 83);
         e.bottomMargin = bm.M(1.0f) + bm.M(29.0f) + this.h0;
         this.P.addView(this.Y, e);
         if (this.J0 != null && b5 == 3) {
@@ -994,7 +994,7 @@ public class ck6 extends e implements tw7 {
             textView.setTypeface(bm.o());
             textView.setGravity(17);
             textView.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
-            this.simpleActionBar.addView(textView, n6f.e(-2, 58, 1));
+            this.simpleActionBar.addView(textView, o6f.e(-2, 58, 1));
             textView.setText(wi6.M0(2131747388, null));
             textView.setOnClickListener(new View.OnClickListener(this) { // from class: gj6
                 public final /* synthetic */ ck6 b;
@@ -1051,13 +1051,13 @@ public class ck6 extends e implements tw7 {
                                         hk2 hk2Var = (hk2) fn4Var2.b;
                                         hk2Var.getClass();
                                         try {
-                                            q5f q5fVar = (q5f) hk2Var.a;
-                                            Parcel Q = q5fVar.Q(q5fVar.R(), 6);
+                                            r5f r5fVar = (r5f) hk2Var.a;
+                                            Parcel Q = r5fVar.Q(r5fVar.R(), 6);
                                             double readDouble = Q.readDouble();
                                             Q.recycle();
                                             ck6Var.M = readDouble;
                                         } catch (RemoteException e2) {
-                                            hed.g(e2);
+                                            hed.f(e2);
                                             return;
                                         }
                                     }
@@ -1089,7 +1089,7 @@ public class ck6 extends e implements tw7 {
                                     z79Var.setBackgroundDrawable(mutate);
                                     z79Var.setPadding(i4, (bm.M(8.0f) + rect.top) - 1, i4, 0);
                                     z79Var.setVisibility(4);
-                                    d89Var.addView(z79Var, 0, n6f.e(-1, -2, 80));
+                                    d89Var.addView(z79Var, 0, o6f.e(-1, -2, 80));
                                     wi6.l();
                                     d89Var.P = wi6.g0.booleanValue();
                                     d89Var.N = Z1;
@@ -1106,23 +1106,23 @@ public class ck6 extends e implements tw7 {
                                     d89Var.Q = a89Var;
                                     a89Var.setOrientation(1);
                                     FrameLayout frameLayout2 = new FrameLayout(parentActivity);
-                                    a89Var.addView(frameLayout2, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+                                    a89Var.addView(frameLayout2, o6f.t(-1, -2, 51, 22, 0, 0, 4));
                                     TextView textView2 = new TextView(parentActivity);
                                     textView2.setText(wi6.M0(2131748425, null));
                                     xu2.s(textView2, p0c.d5, null, 1, 20.0f);
-                                    frameLayout2.addView(textView2, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+                                    frameLayout2.addView(textView2, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                                     textView2.setOnTouchListener(new s52((byte) 18));
                                     LinearLayout linearLayout = new LinearLayout(parentActivity);
                                     linearLayout.setOrientation(0);
                                     linearLayout.setWeightSum(1.0f);
-                                    a89Var.addView(linearLayout, n6f.o(-1, -2));
+                                    a89Var.addView(linearLayout, o6f.o(-1, -2));
                                     System.currentTimeMillis();
                                     FrameLayout frameLayout3 = new FrameLayout(parentActivity);
                                     TextView textView3 = new TextView(parentActivity);
                                     d89Var.L = textView3;
                                     b89 b89Var = new b89(parentActivity);
                                     d89Var.K = b89Var;
-                                    linearLayout.addView(uz7Var, n6f.l(0.5f, 0, xw7.s4));
+                                    linearLayout.addView(uz7Var, o6f.l(0.5f, 0, xw7.s4));
                                     uz7Var.setFormatter(new y79(d89Var, (byte) 0));
                                     uz7Var.setMinValue(0);
                                     uz7Var.setMaxValue(10);
@@ -1134,12 +1134,12 @@ public class ck6 extends e implements tw7 {
                                     uz7Var2.setMaxValue(10);
                                     uz7Var2.setWrapSelectorWheel(false);
                                     uz7Var2.setTextOffset(-bm.M(20.0f));
-                                    linearLayout.addView(uz7Var2, n6f.l(0.5f, 0, xw7.s4));
+                                    linearLayout.addView(uz7Var2, o6f.l(0.5f, 0, xw7.s4));
                                     uz7Var2.setFormatter(new y79(d89Var, (byte) 2));
                                     uz7Var2.setOnValueChangedListener(y79Var);
                                     uz7Var.setValue(0);
                                     uz7Var2.setValue(6);
-                                    a89Var.addView(frameLayout3, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+                                    a89Var.addView(frameLayout3, o6f.t(-1, 48, 83, 16, 15, 16, 16));
                                     b89Var.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                                     b89Var.setGravity(17);
                                     r1c.X(b89Var, p0c.Bi, null);
@@ -1147,7 +1147,7 @@ public class ck6 extends e implements tw7 {
                                     b89Var.setMaxLines(2);
                                     b89Var.setTypeface(bm.o());
                                     b89Var.setBackgroundDrawable(g0c.f(p0c.xi, 4.0f));
-                                    frameLayout3.addView(b89Var, n6f.c(48.0f, -1));
+                                    frameLayout3.addView(b89Var, o6f.c(48.0f, -1));
                                     b89Var.setOnClickListener(new b09(d89Var, t64Var, (byte) 2));
                                     textView3.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                                     textView3.setGravity(17);
@@ -1156,10 +1156,10 @@ public class ck6 extends e implements tw7 {
                                     textView3.setAlpha(0.0f);
                                     textView3.setScaleX(0.5f);
                                     textView3.setScaleY(0.5f);
-                                    frameLayout3.addView(textView3, n6f.c(48.0f, -1));
-                                    z79Var.addView(a89Var, n6f.e(-1, -2, 51));
+                                    frameLayout3.addView(textView3, o6f.c(48.0f, -1));
+                                    z79Var.addView(a89Var, o6f.e(-1, -2, 51));
                                     ck6Var.O = d89Var;
-                                    ((FrameLayout) ck6Var.fragmentView).addView(d89Var, n6f.c(-1.0f, -1));
+                                    ((FrameLayout) ck6Var.fragmentView).addView(d89Var, o6f.c(-1.0f, -1));
                                     d89 d89Var2 = ck6Var.O;
                                     d89Var2.r = false;
                                     AnimatorSet animatorSet = d89Var2.s;
@@ -1222,7 +1222,7 @@ public class ck6 extends e implements tw7 {
                             } else if (ck6Var.g0() || b11 == 3) {
                                 if ((ck6Var.J0 != null && b11 != 3) || ck6Var.H0 != null) {
                                     if (ck6Var.z0 != null && (d75Var = ck6Var.F) != null) {
-                                        d75Var.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()), ck6Var.F.e() - 4.0f));
+                                        d75Var.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()), ck6Var.F.e() - 4.0f));
                                         break;
                                     }
                                 } else if (ck6Var.z0 != null && ck6Var.F != null) {
@@ -1232,7 +1232,7 @@ public class ck6 extends e implements tw7 {
                                     ck6Var.a.setTag(Integer.valueOf(i6));
                                     ck6Var.Q.L(null);
                                     ck6Var.K0 = false;
-                                    ck6Var.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude())));
+                                    ck6Var.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude())));
                                     break;
                                 }
                             }
@@ -1268,7 +1268,7 @@ public class ck6 extends e implements tw7 {
         r1c.s(imageView3, i4, resourceProvider, mode);
         this.a.setTag(Integer.valueOf(i4));
         this.a.setContentDescription(wi6.M0(2131754826, null));
-        this.Y.addView(this.a, n6f.e(58, 58, 85));
+        this.Y.addView(this.a, o6f.e(58, 58, 85));
         this.a.setOnClickListener(new View.OnClickListener(this) { // from class: gj6
             public final /* synthetic */ ck6 b;
 
@@ -1324,13 +1324,13 @@ public class ck6 extends e implements tw7 {
                                     hk2 hk2Var = (hk2) fn4Var2.b;
                                     hk2Var.getClass();
                                     try {
-                                        q5f q5fVar = (q5f) hk2Var.a;
-                                        Parcel Q = q5fVar.Q(q5fVar.R(), 6);
+                                        r5f r5fVar = (r5f) hk2Var.a;
+                                        Parcel Q = r5fVar.Q(r5fVar.R(), 6);
                                         double readDouble = Q.readDouble();
                                         Q.recycle();
                                         ck6Var.M = readDouble;
                                     } catch (RemoteException e2) {
-                                        hed.g(e2);
+                                        hed.f(e2);
                                         return;
                                     }
                                 }
@@ -1362,7 +1362,7 @@ public class ck6 extends e implements tw7 {
                                 z79Var.setBackgroundDrawable(mutate);
                                 z79Var.setPadding(i42, (bm.M(8.0f) + rect.top) - 1, i42, 0);
                                 z79Var.setVisibility(4);
-                                d89Var.addView(z79Var, 0, n6f.e(-1, -2, 80));
+                                d89Var.addView(z79Var, 0, o6f.e(-1, -2, 80));
                                 wi6.l();
                                 d89Var.P = wi6.g0.booleanValue();
                                 d89Var.N = Z1;
@@ -1379,23 +1379,23 @@ public class ck6 extends e implements tw7 {
                                 d89Var.Q = a89Var;
                                 a89Var.setOrientation(1);
                                 FrameLayout frameLayout2 = new FrameLayout(parentActivity);
-                                a89Var.addView(frameLayout2, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+                                a89Var.addView(frameLayout2, o6f.t(-1, -2, 51, 22, 0, 0, 4));
                                 TextView textView2 = new TextView(parentActivity);
                                 textView2.setText(wi6.M0(2131748425, null));
                                 xu2.s(textView2, p0c.d5, null, 1, 20.0f);
-                                frameLayout2.addView(textView2, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+                                frameLayout2.addView(textView2, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                                 textView2.setOnTouchListener(new s52((byte) 18));
                                 LinearLayout linearLayout = new LinearLayout(parentActivity);
                                 linearLayout.setOrientation(0);
                                 linearLayout.setWeightSum(1.0f);
-                                a89Var.addView(linearLayout, n6f.o(-1, -2));
+                                a89Var.addView(linearLayout, o6f.o(-1, -2));
                                 System.currentTimeMillis();
                                 FrameLayout frameLayout3 = new FrameLayout(parentActivity);
                                 TextView textView3 = new TextView(parentActivity);
                                 d89Var.L = textView3;
                                 b89 b89Var = new b89(parentActivity);
                                 d89Var.K = b89Var;
-                                linearLayout.addView(uz7Var, n6f.l(0.5f, 0, xw7.s4));
+                                linearLayout.addView(uz7Var, o6f.l(0.5f, 0, xw7.s4));
                                 uz7Var.setFormatter(new y79(d89Var, (byte) 0));
                                 uz7Var.setMinValue(0);
                                 uz7Var.setMaxValue(10);
@@ -1407,12 +1407,12 @@ public class ck6 extends e implements tw7 {
                                 uz7Var2.setMaxValue(10);
                                 uz7Var2.setWrapSelectorWheel(false);
                                 uz7Var2.setTextOffset(-bm.M(20.0f));
-                                linearLayout.addView(uz7Var2, n6f.l(0.5f, 0, xw7.s4));
+                                linearLayout.addView(uz7Var2, o6f.l(0.5f, 0, xw7.s4));
                                 uz7Var2.setFormatter(new y79(d89Var, (byte) 2));
                                 uz7Var2.setOnValueChangedListener(y79Var);
                                 uz7Var.setValue(0);
                                 uz7Var2.setValue(6);
-                                a89Var.addView(frameLayout3, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+                                a89Var.addView(frameLayout3, o6f.t(-1, 48, 83, 16, 15, 16, 16));
                                 b89Var.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                                 b89Var.setGravity(17);
                                 r1c.X(b89Var, p0c.Bi, null);
@@ -1420,7 +1420,7 @@ public class ck6 extends e implements tw7 {
                                 b89Var.setMaxLines(2);
                                 b89Var.setTypeface(bm.o());
                                 b89Var.setBackgroundDrawable(g0c.f(p0c.xi, 4.0f));
-                                frameLayout3.addView(b89Var, n6f.c(48.0f, -1));
+                                frameLayout3.addView(b89Var, o6f.c(48.0f, -1));
                                 b89Var.setOnClickListener(new b09(d89Var, t64Var, (byte) 2));
                                 textView3.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                                 textView3.setGravity(17);
@@ -1429,10 +1429,10 @@ public class ck6 extends e implements tw7 {
                                 textView3.setAlpha(0.0f);
                                 textView3.setScaleX(0.5f);
                                 textView3.setScaleY(0.5f);
-                                frameLayout3.addView(textView3, n6f.c(48.0f, -1));
-                                z79Var.addView(a89Var, n6f.e(-1, -2, 51));
+                                frameLayout3.addView(textView3, o6f.c(48.0f, -1));
+                                z79Var.addView(a89Var, o6f.e(-1, -2, 51));
                                 ck6Var.O = d89Var;
-                                ((FrameLayout) ck6Var.fragmentView).addView(d89Var, n6f.c(-1.0f, -1));
+                                ((FrameLayout) ck6Var.fragmentView).addView(d89Var, o6f.c(-1.0f, -1));
                                 d89 d89Var2 = ck6Var.O;
                                 d89Var2.r = false;
                                 AnimatorSet animatorSet = d89Var2.s;
@@ -1495,7 +1495,7 @@ public class ck6 extends e implements tw7 {
                         } else if (ck6Var.g0() || b11 == 3) {
                             if ((ck6Var.J0 != null && b11 != 3) || ck6Var.H0 != null) {
                                 if (ck6Var.z0 != null && (d75Var = ck6Var.F) != null) {
-                                    d75Var.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()), ck6Var.F.e() - 4.0f));
+                                    d75Var.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()), ck6Var.F.e() - 4.0f));
                                     break;
                                 }
                             } else if (ck6Var.z0 != null && ck6Var.F != null) {
@@ -1505,7 +1505,7 @@ public class ck6 extends e implements tw7 {
                                 ck6Var.a.setTag(Integer.valueOf(i6));
                                 ck6Var.Q.L(null);
                                 ck6Var.K0 = false;
-                                ck6Var.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude())));
+                                ck6Var.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude())));
                                 break;
                             }
                         }
@@ -1522,7 +1522,7 @@ public class ck6 extends e implements tw7 {
         this.b.setTypeface(bm.o());
         this.b.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
         this.b.setText(wi6.M0(2131748413, null));
-        this.Y.addView(this.b, n6f.e(-2, 58, 81));
+        this.Y.addView(this.b, o6f.e(-2, 58, 81));
         this.b.setOnClickListener(new View.OnClickListener(this) { // from class: gj6
             public final /* synthetic */ ck6 b;
 
@@ -1578,13 +1578,13 @@ public class ck6 extends e implements tw7 {
                                     hk2 hk2Var = (hk2) fn4Var2.b;
                                     hk2Var.getClass();
                                     try {
-                                        q5f q5fVar = (q5f) hk2Var.a;
-                                        Parcel Q = q5fVar.Q(q5fVar.R(), 6);
+                                        r5f r5fVar = (r5f) hk2Var.a;
+                                        Parcel Q = r5fVar.Q(r5fVar.R(), 6);
                                         double readDouble = Q.readDouble();
                                         Q.recycle();
                                         ck6Var.M = readDouble;
                                     } catch (RemoteException e2) {
-                                        hed.g(e2);
+                                        hed.f(e2);
                                         return;
                                     }
                                 }
@@ -1616,7 +1616,7 @@ public class ck6 extends e implements tw7 {
                                 z79Var.setBackgroundDrawable(mutate);
                                 z79Var.setPadding(i42, (bm.M(8.0f) + rect.top) - 1, i42, 0);
                                 z79Var.setVisibility(4);
-                                d89Var.addView(z79Var, 0, n6f.e(-1, -2, 80));
+                                d89Var.addView(z79Var, 0, o6f.e(-1, -2, 80));
                                 wi6.l();
                                 d89Var.P = wi6.g0.booleanValue();
                                 d89Var.N = Z1;
@@ -1633,23 +1633,23 @@ public class ck6 extends e implements tw7 {
                                 d89Var.Q = a89Var;
                                 a89Var.setOrientation(1);
                                 FrameLayout frameLayout2 = new FrameLayout(parentActivity);
-                                a89Var.addView(frameLayout2, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+                                a89Var.addView(frameLayout2, o6f.t(-1, -2, 51, 22, 0, 0, 4));
                                 TextView textView22 = new TextView(parentActivity);
                                 textView22.setText(wi6.M0(2131748425, null));
                                 xu2.s(textView22, p0c.d5, null, 1, 20.0f);
-                                frameLayout2.addView(textView22, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+                                frameLayout2.addView(textView22, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                                 textView22.setOnTouchListener(new s52((byte) 18));
                                 LinearLayout linearLayout = new LinearLayout(parentActivity);
                                 linearLayout.setOrientation(0);
                                 linearLayout.setWeightSum(1.0f);
-                                a89Var.addView(linearLayout, n6f.o(-1, -2));
+                                a89Var.addView(linearLayout, o6f.o(-1, -2));
                                 System.currentTimeMillis();
                                 FrameLayout frameLayout3 = new FrameLayout(parentActivity);
                                 TextView textView3 = new TextView(parentActivity);
                                 d89Var.L = textView3;
                                 b89 b89Var = new b89(parentActivity);
                                 d89Var.K = b89Var;
-                                linearLayout.addView(uz7Var, n6f.l(0.5f, 0, xw7.s4));
+                                linearLayout.addView(uz7Var, o6f.l(0.5f, 0, xw7.s4));
                                 uz7Var.setFormatter(new y79(d89Var, (byte) 0));
                                 uz7Var.setMinValue(0);
                                 uz7Var.setMaxValue(10);
@@ -1661,12 +1661,12 @@ public class ck6 extends e implements tw7 {
                                 uz7Var2.setMaxValue(10);
                                 uz7Var2.setWrapSelectorWheel(false);
                                 uz7Var2.setTextOffset(-bm.M(20.0f));
-                                linearLayout.addView(uz7Var2, n6f.l(0.5f, 0, xw7.s4));
+                                linearLayout.addView(uz7Var2, o6f.l(0.5f, 0, xw7.s4));
                                 uz7Var2.setFormatter(new y79(d89Var, (byte) 2));
                                 uz7Var2.setOnValueChangedListener(y79Var);
                                 uz7Var.setValue(0);
                                 uz7Var2.setValue(6);
-                                a89Var.addView(frameLayout3, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+                                a89Var.addView(frameLayout3, o6f.t(-1, 48, 83, 16, 15, 16, 16));
                                 b89Var.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                                 b89Var.setGravity(17);
                                 r1c.X(b89Var, p0c.Bi, null);
@@ -1674,7 +1674,7 @@ public class ck6 extends e implements tw7 {
                                 b89Var.setMaxLines(2);
                                 b89Var.setTypeface(bm.o());
                                 b89Var.setBackgroundDrawable(g0c.f(p0c.xi, 4.0f));
-                                frameLayout3.addView(b89Var, n6f.c(48.0f, -1));
+                                frameLayout3.addView(b89Var, o6f.c(48.0f, -1));
                                 b89Var.setOnClickListener(new b09(d89Var, t64Var, (byte) 2));
                                 textView3.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                                 textView3.setGravity(17);
@@ -1683,10 +1683,10 @@ public class ck6 extends e implements tw7 {
                                 textView3.setAlpha(0.0f);
                                 textView3.setScaleX(0.5f);
                                 textView3.setScaleY(0.5f);
-                                frameLayout3.addView(textView3, n6f.c(48.0f, -1));
-                                z79Var.addView(a89Var, n6f.e(-1, -2, 51));
+                                frameLayout3.addView(textView3, o6f.c(48.0f, -1));
+                                z79Var.addView(a89Var, o6f.e(-1, -2, 51));
                                 ck6Var.O = d89Var;
-                                ((FrameLayout) ck6Var.fragmentView).addView(d89Var, n6f.c(-1.0f, -1));
+                                ((FrameLayout) ck6Var.fragmentView).addView(d89Var, o6f.c(-1.0f, -1));
                                 d89 d89Var2 = ck6Var.O;
                                 d89Var2.r = false;
                                 AnimatorSet animatorSet = d89Var2.s;
@@ -1749,7 +1749,7 @@ public class ck6 extends e implements tw7 {
                         } else if (ck6Var.g0() || b11 == 3) {
                             if ((ck6Var.J0 != null && b11 != 3) || ck6Var.H0 != null) {
                                 if (ck6Var.z0 != null && (d75Var = ck6Var.F) != null) {
-                                    d75Var.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()), ck6Var.F.e() - 4.0f));
+                                    d75Var.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()), ck6Var.F.e() - 4.0f));
                                     break;
                                 }
                             } else if (ck6Var.z0 != null && ck6Var.F != null) {
@@ -1759,7 +1759,7 @@ public class ck6 extends e implements tw7 {
                                 ck6Var.a.setTag(Integer.valueOf(i6));
                                 ck6Var.Q.L(null);
                                 ck6Var.K0 = false;
-                                ck6Var.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude())));
+                                ck6Var.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude())));
                                 break;
                             }
                         }
@@ -1774,7 +1774,7 @@ public class ck6 extends e implements tw7 {
         r1c.s(this.c, p0c.dj, getResourceProvider(), mode);
         this.c.setScaleType(scaleType);
         this.c.setContentDescription(wi6.M0(2131754842, null));
-        this.X.addView(this.c, n6f.e(58, 58, 53));
+        this.X.addView(this.c, o6f.e(58, 58, 53));
         this.c.setOnClickListener(new View.OnClickListener(this) { // from class: gj6
             public final /* synthetic */ ck6 b;
 
@@ -1830,13 +1830,13 @@ public class ck6 extends e implements tw7 {
                                     hk2 hk2Var = (hk2) fn4Var2.b;
                                     hk2Var.getClass();
                                     try {
-                                        q5f q5fVar = (q5f) hk2Var.a;
-                                        Parcel Q = q5fVar.Q(q5fVar.R(), 6);
+                                        r5f r5fVar = (r5f) hk2Var.a;
+                                        Parcel Q = r5fVar.Q(r5fVar.R(), 6);
                                         double readDouble = Q.readDouble();
                                         Q.recycle();
                                         ck6Var.M = readDouble;
                                     } catch (RemoteException e2) {
-                                        hed.g(e2);
+                                        hed.f(e2);
                                         return;
                                     }
                                 }
@@ -1868,7 +1868,7 @@ public class ck6 extends e implements tw7 {
                                 z79Var.setBackgroundDrawable(mutate);
                                 z79Var.setPadding(i42, (bm.M(8.0f) + rect.top) - 1, i42, 0);
                                 z79Var.setVisibility(4);
-                                d89Var.addView(z79Var, 0, n6f.e(-1, -2, 80));
+                                d89Var.addView(z79Var, 0, o6f.e(-1, -2, 80));
                                 wi6.l();
                                 d89Var.P = wi6.g0.booleanValue();
                                 d89Var.N = Z1;
@@ -1885,23 +1885,23 @@ public class ck6 extends e implements tw7 {
                                 d89Var.Q = a89Var;
                                 a89Var.setOrientation(1);
                                 FrameLayout frameLayout2 = new FrameLayout(parentActivity);
-                                a89Var.addView(frameLayout2, n6f.t(-1, -2, 51, 22, 0, 0, 4));
+                                a89Var.addView(frameLayout2, o6f.t(-1, -2, 51, 22, 0, 0, 4));
                                 TextView textView22 = new TextView(parentActivity);
                                 textView22.setText(wi6.M0(2131748425, null));
                                 xu2.s(textView22, p0c.d5, null, 1, 20.0f);
-                                frameLayout2.addView(textView22, n6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+                                frameLayout2.addView(textView22, o6f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
                                 textView22.setOnTouchListener(new s52((byte) 18));
                                 LinearLayout linearLayout = new LinearLayout(parentActivity);
                                 linearLayout.setOrientation(0);
                                 linearLayout.setWeightSum(1.0f);
-                                a89Var.addView(linearLayout, n6f.o(-1, -2));
+                                a89Var.addView(linearLayout, o6f.o(-1, -2));
                                 System.currentTimeMillis();
                                 FrameLayout frameLayout3 = new FrameLayout(parentActivity);
                                 TextView textView3 = new TextView(parentActivity);
                                 d89Var.L = textView3;
                                 b89 b89Var = new b89(parentActivity);
                                 d89Var.K = b89Var;
-                                linearLayout.addView(uz7Var, n6f.l(0.5f, 0, xw7.s4));
+                                linearLayout.addView(uz7Var, o6f.l(0.5f, 0, xw7.s4));
                                 uz7Var.setFormatter(new y79(d89Var, (byte) 0));
                                 uz7Var.setMinValue(0);
                                 uz7Var.setMaxValue(10);
@@ -1913,12 +1913,12 @@ public class ck6 extends e implements tw7 {
                                 uz7Var2.setMaxValue(10);
                                 uz7Var2.setWrapSelectorWheel(false);
                                 uz7Var2.setTextOffset(-bm.M(20.0f));
-                                linearLayout.addView(uz7Var2, n6f.l(0.5f, 0, xw7.s4));
+                                linearLayout.addView(uz7Var2, o6f.l(0.5f, 0, xw7.s4));
                                 uz7Var2.setFormatter(new y79(d89Var, (byte) 2));
                                 uz7Var2.setOnValueChangedListener(y79Var);
                                 uz7Var.setValue(0);
                                 uz7Var2.setValue(6);
-                                a89Var.addView(frameLayout3, n6f.t(-1, 48, 83, 16, 15, 16, 16));
+                                a89Var.addView(frameLayout3, o6f.t(-1, 48, 83, 16, 15, 16, 16));
                                 b89Var.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                                 b89Var.setGravity(17);
                                 r1c.X(b89Var, p0c.Bi, null);
@@ -1926,7 +1926,7 @@ public class ck6 extends e implements tw7 {
                                 b89Var.setMaxLines(2);
                                 b89Var.setTypeface(bm.o());
                                 b89Var.setBackgroundDrawable(g0c.f(p0c.xi, 4.0f));
-                                frameLayout3.addView(b89Var, n6f.c(48.0f, -1));
+                                frameLayout3.addView(b89Var, o6f.c(48.0f, -1));
                                 b89Var.setOnClickListener(new b09(d89Var, t64Var, (byte) 2));
                                 textView3.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
                                 textView3.setGravity(17);
@@ -1935,10 +1935,10 @@ public class ck6 extends e implements tw7 {
                                 textView3.setAlpha(0.0f);
                                 textView3.setScaleX(0.5f);
                                 textView3.setScaleY(0.5f);
-                                frameLayout3.addView(textView3, n6f.c(48.0f, -1));
-                                z79Var.addView(a89Var, n6f.e(-1, -2, 51));
+                                frameLayout3.addView(textView3, o6f.c(48.0f, -1));
+                                z79Var.addView(a89Var, o6f.e(-1, -2, 51));
                                 ck6Var.O = d89Var;
-                                ((FrameLayout) ck6Var.fragmentView).addView(d89Var, n6f.c(-1.0f, -1));
+                                ((FrameLayout) ck6Var.fragmentView).addView(d89Var, o6f.c(-1.0f, -1));
                                 d89 d89Var2 = ck6Var.O;
                                 d89Var2.r = false;
                                 AnimatorSet animatorSet = d89Var2.s;
@@ -2001,7 +2001,7 @@ public class ck6 extends e implements tw7 {
                         } else if (ck6Var.g0() || b11 == 3) {
                             if ((ck6Var.J0 != null && b11 != 3) || ck6Var.H0 != null) {
                                 if (ck6Var.z0 != null && (d75Var = ck6Var.F) != null) {
-                                    d75Var.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()), ck6Var.F.e() - 4.0f));
+                                    d75Var.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude()), ck6Var.F.e() - 4.0f));
                                     break;
                                 }
                             } else if (ck6Var.z0 != null && ck6Var.F != null) {
@@ -2011,7 +2011,7 @@ public class ck6 extends e implements tw7 {
                                 ck6Var.a.setTag(Integer.valueOf(i6));
                                 ck6Var.Q.L(null);
                                 ck6Var.K0 = false;
-                                ck6Var.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude())));
+                                ck6Var.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new xq5(ck6Var.z0.getLatitude(), ck6Var.z0.getLongitude())));
                                 break;
                             }
                         }
@@ -2046,20 +2046,20 @@ public class ck6 extends e implements tw7 {
                 in5Var2.o(1.0f, -21.0f);
                 this.s.setPadding(0, bm.M(4.0f), 0, 0);
                 this.s.l(getBaseSimpleGlass().c);
-                this.X.addView(this.s, n6f.d(-1, -2.0f, 51, 8.0f, 56.0f, 8.0f, 0.0f));
+                this.X.addView(this.s, o6f.d(-1, -2.0f, 51, 8.0f, 56.0f, 8.0f, 0.0f));
                 LinearLayout linearLayout = new LinearLayout(context);
                 this.e = linearLayout;
                 linearLayout.setOrientation(1);
                 this.e.setGravity(1);
                 this.e.setPadding(0, bm.M(160.0f), 0, 0);
                 this.e.setVisibility(8);
-                ak6Var.addView(this.e, n6f.c(-1.0f, -1));
+                ak6Var.addView(this.e, o6f.c(-1.0f, -1));
                 this.e.setOnTouchListener(new s52((byte) 9));
                 ImageView imageView5 = new ImageView(context);
                 this.f = imageView5;
                 imageView5.setImageResource(R.drawable.location_empty);
                 r1c.s(this.f, p0c.Q5, getResourceProvider(), mode);
-                this.e.addView(this.f, n6f.o(-2, -2));
+                this.e.addView(this.f, o6f.o(-2, -2));
                 TextView textView3 = new TextView(context);
                 this.h = textView3;
                 int i5 = p0c.R5;
@@ -2068,13 +2068,13 @@ public class ck6 extends e implements tw7 {
                 this.h.setTypeface(bm.o());
                 this.h.setTextSize(1, 17.0f);
                 this.h.setText(wi6.M0(2131747776, null));
-                TextView j = nu9.j(this.e, this.h, n6f.t(-2, -2, 17, 0, 11, 0, 0), context);
+                TextView j = nu9.j(this.e, this.h, o6f.t(-2, -2, 17, 0, 11, 0, 0), context);
                 this.n = j;
                 r1c.X(j, i5, getResourceProvider());
                 this.n.setGravity(17);
                 this.n.setTextSize(1, 15.0f);
                 this.n.setPadding(bm.M(40.0f), 0, bm.M(40.0f), 0);
-                this.e.addView(this.n, n6f.t(-2, -2, 17, 0, 6, 0, 0));
+                this.e.addView(this.n, o6f.t(-2, -2, 17, 0, 6, 0, 0));
                 this.R = new cv((byte) 26, context, (Object) this);
                 qm0 c2 = getBaseSimpleGlass().g.c(this.R, null, false);
                 vm0 vm0Var = new vm0(getResourceProvider());
@@ -2106,7 +2106,7 @@ public class ck6 extends e implements tw7 {
                     this.R0 = vj6Var;
                     r1c.h(i3, getResourceProvider(), vj6Var);
                     i2 = -1;
-                    this.R0.addView(this.S0, n6f.e(-1, 32, 55));
+                    this.R0.addView(this.S0, o6f.e(-1, 32, 55));
                     this.Q.Z = this.R0;
                     this.R.setOverScrollMode(2);
                     qe3 qe3Var = new qe3();
@@ -2121,7 +2121,7 @@ public class ck6 extends e implements tw7 {
                 this.Q.O(this.k0, false);
                 this.Q.getClass();
                 this.R.setVerticalScrollBarEnabled(false);
-                ak6Var.addView(this.R, n6f.e(i2, i2, 51));
+                ak6Var.addView(this.R, o6f.e(i2, i2, 51));
                 fc7Var = this.J0;
                 if (fc7Var != null && (message = fc7Var.k) != null && (messageMedia = message.media) != null && !TextUtils.isEmpty(messageMedia.address)) {
                     sj6 sj6Var3 = this.Q;
@@ -2157,7 +2157,7 @@ public class ck6 extends e implements tw7 {
                                             if (d75Var != null) {
                                                 IMapsProvider j2 = org.telegram.messenger.a.j();
                                                 TLRPC.GeoPoint geoPoint = ck6Var.J0.k.media.geo;
-                                                d75Var.b(((kif) j2).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), ck6Var.F.e() - 4.0f));
+                                                d75Var.b(((lif) j2).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), ck6Var.F.e() - 4.0f));
                                                 break;
                                             }
                                         } else if (i6 == 1 && b7 != 2) {
@@ -2183,7 +2183,7 @@ public class ck6 extends e implements tw7 {
                                                                 ck6Var.r0 = false;
                                                                 ck6Var.S0();
                                                             }
-                                                            ck6Var.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xj6Var.e.a(), ck6Var.F.e() - 4.0f));
+                                                            ck6Var.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xj6Var.e.a(), ck6Var.F.e() - 4.0f));
                                                             break;
                                                         }
                                                     } else {
@@ -2215,7 +2215,7 @@ public class ck6 extends e implements tw7 {
                                         if (d75Var2 != null) {
                                             IMapsProvider j3 = org.telegram.messenger.a.j();
                                             TLRPC.GeoPoint geoPoint2 = ck6Var.H0.geo_point;
-                                            d75Var2.b(((kif) j3).newCameraUpdateLatLngZoom(new xq5(geoPoint2.lat, geoPoint2._long), ck6Var.F.e() - 4.0f));
+                                            d75Var2.b(((lif) j3).newCameraUpdateLatLngZoom(new xq5(geoPoint2.lat, geoPoint2._long), ck6Var.F.e() - 4.0f));
                                             break;
                                         }
                                     }
@@ -2247,8 +2247,8 @@ public class ck6 extends e implements tw7 {
                     }
                 });
                 this.Q.P(this.O0);
-                ak6Var.addView(this.P, ak6Var.indexOfChild(this.R), n6f.e(i2, i2, 51));
-                uq5 onCreateMapView = ((kif) org.telegram.messenger.a.j()).onCreateMapView(context);
+                ak6Var.addView(this.P, ak6Var.indexOfChild(this.R), o6f.e(i2, i2, 51));
+                uq5 onCreateMapView = ((lif) org.telegram.messenger.a.j()).onCreateMapView(context);
                 this.H = onCreateMapView;
                 ((k9a) ((ko2) onCreateMapView).b).setAlpha(0.0f);
                 uq5 uq5Var = this.H;
@@ -2263,17 +2263,17 @@ public class ck6 extends e implements tw7 {
                         if (M0 != null && b5 == 4 && this.m0 != 0) {
                             FrameLayout frameLayout2 = new FrameLayout(context);
                             frameLayout2.setBackgroundResource(R.drawable.livepin);
-                            this.P.addView(frameLayout2, n6f.e(62, 76, 49));
+                            this.P.addView(frameLayout2, o6f.e(62, 76, 49));
                             mf0 mf0Var = new mf0(context);
                             mf0Var.setRoundRadius(bm.M(26.0f));
                             mf0Var.g(M0, new ad0(M0));
-                            frameLayout2.addView(mf0Var, n6f.d(52, 52.0f, 51, 5.0f, 5.0f, 0.0f, 0.0f));
+                            frameLayout2.addView(mf0Var, o6f.d(52, 52.0f, 51, 5.0f, 5.0f, 0.0f, 0.0f));
                             this.U = frameLayout2;
                             frameLayout2.setTag(1);
                         }
                         if (this.U == null) {
                             ImageView k = ho4.k(context, R.drawable.map_pin2);
-                            this.P.addView(k, n6f.e(28, 48, 49));
+                            this.P.addView(k, o6f.e(28, 48, 49));
                             this.U = k;
                         }
                         bi9 bi9Var = new bi9(context, null);
@@ -2284,7 +2284,7 @@ public class ck6 extends e implements tw7 {
                         z52 z52Var2 = new z52(this, context, getResourceProvider(), b5 == 8);
                         this.T = z52Var2;
                         z52Var2.n = new kj6(this, b6);
-                        ak6Var.addView(this.S, n6f.e(i2, i2, 51));
+                        ak6Var.addView(this.S, o6f.e(i2, i2, 51));
                         this.S.setOnScrollListener(new pj6(this, b));
                         this.S.setOnItemClickListener(new ph9(this) { // from class: jj6
                             public final /* synthetic */ ck6 b;
@@ -2312,7 +2312,7 @@ public class ck6 extends e implements tw7 {
                                                     if (d75Var != null) {
                                                         IMapsProvider j2 = org.telegram.messenger.a.j();
                                                         TLRPC.GeoPoint geoPoint = ck6Var.J0.k.media.geo;
-                                                        d75Var.b(((kif) j2).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), ck6Var.F.e() - 4.0f));
+                                                        d75Var.b(((lif) j2).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), ck6Var.F.e() - 4.0f));
                                                         break;
                                                     }
                                                 } else if (i6 == 1 && b7 != 2) {
@@ -2338,7 +2338,7 @@ public class ck6 extends e implements tw7 {
                                                                         ck6Var.r0 = false;
                                                                         ck6Var.S0();
                                                                     }
-                                                                    ck6Var.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xj6Var.e.a(), ck6Var.F.e() - 4.0f));
+                                                                    ck6Var.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xj6Var.e.a(), ck6Var.F.e() - 4.0f));
                                                                     break;
                                                                 }
                                                             } else {
@@ -2370,7 +2370,7 @@ public class ck6 extends e implements tw7 {
                                                 if (d75Var2 != null) {
                                                     IMapsProvider j3 = org.telegram.messenger.a.j();
                                                     TLRPC.GeoPoint geoPoint2 = ck6Var.H0.geo_point;
-                                                    d75Var2.b(((kif) j3).newCameraUpdateLatLngZoom(new xq5(geoPoint2.lat, geoPoint2._long), ck6Var.F.e() - 4.0f));
+                                                    d75Var2.b(((lif) j3).newCameraUpdateLatLngZoom(new xq5(geoPoint2.lat, geoPoint2._long), ck6Var.F.e() - 4.0f));
                                                     break;
                                                 }
                                             }
@@ -2413,7 +2413,7 @@ public class ck6 extends e implements tw7 {
                             undoViewArr[i6] = undoView;
                             undoView.setAdditionalTranslationY(bm.M(10.0f));
                             undoViewArr[i6].setTranslationZ(bm.M(5.0f));
-                            FrameLayout.LayoutParams d = n6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f);
+                            FrameLayout.LayoutParams d = o6f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f);
                             d.bottomMargin = bm.M(29.0f) + this.h0 + d.bottomMargin;
                             this.P.addView(undoViewArr[i6], d);
                         }
@@ -2428,7 +2428,7 @@ public class ck6 extends e implements tw7 {
                         View view = new View(context);
                         this.navigationBarFadeView = view;
                         view.setBackground(baseSimpleGlass.d(view));
-                        ak6Var.addView(this.navigationBarFadeView, n6f.e(i2, 0, 80));
+                        ak6Var.addView(this.navigationBarFadeView, o6f.e(i2, 0, 80));
                         baseSimpleGlass.k(ak6Var, this.simpleActionBar, getResourceProvider());
                         baseSimpleGlass.p = new jc0(this, (byte) 6);
                         this.simpleActionBar.setBackground(null);
@@ -2457,20 +2457,20 @@ public class ck6 extends e implements tw7 {
         in5Var22.o(1.0f, -21.0f);
         this.s.setPadding(0, bm.M(4.0f), 0, 0);
         this.s.l(getBaseSimpleGlass().c);
-        this.X.addView(this.s, n6f.d(-1, -2.0f, 51, 8.0f, 56.0f, 8.0f, 0.0f));
+        this.X.addView(this.s, o6f.d(-1, -2.0f, 51, 8.0f, 56.0f, 8.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.e = linearLayout2;
         linearLayout2.setOrientation(1);
         this.e.setGravity(1);
         this.e.setPadding(0, bm.M(160.0f), 0, 0);
         this.e.setVisibility(8);
-        ak6Var.addView(this.e, n6f.c(-1.0f, -1));
+        ak6Var.addView(this.e, o6f.c(-1.0f, -1));
         this.e.setOnTouchListener(new s52((byte) 9));
         ImageView imageView52 = new ImageView(context);
         this.f = imageView52;
         imageView52.setImageResource(R.drawable.location_empty);
         r1c.s(this.f, p0c.Q5, getResourceProvider(), mode);
-        this.e.addView(this.f, n6f.o(-2, -2));
+        this.e.addView(this.f, o6f.o(-2, -2));
         TextView textView32 = new TextView(context);
         this.h = textView32;
         int i52 = p0c.R5;
@@ -2479,13 +2479,13 @@ public class ck6 extends e implements tw7 {
         this.h.setTypeface(bm.o());
         this.h.setTextSize(1, 17.0f);
         this.h.setText(wi6.M0(2131747776, null));
-        TextView j2 = nu9.j(this.e, this.h, n6f.t(-2, -2, 17, 0, 11, 0, 0), context);
+        TextView j2 = nu9.j(this.e, this.h, o6f.t(-2, -2, 17, 0, 11, 0, 0), context);
         this.n = j2;
         r1c.X(j2, i52, getResourceProvider());
         this.n.setGravity(17);
         this.n.setTextSize(1, 15.0f);
         this.n.setPadding(bm.M(40.0f), 0, bm.M(40.0f), 0);
-        this.e.addView(this.n, n6f.t(-2, -2, 17, 0, 6, 0, 0));
+        this.e.addView(this.n, o6f.t(-2, -2, 17, 0, 6, 0, 0));
         this.R = new cv((byte) 26, context, (Object) this);
         qm0 c22 = getBaseSimpleGlass().g.c(this.R, null, false);
         vm0 vm0Var2 = new vm0(getResourceProvider());
@@ -2516,7 +2516,7 @@ public class ck6 extends e implements tw7 {
         this.Q.O(this.k0, false);
         this.Q.getClass();
         this.R.setVerticalScrollBarEnabled(false);
-        ak6Var.addView(this.R, n6f.e(i2, i2, 51));
+        ak6Var.addView(this.R, o6f.e(i2, i2, 51));
         fc7Var = this.J0;
         if (fc7Var != null) {
             sj6 sj6Var32 = this.Q;
@@ -2552,7 +2552,7 @@ public class ck6 extends e implements tw7 {
                                     if (d75Var != null) {
                                         IMapsProvider j22 = org.telegram.messenger.a.j();
                                         TLRPC.GeoPoint geoPoint = ck6Var.J0.k.media.geo;
-                                        d75Var.b(((kif) j22).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), ck6Var.F.e() - 4.0f));
+                                        d75Var.b(((lif) j22).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), ck6Var.F.e() - 4.0f));
                                         break;
                                     }
                                 } else if (i62 == 1 && b7 != 2) {
@@ -2578,7 +2578,7 @@ public class ck6 extends e implements tw7 {
                                                         ck6Var.r0 = false;
                                                         ck6Var.S0();
                                                     }
-                                                    ck6Var.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xj6Var.e.a(), ck6Var.F.e() - 4.0f));
+                                                    ck6Var.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(xj6Var.e.a(), ck6Var.F.e() - 4.0f));
                                                     break;
                                                 }
                                             } else {
@@ -2610,7 +2610,7 @@ public class ck6 extends e implements tw7 {
                                 if (d75Var2 != null) {
                                     IMapsProvider j3 = org.telegram.messenger.a.j();
                                     TLRPC.GeoPoint geoPoint2 = ck6Var.H0.geo_point;
-                                    d75Var2.b(((kif) j3).newCameraUpdateLatLngZoom(new xq5(geoPoint2.lat, geoPoint2._long), ck6Var.F.e() - 4.0f));
+                                    d75Var2.b(((lif) j3).newCameraUpdateLatLngZoom(new xq5(geoPoint2.lat, geoPoint2._long), ck6Var.F.e() - 4.0f));
                                     break;
                                 }
                             }
@@ -2642,8 +2642,8 @@ public class ck6 extends e implements tw7 {
             }
         });
         this.Q.P(this.O0);
-        ak6Var.addView(this.P, ak6Var.indexOfChild(this.R), n6f.e(i2, i2, 51));
-        uq5 onCreateMapView2 = ((kif) org.telegram.messenger.a.j()).onCreateMapView(context);
+        ak6Var.addView(this.P, ak6Var.indexOfChild(this.R), o6f.e(i2, i2, 51));
+        uq5 onCreateMapView2 = ((lif) org.telegram.messenger.a.j()).onCreateMapView(context);
         this.H = onCreateMapView2;
         ((k9a) ((ko2) onCreateMapView2).b).setAlpha(0.0f);
         uq5 uq5Var2 = this.H;
@@ -2769,7 +2769,7 @@ public class ck6 extends e implements tw7 {
                             xq5 xq5Var = new xq5(geoPoint.lat, geoPoint._long);
                             xj6Var.e.b(xq5Var);
                             if (this.q0 == xj6Var.a) {
-                                this.F.b(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
+                                this.F.b(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLng(xj6Var.e.a()));
                             }
                             c75 c75Var = xj6Var.f;
                             if (c75Var != null) {
@@ -2893,7 +2893,7 @@ public class ck6 extends e implements tw7 {
             if (i != 0) {
                 if (!z) {
                     this.i0 = true;
-                    this.F.i(((kif) org.telegram.messenger.a.j()).loadRawResourceStyle(org.telegram.messenger.a.b, i));
+                    this.F.i(((lif) org.telegram.messenger.a.j()).loadRawResourceStyle(org.telegram.messenger.a.b, i));
                     fn4 fn4Var = this.L;
                     if (fn4Var != null) {
                         fn4Var.G(-1);
@@ -2973,13 +2973,13 @@ public class ck6 extends e implements tw7 {
     }
 
     public final void h0(int i) {
-        kff q5fVar;
+        lff r5fVar;
         if (this.F == null) {
             return;
         }
         boolean z = false;
         List<br5> asList = Arrays.asList(new ar5(), new zq5());
-        qq5 onCreateCircleOptions = ((kif) org.telegram.messenger.a.j()).onCreateCircleOptions();
+        qq5 onCreateCircleOptions = ((lif) org.telegram.messenger.a.j()).onCreateCircleOptions();
         double latitude = this.z0.getLatitude();
         double longitude = this.z0.getLongitude();
         jk2 jk2Var = (jk2) ((zd3) onCreateCircleOptions).a;
@@ -3015,20 +3015,20 @@ public class ck6 extends e implements tw7 {
             xzd.b(R, jk2Var2);
             Parcel Q = epeVar.Q(R, 35);
             IBinder readStrongBinder = Q.readStrongBinder();
-            int i2 = abf.b;
+            int i2 = bbf.b;
             if (readStrongBinder == null) {
-                q5fVar = null;
+                r5fVar = null;
             } else {
                 IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.ICircleDelegate");
-                q5fVar = queryLocalInterface instanceof kff ? (kff) queryLocalInterface : new q5f(readStrongBinder, "com.google.android.gms.maps.model.internal.ICircleDelegate", (byte) 6);
+                r5fVar = queryLocalInterface instanceof lff ? (lff) queryLocalInterface : new r5f(readStrongBinder, "com.google.android.gms.maps.model.internal.ICircleDelegate", (byte) 6);
             }
             Q.recycle();
-            hk2 hk2Var = new hk2(q5fVar);
+            hk2 hk2Var = new hk2(r5fVar);
             fn4 fn4Var = new fn4(d75Var, hk2Var, z, (byte) 4);
             d75Var.c.put(hk2Var, fn4Var);
             this.L = fn4Var;
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -3112,7 +3112,7 @@ public class ck6 extends e implements tw7 {
     }
 
     public final void k0(ArrayList arrayList) {
-        sq5 onCreateLatLngBoundsBuilder = this.n0 ? ((kif) org.telegram.messenger.a.j()).onCreateLatLngBoundsBuilder() : null;
+        sq5 onCreateLatLngBoundsBuilder = this.n0 ? ((lif) org.telegram.messenger.a.j()).onCreateLatLngBoundsBuilder() : null;
         int currentTime = getConnectionsManager().getCurrentTime();
         for (int i = 0; i < arrayList.size(); i++) {
             TLRPC.Message message = (TLRPC.Message) arrayList.get(i);
@@ -3148,7 +3148,7 @@ public class ck6 extends e implements tw7 {
                     b75 E = en4Var.E();
                     if (arrayList.size() > 1) {
                         try {
-                            pq5 newCameraUpdateLatLngBounds = ((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngBounds(E, bm.M(113.0f));
+                            pq5 newCameraUpdateLatLngBounds = ((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngBounds(E, bm.M(113.0f));
                             this.G = newCameraUpdateLatLngBounds;
                             this.F.h(newCameraUpdateLatLngBounds);
                             this.G = null;
@@ -3188,7 +3188,7 @@ public class ck6 extends e implements tw7 {
             }
             if (arrayList.size() >= 2) {
                 try {
-                    sq5 onCreateLatLngBoundsBuilder = ((kif) org.telegram.messenger.a.j()).onCreateLatLngBoundsBuilder();
+                    sq5 onCreateLatLngBoundsBuilder = ((lif) org.telegram.messenger.a.j()).onCreateLatLngBoundsBuilder();
                     int size2 = arrayList.size();
                     double d = -1.7976931348623157E308d;
                     int i3 = 0;
@@ -3243,7 +3243,7 @@ public class ck6 extends e implements tw7 {
                         en4Var.J(new xq5(1.3499999414033853E-4d + d7, d8 + Math.toDegrees(15.0d / (Math.cos(Math.toRadians(d7)) * 6366198.0d))));
                         en4Var.J(new xq5(d7 - 1.3499999414033853E-4d, d8 + Math.toDegrees((-15.0d) / (Math.cos(Math.toRadians(d7)) * 6366198.0d))));
                     }
-                    this.F.c(((kif) org.telegram.messenger.a.j()).newCameraUpdateLatLngBounds(((en4) onCreateLatLngBoundsBuilder).E(), bm.M(60.0f)));
+                    this.F.c(((lif) org.telegram.messenger.a.j()).newCameraUpdateLatLngBounds(((en4) onCreateLatLngBoundsBuilder).E(), bm.M(60.0f)));
                     return true;
                 } catch (Exception e3) {
                     e = e3;
@@ -3419,10 +3419,10 @@ public class ck6 extends e implements tw7 {
             return;
         }
         try {
-            mff mffVar = (mff) on9Var.c;
-            mffVar.V(mffVar.R(), 6);
+            nff nffVar = (nff) on9Var.c;
+            nffVar.V(nffVar.R(), 6);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -3519,7 +3519,7 @@ public class ck6 extends e implements tw7 {
         }
         b6 b6Var = this.P;
         if (b6Var != null) {
-            b6Var.addView((k9a) ((ko2) this.H).b, 0, n6f.e(-1, q0(), 51));
+            b6Var.addView((k9a) ((ko2) this.H).b, 0, o6f.e(-1, q0(), 51));
             O0(false);
             z0();
             E0();
@@ -3527,7 +3527,7 @@ public class ck6 extends e implements tw7 {
         }
         View view = this.fragmentView;
         if (view != null) {
-            ((FrameLayout) view).addView((k9a) ((ko2) this.H).b, 0, n6f.e(-1, -1, 51));
+            ((FrameLayout) view).addView((k9a) ((ko2) this.H).b, 0, o6f.e(-1, -1, 51));
         }
     }
 
@@ -3599,7 +3599,7 @@ public class ck6 extends e implements tw7 {
         d75 d75Var2 = this.F;
         IMapsProvider j = org.telegram.messenger.a.j();
         TLRPC.GeoPoint geoPoint = H.geo;
-        d75Var2.b(((kif) j).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), f2));
+        d75Var2.b(((lif) j).newCameraUpdateLatLngZoom(new xq5(geoPoint.lat, geoPoint._long), f2));
         Location location = this.A0;
         if (location != null) {
             location.setLatitude(H.geo.lat);

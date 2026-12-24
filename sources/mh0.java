@@ -35,7 +35,7 @@ import org.telegram.ui.BubbleActivity;
 import org.telegram.ui.Components.Switch;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mh0 implements t45, vd, nb4, xa6, aqc, wpc, rh9, l18, jdd, l98, gm0, qh9, awa, zva, qya, lob, eh9, CameraView.CameraViewDelegate, sd1 {
     public final /* synthetic */ byte a;
@@ -399,7 +399,7 @@ public final /* synthetic */ class mh0 implements t45, vd, nb4, xa6, aqc, wpc, r
                 fd9 fd9Var = new fd9(context);
                 fd9Var.setAutoRepeat(true);
                 fd9Var.f(R.raw.utyan_cache, xw7.f2, xw7.f2, null);
-                k9aVar.addView(fd9Var, n6f.d(xw7.f2, 150.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+                k9aVar.addView(fd9Var, o6f.d(xw7.f2, 150.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
                 fd9Var.d();
                 jo joVar = new jo(context, false, true, true);
                 k9aVar.b = joVar;
@@ -410,7 +410,7 @@ public final /* synthetic */ class mh0 implements t45, vd, nb4, xa6, aqc, wpc, r
                 r1c.U(joVar, i2, null);
                 joVar.setTextSize(bm.M(24.0f));
                 joVar.setTypeface(bm.o());
-                k9aVar.addView(joVar, n6f.d(-1, 32.0f, 49, 0.0f, 176.0f, 0.0f, 0.0f));
+                k9aVar.addView(joVar, o6f.d(-1, 32.0f, 49, 0.0f, 176.0f, 0.0f, 0.0f));
                 b81 b81Var = new b81(context);
                 Paint paint = new Paint(1);
                 b81Var.a = paint;
@@ -421,17 +421,17 @@ public final /* synthetic */ class mh0 implements t45, vd, nb4, xa6, aqc, wpc, r
                 paint.setColor(p0c.v0(null, i3, false));
                 paint2.setColor(p0c.p1(0.2f, p0c.v0(null, i3, false)));
                 k9aVar.c = b81Var;
-                k9aVar.addView(b81Var, n6f.d(xw7.P3, 5.0f, 49, 0.0f, 226.0f, 0.0f, 0.0f));
+                k9aVar.addView(b81Var, o6f.d(xw7.P3, 5.0f, 49, 0.0f, 226.0f, 0.0f, 0.0f));
                 TextView textView = new TextView(context);
                 textView.setGravity(1);
                 xu2.s(textView, i2, null, 1, 16.0f);
                 textView.setText(wi6.M0(2131752002, null));
-                k9aVar.addView(textView, n6f.d(-1, -2.0f, 49, 0.0f, 261.0f, 0.0f, 0.0f));
+                k9aVar.addView(textView, o6f.d(-1, -2.0f, 49, 0.0f, 261.0f, 0.0f, 0.0f));
                 TextView textView2 = new TextView(context);
                 textView2.setGravity(1);
                 r1c.X(textView2, i2, null);
                 xu2.p(14.0f, 1, 2131752001, textView2, null);
-                k9aVar.addView(textView2, n6f.d(xw7.P3, -2.0f, 49, 0.0f, 289.0f, 0.0f, 0.0f));
+                k9aVar.addView(textView2, o6f.d(xw7.P3, -2.0f, 49, 0.0f, 289.0f, 0.0f, 0.0f));
                 k9aVar.f(0.0f);
                 z71Var.N = k9aVar;
                 boolean[] zArr = {false};

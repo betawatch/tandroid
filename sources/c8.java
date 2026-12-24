@@ -17,7 +17,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class c8 extends FrameLayout implements h0c {
     public int E;
@@ -84,7 +84,7 @@ public class c8 extends FrameLayout implements h0c {
         PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(this.r, PorterDuff.Mode.SRC_IN);
         this.J = porterDuffColorFilter;
         fd9Var.setColorFilter(porterDuffColorFilter);
-        addView(fd9Var, n6f.e(-2, 40, (wi6.a0 ? 5 : 3) | 16));
+        addView(fd9Var, o6f.e(-2, 40, (wi6.a0 ? 5 : 3) | 16));
         an anVar = new an(context);
         this.a = anVar;
         anVar.setLines(1);
@@ -93,7 +93,7 @@ public class c8 extends FrameLayout implements h0c {
         anVar.setEllipsize(TextUtils.TruncateAt.END);
         anVar.setTextColor(this.n);
         anVar.setTextSize(1, 16.0f);
-        addView(anVar, n6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
+        addView(anVar, o6f.e(-2, -2, (wi6.a0 ? 5 : 3) | 16));
         this.d = wi6.a0;
         a(i);
     }
@@ -107,12 +107,12 @@ public class c8 extends FrameLayout implements h0c {
             this.e.setDrawBackgroundAsArc(-1);
             an anVar = this.a;
             if (i != 1) {
-                addView(this.e, n6f.e(26, -1, (wi6.a0 ? 3 : 5) | 16));
+                addView(this.e, o6f.e(26, -1, (wi6.a0 ? 3 : 5) | 16));
                 anVar.setPadding(wi6.a0 ? bm.M(34.0f) : 0, 0, wi6.a0 ? 0 : bm.M(34.0f), 0);
             } else {
                 boolean z = wi6.a0;
                 this.d = !z;
-                addView(this.e, n6f.e(26, -1, (z ? 5 : 3) | 16));
+                addView(this.e, o6f.e(26, -1, (z ? 5 : 3) | 16));
                 anVar.setPadding(!wi6.a0 ? bm.M(34.0f) : 0, 0, !wi6.a0 ? 0 : bm.M(34.0f), 0);
             }
         }
@@ -294,7 +294,7 @@ public class c8 extends FrameLayout implements h0c {
             mf0 mf0Var = new mf0(getContext());
             this.h = mf0Var;
             mf0Var.setRoundRadius(bm.M(5.0f));
-            addView(this.h, n6f.e(28, 28, (wi6.a0 ? 5 : 3) | 16));
+            addView(this.h, o6f.e(28, 28, (wi6.a0 ? 5 : 3) | 16));
         }
         this.c.setVisibility(4);
         this.h.n(gu5Var, str, tsbVar, tL_attachMenuBot);
@@ -415,7 +415,7 @@ public class c8 extends FrameLayout implements h0c {
             if (wi6.a0) {
                 this.f.setScaleX(-1.0f);
             }
-            addView(this.f, n6f.e(24, -1, (wi6.a0 ? 3 : 5) | 16));
+            addView(this.f, o6f.e(24, -1, (wi6.a0 ? 3 : 5) | 16));
         }
         an anVar = this.a;
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) anVar.getLayoutParams();
@@ -464,7 +464,7 @@ public class c8 extends FrameLayout implements h0c {
             this.b.setVisibility(8);
             this.b.setTextSize(1, 13.0f);
             this.b.setPadding(wi6.a0 ? 0 : bm.M(43.0f), 0, wi6.a0 ? bm.M(43.0f) : 0, 0);
-            addView(this.b, n6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 16, 0.0f, 10.0f, 0.0f, 0.0f));
+            addView(this.b, o6f.d(-2, -2.0f, (wi6.a0 ? 5 : 3) | 16, 0.0f, 10.0f, 0.0f, 0.0f));
         }
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         if ((!isEmpty) != (this.b.getVisibility() == 0)) {

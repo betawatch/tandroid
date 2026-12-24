@@ -3,7 +3,7 @@
 import java.util.Iterator;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class kv5 extends lv5 {
     public final transient int c;
@@ -18,7 +18,7 @@ public final class kv5 extends lv5 {
 
     @Override // java.util.List
     public final Object get(int i) {
-        uaf.j(i, this.d);
+        vaf.j(i, this.d);
         return this.e.get(i + this.c);
     }
 
@@ -60,7 +60,7 @@ public final class kv5 extends lv5 {
     @Override // lv5, java.util.List
     /* renamed from: x */
     public final lv5 subList(int i, int i2) {
-        uaf.n(i, i2, this.d);
+        vaf.n(i, i2, this.d);
         int i3 = this.c;
         return this.e.subList(i + i3, i2 + i3);
     }

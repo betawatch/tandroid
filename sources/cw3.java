@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class cw3 extends bh0 {
     public static final Logger p = Logger.getLogger(cw3.class.getName());
@@ -24,18 +24,18 @@ public final class cw3 extends bh0 {
 
     @Override // bh0
     public final void b(ByteBuffer byteBuffer) {
-        this.d = p4f.f(byteBuffer);
-        int a = p4f.a(byteBuffer.get());
+        this.d = q4f.f(byteBuffer);
+        int a = q4f.a(byteBuffer.get());
         int i = a >>> 7;
         this.e = i;
         this.f = (a >>> 6) & 1;
         this.g = (a >>> 5) & 1;
         this.h = a & 31;
         if (i == 1) {
-            this.k = p4f.f(byteBuffer);
+            this.k = q4f.f(byteBuffer);
         }
         if (this.f == 1) {
-            int a2 = p4f.a(byteBuffer.get());
+            int a2 = q4f.a(byteBuffer.get());
             this.i = a2;
             byte[] bArr = new byte[a2];
             byteBuffer.get(bArr);
@@ -46,7 +46,7 @@ public final class cw3 extends bh0 {
             }
         }
         if (this.g == 1) {
-            this.l = p4f.f(byteBuffer);
+            this.l = q4f.f(byteBuffer);
         }
         int i2 = this.c + 4 + (this.e == 1 ? 2 : 0) + (this.f == 1 ? this.i + 1 : 0) + (this.g == 1 ? 2 : 0);
         int position = byteBuffer.position();
@@ -99,7 +99,7 @@ public final class cw3 extends bh0 {
         int i2 = 0;
         if (h50Var != null) {
             if (h50Var.e != 2) {
-                gic.g("can't serialize that yet");
+                xhc.g("can't serialize that yet");
                 return 0;
             }
             i2 = 4;

@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.util.Iterator;
 import java.util.LinkedList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gh4 extends z1 {
     public static final /* synthetic */ gm3 d;
@@ -25,12 +25,12 @@ public final class gh4 extends z1 {
 
     @Override // z1
     public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = p4f.b(byteBuffer);
-        this.b = p4f.g(byteBuffer);
+        this.a = q4f.b(byteBuffer);
+        this.b = q4f.g(byteBuffer);
         int remaining = byteBuffer.remaining() / 4;
         this.c = new LinkedList();
         for (int i = 0; i < remaining; i++) {
-            this.c.add(p4f.b(byteBuffer));
+            this.c.add(q4f.b(byteBuffer));
         }
     }
 

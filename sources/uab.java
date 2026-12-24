@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class uab extends sz0 implements tw7 {
     public final long O1;
@@ -104,11 +104,11 @@ public final class uab extends sz0 implements tw7 {
         }
         ud6Var.setGravity(17);
         ud6Var.setMaxWidth(in5.a(ud6Var.getText(), ud6Var.getPaint()));
-        frameLayout.addView(ud6Var, n6f.e(-2, -1, 17));
+        frameLayout.addView(ud6Var, o6f.e(-2, -1, 17));
         r1c.h(p0c.b5, k0cVar, frameLayout);
         on4 on4Var = new on4(getContext());
         this.R1 = on4Var;
-        this.b.addView(on4Var, n6f.c(-1.0f, -1));
+        this.b.addView(on4Var, o6f.c(-1.0f, -1));
         jmc jmcVar = this.V1;
         if (jmcVar != null) {
             jmcVar.O(false);

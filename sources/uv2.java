@@ -50,7 +50,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class uv2 implements aqc, rx3, jg3, ct2, Continuation, qh9, OnSuccessListener, m8, qya, gf6, cw2, bg3, sn4, rh9, vd, bk7, e6, rt8, qq3, l18 {
     public final /* synthetic */ byte a;
@@ -226,8 +226,8 @@ public final /* synthetic */ class uv2 implements aqc, rx3, jg3, ct2, Continuati
             String str12 = a2.f;
             String str13 = a2.g;
             String d = ws5Var.d();
-            kif kifVar = new kif((byte) 27);
-            hm8 hm8Var = new hm8(kifVar, (byte) 17);
+            lif lifVar = new lif((byte) 27);
+            hm8 hm8Var = new hm8(lifVar, (byte) 17);
             cq6 cq6Var = new cq6(eh4Var);
             Locale locale = Locale.US;
             kf3 kf3Var = new kf3(ho4.x("https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/", str10, "/settings"), gxfVar);
@@ -263,7 +263,7 @@ public final /* synthetic */ class uv2 implements aqc, rx3, jg3, ct2, Continuati
                 arrayList2 = arrayList2;
             }
             String sb4 = sb3.toString();
-            rd1 rd1Var = new rd1(context, new jna(str10, p, replaceAll, replaceAll2, ws5Var, sb4.length() > 0 ? sp2.k(sb4) : null, str13, str12, xu2.e(d != null ? 4 : i2)), kifVar, hm8Var, cq6Var, kf3Var, f93Var);
+            rd1 rd1Var = new rd1(context, new jna(str10, p, replaceAll, replaceAll2, ws5Var, sb4.length() > 0 ? sp2.k(sb4) : null, str13, str12, xu2.e(d != null ? 4 : i2)), lifVar, hm8Var, cq6Var, kf3Var, f93Var);
             AtomicReference atomicReference = (AtomicReference) rd1Var.h;
             AtomicReference atomicReference2 = (AtomicReference) rd1Var.g;
             if (!((Context) rd1Var.b).getSharedPreferences("com.google.firebase.crashlytics", 0).getString("existing_instance_identifier", "").equals(((jna) rd1Var.c).f) || (b = rd1Var.b(i2)) == null) {

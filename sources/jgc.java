@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jgc extends FrameLayout implements h0c {
     private Path a;
@@ -36,7 +36,7 @@ public final class jgc extends FrameLayout implements h0c {
     public final void dispatchDraw(Canvas canvas) {
         qgc qgcVar = this.d;
         float C0 = qgcVar.C0(true);
-        float Y1 = bm.Y1(t7f.a(C0 / bm.O(24.0f), 0.0f, 1.0f), 0, bm.M(12.0f));
+        float Y1 = bm.Y1(u7f.a(C0 / bm.O(24.0f), 0.0f, 1.0f), 0, bm.M(12.0f));
         qgcVar.s1.setTranslationY(Math.max(bm.m, C0));
         boolean z = C0 <= ((float) bm.m) / 2.0f;
         Boolean bool = this.c;

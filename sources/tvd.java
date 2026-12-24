@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class tvd extends dsd implements List, RandomAccess {
     public static final ivd f = new ivd(myd.r, 0);
@@ -46,7 +46,7 @@ public abstract class tvd extends dsd implements List, RandomAccess {
             if (size == list.size()) {
                 if (list instanceof RandomAccess) {
                     for (int i = 0; i < size; i++) {
-                        if (mnf.a(get(i), list.get(i))) {
+                        if (nnf.a(get(i), list.get(i))) {
                         }
                     }
                     return true;
@@ -55,7 +55,7 @@ public abstract class tvd extends dsd implements List, RandomAccess {
                 Iterator it = list.iterator();
                 while (true) {
                     if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !mnf.a(listIterator.next(), it.next())) {
+                        if (!it.hasNext() || !nnf.a(listIterator.next(), it.next())) {
                             break;
                         }
                     } else if (!it.hasNext()) {
@@ -99,7 +99,7 @@ public abstract class tvd extends dsd implements List, RandomAccess {
     @Override // java.util.List
     /* renamed from: l, reason: merged with bridge method [inline-methods] */
     public tvd subList(int i, int i2) {
-        nof.d(i, i2, size());
+        oof.d(i, i2, size());
         int i3 = i2 - i;
         return i3 == size() ? this : i3 == 0 ? myd.r : new qvd(this, i, i3);
     }
@@ -129,7 +129,7 @@ public abstract class tvd extends dsd implements List, RandomAccess {
         if (i >= 0 && i <= size) {
             return isEmpty() ? f : new ivd(this, i);
         }
-        xu3.e(nof.e(i, size, "index"));
+        xu3.e(oof.e(i, size, "index"));
         return null;
     }
 

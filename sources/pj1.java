@@ -33,7 +33,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class pj1 extends e implements tw7, uu5 {
     public TLRPC.FileLocation E;
@@ -299,10 +299,10 @@ public final class pj1 extends e implements tw7, uu5 {
             pj1Var.simpleActionBar.setTitle(wi6.M0(2131747948, null));
             nz0 nz0Var = new nz0(pj1Var, context, c6 == true ? 1 : 0);
             nz0Var.setOnTouchListener(new s8((byte) 24));
-            nz0Var.addView(pj1Var.b, n6f.g());
+            nz0Var.addView(pj1Var.b, o6f.g());
             pj1Var.fragmentView = nz0Var;
             FrameLayout frameLayout = new FrameLayout(context);
-            pj1Var.L.addView(frameLayout, n6f.o(-1, -2));
+            pj1Var.L.addView(frameLayout, o6f.o(-1, -2));
             vc0 vc0Var = new vc0(b2, context, pj1Var);
             pj1Var.e = vc0Var;
             vc0Var.setRoundRadius(bm.M(32.0f));
@@ -311,7 +311,7 @@ public final class pj1 extends e implements tw7, uu5 {
             pj1Var.e.setImageDrawable(ad0Var);
             vc0 vc0Var2 = pj1Var.e;
             boolean z = wi6.a0;
-            frameLayout.addView(vc0Var2, n6f.d(64, 64.0f, (z ? 5 : 3) | 48, z ? 0.0f : 16.0f, 12.0f, z ? 16.0f : 0.0f, 12.0f));
+            frameLayout.addView(vc0Var2, o6f.d(64, 64.0f, (z ? 5 : 3) | 48, z ? 0.0f : 16.0f, 12.0f, z ? 16.0f : 0.0f, 12.0f));
             Paint paint = new Paint(1);
             paint.setColor(1426063360);
             k91 k91Var = new k91((Object) pj1Var, context, (Object) paint, (byte) (c5 == true ? 1 : 0));
@@ -319,7 +319,7 @@ public final class pj1 extends e implements tw7, uu5 {
             k91Var.setContentDescription(wi6.M0(2131752168, null));
             k91 k91Var2 = pj1Var.f;
             boolean z2 = wi6.a0;
-            frameLayout.addView(k91Var2, n6f.d(64, 64.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 16.0f, 12.0f, z2 ? 16.0f : 0.0f, 12.0f));
+            frameLayout.addView(k91Var2, o6f.d(64, 64.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 16.0f, 12.0f, z2 ? 16.0f : 0.0f, 12.0f));
             pj1Var.f.setOnClickListener(new ij1(pj1Var, c4 == true ? 1 : 0));
             pj1Var.K = new cd9(R.raw.camera, bm.M(60.0f), bm.M(60.0f), false, null);
             lj1 lj1Var = new lj1(b, context, pj1Var);
@@ -331,7 +331,7 @@ public final class pj1 extends e implements tw7, uu5 {
             pj1Var.h.setPadding(bm.M(0.0f), 0, 0, bm.M(1.0f));
             lj1 lj1Var2 = pj1Var.h;
             boolean z3 = wi6.a0;
-            frameLayout.addView(lj1Var2, n6f.d(64, 64.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 15.0f, 12.0f, z3 ? 15.0f : 0.0f, 12.0f));
+            frameLayout.addView(lj1Var2, o6f.d(64, 64.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 15.0f, 12.0f, z3 ? 15.0f : 0.0f, 12.0f));
             mj1 mj1Var = new mj1(pj1Var, context, b);
             pj1Var.r = mj1Var;
             mj1Var.setSize(bm.M(30.0f));
@@ -339,7 +339,7 @@ public final class pj1 extends e implements tw7, uu5 {
             pj1Var.r.setNoProgress(false);
             mj1 mj1Var2 = pj1Var.r;
             boolean z4 = wi6.a0;
-            frameLayout.addView(mj1Var2, n6f.d(64, 64.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 16.0f, 12.0f, z4 ? 16.0f : 0.0f, 12.0f));
+            frameLayout.addView(mj1Var2, o6f.d(64, 64.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 16.0f, 12.0f, z4 ? 16.0f : 0.0f, 12.0f));
             pj1Var.i0(false, false);
             nj1 nj1Var3 = new nj1(context, nz0Var, pj1Var, 0, false, null, (byte) 0);
             pj1Var = pj1Var;
@@ -385,10 +385,10 @@ public final class pj1 extends e implements tw7, uu5 {
             pj1Var.c.getEditText().addTextChangedListener(new oj1(pj1Var, b));
             nj1 nj1Var4 = pj1Var.c;
             boolean z5 = wi6.a0;
-            frameLayout.addView(nj1Var4, n6f.d(-1, -2.0f, 16, z5 ? 5.0f : 96.0f, 0.0f, z5 ? 96.0f : 5.0f, 0.0f));
-            pj1Var.L.addView(new aoa(context, (nu9) null), n6f.o(-1, -2));
+            frameLayout.addView(nj1Var4, o6f.d(-1, -2.0f, 16, z5 ? 5.0f : 96.0f, 0.0f, z5 ? 96.0f : 5.0f, 0.0f));
+            pj1Var.L.addView(new aoa(context, (nu9) null), o6f.o(-1, -2));
             FrameLayout frameLayout2 = new FrameLayout(context);
-            pj1Var.L.addView(frameLayout2, n6f.o(-1, -2));
+            pj1Var.L.addView(frameLayout2, o6f.o(-1, -2));
             EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
             pj1Var.x = editTextBoldCursor;
             editTextBoldCursor.setTextSize(1, 16.0f);
@@ -406,7 +406,7 @@ public final class pj1 extends e implements tw7, uu5 {
             r1c.v(pj1Var.x, i2, null);
             pj1Var.x.setCursorSize(bm.M(20.0f));
             pj1Var.x.setCursorWidth(1.5f);
-            frameLayout2.addView(pj1Var.x, n6f.d(-1, -2.0f, 48, 21.0f, 15.0f, 21.0f, 9.0f));
+            frameLayout2.addView(pj1Var.x, o6f.d(-1, -2.0f, 48, 21.0f, 15.0f, 21.0f, 9.0f));
             EditTextBoldCursor editTextBoldCursor3 = pj1Var.x;
             final char c7 = c3 == true ? 1 : 0;
             editTextBoldCursor3.setOnEditorActionListener(new TextView.OnEditorActionListener(pj1Var) { // from class: jj1
@@ -440,14 +440,14 @@ public final class pj1 extends e implements tw7, uu5 {
             wxb wxbVar = new wxb(context, pj1Var.resourceProvider);
             pj1Var.U = wxbVar;
             wxbVar.setText(wi6.M0(2131751418, null));
-            pj1Var.L.addView(pj1Var.U, n6f.o(-1, -2));
+            pj1Var.L.addView(pj1Var.U, o6f.o(-1, -2));
             gxa gxaVar = pj1Var.a;
             if (gxaVar != null && i == 0 && (nj1Var = pj1Var.c) != null) {
                 gxaVar.a(nj1Var.a.length() > 0, false);
             }
         } else if (i == 1) {
             FrameLayout frameLayout3 = new FrameLayout(context);
-            frameLayout3.addView(pj1Var.b, n6f.g());
+            frameLayout3.addView(pj1Var.b, o6f.g());
             pj1Var.fragmentView = frameLayout3;
             pk7 messagesController = pj1Var.getMessagesController();
             long j = pj1Var.j0;
@@ -463,7 +463,7 @@ public final class pj1 extends e implements tw7, uu5 {
             LinearLayout linearLayout = new LinearLayout(context);
             pj1Var.G = linearLayout;
             linearLayout.setOrientation(1);
-            pj1Var.L.addView(pj1Var.G, n6f.o(-1, -2));
+            pj1Var.L.addView(pj1Var.G, o6f.o(-1, -2));
             pj1Var.R = new id9(context, false);
             Boolean bool = pj1Var.l0;
             if (bool != null && !bool.booleanValue()) {
@@ -478,7 +478,7 @@ public final class pj1 extends e implements tw7, uu5 {
             }
             pj1Var.R.setOnClickListener(new ij1(pj1Var, b2));
             if (bool == null || bool.booleanValue()) {
-                pj1Var.G.addView(pj1Var.R, n6f.o(-1, -2));
+                pj1Var.G.addView(pj1Var.R, o6f.o(-1, -2));
             }
             pj1Var.S = new id9(context, false);
             if (bool != null && bool.booleanValue()) {
@@ -493,22 +493,22 @@ public final class pj1 extends e implements tw7, uu5 {
             }
             pj1Var.S.setOnClickListener(new ij1(pj1Var, (byte) 3));
             if (bool == null || !bool.booleanValue()) {
-                pj1Var.G.addView(pj1Var.S, n6f.o(-1, -2));
+                pj1Var.G.addView(pj1Var.S, o6f.o(-1, -2));
             }
             aoa aoaVar = new aoa(context, (nu9) null);
             pj1Var.d = aoaVar;
-            pj1Var.L.addView(aoaVar, n6f.o(-1, -2));
+            pj1Var.L.addView(aoaVar, o6f.o(-1, -2));
             LinearLayout linearLayout2 = new LinearLayout(context);
             pj1Var.N = linearLayout2;
             linearLayout2.setOrientation(1);
-            pj1Var.L.addView(pj1Var.N, n6f.o(-1, -2));
+            pj1Var.L.addView(pj1Var.N, o6f.o(-1, -2));
             jm5 jm5Var2 = new jm5(context, 23);
             pj1Var.W = jm5Var2;
             pj1Var.N.addView(jm5Var2);
             LinearLayout linearLayout3 = new LinearLayout(context);
             pj1Var.O = linearLayout3;
             linearLayout3.setOrientation(0);
-            pj1Var.N.addView(pj1Var.O, n6f.k(23.0f, 7.0f, 23.0f, 0.0f, -1, 36));
+            pj1Var.N.addView(pj1Var.O, o6f.k(23.0f, 7.0f, 23.0f, 0.0f, -1, 36));
             EditTextBoldCursor editTextBoldCursor4 = new EditTextBoldCursor(context);
             pj1Var.I = editTextBoldCursor4;
             editTextBoldCursor4.setText(pk7.u1(pj1Var.currentAccount).P2 + "/");
@@ -527,7 +527,7 @@ public final class pj1 extends e implements tw7, uu5 {
             pj1Var.I.setSingleLine(true);
             pj1Var.I.setInputType(163840);
             pj1Var.I.setImeOptions(6);
-            pj1Var.O.addView(pj1Var.I, n6f.o(-2, 36));
+            pj1Var.O.addView(pj1Var.I, o6f.o(-2, 36));
             EditTextBoldCursor editTextBoldCursor7 = new EditTextBoldCursor(context);
             pj1Var.x = editTextBoldCursor7;
             editTextBoldCursor7.setTextSize(1, 18.0f);
@@ -544,12 +544,12 @@ public final class pj1 extends e implements tw7, uu5 {
             r1c.v(pj1Var.x, i4, null);
             pj1Var.x.setCursorSize(bm.M(20.0f));
             pj1Var.x.setCursorWidth(1.5f);
-            pj1Var.O.addView(pj1Var.x, n6f.o(-1, 36));
+            pj1Var.O.addView(pj1Var.x, o6f.o(-1, 36));
             pj1Var.x.addTextChangedListener(new oj1(pj1Var, c2 == true ? 1 : 0));
             LinearLayout linearLayout4 = new LinearLayout(context);
             pj1Var.P = linearLayout4;
             linearLayout4.setOrientation(1);
-            pj1Var.N.addView(pj1Var.P, n6f.o(-1, -2));
+            pj1Var.N.addView(pj1Var.P, o6f.o(-1, -2));
             oc6 oc6Var = new oc6(context, pj1Var, null, true, bf2.T(pj1Var.getMessagesController().M0(Long.valueOf(j))));
             pj1Var.Q = oc6Var;
             oc6Var.b(true);
@@ -563,20 +563,20 @@ public final class pj1 extends e implements tw7, uu5 {
             pj1Var.V.setGravity(wi6.a0 ? 5 : 3);
             pj1Var.V.setVisibility(8);
             pj1Var.V.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
-            pj1Var.N.addView(pj1Var.V, n6f.t(-2, -2, wi6.a0 ? 5 : 3, 20, 3, 20, 7));
+            pj1Var.N.addView(pj1Var.V, o6f.t(-2, -2, wi6.a0 ? 5 : 3, 20, 3, 20, 7));
             wxb wxbVar2 = new wxb(context, pj1Var.resourceProvider);
             pj1Var.T = wxbVar2;
-            pj1Var.L.addView(wxbVar2, n6f.o(-1, -2));
+            pj1Var.L.addView(wxbVar2, o6f.o(-1, -2));
             bi6 bi6Var = new bi6(context);
             pj1Var.h0 = bi6Var;
-            pj1Var.L.addView(bi6Var, n6f.o(-1, -2));
+            pj1Var.L.addView(bi6Var, o6f.o(-1, -2));
             LinearLayout linearLayout5 = new LinearLayout(context);
             pj1Var.M = linearLayout5;
             linearLayout5.setOrientation(1);
-            pj1Var.L.addView(pj1Var.M, n6f.o(-1, -2));
+            pj1Var.L.addView(pj1Var.M, o6f.o(-1, -2));
             wxb wxbVar3 = new wxb(context, pj1Var.resourceProvider);
             pj1Var.f0 = wxbVar3;
-            pj1Var.L.addView(wxbVar3, n6f.o(-1, -2));
+            pj1Var.L.addView(wxbVar3, o6f.o(-1, -2));
             pj1Var.m0();
         }
         return pj1Var.fragmentView;

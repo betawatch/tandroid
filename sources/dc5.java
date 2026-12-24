@@ -23,7 +23,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class dc5 {
     public static final ArrayList a = new ArrayList();
@@ -34,16 +34,16 @@ public abstract class dc5 {
         ad0 ad0Var = new ad0((k0c) null);
         ad0Var.q(user);
         mf0Var.g(user, ad0Var);
-        linearLayout.addView(mf0Var, n6f.t(76, 76, 1, 0, 24, 0, 0));
+        linearLayout.addView(mf0Var, o6f.t(76, 76, 1, 0, 24, 0, 0));
         TextView v = pb5.v(context, charSequence, 20, k0cVar);
         v.setTypeface(bm.o());
-        linearLayout.addView(v, n6f.k(24.0f, 12.0f, 24.0f, 0.0f, -1, -2));
+        linearLayout.addView(v, o6f.k(24.0f, 12.0f, 24.0f, 0.0f, -1, -2));
         String p = moc.p(user);
         if (TextUtils.isEmpty(p)) {
-            linearLayout.addView(new View(context), n6f.o(-1, 12));
+            linearLayout.addView(new View(context), o6f.o(-1, 12));
             return;
         }
-        linearLayout.addView(pb5.g(context, "@" + p, k0cVar), n6f.t(-2, -2, 1, 36, 6, 36, 12));
+        linearLayout.addView(pb5.g(context, "@" + p, k0cVar), o6f.t(-2, -2, 1, 36, 6, 36, 12));
     }
 
     public static void b(ls7 ls7Var, cc5 cc5Var) {
@@ -76,7 +76,7 @@ public abstract class dc5 {
         v.setGravity(3);
         v.setTypeface(bm.o());
         r1c.X(v, equals ? p0c.F6 : p0c.k7, k0cVar);
-        i3.addView(v, n6f.k(0.0f, 0.0f, 0.0f, equals ? 12.0f : 4.0f, -1, -2));
+        i3.addView(v, o6f.k(0.0f, 0.0f, 0.0f, equals ? 12.0f : 4.0f, -1, -2));
         if (equals) {
             M0 = jSONObject.optString("text");
             i2 = 14;
@@ -89,19 +89,19 @@ public abstract class dc5 {
         if (equals) {
             v2.setTypeface(Typeface.MONOSPACE);
         }
-        i3.addView(v2, n6f.o(-1, -2));
+        i3.addView(v2, o6f.o(-1, -2));
         zb5 zb5Var = new zb5(context, xw7.q5);
         zb5Var.addView(i3);
-        linearLayout.addView(zb5Var, n6f.k(12.0f, 4.0f, 12.0f, 0.0f, -1, -2));
+        linearLayout.addView(zb5Var, o6f.k(12.0f, 4.0f, 12.0f, 0.0f, -1, -2));
         ks7 ks7Var = new ks7(context);
-        ks7Var.getContent().addView(linearLayout, n6f.c(-2.0f, -1));
+        ks7Var.getContent().addView(linearLayout, o6f.c(-2.0f, -1));
         ls7Var.z0(ks7Var);
         LinearLayout i5 = nu9.i(context, 1);
         if (equals) {
             TextView v3 = pb5.v(context, wi6.M0(2131742479, null), 14, k0cVar);
             v3.setGravity(3);
             r1c.X(v3, p0c.t6, k0cVar);
-            i5.addView(v3, n6f.k(36.0f, 12.0f, 36.0f, 0.0f, -1, -2));
+            i5.addView(v3, o6f.k(36.0f, 12.0f, 36.0f, 0.0f, -1, -2));
         }
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
@@ -111,8 +111,8 @@ public abstract class dc5 {
         l61Var.setText(wi6.M0(2131752564, null));
         final l61 i6 = m0c.i(24, k0cVar, context, true);
         i6.setText(wi6.M0(2131742462, null));
-        linearLayout2.addView(l61Var, n6f.m(1.0f, 0, 44, 0, 6, 0));
-        linearLayout2.addView(i6, n6f.m(1.0f, 0, 44, 6, 0, 0));
+        linearLayout2.addView(l61Var, o6f.m(1.0f, 0, 44, 0, 6, 0));
+        linearLayout2.addView(i6, o6f.m(1.0f, 0, 44, 6, 0, 0));
         i5.addView(linearLayout2);
         ls7Var.B0(i5);
         final cc5 cc5Var = new cc5(ls7Var, ac5Var);
@@ -206,38 +206,38 @@ public abstract class dc5 {
         long j = ob5Var.c;
         balanceView.setText(pb5.j(j));
         f5dVar.getUsdBalanceView().setText(F.s(j, false));
-        linearLayout.addView(f5dVar, n6f.o(-1, -2));
+        linearLayout.addView(f5dVar, o6f.o(-1, -2));
         LinearLayout F2 = pb5.F(context, wi6.M0(2131742679, null), k0cVar);
         for (nb5 nb5Var : list) {
             String M0 = wi6.M0((nb5Var.b == null || nb5Var.d != null) ? 2131742369 : 2131742624, null);
             Object[] objArr = new Object[1];
             objArr[c] = pb5.C(nb5Var.a);
             LinearLayout linearLayout2 = F2;
-            linearLayout2.addView(pb5.b(context, M0, wi6.V(null, null, 2131742364, objArr), pb5.a(-nb5Var.e), nb5Var.d, k0cVar), n6f.o(-1, -2));
+            linearLayout2.addView(pb5.b(context, M0, wi6.V(null, null, 2131742364, objArr), pb5.a(-nb5Var.e), nb5Var.d, k0cVar), o6f.o(-1, -2));
             F2 = linearLayout2;
             c = 0;
         }
         LinearLayout linearLayout3 = F2;
         zb5 zb5Var = new zb5(context, xw7.P3);
         zb5Var.addView(linearLayout3);
-        linearLayout.addView(zb5Var, n6f.k(12.0f, 6.0f, 12.0f, 0.0f, -1, -2));
+        linearLayout.addView(zb5Var, o6f.k(12.0f, 6.0f, 12.0f, 0.0f, -1, -2));
         ks7 ks7Var = new ks7(context);
-        ks7Var.getContent().addView(linearLayout, n6f.c(-2.0f, -1));
+        ks7Var.getContent().addView(linearLayout, o6f.c(-2.0f, -1));
         ls7Var.z0(ks7Var);
         LinearLayout i2 = nu9.i(context, 1);
         TextView v = pb5.v(context, null, 14, k0cVar);
         r1c.X(v, p0c.t6, k0cVar);
-        i2.addView(v, n6f.k(20.0f, 16.0f, 20.0f, 16.0f, -1, -2));
+        i2.addView(v, o6f.k(20.0f, 16.0f, 20.0f, 16.0f, -1, -2));
         LinearLayout linearLayout4 = new LinearLayout(context);
         linearLayout4.setPadding(bm.M(16.0f), 0, bm.M(16.0f), bm.M(16.0f));
         l61 l61Var = new l61(k0cVar, context, true);
         l61Var.setRoundRadius(24);
         l61Var.e();
         l61Var.setText(wi6.M0(2131742614, null));
-        linearLayout4.addView(l61Var, n6f.m(1.0f, 0, 44, 0, 6, 0));
+        linearLayout4.addView(l61Var, o6f.m(1.0f, 0, 44, 0, 6, 0));
         final l61 i3 = m0c.i(24, k0cVar, context, true);
         i3.setText(wi6.M0(2131742639, null));
-        linearLayout4.addView(i3, n6f.m(1.0f, 0, 44, 6, 0, 0));
+        linearLayout4.addView(i3, o6f.m(1.0f, 0, 44, 6, 0, 0));
         i2.addView(linearLayout4);
         ls7Var.B0(i2);
         final cc5 cc5Var = new cc5(ls7Var, ac5Var);

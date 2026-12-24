@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class oce extends t43 {
     public final eo7 b;
@@ -14,6 +14,6 @@ public final class oce extends t43 {
     public final Object a(Object obj) {
         uxf b = cyf.b();
         eo7 eo7Var = this.b;
-        return new x5f(eo7Var, (rqb) obj, b, new zob(eo7Var.b()));
+        return new y5f(eo7Var, (rqb) obj, b, new zob(eo7Var.b()));
     }
 }

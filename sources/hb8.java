@@ -10,7 +10,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hb8 extends FrameLayout implements mt3 {
     public final TextView a;
@@ -32,7 +32,7 @@ public final class hb8 extends FrameLayout implements mt3 {
         this.d = new hd9(this);
         mf0 mf0Var = new mf0(activity);
         this.c = mf0Var;
-        addView(mf0Var, n6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 8.0f, 21.0f, 0.0f));
+        addView(mf0Var, o6f.d(48, 48.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 8.0f, 21.0f, 0.0f));
         TextView textView = new TextView(activity);
         this.a = textView;
         r1c.X(textView, p0c.A6, null);
@@ -41,7 +41,7 @@ public final class hb8 extends FrameLayout implements mt3 {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity((wi6.a0 ? 5 : 3) | 16);
         boolean z = wi6.a0;
-        addView(textView, n6f.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 81, 10.0f, z ? 81 : 21, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 81, 10.0f, z ? 81 : 21, 0.0f));
         TextView textView2 = new TextView(activity);
         this.b = textView2;
         r1c.X(textView2, p0c.t6, null);
@@ -52,7 +52,7 @@ public final class hb8 extends FrameLayout implements mt3 {
         textView2.setSingleLine(true);
         textView2.setPadding(0, 0, 0, 0);
         boolean z2 = wi6.a0;
-        addView(textView2, n6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 81, 35.0f, z2 ? 81 : 21, 0.0f));
+        addView(textView2, o6f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 81, 35.0f, z2 ? 81 : 21, 0.0f));
         setWillNotDraw(false);
     }
 

@@ -7,7 +7,7 @@ import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class t30 implements sxf {
     public long a;
@@ -53,21 +53,21 @@ public final class t30 implements sxf {
     public final u30 a() {
         Object obj;
         if (!((y4c) this.b).p() && (obj = this.c) != null) {
-            uaf.f(((y4c) this.b).b(obj) != -1);
+            vaf.f(((y4c) this.b).b(obj) != -1);
         }
         return new u30(this);
     }
 
     @Override // sxf
     public final oy zza() {
-        x5f x5fVar = (x5f) this.b;
-        oof oofVar = (oof) this.c;
+        y5f y5fVar = (y5f) this.b;
+        pof pofVar = (pof) this.c;
         long j = this.a;
         qac qacVar = new qac((byte) 4);
-        qacVar.d = xnf.b;
+        qacVar.d = ynf.b;
         b0e b0eVar = new b0e((byte) 14);
-        b0eVar.d = x5fVar.e.a();
-        b0eVar.b = oofVar;
+        b0eVar.d = y5fVar.e.a();
+        b0eVar.b = pofVar;
         b0eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
         qacVar.f = new ouf(b0eVar);
         return new oy(qacVar, 0);

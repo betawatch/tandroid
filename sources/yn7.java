@@ -6,7 +6,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class yn7 {
     public static final ArrayList a = new ArrayList();
@@ -170,7 +170,7 @@ public abstract class yn7 {
             ArrayList arrayList = a;
             if (arrayList.size() > 0) {
                 arrayList.get(0).getClass();
-                gic.e();
+                xhc.e();
                 return null;
             }
         }
@@ -292,7 +292,7 @@ public abstract class yn7 {
             return -1;
         }
         arrayList.get(0).getClass();
-        gic.e();
+        xhc.e();
         return 0;
     }
 

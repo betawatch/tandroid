@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class js extends gi9 {
     public final /* synthetic */ byte c;
@@ -203,7 +203,7 @@ public final class js extends gi9 {
                     textView.setText(spannableString);
                     r12 = 0;
                 }
-                nsVar.b(m6f.a(k96Var), false);
+                nsVar.b(n6f.a(k96Var), false);
                 int M = bm.M(18.0f);
                 int i8 = p0c.c6;
                 r1c.R(msVar, p0c.h0(M, M, M, M, 0, p0c.v0(r12, i8, false), -16777216), r12, r1c.M(i8), r12);
@@ -434,13 +434,13 @@ public final class js extends gi9 {
                 ms msVar = new ms(context);
                 nsVar.c = msVar;
                 msVar.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-                nsVar.addView(msVar, n6f.r(58, 58, 1));
+                nsVar.addView(msVar, o6f.r(58, 58, 1));
                 TextView textView = new TextView(context);
                 nsVar.d = textView;
                 textView.setSingleLine();
                 textView.setTextSize(1, 13.0f);
                 textView.setTextColor(p0c.v0(null, p0c.A6, false));
-                nsVar.addView(textView, n6f.t(-2, -2, 1, 0, 4, 0, 0));
+                nsVar.addView(textView, o6f.t(-2, -2, 1, 0, 4, 0, 0));
                 paint.setStyle(Paint.Style.STROKE);
                 paint.setStrokeWidth(Math.max(2, bm.M(0.5f)));
                 paint2.setColor(-1);
@@ -473,7 +473,7 @@ public final class js extends gi9 {
                 ud6Var.setSingleLine();
                 ud6Var.setMaxLines(1);
                 ud6Var.setLayoutParams(new oi9(-2, bm.M(28.0f)));
-                bdf.b(ud6Var, 0.075f, 1.4f);
+                cdf.b(ud6Var, 0.075f, 1.4f);
                 return new lh9(ud6Var);
         }
     }

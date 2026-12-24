@@ -37,7 +37,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class n29 extends ai9 {
     public final Context c;
@@ -1356,7 +1356,7 @@ public final class n29 extends ai9 {
                 l61Var.f();
                 l61Var.i(wi6.M0(2131746300, null), false, true);
                 l61Var.setOnClickListener(new a29(this, b));
-                frameLayout.addView(l61Var, n6f.d(-1, 48.0f, xw7.D1, 18.0f, 14.0f, 18.0f, 14.0f));
+                frameLayout.addView(l61Var, o6f.d(-1, 48.0f, xw7.D1, 18.0f, 14.0f, 18.0f, 14.0f));
                 view = frameLayout;
                 jm5Var = view;
                 break;

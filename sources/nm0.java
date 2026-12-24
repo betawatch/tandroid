@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.NinePatchDrawable;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class nm0 extends r7e {
     public NinePatchDrawable d;
@@ -65,7 +65,7 @@ public final class nm0 extends r7e {
         Rect rect = this.c;
         if (ninePatchDrawable == null || this.e != j) {
             this.e = j;
-            NinePatchDrawable b = e9f.b(this.f, i, pm0Var.b, qm0Var.V, qm0Var.x, qm0Var.W, Color.alpha(i) == 255 ? i : 1);
+            NinePatchDrawable b = f9f.b(this.f, i, pm0Var.b, qm0Var.V, qm0Var.x, qm0Var.W, Color.alpha(i) == 255 ? i : 1);
             this.d = b;
             b.getPadding(rect);
         }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ka3 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -47,7 +47,7 @@ public final class ka3 extends lsb implements ow4 {
             case 0:
                 boolean z = this.b;
                 if (!z) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     this.b = true;
                     if (((eb3) obj2).e(this) == j03Var) {
                         return j03Var;
@@ -57,13 +57,13 @@ public final class ka3 extends lsb implements ow4 {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 return emc.a;
             default:
                 boolean z2 = this.b;
                 if (!z2) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     jq4 data = ((b26) obj2).c.a.getData();
                     this.b = true;
                     obj = k1f.b(data, this);
@@ -75,7 +75,7 @@ public final class ka3 extends lsb implements ow4 {
                         cub.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    icf.b(obj);
+                    jcf.b(obj);
                 }
                 ir7 ir7Var = (ir7) obj;
                 return ir7Var != null ? ir7Var.a() : x54.a;

@@ -5,7 +5,7 @@ import android.util.Log;
 import java.util.Map;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xk9 implements ina {
     public static final int g;
@@ -88,7 +88,7 @@ public final class xk9 implements ina {
                 nz2 nz2Var2 = null;
                 j03 j03Var = j03.a;
                 if (i != 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     or7Var = this.f;
                     if (!or7Var.c() && !fnaVar.b()) {
                         return emcVar;
@@ -100,7 +100,7 @@ public final class xk9 implements ina {
                         if (i == 2) {
                             or7Var3 = wk9Var.a;
                             try {
-                                icf.b(obj);
+                                jcf.b(obj);
                                 str = ((jx5) obj).a;
                                 if (!str.equals("")) {
                                     Log.w("FirebaseSessions", "Error getting Firebase Installation ID. Skipping this Session Event.");
@@ -144,7 +144,7 @@ public final class xk9 implements ina {
                             }
                             or7Var2 = wk9Var.a;
                             try {
-                                icf.b(obj);
+                                jcf.b(obj);
                                 or7Var2.f(null);
                                 return emcVar;
                             } catch (Throwable th2) {
@@ -155,7 +155,7 @@ public final class xk9 implements ina {
                         throw th;
                     }
                     or7 or7Var4 = wk9Var.a;
-                    icf.b(obj);
+                    jcf.b(obj);
                     or7Var = or7Var4;
                 }
                 if (fnaVar.b()) {

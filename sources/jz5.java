@@ -15,7 +15,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jz5 implements cqc {
     public final /* synthetic */ byte a;
@@ -85,7 +85,7 @@ public final /* synthetic */ class jz5 implements cqc {
                         dj2Var.setBackground(p0c.L0(false));
                         dj2Var.e(wi6.M0(2131748151, null), "", zArr[0], false, false);
                         dj2Var.setPadding(wi6.a0 ? bm.M(16.0f) : bm.M(8.0f), 0, wi6.a0 ? bm.M(8.0f) : bm.M(16.0f), 0);
-                        frameLayout.addView(dj2Var, n6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                        frameLayout.addView(dj2Var, o6f.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                         dj2Var.setOnClickListener(new xe(zArr, (byte) 10));
                         i = 1;
                         final boolean[] zArr2 = new boolean[i];

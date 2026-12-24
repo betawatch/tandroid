@@ -11,7 +11,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ti4 extends FrameLayout {
     public final TextView a;
@@ -36,7 +36,7 @@ public final class ti4 extends FrameLayout {
         }
         textView.setPadding(i2, 0, i, 0);
         boolean z = wi6.a0;
-        addView(textView, n6f.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
@@ -48,7 +48,7 @@ public final class ti4 extends FrameLayout {
         imageView.setImageDrawable(new jp2(drawable, drawable2));
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         boolean z2 = wi6.a0;
-        addView(imageView, n6f.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
+        addView(imageView, o6f.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
     }
 
     @Override // android.view.View

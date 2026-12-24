@@ -15,7 +15,7 @@ import android.view.ViewConfiguration;
 import android.view.animation.OvershootInterpolator;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class a44 extends bi9 {
     public boolean f3;
@@ -66,7 +66,7 @@ public final class a44 extends bi9 {
             int i = 0;
             while (i < getChildCount()) {
                 if (RecyclerView.U(getChildAt(i)) == n54Var.s2 - 1) {
-                    float interpolation = a73.g.getInterpolation(t7f.a((SystemClock.elapsedRealtime() - n54Var.u2) / 140.0f, 0.0f, 1.0f));
+                    float interpolation = a73.g.getInterpolation(u7f.a((SystemClock.elapsedRealtime() - n54Var.u2) / 140.0f, 0.0f, 1.0f));
                     if (interpolation < 1.0f && (Build.VERSION.SDK_INT < 30 || !canvas.quickReject(r15.getLeft(), r15.getTop(), r15.getRight(), r15.getBottom()))) {
                         float f = 1.0f - interpolation;
                         canvas2 = canvas;
@@ -97,7 +97,7 @@ public final class a44 extends bi9 {
         if (z && n54Var.r2 != null && n54Var.s2 >= 0) {
             for (int i = 0; i < getChildCount(); i++) {
                 if (RecyclerView.U(getChildAt(i)) == n54Var.s2 - 1) {
-                    float interpolation = a73.g.getInterpolation(t7f.a((SystemClock.elapsedRealtime() - n54Var.u2) / 140.0f, 0.0f, 1.0f));
+                    float interpolation = a73.g.getInterpolation(u7f.a((SystemClock.elapsedRealtime() - n54Var.u2) / 140.0f, 0.0f, 1.0f));
                     if (interpolation < 1.0f) {
                         float f = 1.0f - interpolation;
                         canvas.saveLayerAlpha(r12.getLeft(), r12.getTop(), r12.getRight(), r12.getBottom(), (int) (255.0f * f), 31);

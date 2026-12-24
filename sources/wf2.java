@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class wf2 extends ai9 {
     public final Context c;
@@ -1110,16 +1110,16 @@ public final class wf2 extends ai9 {
                 sb.append(" ");
                 sb.append(wi6.M0(xf2Var.L ? 2131754451 : 2131754450, null));
                 joVar2.setText(sb.toString());
-                xf2Var.e.addView(xf2Var.f, n6f.e(-2, -2, 17));
+                xf2Var.e.addView(xf2Var.f, o6f.e(-2, -2, 17));
                 xf2Var.e.setBackground(g0c.f(p0c.xi, 4.0f));
                 xf2Var.e.setOnClickListener(new u81(this, (byte) 15));
-                xf2Var.d.addView(xf2Var.e, n6f.d(-1, 48.0f, xw7.D1, 14.0f, 28.0f, 14.0f, 14.0f));
+                xf2Var.d.addView(xf2Var.e, o6f.d(-1, 48.0f, xw7.D1, 14.0f, 28.0f, 14.0f, 14.0f));
                 xf2Var.d.setLayoutParams(new oi9(-1, -2));
                 View view = new View(context);
                 r1c.h(i3, null, view);
                 xf2Var.d.setClipChildren(false);
                 xf2Var.d.setClipToPadding(false);
-                xf2Var.d.addView(view, n6f.d(-1, 800.0f, 87, 0.0f, 0.0f, 0.0f, -800.0f));
+                xf2Var.d.addView(view, o6f.d(-1, 800.0f, 87, 0.0f, 0.0f, 0.0f, -800.0f));
                 vncVar = xf2Var.d;
                 break;
             case 10:

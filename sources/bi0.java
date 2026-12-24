@@ -8,7 +8,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class bi0 {
     public final ArrayList a = new ArrayList(1);
@@ -61,7 +61,7 @@ public abstract class bi0 {
     public final void l(g77 g77Var, vq8 vq8Var, bd3 bd3Var) {
         Looper myLooper = Looper.myLooper();
         Looper looper = this.e;
-        uaf.f(looper == null || looper == myLooper);
+        vaf.f(looper == null || looper == myLooper);
         this.g = vq8Var;
         this.h = bd3Var;
         y4c y4cVar = this.f;
@@ -115,7 +115,7 @@ public abstract class bi0 {
             ce3 ce3Var = (ce3) de3Var.d.get(b);
             if (ce3Var != null) {
                 HashMap hashMap = ce3Var.b;
-                uaf.p(hashMap.containsKey(b));
+                vaf.p(hashMap.containsKey(b));
                 be3 be3Var = (be3) hashMap.get(b);
                 be3Var.getClass();
                 be3Var.x = false;

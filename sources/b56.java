@@ -2,7 +2,7 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b56 implements Runnable {
     public final /* synthetic */ byte a;
@@ -68,7 +68,7 @@ public final /* synthetic */ class b56 implements Runnable {
                         w56Var.setSelected(false);
                         w56Var.setOnClickListener(new uf5(ga5Var, (byte) 19));
                         w56Var.setOnLongClickListener(new yt(y56Var, (byte) 5));
-                        y56Var.u1.a(w56Var, n6f.o(-1, 48));
+                        y56Var.u1.a(w56Var, o6f.o(-1, 48));
                         i++;
                     }
                 }

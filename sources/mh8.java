@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class mh8 {
     public static volatile mh8 j;
@@ -491,7 +491,7 @@ public final class mh8 {
             }
             int i4 = intValue + 1;
             if (i4 <= 1) {
-                uaf.c(i4, "invalid count: %s", i4 >= 0);
+                vaf.c(i4, "invalid count: %s", i4 >= 0);
                 str2 = i4 == 0 ? "" : ".";
             } else {
                 long j2 = i4;

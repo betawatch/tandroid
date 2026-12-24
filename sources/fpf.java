@@ -1,33 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class fpf extends c4 {
-    public static final Parcelable.Creator<fpf> CREATOR = new ejf((byte) 10);
-    public final String a;
-    public final float b;
-    public final String c;
-    public final int d;
+public final class fpf extends xxf {
+    private static final fpf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private emf zzg;
 
-    public fpf(float f, int i, String str, String str2) {
-        this.a = str;
-        this.b = f;
-        this.c = str2;
-        this.d = i;
+    static {
+        fpf fpfVar = new fpf();
+        zzb = fpfVar;
+        xxf.e(fpf.class, fpfVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 1, this.a);
-        ucf.q(parcel, 2, 4);
-        parcel.writeFloat(this.b);
-        ucf.l(parcel, 3, this.c);
-        ucf.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        ucf.s(parcel, r);
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", gxf.n, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new fpf();
+        }
+        if (i2 == 4) {
+            return new xre(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

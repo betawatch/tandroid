@@ -13,7 +13,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class y19 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public class y19 extends FrameLayout {
             i2 = 3;
             f = 27.0f;
         }
-        addView(imageView, n6f.d(24, 24.0f, i2, f, 6.0f, z ? 27.0f : 0.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, i2, f, 6.0f, z ? 27.0f : 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         textView.setText(str);
         xu2.s(textView, i6, uk5Var.H0, 1, 14.0f);
@@ -52,7 +52,7 @@ public class y19 extends FrameLayout {
             f2 = 68.0f;
             i3 = 3;
         }
-        addView(textView, n6f.d(-2, -2.0f, i3, f2, 0.0f, z ? 68.0f : 27.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i3, f2, 0.0f, z ? 68.0f : 27.0f, 0.0f));
         ud6 ud6Var = new ud6(getContext(), null);
         ud6Var.setText(charSequence);
         ud6Var.setTextSize(1, 14.0f);
@@ -67,7 +67,7 @@ public class y19 extends FrameLayout {
             i4 = 68;
             i5 = 3;
         }
-        addView(ud6Var, n6f.d(-2, -2.0f, i5, i4 - 4, 18.0f, (z ? 68 : 27) - 4, 0.0f));
+        addView(ud6Var, o6f.d(-2, -2.0f, i5, i4 - 4, 18.0f, (z ? 68 : 27) - 4, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -319,7 +319,7 @@ public class y19 extends FrameLayout {
             i2 = 3;
             f = 24.0f;
         }
-        addView(imageView, n6f.d(24, 24.0f, i2, f, 8.0f, z ? 24.0f : 0.0f, 0.0f));
+        addView(imageView, o6f.d(24, 24.0f, i2, f, 8.0f, z ? 24.0f : 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         textView.setText(str);
         xu2.s(textView, i5, uk5Var.H0, 1, 15.0f);
@@ -330,7 +330,7 @@ public class y19 extends FrameLayout {
             i3 = 3;
             f2 = 66.0f;
         }
-        addView(textView, n6f.d(-2, -2.0f, i3, f2, 0.0f, z ? 66.0f : 12.0f, 0.0f));
+        addView(textView, o6f.d(-2, -2.0f, i3, f2, 0.0f, z ? 66.0f : 12.0f, 0.0f));
         ud6 ud6Var = new ud6(getContext(), null);
         ud6Var.setText(charSequence);
         ud6Var.setTextSize(1, 14.0f);
@@ -345,7 +345,7 @@ public class y19 extends FrameLayout {
             i4 = 3;
             f3 = 66.0f;
         }
-        addView(ud6Var, n6f.d(-2, -2.0f, i4, f3, 21.0f, z ? 66.0f : 12.0f, 0.0f));
+        addView(ud6Var, o6f.d(-2, -2.0f, i4, f3, 21.0f, z ? 66.0f : 12.0f, 0.0f));
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

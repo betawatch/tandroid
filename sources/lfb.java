@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class lfb extends FrameLayout implements h0c {
     public final TextView E;
@@ -53,7 +53,7 @@ public final class lfb extends FrameLayout implements h0c {
         mf0Var.setAspectFit(true);
         mf0Var.setLayerNum(1);
         boolean z = wi6.a0;
-        addView(mf0Var, n6f.d(40, 40.0f, (z ? 5 : 3) | 48, z ? 0.0f : 13.0f, 9.0f, z ? 13.0f : 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(40, 40.0f, (z ? 5 : 3) | 48, z ? 0.0f : 13.0f, 9.0f, z ? 13.0f : 0.0f, 0.0f));
         if (i != 0) {
             ImageView imageView = new ImageView(context);
             this.h = imageView;
@@ -73,7 +73,7 @@ public final class lfb extends FrameLayout implements h0c {
                 r1c.s(imageView, i3, null, mode);
                 imageView.setImageResource(R.drawable.msg_actions);
                 imageView.setContentDescription(wi6.M0(2131754834, null));
-                addView(imageView, n6f.e(40, 40, (wi6.a0 ? 3 : 5) | 16));
+                addView(imageView, o6f.e(40, 40, (wi6.a0 ? 3 : 5) | 16));
                 ImageView imageView2 = new ImageView(context);
                 this.n = imageView2;
                 imageView2.setAlpha(0.0f);
@@ -81,18 +81,18 @@ public final class lfb extends FrameLayout implements h0c {
                 imageView2.setScaleType(scaleType);
                 imageView2.setImageResource(R.drawable.list_reorder);
                 r1c.s(imageView2, i3, null, mode);
-                addView(imageView2, n6f.h(58.0f, 58.0f, 8388613));
+                addView(imageView2, o6f.h(58.0f, 58.0f, 8388613));
                 yi2 yi2Var = new yi2(21, null, context);
                 this.e = yi2Var;
                 yi2Var.b(-1, p0c.X5, p0c.e7);
                 yi2Var.setDrawUnchecked(false);
                 yi2Var.setDrawBackgroundAsArc(3);
-                addView(yi2Var, n6f.i(24.0f, 24.0f, 8388611, 34.0f, 30.0f, 0.0f, 0.0f));
+                addView(yi2Var, o6f.i(24.0f, 24.0f, 8388611, 34.0f, 30.0f, 0.0f, 0.0f));
             } else if (i == 3) {
                 r1c.s(imageView, p0c.vi, null, PorterDuff.Mode.MULTIPLY);
                 imageView.setImageResource(R.drawable.floating_check);
                 boolean z2 = wi6.a0;
-                addView(imageView, n6f.d(40, 40.0f, (z2 ? 3 : 5) | 48, z2 ? 10 : 0, 9.0f, z2 ? 0 : 10, 0.0f));
+                addView(imageView, o6f.d(40, 40.0f, (z2 ? 3 : 5) | 48, z2 ? 10 : 0, 9.0f, z2 ? 0 : 10, 0.0f));
             }
         }
         FrameLayout frameLayout = new FrameLayout(getContext());
@@ -114,8 +114,8 @@ public final class lfb extends FrameLayout implements h0c {
         textView.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
         textView.setGravity(17);
         textView.setOnClickListener(new f20(this, (byte) 16));
-        frameLayout.addView(textView, n6f.h(-2.0f, 28.0f, (wi6.a0 ? 3 : 5) | 16));
-        bdf.a(textView);
+        frameLayout.addView(textView, o6f.h(-2.0f, 28.0f, (wi6.a0 ? 3 : 5) | 16));
+        cdf.a(textView);
         TextView textView2 = new TextView(context);
         this.F = textView2;
         textView2.setTextSize(1, 14.0f);
@@ -129,8 +129,8 @@ public final class lfb extends FrameLayout implements h0c {
         textView2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
         textView2.setGravity(17);
         textView2.setOnClickListener(new f20(this, (byte) 16));
-        frameLayout.addView(textView2, n6f.i(-2.0f, 32.0f, (wi6.a0 ? 3 : 5) | 16, 0.0f, -2.0f, 0.0f, 0.0f));
-        bdf.a(textView2);
+        frameLayout.addView(textView2, o6f.i(-2.0f, 32.0f, (wi6.a0 ? 3 : 5) | 16, 0.0f, -2.0f, 0.0f, 0.0f));
+        cdf.a(textView2);
         cv8 cv8Var = new cv8(bm.M(4.0f), null, context, false);
         this.G = cv8Var;
         cv8Var.setIcon(R.raw.unlock_icon);
@@ -146,10 +146,10 @@ public final class lfb extends FrameLayout implements h0c {
             cv8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         } catch (Exception unused) {
         }
-        this.y.addView(this.G, n6f.h(-2.0f, 28.0f, (wi6.a0 ? 3 : 5) | 16));
-        bdf.a(this.G);
+        this.y.addView(this.G, o6f.h(-2.0f, 28.0f, (wi6.a0 ? 3 : 5) | 16));
+        cdf.a(this.G);
         this.y.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-        addView(this.y, n6f.d(-2, -1.0f, wi6.a0 ? 3 : 5, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(this.y, o6f.d(-2, -1.0f, wi6.a0 ? 3 : 5, 0.0f, 0.0f, 0.0f, 0.0f));
         this.y.setOnClickListener(new wsa(this, (byte) 16));
         cc9 cc9Var = new cc9(context, (byte) 4);
         this.b = cc9Var;
@@ -161,15 +161,15 @@ public final class lfb extends FrameLayout implements h0c {
         cc9Var.setMaxLines(1);
         cc9Var.setSingleLine(true);
         cc9Var.setEllipsize(TextUtils.TruncateAt.END);
-        cc9Var.setGravity(n6f.y());
-        addView(cc9Var, n6f.i(-2.0f, -2.0f, 8388611, 71.0f, 9.0f, 70.0f, 0.0f));
+        cc9Var.setGravity(o6f.y());
+        addView(cc9Var, o6f.i(-2.0f, -2.0f, 8388611, 71.0f, 9.0f, 70.0f, 0.0f));
         TextView textView3 = new TextView(context);
         this.c = textView3;
         r1c.X(textView3, p0c.t6, null);
         vu8.x(textView3, 1, 13.0f, 1, 1);
         textView3.setSingleLine(true);
-        textView3.setGravity(n6f.y());
-        addView(textView3, n6f.i(-2.0f, -2.0f, 8388611, 71.0f, 32.0f, 70.0f, 0.0f));
+        textView3.setGravity(o6f.y());
+        addView(textView3, o6f.i(-2.0f, -2.0f, 8388611, 71.0f, 32.0f, 70.0f, 0.0f));
         if (i == 3) {
             ImageView imageView3 = new ImageView(context);
             this.H = imageView3;
@@ -183,7 +183,7 @@ public final class lfb extends FrameLayout implements h0c {
             r1c.j(imageView3, d02, null, M5, null);
             imageView3.setVisibility(8);
             boolean z3 = wi6.a0;
-            addView(imageView3, n6f.d(-2, -2.0f, (z3 ? 3 : 5) | 16, z3 ? 4.0f : 0.0f, 0.0f, z3 ? 0.0f : 4.0f, 0.0f));
+            addView(imageView3, o6f.d(-2, -2.0f, (z3 ? 3 : 5) | 16, z3 ? 4.0f : 0.0f, 0.0f, z3 ? 0.0f : 4.0f, 0.0f));
         }
         e(0);
     }

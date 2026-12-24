@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class od9 {
     public final long a;
@@ -17,12 +17,12 @@ public final class od9 {
     public final od9 a(od9 od9Var, String str) {
         od9 od9Var2;
         long j;
-        String c = xgf.c(str, this.c);
+        String c = ygf.c(str, this.c);
         if (od9Var == null) {
             return null;
         }
         long j2 = od9Var.b;
-        if (!c.equals(xgf.c(str, od9Var.c))) {
+        if (!c.equals(ygf.c(str, od9Var.c))) {
             return null;
         }
         long j3 = this.b;

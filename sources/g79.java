@@ -4,13 +4,13 @@ import android.net.Uri;
 import android.os.Looper;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class g79 extends bi0 {
     public final v93 i;
     public final e78 j;
     public final qu3 k;
-    public final klf l;
+    public final llf l;
     public final int m;
     public final is4 n;
     public boolean o = true;
@@ -21,12 +21,12 @@ public final class g79 extends bi0 {
     public ufc t;
     public p07 u;
 
-    public g79(p07 p07Var, v93 v93Var, e78 e78Var, qu3 qu3Var, klf klfVar, int i, is4 is4Var) {
+    public g79(p07 p07Var, v93 v93Var, e78 e78Var, qu3 qu3Var, llf llfVar, int i, is4 is4Var) {
         this.u = p07Var;
         this.i = v93Var;
         this.j = e78Var;
         this.k = qu3Var;
-        this.l = klfVar;
+        this.l = llfVar;
         this.m = i;
         this.n = is4Var;
     }

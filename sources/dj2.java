@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class dj2 extends FrameLayout {
     public final byte E;
@@ -63,19 +63,19 @@ public final class dj2 extends FrameLayout {
             }
             if (i == 3) {
                 bj2Var.setGravity(19);
-                addView(bj2Var, n6f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
+                addView(bj2Var, o6f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
                 bj2Var.setPadding(0, 0, 0, bm.M(3.0f));
             } else {
                 bj2Var.setRightPadding(bm.M(i2));
                 bj2Var.setGravity((wi6.a0 ? 5 : 3) | 16);
                 if (i == 2) {
                     boolean z3 = wi6.a0;
-                    addView(bj2Var, n6f.d(-1, -2.0f, (z3 ? 5 : 3) | 16, z3 ? 8 : 29, 0.0f, z3 ? 29 : 8, 0.0f));
+                    addView(bj2Var, o6f.d(-1, -2.0f, (z3 ? 5 : 3) | 16, z3 ? 8 : 29, 0.0f, z3 ? 29 : 8, 0.0f));
                 } else {
                     int i3 = a() ? 56 : 46;
                     i3 = i == 7 ? i3 + 39 : i3;
                     boolean z4 = wi6.a0;
-                    addView(bj2Var, n6f.d(-1, -2.0f, (z4 ? 5 : 3) | 16, z4 ? i2 : (i2 - 17) + i3, 0.0f, z4 ? (i2 - 17) + i3 : i2, 0.0f));
+                    addView(bj2Var, o6f.d(-1, -2.0f, (z4 ? 5 : 3) | 16, z4 ? i2 : (i2 - 17) + i3, 0.0f, z4 ? (i2 - 17) + i3 : i2, 0.0f));
                 }
             }
             this.e = bj2Var;
@@ -94,19 +94,19 @@ public final class dj2 extends FrameLayout {
             }
             if (i == 3) {
                 dg1Var.setGravity(19);
-                addView(dg1Var, n6f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
+                addView(dg1Var, o6f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
                 dg1Var.setPadding(0, 0, 0, bm.M(3.0f));
             } else {
                 dg1Var.setGravity((wi6.a0 ? 5 : 3) | 16);
                 if (i == 2) {
                     boolean z5 = wi6.a0;
-                    addView(dg1Var, n6f.d(-1, -2.0f, (z5 ? 5 : 3) | 16, z5 ? 8 : 29, 0.0f, z5 ? 29 : 8, 0.0f));
+                    addView(dg1Var, o6f.d(-1, -2.0f, (z5 ? 5 : 3) | 16, z5 ? 8 : 29, 0.0f, z5 ? 29 : 8, 0.0f));
                 } else {
                     int i4 = a() ? 56 : 46;
                     i4 = i == 7 ? i4 + 39 : i4;
                     int i5 = a() ? -2 : -1;
                     boolean z6 = wi6.a0;
-                    addView(dg1Var, n6f.d(i5, -2.0f, (z6 ? 5 : 3) | 16, z6 ? i2 : (i2 - 17) + i4, 0.0f, z6 ? (i2 - 17) + i4 : i2, 0.0f));
+                    addView(dg1Var, o6f.d(i5, -2.0f, (z6 ? 5 : 3) | 16, z6 ? i2 : (i2 - 17) + i4, 0.0f, z6 ? (i2 - 17) + i4 : i2, 0.0f));
                 }
             }
             this.e = dg1Var;
@@ -121,7 +121,7 @@ public final class dj2 extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity((wi6.a0 ? 3 : 5) | 16);
         float f = i2;
-        addView(textView, n6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f));
+        addView(textView, o6f.d(-2, -1.0f, (wi6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f));
         if (a()) {
             yi2 yi2Var = new yi2(21, k0cVar, context);
             this.r = yi2Var;
@@ -131,7 +131,7 @@ public final class dj2 extends FrameLayout {
             yi2Var.setDrawBackgroundAsArc(10);
             this.F = (byte) 21;
             boolean z7 = wi6.a0;
-            addView(yi2Var, n6f.d(21, 21.0f, (z7 ? 5 : 3) | 48, z7 ? 0 : i2, 16.0f, z7 ? i2 : 0, 0.0f));
+            addView(yi2Var, o6f.d(21, 21.0f, (z7 ? 5 : 3) | 48, z7 ? 0 : i2, 16.0f, z7 ? i2 : 0, 0.0f));
         } else {
             if (i != 1 && i != 5) {
                 z2 = false;
@@ -142,32 +142,32 @@ public final class dj2 extends FrameLayout {
             this.F = (byte) 18;
             if (i == 5) {
                 boolean z8 = wi6.a0;
-                addView(checkBoxSquare, n6f.d(18, 18.0f, (z8 ? 5 : 3) | 16, z8 ? 0 : i2, 0.0f, z8 ? i2 : 0, 0.0f));
+                addView(checkBoxSquare, o6f.d(18, 18.0f, (z8 ? 5 : 3) | 16, z8 ? 0 : i2, 0.0f, z8 ? i2 : 0, 0.0f));
             } else if (i == 3) {
-                addView(checkBoxSquare, n6f.d(18, 18.0f, 51, 0.0f, 15.0f, 0.0f, 0.0f));
+                addView(checkBoxSquare, o6f.d(18, 18.0f, 51, 0.0f, 15.0f, 0.0f, 0.0f));
             } else {
                 boolean z9 = wi6.a0;
                 if (i == 2) {
-                    addView(checkBoxSquare, n6f.d(18, 18.0f, (z9 ? 5 : 3) | 48, 0.0f, 15.0f, 0.0f, 0.0f));
+                    addView(checkBoxSquare, o6f.d(18, 18.0f, (z9 ? 5 : 3) | 48, 0.0f, 15.0f, 0.0f, 0.0f));
                 } else {
-                    addView(checkBoxSquare, n6f.d(18, 18.0f, (z9 ? 5 : 3) | 48, z9 ? 0 : i2, 16.0f, z9 ? i2 : 0, 0.0f));
+                    addView(checkBoxSquare, o6f.d(18, 18.0f, (z9 ? 5 : 3) | 48, z9 ? 0 : i2, 16.0f, z9 ? i2 : 0, 0.0f));
                 }
             }
         }
         if (i == 6) {
             cj2 cj2Var = new cj2(this, context, R.drawable.msg_folders_groups);
             this.w = cj2Var;
-            addView(cj2Var, n6f.i(-2.0f, -2.0f, 8388629, f, 0.0f, i2 - 11, 0.0f));
+            addView(cj2Var, o6f.i(-2.0f, -2.0f, 8388629, f, 0.0f, i2 - 11, 0.0f));
         } else if (i == 8) {
             cj2 cj2Var2 = new cj2(this, context, 0);
             this.w = cj2Var2;
-            addView(cj2Var2, n6f.i(-2.0f, -2.0f, 8388629, f, 0.0f, i2 - 11, 0.0f));
+            addView(cj2Var2, o6f.i(-2.0f, -2.0f, 8388629, f, 0.0f, i2 - 11, 0.0f));
         } else if (i == 7) {
             this.y = new ad0((k0c) null);
             mf0 mf0Var = new mf0(context);
             this.x = mf0Var;
             mf0Var.setRoundRadius(bm.M(17.0f));
-            addView(mf0Var, n6f.i(34.0f, 34.0f, 8388627, 56.0f, 0.0f, 0.0f, 0.0f));
+            addView(mf0Var, o6f.i(34.0f, 34.0f, 8388627, 56.0f, 0.0f, 0.0f, 0.0f));
         }
         g();
     }
@@ -203,7 +203,7 @@ public final class dj2 extends FrameLayout {
                 n1c M = r1c.M(i);
                 view2.setBackground(d0);
                 r1c.j(view2, d0, null, M, k0cVar);
-                addView(this.J, n6f.e(-1, -1, xw7.D1));
+                addView(this.J, o6f.e(-1, -1, xw7.D1));
             }
             this.J.setOnClickListener(k1Var);
         } else if (view != null) {
@@ -222,7 +222,7 @@ public final class dj2 extends FrameLayout {
         if (view3 == null) {
             View view4 = new View(getContext());
             this.K = view4;
-            addView(view4, n6f.e(56, -1, wi6.a0 ? 5 : 3));
+            addView(view4, o6f.e(56, -1, wi6.a0 ? 5 : 3));
         }
         this.K.setOnClickListener(tVar);
     }
@@ -412,7 +412,7 @@ public final class dj2 extends FrameLayout {
             Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
             r1c.x(this, mutate, p0c.A6, this.b, PorterDuff.Mode.MULTIPLY);
             this.s.setBackground(mutate);
-            addView(this.s, n6f.e(16, 16, 16));
+            addView(this.s, o6f.e(16, 16, 16));
         }
         f();
         this.s.animate().cancel();

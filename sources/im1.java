@@ -32,7 +32,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class im1 extends rg0 implements tw7, mr5 {
     public boolean E;
@@ -581,7 +581,7 @@ public class im1 extends rg0 implements tw7, mr5 {
                     }
                 }
                 if (fc7Var.J0 != -1) {
-                    bdf.b(this, 0.02f, 1.2f);
+                    cdf.b(this, 0.02f, 1.2f);
                     this.r0 = Math.max(bm.M(250.0f), in5.a(fc7Var.v, (TextPaint) T("paintChatActionText")));
                     z29 Q0 = fh1.Q0(fc7Var.v);
                     if (Q0 != null) {

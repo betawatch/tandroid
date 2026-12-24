@@ -21,7 +21,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hp4 extends FrameLayout implements tw7 {
     public bi9 E;
@@ -42,11 +42,11 @@ public final class hp4 extends FrameLayout implements tw7 {
     public TextView y;
 
     public static float a(DisplayMetrics displayMetrics, float f) {
-        return t7f.a(f, bm.M(16.0f), displayMetrics.widthPixels - bm.M(72.0f));
+        return u7f.a(f, bm.M(16.0f), displayMetrics.widthPixels - bm.M(72.0f));
     }
 
     public static float b(DisplayMetrics displayMetrics, float f) {
-        return t7f.a(f, bm.M(16.0f), displayMetrics.heightPixels - bm.M(72.0f));
+        return u7f.a(f, bm.M(16.0f), displayMetrics.heightPixels - bm.M(72.0f));
     }
 
     private List<zo4> getBuiltInDebugItems() {

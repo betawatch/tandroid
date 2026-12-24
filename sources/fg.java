@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_account_updateProfile;
 import org.telegram.tlgen.TLMethod_messages_editChatAbout;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fg implements vd, gf6, ku5, w67, z67, cn7, cw2 {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class fg implements vd, gf6, ku5, w67, z67, cn7, cw
         grb grbVar = (grb) this.d;
         f73 f73Var = (f73) obj;
         grbVar.h.getClass();
-        byte[] l3 = klf.l3(f73Var.a, f73Var.c);
+        byte[] l3 = llf.l3(f73Var.a, f73Var.c);
         m88 m88Var = grbVar.c;
         m88Var.L(l3.length, l3);
         grbVar.a.e(l3.length, m88Var);
@@ -47,7 +47,7 @@ public final /* synthetic */ class fg implements vd, gf6, ku5, w67, z67, cn7, cw
         is4 is4Var = grbVar.h;
         long j2 = this.b;
         if (j == -9223372036854775807L) {
-            uaf.p(is4Var.y == Long.MAX_VALUE);
+            vaf.p(is4Var.y == Long.MAX_VALUE);
         } else {
             long j3 = is4Var.y;
             j2 = j3 == Long.MAX_VALUE ? j2 + j : j + j3;

@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.widget.FrameLayout;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class g6 extends FrameLayout implements tl9 {
     public final k0c a;
@@ -51,7 +51,7 @@ public abstract class g6 extends FrameLayout implements tl9 {
         if (z2) {
             sl4Var.c(f6Var);
         }
-        addView(f6Var, n6f.c(-2.0f, -2));
+        addView(f6Var, o6f.c(-2.0f, -2));
         ul9Var.c(f6Var, true);
     }
 

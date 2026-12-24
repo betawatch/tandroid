@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class wae extends qae {
     public static final wae e = new wae(0, new Object[0]);
@@ -22,7 +22,7 @@ public final class wae extends qae {
 
     @Override // java.util.List
     public final Object get(int i) {
-        rkf.a(i, this.d);
+        skf.a(i, this.d);
         Object obj = this.c[i];
         obj.getClass();
         return obj;

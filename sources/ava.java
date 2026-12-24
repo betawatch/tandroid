@@ -4,7 +4,7 @@ import android.util.Log;
 import java.util.ArrayList;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ava extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -52,12 +52,12 @@ public final class ava extends lsb implements ow4 {
         cva cvaVar = this.c;
         switch (b) {
             case 0:
-                icf.b(obj);
+                jcf.b(obj);
                 ska skaVar = (ska) this.b;
                 cvaVar.d.getClass();
                 return ska.a(skaVar, null, q4c.a(), null, 5);
             default:
-                icf.b(obj);
+                jcf.b(obj);
                 ska skaVar2 = (ska) this.b;
                 xy8 xy8Var = cvaVar.f;
                 boolean d = cvaVar.d(skaVar2);

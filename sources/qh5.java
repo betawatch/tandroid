@@ -28,7 +28,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class qh5 implements tw7 {
     public static qh5 f0 = null;
@@ -86,7 +86,7 @@ public final class qh5 implements tw7 {
         oh5Var.setAlpha(0.7f);
         vh5 vh5Var = new vh5(context, i);
         this.W = vh5Var;
-        oh5Var.addView(vh5Var, n6f.e(-1, -1, 17));
+        oh5Var.addView(vh5Var, o6f.e(-1, -1, 17));
         sd0 sd0Var = new sd0(context, true);
         this.w = sd0Var;
         sd0Var.setStyle(5);
@@ -94,7 +94,7 @@ public final class qh5 implements tw7 {
         sd0Var.setVisibility(8);
         sd0Var.setDelegate(new ya5(this, (byte) 8));
         h(false);
-        oh5Var.addView(sd0Var, n6f.e(xw7.s1, 36, 49));
+        oh5Var.addView(sd0Var, o6f.e(xw7.s1, 36, 49));
         kd kdVar = new kd((byte) 25, context, (Object) this);
         this.b = kdVar;
         k91 k91Var = new k91(this, context);
@@ -110,7 +110,7 @@ public final class qh5 implements tw7 {
         cd9Var.h = true;
         fd9Var.setAnimation(cd9Var);
         fd9Var.setColorFilter(-1);
-        frameLayout.addView(fd9Var, n6f.d(40, 40.0f, 17, 0.0f, 0.0f, 0.0f, 25.0f));
+        frameLayout.addView(fd9Var, o6f.d(40, 40.0f, 17, 0.0f, 0.0f, 0.0f, 25.0f));
         j91 j91Var = new j91(this, context, b);
         this.e = j91Var;
         j91Var.setOnClickListener(new uf5(this, b));
@@ -128,7 +128,7 @@ public final class qh5 implements tw7 {
         mf0 mf0Var = new mf0(context);
         th5Var.e = mf0Var;
         mf0Var.setRoundRadius(bm.M(22.0f));
-        sh5Var.addView(mf0Var, n6f.c(44.0f, 44));
+        sh5Var.addView(mf0Var, o6f.c(44.0f, 44));
         int M = bm.M(6.0f);
         int p = fp2.p(-1, 76);
         sh5Var.setBackground(p0c.h0(M, M, M, M, 0, p, p));
@@ -142,13 +142,13 @@ public final class qh5 implements tw7 {
         textView.setMaxLines(2);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTypeface(bm.o());
-        TextView j = nu9.j(linearLayout, textView, n6f.o(-1, -2), context);
+        TextView j = nu9.j(linearLayout, textView, o6f.o(-1, -2), context);
         th5Var.b = j;
         j.setTextSize(12.0f);
         j.setTextColor(fp2.p(-1, xw7.i2));
-        linearLayout.addView(j, n6f.o(-1, -2));
-        sh5Var.addView(linearLayout, n6f.d(-1, -2.0f, 16, 55.0f, 0.0f, 0.0f, 0.0f));
-        th5Var.addView(sh5Var, n6f.t(-1, -2, 0, 10, 10, 10, 10));
+        linearLayout.addView(j, o6f.o(-1, -2));
+        sh5Var.addView(linearLayout, o6f.d(-1, -2.0f, 16, 55.0f, 0.0f, 0.0f, 0.0f));
+        th5Var.addView(sh5Var, o6f.t(-1, -2, 0, 10, 10, 10, 10));
         f0d f0dVar = new f0d(context, 44.0f);
         th5Var.c = f0dVar;
         f0dVar.setTextSize(12);
@@ -286,13 +286,13 @@ public final class qh5 implements tw7 {
         exc excVar = new exc(context);
         excVar.setChildSize(68);
         excVar.setUseStartPadding(false);
-        excVar.addView(f0dVar, n6f.c(63.0f, 68));
-        excVar.addView(f0dVar2, n6f.c(63.0f, 68));
-        excVar.addView(f0dVar3, n6f.c(63.0f, 68));
+        excVar.addView(f0dVar, o6f.c(63.0f, 68));
+        excVar.addView(f0dVar2, o6f.c(63.0f, 68));
+        excVar.addView(f0dVar3, o6f.c(63.0f, 68));
         th5Var.setWillNotDraw(false);
-        th5Var.addView(excVar, n6f.t(-1, -2, 0, 6, 0, 6, 0));
+        th5Var.addView(excVar, o6f.t(-1, -2, 0, 6, 0, 6, 0));
         this.f = th5Var;
-        j91Var.addView(th5Var, n6f.c(-2.0f, -2));
+        j91Var.addView(th5Var, o6f.c(-2.0f, -2));
     }
 
     public static WindowManager.LayoutParams b(Context context) {

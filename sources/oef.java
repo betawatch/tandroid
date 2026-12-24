@@ -1,25 +1,24 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class oef {
-    public static final Object a(Task task, ix5 ix5Var) {
-        if (!task.isComplete()) {
-            gc1 gc1Var = new gc1(1, l4f.a(ix5Var));
-            gc1Var.s();
-            task.addOnCompleteListener(qr3.b, new oq9(gc1Var, (byte) 10));
-            return gc1Var.q();
+    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.setResult(obj);
+        } else {
+            taskCompletionSource.setException(l5e.a(status));
         }
-        Exception exception = task.getException();
-        if (exception != null) {
-            throw exception;
+    }
+
+    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.trySetResult(obj);
+        } else {
+            taskCompletionSource.trySetException(l5e.a(status));
         }
-        if (!task.isCanceled()) {
-            return task.getResult();
-        }
-        throw new CancellationException("Task " + task + " was cancelled normally.");
     }
 }

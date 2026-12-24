@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class su6 {
     public static final HashMap a = new HashMap();
@@ -47,7 +47,7 @@ public abstract class su6 {
             return "audio/vnd.dts";
         }
         if ("video/dolby-vision".equals(str) && (d = bn2.d(is4Var)) != null && (z = d.c)) {
-            uaf.p(z);
+            vaf.p(z);
             int i = d.a;
             if (i == 16 || i == 256) {
                 return "video/hevc";
@@ -112,7 +112,7 @@ public abstract class su6 {
             }
             ArrayList f = f(ou6Var, new t41(z, z2, str.equals("video/mv-hevc")));
             if (z && f.isEmpty() && Build.VERSION.SDK_INT == 23) {
-                f = f(ou6Var, new qof((byte) 21));
+                f = f(ou6Var, new rof((byte) 21));
                 if (!f.isEmpty()) {
                     rtd.f("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((ku6) f.get(0)).a);
                 }

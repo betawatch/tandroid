@@ -18,7 +18,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zgc extends FrameLayout implements h0c {
     public final k0c a;
@@ -46,7 +46,7 @@ public final class zgc extends FrameLayout implements h0c {
         wgcVar.setMaxLines(1);
         wgcVar.setSingleLine();
         wgcVar.setEllipsize(TextUtils.TruncateAt.END);
-        addView(wgcVar, n6f.c(-2.0f, -1));
+        addView(wgcVar, o6f.c(-2.0f, -1));
         TextView textView = new TextView(context);
         this.d = textView;
         ho4.u(14.0f, 2131751417, 1, textView, null);
@@ -58,16 +58,16 @@ public final class zgc extends FrameLayout implements h0c {
         float A = xu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, rect.top / 2.0f);
         int round = Math.round(Math.abs(A) * 2.0f);
         textView.setPadding(bm.M(8.0f), A < 0.0f ? round : 0, bm.M(8.0f), A <= 0.0f ? 0 : round);
-        bdf.a(textView);
+        cdf.a(textView);
         Paint.FontMetrics fontMetrics2 = wgcVar.getPaint().getFontMetrics();
         wgcVar.getPaint().getTextBounds("x", 0, 1, rect);
-        addView(textView, n6f.d(-2, 18.0f, 53, 0.0f, Math.max(0.0f, (((rect.top / 2.0f) + (-(wgcVar.getIncludeFontPadding() ? fontMetrics2.top : fontMetrics2.ascent))) - bm.M(9.0f)) / bm.p), 0.0f, 0.0f));
+        addView(textView, o6f.d(-2, 18.0f, 53, 0.0f, Math.max(0.0f, (((rect.top / 2.0f) + (-(wgcVar.getIncludeFontPadding() ? fontMetrics2.top : fontMetrics2.ascent))) - bm.M(9.0f)) / bm.p), 0.0f, 0.0f));
         xgc xgcVar = new xgc(context);
         this.f = xgcVar;
         xw7.i(xgcVar);
         xgcVar.setTextSize(1, 16.0f);
         xgcVar.setTextIsSelectable(true);
-        FrameLayout.LayoutParams c = n6f.c(-2.0f, -1);
+        FrameLayout.LayoutParams c = o6f.c(-2.0f, -1);
         this.e = c;
         addView(xgcVar, c);
         ImageView imageView = new ImageView(context);
@@ -75,8 +75,8 @@ public final class zgc extends FrameLayout implements h0c {
         imageView.setImageResource(R.drawable.msg_copy);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setContentDescription(wi6.M0(2131751723, null));
-        bdf.a(imageView);
-        addView(imageView, n6f.d(38, 38.0f, 85, 0.0f, 0.0f, -16.0f, -12.0f));
+        cdf.a(imageView);
+        addView(imageView, o6f.d(38, 38.0f, 85, 0.0f, 0.0f, -16.0f, -12.0f));
         imageView.setVisibility(8);
         updateColors();
     }
@@ -142,7 +142,7 @@ public final class zgc extends FrameLayout implements h0c {
 
     public void setHandlesColor(int i) {
         xgc xgcVar = this.f;
-        if (Build.VERSION.SDK_INT < 29 || aif.b()) {
+        if (Build.VERSION.SDK_INT < 29 || bif.b()) {
             return;
         }
         try {

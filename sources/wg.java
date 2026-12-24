@@ -27,7 +27,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wg implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -259,12 +259,12 @@ public final /* synthetic */ class wg implements View.OnClickListener {
                         if (!oc6Var.y && oc6Var.H) {
                             c8 c8Var2 = new c8(context3, true, false);
                             c8Var2.k(wi6.M0(2131751291, null), R.drawable.msg_edit, null);
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var2, n6f.o(-1, 48));
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var2, o6f.o(-1, 48));
                             c8Var2.setOnClickListener(new gc6(oc6Var, (byte) 0));
                         }
                         c8 c8Var3 = new c8(context3, true, false);
                         c8Var3.k(wi6.M0(2131750386, null), R.drawable.msg_qrcode, null);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var3, n6f.o(-1, 48));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var3, o6f.o(-1, 48));
                         c8Var3.setOnClickListener(new gc6(oc6Var, (byte) 1));
                         if (!oc6Var.G) {
                             c8 c8Var4 = new c8(context3, false, true);
@@ -272,7 +272,7 @@ public final /* synthetic */ class wg implements View.OnClickListener {
                             int i7 = p0c.j7;
                             c8Var4.d(p0c.v0(null, i7, false), p0c.v0(null, i7, false));
                             c8Var4.setOnClickListener(new gc6(oc6Var, (byte) 2));
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var4, n6f.o(-1, 48));
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var4, o6f.o(-1, 48));
                         }
                         FrameLayout overlayContainerView = ry0Var3 == null ? eVar.getParentLayout().getOverlayContainerView() : ry0Var3.c;
                         if (overlayContainerView != null) {
@@ -281,7 +281,7 @@ public final /* synthetic */ class wg implements View.OnClickListener {
                             k91 k91Var = new k91(oc6Var, context3, overlayContainerView, (byte) 11);
                             jb jbVar = new jb(k91Var, (byte) 5);
                             overlayContainerView.getViewTreeObserver().addOnPreDrawListener(jbVar);
-                            overlayContainerView.addView(k91Var, n6f.c(-1.0f, -1));
+                            overlayContainerView.addView(k91Var, o6f.c(-1.0f, -1));
                             k91Var.setAlpha(0.0f);
                             k91Var.animate().alpha(1.0f).setDuration(150L);
                             actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredWidth(), 0), View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredHeight(), 0));
@@ -444,7 +444,7 @@ public final /* synthetic */ class wg implements View.OnClickListener {
                         ad0 ad0Var = new ad0((k0c) null);
                         ad0Var.q(l7dVar.r);
                         mf0Var.g(l7dVar.r, ad0Var);
-                        linearLayout2.addView(mf0Var, n6f.r(30, 30, 16));
+                        linearLayout2.addView(mf0Var, o6f.r(30, 30, 16));
                         TextView textView = new TextView(l7dVar.getContext());
                         int i10 = p0c.A6;
                         r1c.X(textView, i10, k0cVar6);
@@ -452,15 +452,15 @@ public final /* synthetic */ class wg implements View.OnClickListener {
                         textView.setText(wi6.a0(null, null, 2131742338, l));
                         textView.setTypeface(bm.o());
                         textView.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-                        linearLayout2.addView(textView, n6f.t(-1, -2, 16, 9, 0, 0, 0));
-                        linearLayout.addView(linearLayout2, n6f.r(-1, -2, 55));
+                        linearLayout2.addView(textView, o6f.t(-1, -2, 16, 9, 0, 0, 0));
+                        linearLayout.addView(linearLayout2, o6f.r(-1, -2, 55));
                         ud6 ud6Var = new ud6(l7dVar.getContext(), null);
                         r1c.X(ud6Var, i10, k0cVar6);
                         r1c.G(ud6Var, p0c.Rc, k0cVar6);
                         ud6Var.setTextSize(1, 16.0f);
                         ud6Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
                         ud6Var.setText(bm.R2(wi6.a0(null, null, 2131742671, moc.r(l7dVar.r)), -1, 0, new c5d(deVarArr, runnable, (byte) 8), null));
-                        linearLayout.addView(ud6Var, n6f.t(-1, -2, 55, 0, 14, 0, 0));
+                        linearLayout.addView(ud6Var, o6f.t(-1, -2, 55, 0, 14, 0, 0));
                     } else {
                         f2 = 4.0f;
                     }
@@ -482,9 +482,9 @@ public final /* synthetic */ class wg implements View.OnClickListener {
                     textView2.setBackground(X);
                     r1c.j(textView2, X, M, p, k0cVar6);
                     textView2.setGravity(17);
-                    frameLayout2.addView(textView2, n6f.d(-1, -2.0f, 7, 0.0f, 0.0f, 0.0f, 0.0f));
-                    linearLayout.addView(frameLayout2, n6f.t(-1, -2, 55, 0, 14, 0, 0));
-                    bdf.b(textView2, 0.02f, 1.2f);
+                    frameLayout2.addView(textView2, o6f.d(-1, -2.0f, 7, 0.0f, 0.0f, 0.0f, 0.0f));
+                    linearLayout.addView(frameLayout2, o6f.t(-1, -2, 55, 0, 14, 0, 0));
+                    cdf.b(textView2, 0.02f, 1.2f);
                     textView2.setOnClickListener(new p25(l7dVar, deVarArr, runnable2, (byte) 28));
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, k0cVar6, l7dVar.getContext());
                     alertDialog$Builder2.n(linearLayout);

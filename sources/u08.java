@@ -42,7 +42,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class u08 extends e61 {
     public TLRPC.TL_messageActionStarGiftOnchainOffer g0;
@@ -408,21 +408,21 @@ public final class u08 extends e61 {
                             boolean z2 = jkVar == jk.b;
                             LinearLayout i7 = nu9.i(context, 1);
                             boolean z3 = z2;
-                            i7.addView(new p5b(context, starGift, tLObject), n6f.t(-1, -2, 48, 0, -4, 0, 0));
+                            i7.addView(new p5b(context, starGift, tLObject), o6f.t(-1, -2, 48, 0, -4, 0, 0));
                             TextView textView = new TextView(context);
                             r1c.X(textView, p0c.d5, k0cVar2);
                             textView.setTextSize(1, 16.0f);
                             textView.setText(bm.W2(jkVar == jkVar2 ? wi6.a0(null, null, 2131749563, d, qi3.s(j2), m, d2) : wi6.a0(null, null, 2131749562, d, qi3.s(j2), m, d2)));
-                            i7.addView(textView, n6f.t(-1, -2, 48, 24, 4, 24, 4));
+                            i7.addView(textView, o6f.t(-1, -2, 48, 24, 4, 24, 4));
                             FrameLayout frameLayout = new FrameLayout(context);
                             frameLayout.setClipChildren(false);
                             frameLayout.setClipToPadding(false);
                             vvb vvbVar = new vvb(context, k0cVar2);
-                            frameLayout.addView(vvbVar, n6f.e(-1, -1, xw7.D1));
+                            frameLayout.addView(vvbVar, o6f.e(-1, -1, xw7.D1));
                             o6b.W0(vvbVar, a9b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class));
                             o6b.W0(vvbVar, a9b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class));
                             o6b.W0(vvbVar, a9b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class));
-                            i7.addView(frameLayout, n6f.t(-1, -2, 48, 23, 16, 23, 4));
+                            i7.addView(frameLayout, o6f.t(-1, -2, 48, 23, 16, 23, 4));
                             ik k = ik.k(starGift.value_usd_amount / Math.pow(10.0d, mj0.h().g("USD")), jkVar);
                             if (k.c() <= 0.0d || starGift.value_usd_amount <= j) {
                                 k0cVar = k0cVar2;
@@ -443,7 +443,7 @@ public final class u08 extends e61 {
                                 textView2.setGravity(17);
                                 textView2.setText(W2);
                                 r1c.X(textView2, z ? p0c.j7 : p0c.s6, k0cVar);
-                                i7.addView(textView2, n6f.t(-1, -2, 49, 40, 12, 40, 9));
+                                i7.addView(textView2, o6f.t(-1, -2, 49, 40, 12, 40, 9));
                             }
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
                             alertDialog$Builder.n(i7);

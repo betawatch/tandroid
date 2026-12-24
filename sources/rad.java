@@ -5,7 +5,7 @@ import java.nio.ByteOrder;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class rad implements za4 {
     public bb4 a;
@@ -35,7 +35,7 @@ public final class rad implements za4 {
         String str = spc.a;
         byte b = this.c;
         if (b == 0) {
-            uaf.p(((sd3) ab4Var).d == 0);
+            vaf.p(((sd3) ab4Var).d == 0);
             int i4 = this.f;
             if (i4 != -1) {
                 ((sd3) ab4Var).m(i4, false);
@@ -74,7 +74,7 @@ public final class rad implements za4 {
                     cub.a();
                     return 0;
                 }
-                uaf.p(this.g != -1);
+                vaf.p(this.g != -1);
                 long j2 = this.g - ((sd3) ab4Var).d;
                 pad padVar = this.e;
                 padVar.getClass();
@@ -106,7 +106,7 @@ public final class rad implements za4 {
         }
         m88 m88Var2 = new m88(16);
         long j6 = uwd.b(1718449184, (sd3) ab4Var, m88Var2).b;
-        uaf.p(j6 >= 16);
+        vaf.p(j6 >= 16);
         sd3 sd3Var4 = (sd3) ab4Var;
         sd3Var4.d(m88Var2.a, 0, 16, false);
         m88Var2.N(0);

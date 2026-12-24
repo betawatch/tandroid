@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzd extends lsb implements ow4 {
     int zza;
@@ -53,7 +53,7 @@ final class zzd extends lsb implements ow4 {
             obj = zzgVar.zzf(e, this);
         }
         if (i == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             zzgr zzgrVar = (zzgr) this.zze;
             zzg zzgVar2 = this.zzb;
             if (zzgVar2.zzi()) {
@@ -62,15 +62,15 @@ final class zzd extends lsb implements ow4 {
             long j = this.zzc;
             zzc zzcVar = new zzc(zzgrVar, zzgVar2, this.zzd, null);
             this.zza = 1;
-            obj = yef.a(j, zzcVar, this);
+            obj = zef.a(j, zzcVar, this);
         } else {
             if (i != 1) {
                 if (i != 2) {
                     zzcg zzcgVar = (zzcg) this.zze;
-                    icf.b(obj);
+                    jcf.b(obj);
                     throw zzcgVar;
                 }
-                icf.b(obj);
+                jcf.b(obj);
                 zzg zzgVar3 = this.zzb;
                 zzcg zzcgVar2 = (zzcg) obj;
                 this.zze = zzcgVar2;
@@ -80,9 +80,9 @@ final class zzd extends lsb implements ow4 {
                 }
                 return j03Var;
             }
-            icf.b(obj);
+            jcf.b(obj);
         }
-        icf.b(((bp9) obj).a);
+        jcf.b(((bp9) obj).a);
         this.zzb.zza = true;
         return emcVar;
     }

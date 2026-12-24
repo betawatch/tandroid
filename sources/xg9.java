@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xg9 implements ja6 {
     public final /* synthetic */ byte a;
@@ -66,20 +66,20 @@ public final class xg9 implements ja6 {
                                         str3.getClass();
                                         hvc hvcVar = (hvc) linkedHashMap.get(str3);
                                         hvcVar.getClass();
-                                        u6f.a(hvcVar, g, p4aVar.m());
+                                        v6f.a(hvcVar, g, p4aVar.m());
                                     }
                                     if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
                                         g.g();
                                     }
                                 } catch (Exception e) {
-                                    gic.h(o40.j("Failed to instantiate ", str2), e);
+                                    xhc.h(o40.j("Failed to instantiate ", str2), e);
                                     return;
                                 }
                             } catch (NoSuchMethodException e2) {
                                 throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
                             }
                         } catch (ClassNotFoundException e3) {
-                            gic.h(ho4.x("Class ", str2, " wasn't found"), e3);
+                            xhc.h(ho4.x("Class ", str2, " wasn't found"), e3);
                             return;
                         }
                     }

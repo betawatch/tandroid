@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_account_getWallPaper;
 import org.telegram.ui.Cells.f;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class tg2 extends ai9 {
     public final k0c c;
@@ -278,7 +278,7 @@ public final class tg2 extends ai9 {
                                             int indexOf = str.indexOf(61);
                                             bArr = bArr;
                                             if (indexOf != -1) {
-                                                int d = xef.d(str.substring(0, indexOf));
+                                                int d = yef.d(str.substring(0, indexOf));
                                                 if (d != p0c.la && d != p0c.lb && d != p0c.ye && d != p0c.ze && d != p0c.Ae) {
                                                     int i11 = p0c.Be;
                                                     bArr = i11;

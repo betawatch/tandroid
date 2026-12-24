@@ -2,9 +2,9 @@
 
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
-public final class vu extends tef {
+public final class vu extends uef {
     public final /* synthetic */ byte a;
     public final /* synthetic */ o b;
 
@@ -13,7 +13,7 @@ public final class vu extends tef {
         this.b = oVar;
     }
 
-    @Override // tef
+    @Override // uef
     public final void a(boolean z) {
         byte b = this.a;
         o oVar = this.b;
@@ -34,7 +34,7 @@ public final class vu extends tef {
         }
     }
 
-    @Override // tef
+    @Override // uef
     public final void b() {
         switch (this.a) {
             case 0:

@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class je1 {
     public static final String[] o = {"34", "37"};
@@ -34,23 +34,23 @@ public final class je1 {
     public final Object n;
 
     public je1(String str, Integer num, Integer num2, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11, String str12, String str13, String str14, String str15) {
-        this.a = def.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
+        this.a = eef.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
         this.m = num;
         this.n = num2;
-        this.b = def.e(str2);
-        this.c = def.e(str3);
-        this.d = def.e(str4);
-        this.e = def.e(str5);
-        this.f = def.e(str6);
-        this.g = def.e(str7);
-        this.h = def.e(str8);
-        this.i = def.e(str9);
-        this.k = def.a(str10) == null ? c() : str10;
-        this.j = def.e(str11) == null ? d() : str11;
-        def.e(str12);
-        def.b(str13);
-        def.e(str14);
-        this.l = def.e(str15);
+        this.b = eef.e(str2);
+        this.c = eef.e(str3);
+        this.d = eef.e(str4);
+        this.e = eef.e(str5);
+        this.f = eef.e(str6);
+        this.g = eef.e(str7);
+        this.h = eef.e(str8);
+        this.i = eef.e(str9);
+        this.k = eef.a(str10) == null ? c() : str10;
+        this.j = eef.e(str11) == null ? d() : str11;
+        eef.e(str12);
+        eef.b(str13);
+        eef.e(str14);
+        this.l = eef.e(str15);
     }
 
     public final void a(rd1 rd1Var) {
@@ -101,15 +101,15 @@ public final class je1 {
 
     public final String c() {
         String str = (String) this.a;
-        if (def.d((String) this.k) && !def.d(str)) {
-            this.k = def.c(str, o) ? "American Express" : def.c(str, p) ? "Discover" : def.c(str, q) ? "JCB" : def.c(str, r) ? "Diners Club" : def.c(str, s) ? "Visa" : def.c(str, t) ? "MasterCard" : "Unknown";
+        if (eef.d((String) this.k) && !eef.d(str)) {
+            this.k = eef.c(str, o) ? "American Express" : eef.c(str, p) ? "Discover" : eef.c(str, q) ? "JCB" : eef.c(str, r) ? "Diners Club" : eef.c(str, s) ? "Visa" : eef.c(str, t) ? "MasterCard" : "Unknown";
         }
         return (String) this.k;
     }
 
     public final String d() {
         String str = (String) this.a;
-        if (!def.d((String) this.j)) {
+        if (!eef.d((String) this.j)) {
             return (String) this.j;
         }
         if (str == null || str.length() <= 4) {

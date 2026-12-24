@@ -5,7 +5,7 @@ import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
 import java.util.ArrayList;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class eo7 {
     public static final Object b = new Object();
@@ -15,9 +15,9 @@ public final class eo7 {
     public static eo7 c() {
         eo7 eo7Var;
         synchronized (b) {
-            raf.j("MlKitContext has not been initialized", c != null);
+            saf.j("MlKitContext has not been initialized", c != null);
             eo7Var = c;
-            raf.h(eo7Var);
+            saf.h(eo7Var);
         }
         return eo7Var;
     }
@@ -25,7 +25,7 @@ public final class eo7 {
     public static eo7 d(Context context, Executor executor) {
         eo7 eo7Var;
         synchronized (b) {
-            raf.j("MlKitContext is already initialized", c == null);
+            saf.j("MlKitContext is already initialized", c == null);
             eo7 eo7Var2 = new eo7();
             c = eo7Var2;
             Context applicationContext = context.getApplicationContext();
@@ -48,8 +48,8 @@ public final class eo7 {
     }
 
     public final Object a(Class cls) {
-        raf.j("MlKitContext has been deleted", c == this);
-        raf.h(this.a);
+        saf.j("MlKitContext has been deleted", c == this);
+        saf.h(this.a);
         return this.a.b(cls);
     }
 

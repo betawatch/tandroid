@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class qg8 extends i9 {
     public boolean c;
@@ -191,7 +191,7 @@ public final class qg8 extends i9 {
                 actionBarPopupWindow$ActionBarPopupWindowLayout2.c = true;
                 l8 l8Var = new l8(p0c.B8, n83Var, vg8Var.getContext());
                 l8Var.setTag(R.id.fit_width_tag, 1);
-                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(l8Var, n6f.o(-1, 8));
+                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(l8Var, o6f.o(-1, 8));
             }
             byte b4 = 13;
             if (vg8Var.d1) {
@@ -214,7 +214,7 @@ public final class qg8 extends i9 {
             if (vg8Var.d1 || this.f) {
                 l8 l8Var2 = new l8(p0c.B8, n83Var2, vg8Var.getContext());
                 l8Var2.setTag(R.id.fit_width_tag, 1);
-                actionBarPopupWindow$ActionBarPopupWindowLayout3.a(l8Var2, n6f.o(-1, 8));
+                actionBarPopupWindow$ActionBarPopupWindowLayout3.a(l8Var2, o6f.o(-1, 8));
             }
             if (!vg8Var.D2 && !ug8Var.f && ((vg8Var.u0() || pk7.u1(vg8Var.d2).n5()) && this.n)) {
                 c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout3, R.drawable.msg_edit, wi6.M0(vg8Var.u0() ? 2131751244 : 2131751176, null), false, n83Var2);
@@ -486,7 +486,7 @@ public final class qg8 extends i9 {
                     n83 n83Var15 = n83Var6;
                     l8 l8Var3 = new l8(p0c.B8, n83Var15, context);
                     l8Var3.setTag(R.id.fit_width_tag, 1);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout6.a(l8Var3, n6f.o(-1, 8));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout6.a(l8Var3, o6f.o(-1, 8));
                     TLRPC.MessageMedia messageMedia3 = ug8Var.a.media;
                     tLObject = messageMedia3.document;
                     if (tLObject == null) {
@@ -495,7 +495,7 @@ public final class qg8 extends i9 {
                     zjb zjbVar = new zjb(qg8Var.r, vg8Var.d2, tLObject, ug8Var.a, r21, arrayList2, n83Var15);
                     zjbVar.setOnClickListener(new sy5(qg8Var, zjbVar, (byte) 22));
                     zjbVar.setTag(R.id.fit_width_tag, 1);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout6.a(zjbVar, n6f.o(-1, -2));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout6.a(zjbVar, o6f.o(-1, -2));
                 }
                 return;
             }
@@ -773,10 +773,10 @@ public final class qg8 extends i9 {
                 if (storyItem12.translated && TextUtils.equals(storyItem12.translatedLng, qgc.D0())) {
                     t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_translate, wi6.M0(2131748976, null), false, n83Var5).setOnClickListener(new lg8(qg8Var, (byte) 9));
                 } else {
-                    aic aicVar = pk7.u1(vg8Var.d2).l4;
+                    bic bicVar = pk7.u1(vg8Var.d2).l4;
                     TL_stories.StoryItem storyItem13 = ug8Var.a;
-                    aicVar.getClass();
-                    if (storyItem13 != null && !TextUtils.isEmpty(storyItem13.caption) && !sy3.d(storyItem13.caption) && ((storyItem13.detectedLng == null && storyItem13.translatedText != null && TextUtils.equals(storyItem13.translatedLng, qgc.D0())) || ((str4 = storyItem13.detectedLng) != null && !aicVar.w(str4)))) {
+                    bicVar.getClass();
+                    if (storyItem13 != null && !TextUtils.isEmpty(storyItem13.caption) && !sy3.d(storyItem13.caption) && ((storyItem13.detectedLng == null && storyItem13.translatedText != null && TextUtils.equals(storyItem13.translatedLng, qgc.D0())) || ((str4 = storyItem13.detectedLng) != null && !bicVar.w(str4)))) {
                         actionBarPopupWindow$ActionBarPopupWindowLayout8 = actionBarPopupWindow$ActionBarPopupWindowLayout;
                         t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout8, R.drawable.msg_translate, wi6.M0(2131743433, null), false, n83Var5).setOnClickListener(new lg8(qg8Var, (byte) 10));
                         qg8Var.s(actionBarPopupWindow$ActionBarPopupWindowLayout8, ug8Var.a);
@@ -806,7 +806,7 @@ public final class qg8 extends i9 {
         n83 n83Var152 = n83Var6;
         l8 l8Var32 = new l8(p0c.B8, n83Var152, context);
         l8Var32.setTag(R.id.fit_width_tag, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout6.a(l8Var32, n6f.o(-1, 8));
+        actionBarPopupWindow$ActionBarPopupWindowLayout6.a(l8Var32, o6f.o(-1, 8));
         TLRPC.MessageMedia messageMedia32 = ug8Var.a.media;
         tLObject = messageMedia32.document;
         if (tLObject == null) {
@@ -814,7 +814,7 @@ public final class qg8 extends i9 {
         zjb zjbVar2 = new zjb(qg8Var.r, vg8Var.d2, tLObject, ug8Var.a, r21, arrayList2, n83Var152);
         zjbVar2.setOnClickListener(new sy5(qg8Var, zjbVar2, (byte) 22));
         zjbVar2.setTag(R.id.fit_width_tag, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout6.a(zjbVar2, n6f.o(-1, -2));
+        actionBarPopupWindow$ActionBarPopupWindowLayout6.a(zjbVar2, o6f.o(-1, -2));
     }
 
     @Override // i9
@@ -868,7 +868,7 @@ public final class qg8 extends i9 {
         x7Var.setBackgroundColor(-14540254);
         x7Var.setTextColor(-1);
         x7Var.setOnValueChange(new ka2(xq4Var, (byte) 6));
-        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(x7Var, n6f.o(-1, 44));
+        actionBarPopupWindow$ActionBarPopupWindowLayout2.a(x7Var, o6f.o(-1, 44));
         View b6Var2 = new b6(context, (byte) 9);
         b6Var2.setMinimumWidth(bm.M(196.0f));
         b6Var2.setBackgroundColor(-15198184);
@@ -1050,7 +1050,7 @@ public final class qg8 extends i9 {
         if (z) {
             l8 l8Var = new l8(p0c.B8, n83Var, vg8Var.getContext());
             l8Var.setTag(R.id.fit_width_tag, 1);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, n6f.o(-1, 8));
+            actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, o6f.o(-1, 8));
         }
     }
 

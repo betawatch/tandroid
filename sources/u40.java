@@ -8,7 +8,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_getSearchCounters;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class u40 implements Runnable {
     public final /* synthetic */ byte a;
@@ -56,7 +56,7 @@ public final /* synthetic */ class u40 implements Runnable {
             case 1:
                 uc3 uc3Var2 = ((sf0) obj).b;
                 eq eqVar = uc3Var2.d;
-                ok R = uc3Var2.R(((lv5) eqVar.b).isEmpty() ? null : (f77) s4f.b((lv5) eqVar.b));
+                ok R = uc3Var2.R(((lv5) eqVar.b).isEmpty() ? null : (f77) t4f.b((lv5) eqVar.b));
                 uc3Var2.V(R, 1006, new fg(R, this.b, this.c, this.d));
                 break;
             case 2:

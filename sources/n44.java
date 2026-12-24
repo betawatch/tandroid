@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class n44 extends ai9 {
     public boolean E;
@@ -316,12 +316,12 @@ public final class n44 extends ai9 {
             ho4.u(16.0f, 2131747810, 1, textView, null);
             int i2 = p0c.xf;
             r1c.X(textView, i2, k0cVar);
-            kdVar.addView(textView, n6f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+            kdVar.addView(textView, o6f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
             ImageView imageView = new ImageView(n54Var.getContext());
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             imageView.setImageResource(R.drawable.msg_emoji_question);
             r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
-            kdVar.addView(imageView, n6f.e(48, 48, 85));
+            kdVar.addView(imageView, o6f.e(48, 48, 85));
             imageView.setOnClickListener(new h6(this, (byte) 5));
             kdVar.setLayoutParams(new oi9(-1, -2));
             view = kdVar;

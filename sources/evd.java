@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class evd implements pk9 {
     public final /* synthetic */ byte a = 1;
@@ -27,7 +27,7 @@ public final /* synthetic */ class evd implements pk9 {
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
         switch (b) {
             case 0:
-                raf.j("Not active connection", fydVar.G != 1);
+                saf.j("Not active connection", fydVar.G != 1);
                 if (sk9Var != null) {
                     cqd cqdVar = (cqd) n0gVar.k();
                     Parcel R = cqdVar.R();
@@ -37,7 +37,7 @@ public final /* synthetic */ class evd implements pk9 {
                 taskCompletionSource.setResult(null);
                 break;
             default:
-                raf.j("Not active connection", fydVar.G != 1);
+                saf.j("Not active connection", fydVar.G != 1);
                 cqd cqdVar2 = (cqd) n0gVar.k();
                 Parcel R2 = cqdVar2.R();
                 R2.writeString(str);

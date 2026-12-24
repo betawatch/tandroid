@@ -11,7 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ExtendedDefaultDataSource implements x93 {
     private static final String SCHEME_ASSET = "asset";
@@ -113,7 +113,7 @@ public final class ExtendedDefaultDataSource implements x93 {
         } catch (ClassNotFoundException unused) {
             Log.w(TAG, "Attempting to play RTMP stream without depending on the RTMP extension");
         } catch (Exception e) {
-            gic.h("Error instantiating RTMP extension", e);
+            xhc.h("Error instantiating RTMP extension", e);
             return null;
         }
         x93 x93Var3 = this.rtmpDataSource;
@@ -182,7 +182,7 @@ public final class ExtendedDefaultDataSource implements x93 {
     @Override // x93
     public long open(da3 da3Var) {
         x93 fileDataSource;
-        uaf.p(this.dataSource == null);
+        vaf.p(this.dataSource == null);
         Uri uri = da3Var.a;
         if ("mtproto".equals(uri.getScheme())) {
             uri = this.mtprotoUris.get(Long.parseLong(da3Var.a.toString().substring(8)));

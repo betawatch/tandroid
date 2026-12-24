@@ -1,46 +1,47 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class i7f {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class i7f extends gle {
+    private static final i7f zzb;
+    private int zzd;
+    private eme zze = rte.e;
+    private String zzf = "";
+    private boolean zzg;
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw h8f.b();
-            }
-            if (length > Integer.MAX_VALUE) {
-                throw h8f.a();
-            }
-        } catch (h8f e) {
-            throw new IllegalArgumentException(e);
-        }
+        i7f i7fVar = new i7f();
+        zzb = i7fVar;
+        gle.k(i7f.class, i7fVar);
     }
 
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
+    public static /* synthetic */ void n(i7f i7fVar, boolean z) {
+        i7fVar.zzd |= 2;
+        i7fVar.zzg = z;
     }
 
-    public static p6f b(Object obj, Object obj2) {
-        p6f p6fVar = (p6f) ((swe) obj);
-        l6f l6fVar = (l6f) p6fVar.d(5);
-        l6fVar.a(p6fVar);
-        swe sweVar = (swe) obj2;
-        if (l6fVar.a.getClass().isInstance(sweVar)) {
-            l6fVar.a((p6f) sweVar);
-            return l6fVar.e();
+    public static i7f o() {
+        return zzb;
+    }
+
+    @Override // gle
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        vi6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        if (i2 == 2) {
+            return new xte(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", y6f.class, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new i7f();
+        }
+        if (i2 == 4) {
+            return new i6f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

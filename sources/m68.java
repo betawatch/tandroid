@@ -3,7 +3,7 @@
 import java.util.List;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class m68 implements Runnable {
     public final /* synthetic */ byte a;
@@ -57,7 +57,7 @@ public final /* synthetic */ class m68 implements Runnable {
                         j78Var.setSelected(false);
                         j78Var.setOnClickListener(new v17(ga5Var, (byte) 7));
                         j78Var.setOnLongClickListener(new yt(l78Var, (byte) 6));
-                        l78Var.l1.a(j78Var, n6f.o(-1, 48));
+                        l78Var.l1.a(j78Var, o6f.o(-1, 48));
                         i++;
                     }
                 }

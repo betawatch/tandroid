@@ -32,7 +32,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class pr4 implements or4, u9, af6, gja, nz4, ps6, p9a, l6a, frb, vb1, a69, no8, q63, qj8, isc, e31, im0 {
     public final /* synthetic */ byte a;
@@ -383,13 +383,13 @@ public final class pr4 implements or4, u9, af6, gja, nz4, ps6, p9a, l6a, frb, vb
         m88Var.N(i);
         ArrayList arrayList = new ArrayList();
         while (m88Var.a() > 0) {
-            uaf.e("Incomplete Mp4Webvtt Top Level box header found.", m88Var.a() >= 8);
+            vaf.e("Incomplete Mp4Webvtt Top Level box header found.", m88Var.a() >= 8);
             int m = m88Var.m() - 8;
             if (m88Var.m() == 1987343459) {
                 CharSequence charSequence = null;
                 b73 b73Var = null;
                 while (m > 0) {
-                    uaf.e("Incomplete vtt cue box header found.", m >= 8);
+                    vaf.e("Incomplete vtt cue box header found.", m >= 8);
                     int m2 = m88Var.m();
                     int m3 = m88Var.m();
                     int i3 = m2 - 8;

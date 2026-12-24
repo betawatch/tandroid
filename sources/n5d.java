@@ -11,7 +11,7 @@ import android.view.animation.PathInterpolator;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class n5d {
     public final ViewGroup a;
@@ -145,7 +145,7 @@ public final class n5d {
         y5dVar2.setContinuousRotation(540.0f);
         y5dVar2.c(y5dVar);
         y5dVar2.setAlpha(0.0f);
-        k5dVar.addView(y5dVar2, n6f.e(60, 60, 51));
+        k5dVar.addView(y5dVar2, o6f.e(60, 60, 51));
         l5d l5dVar = new l5d(this, viewGroup.getContext(), new Runnable(this) { // from class: j5d
             public final /* synthetic */ n5d b;
 
@@ -223,7 +223,7 @@ public final class n5d {
         this.q = l5dVar;
         l5dVar.setAlpha(0.001f);
         l5dVar.setPaused(false);
-        k5dVar.addView(l5dVar, n6f.e(60, 60, 51));
+        k5dVar.addView(l5dVar, o6f.e(60, 60, 51));
         viewGroup.addView(k5dVar, new ViewGroup.LayoutParams(-1, -1));
         b(a.centerX(), a.centerY(), a.width());
         final byte b3 = 2;

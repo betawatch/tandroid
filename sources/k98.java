@@ -8,7 +8,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class k98 extends FrameLayout {
     public final ImageView a;
@@ -21,21 +21,21 @@ public final class k98 extends FrameLayout {
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.fingerprint);
-        addView(imageView, n6f.e(-1, -1, xw7.D1));
+        addView(imageView, o6f.e(-1, -1, xw7.D1));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTypeface(bm.o());
         textView.setTextColor(-1);
         textView.setTextSize(1, 26.0f);
         textView.setGravity(17);
-        addView(textView, n6f.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
         textView2.setTypeface(bm.o());
         textView2.setTextSize(1, 10.0f);
         textView2.setTextColor(ConnectionsManager.DEFAULT_DATACENTER_ID);
         textView2.setGravity(17);
-        addView(textView2, n6f.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
+        addView(textView2, o6f.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
     }
 
     @Override // android.view.View

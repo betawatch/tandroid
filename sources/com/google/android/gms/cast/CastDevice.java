@@ -13,10 +13,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class CastDevice extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<CastDevice> CREATOR = new ejf((byte) 21);
+    public static final Parcelable.Creator<CastDevice> CREATOR = new fjf((byte) 21);
     public final String E;
     public final byte[] F;
     public final String G;
@@ -139,30 +139,30 @@ public class CastDevice extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
-        ucf.l(parcel, 4, this.d);
-        ucf.l(parcel, 5, this.e);
-        ucf.l(parcel, 6, this.f);
-        ucf.q(parcel, 7, 4);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
+        vcf.l(parcel, 4, this.d);
+        vcf.l(parcel, 5, this.e);
+        vcf.l(parcel, 6, this.f);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(this.h);
-        ucf.p(parcel, 8, DesugarCollections.unmodifiableList(this.n));
-        ucf.q(parcel, 9, 4);
+        vcf.p(parcel, 8, DesugarCollections.unmodifiableList(this.n));
+        vcf.q(parcel, 9, 4);
         parcel.writeInt(this.r);
-        ucf.q(parcel, 10, 4);
+        vcf.q(parcel, 10, 4);
         parcel.writeInt(this.s);
-        ucf.l(parcel, 11, this.w);
-        ucf.l(parcel, 12, this.x);
-        ucf.q(parcel, 13, 4);
+        vcf.l(parcel, 11, this.w);
+        vcf.l(parcel, 12, this.x);
+        vcf.q(parcel, 13, 4);
         parcel.writeInt(this.y);
-        ucf.l(parcel, 14, this.E);
-        ucf.c(parcel, 15, this.F);
-        ucf.l(parcel, 16, this.G);
-        ucf.q(parcel, 17, 4);
+        vcf.l(parcel, 14, this.E);
+        vcf.c(parcel, 15, this.F);
+        vcf.l(parcel, 16, this.G);
+        vcf.q(parcel, 17, 4);
         parcel.writeInt(this.H ? 1 : 0);
-        ucf.k(parcel, 18, e(), i);
-        ucf.i(parcel, 19, this.J);
-        ucf.s(parcel, r);
+        vcf.k(parcel, 18, e(), i);
+        vcf.i(parcel, 19, this.J);
+        vcf.s(parcel, r);
     }
 }

@@ -39,7 +39,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class n86 implements Runnable {
     public final /* synthetic */ byte a;
@@ -415,10 +415,10 @@ public final /* synthetic */ class n86 implements Runnable {
                     r1c.X(textView, p0c.d5, m83Var);
                     textView.setTypeface(bm.o());
                     textView.setText(wi6.M0(2131751452, null));
-                    i20.addView(textView, n6f.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+                    i20.addView(textView, o6f.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
                     jm5 jm5Var = new jm5(context, m83Var);
                     jm5Var.setText(wi6.M0(2131751549, null));
-                    i20.addView(jm5Var, n6f.k(0.0f, 0.0f, 0.0f, 4.0f, -1, -2));
+                    i20.addView(jm5Var, o6f.k(0.0f, 0.0f, 0.0f, 4.0f, -1, -2));
                     dj2 dj2Var = new dj2(4, 21, m83Var, context, true);
                     yi2 checkBoxRound = dj2Var.getCheckBoxRound();
                     int i21 = p0c.P6;
@@ -432,7 +432,7 @@ public final /* synthetic */ class n86 implements Runnable {
                     n1c M = r1c.M(i24);
                     dj2Var.setBackground(d0);
                     r1c.j(dj2Var, d0, null, M, m83Var);
-                    i20.addView(dj2Var, n6f.o(-1, -2));
+                    i20.addView(dj2Var, o6f.o(-1, -2));
                     dj2 dj2Var2 = new dj2(4, 21, m83Var, context, true);
                     dj2Var2.getCheckBoxRound().b(i21, i22, i23);
                     dj2Var2.e(wi6.a0(null, null, 2131751543, qi3.k(znc.t0, j10)), null, false, true, false);
@@ -441,7 +441,7 @@ public final /* synthetic */ class n86 implements Runnable {
                     n1c M2 = r1c.M(i24);
                     dj2Var2.setBackground(d02);
                     r1c.j(dj2Var2, d02, null, M2, m83Var);
-                    i20.addView(dj2Var2, n6f.o(-1, -2));
+                    i20.addView(dj2Var2, o6f.o(-1, -2));
                     dj2 dj2Var3 = new dj2(4, 21, m83Var, context, true);
                     dj2Var3.getCheckBoxRound().b(i21, i22, i23);
                     dj2Var3.e(wi6.a0(null, null, 2131751524, qi3.k(znc.t0, j10)), null, false, false, false);
@@ -450,17 +450,17 @@ public final /* synthetic */ class n86 implements Runnable {
                     n1c M3 = r1c.M(i24);
                     dj2Var3.setBackground(d03);
                     r1c.j(dj2Var3, d03, null, M3, m83Var);
-                    i20.addView(dj2Var3, n6f.o(-1, -2));
+                    i20.addView(dj2Var3, o6f.o(-1, -2));
                     wxb wxbVar = new wxb(context, m83Var);
                     wxbVar.setBackgroundColor(-16777216);
                     wxbVar.setFixedSize(12);
-                    i20.addView(wxbVar, n6f.o(-1, -2));
+                    i20.addView(wxbVar, o6f.o(-1, -2));
                     FrameLayout frameLayout = new FrameLayout(context);
                     l61 l61Var = new l61(m83Var, context, true);
                     l61Var.i(wi6.M0(2131751469, null), false, true);
                     l61Var.setOnClickListener(new hi(dj2Var, dj2Var2, dj2Var3, xp0Var, ry0Var, (byte) 8));
-                    frameLayout.addView(l61Var, n6f.d(-1, 48.0f, xw7.D1, 16.0f, 16.0f, 16.0f, 16.0f));
-                    i20.addView(frameLayout, n6f.o(-1, -2));
+                    frameLayout.addView(l61Var, o6f.d(-1, 48.0f, xw7.D1, 16.0f, 16.0f, 16.0f, 16.0f));
+                    i20.addView(frameLayout, o6f.o(-1, -2));
                     ry0Var.N = i20;
                     ry0Var.show();
                     return;

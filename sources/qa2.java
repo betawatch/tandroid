@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class qa2 extends e implements tw7 {
     public final Paint E;
@@ -330,7 +330,7 @@ public final class qa2 extends e implements tw7 {
         imageView.setImageResource(R.drawable.gradient_bottom);
         this.x.setScaleType(ImageView.ScaleType.FIT_XY);
         r1c.s(this.x, p0c.U6, this.resourceProvider, PorterDuff.Mode.SRC_ATOP);
-        this.w.addView(this.x, n6f.e(-1, -1, xw7.D1));
+        this.w.addView(this.x, o6f.e(-1, -1, xw7.D1));
         nnc nncVar = new nnc(getResourceProvider(), context, true);
         this.s = nncVar;
         nncVar.f();
@@ -399,13 +399,13 @@ public final class qa2 extends e implements tw7 {
             }
         });
         k9aVar.addView(this.F);
-        k9aVar.addView(this.w, n6f.d(-1, 74.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        this.w.addView(this.s, n6f.d(-1, 48.0f, 80, 13.0f, 13.0f, 13.0f, 13.0f));
+        k9aVar.addView(this.w, o6f.d(-1, 74.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.w.addView(this.s, o6f.d(-1, 48.0f, 80, 13.0f, 13.0f, 13.0f, 13.0f));
         l0();
         kd kdVar = new kd(this, context);
         this.c = kdVar;
         kdVar.setVisibility(4);
-        k9aVar.addView(this.c, n6f.e(-1, -2, 80));
+        k9aVar.addView(this.c, o6f.e(-1, -2, 80));
         this.R = new mn0(0, new mnd((Object) this, (byte) 20), a73.f, 350L, false);
         m0();
         n0();
@@ -817,7 +817,7 @@ public final class qa2 extends e implements tw7 {
     }
 
     public final void j0(float f) {
-        float a = t7f.a(f, 0.0f, 1.0f);
+        float a = u7f.a(f, 0.0f, 1.0f);
         kd kdVar = this.c;
         if (kdVar != null && this.w != null) {
             kdVar.setTranslationY((1.0f - a) * kdVar.getMeasuredHeight());
@@ -1015,11 +1015,11 @@ public final class qa2 extends e implements tw7 {
                 oa2Var.setAnimationsEnabled(false);
                 this.b.setClipChildren(false);
                 r1c.h(p0c.X5, null, this.b);
-                this.c.addView(this.b, n6f.e(-1, -2, 80));
+                this.c.addView(this.b, o6f.e(-1, -2, 80));
                 se0 se0Var = new se0(getParentActivity(), getResourceProvider());
                 this.d = se0Var;
                 se0Var.setOnBackspace(new ja2(this, b));
-                this.c.addView(this.d, n6f.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
+                this.c.addView(this.d, o6f.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
                 ArrayList arrayList = this.J;
                 int size = arrayList.size();
                 int i = 0;

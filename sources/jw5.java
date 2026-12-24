@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jw5 extends lv5 {
     public final /* synthetic */ uv5 c;
@@ -15,11 +15,11 @@ public final class jw5 extends lv5 {
         switch (uv5Var.d) {
             case 0:
                 j08 j08Var = ((mk9) uv5Var.e).e;
-                uaf.j(i, j08Var.c);
+                vaf.j(i, j08Var.c);
                 return new i08(j08Var, i);
             default:
                 j08 j08Var2 = ((mk9) uv5Var.e).e;
-                uaf.j(i, j08Var2.c);
+                vaf.j(i, j08Var2.c);
                 return j08Var2.a[i];
         }
     }

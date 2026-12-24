@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class w33 extends sz0 {
     public final z26 O1;
@@ -40,7 +40,7 @@ public final class w33 extends sz0 {
         this.Q1 = arrayList2.size() > 1;
         this.R1 = bf2.w(14, M0);
         Context context = this.b.getContext();
-        this.b.addView(new wb((byte) 10, context, this), n6f.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(new wb((byte) 10, context, this), o6f.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         textView.setGravity(17);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
@@ -60,7 +60,7 @@ public final class w33 extends sz0 {
         n1c g = r1c.g(i2, xw7.E1);
         textView.setBackground(h0);
         r1c.j(textView, h0, M2, g, null);
-        this.b.addView(textView, n6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
+        this.b.addView(textView, o6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
         TextView textView2 = new TextView(context);
         textView2.setGravity(17);
         textView2.setEllipsize(truncateAt);
@@ -83,7 +83,7 @@ public final class w33 extends sz0 {
         n1c g2 = r1c.g(i, xw7.E1);
         textView2.setBackground(h02);
         r1c.j(textView2, h02, null, g2, null);
-        this.b.addView(textView2, n6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
+        this.b.addView(textView2, o6f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
         final byte b2 = 0;
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: u33
             public final /* synthetic */ w33 b;

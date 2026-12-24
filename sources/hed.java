@@ -4,37 +4,32 @@ import android.util.Log;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hed implements Continuation {
     public static /* synthetic */ void b() {
         throw new UnsupportedOperationException();
     }
 
-    public static /* synthetic */ void c(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static /* synthetic */ void d(int i, String str) {
+    public static /* synthetic */ void c(int i, String str) {
         throw new IllegalStateException(str + i);
     }
 
-    public static /* synthetic */ void e(int i, StringBuilder sb) {
+    public static /* synthetic */ void d(int i, StringBuilder sb) {
         sb.append(i);
         throw new IllegalArgumentException(sb.toString());
     }
 
-    public static /* synthetic */ void f(String str) {
+    public static /* synthetic */ void e(String str) {
         throw new NullPointerException(str);
     }
 
-    public static /* synthetic */ void g(Throwable th) {
+    public static /* synthetic */ void f(Throwable th) {
         throw new is2(th);
     }
 
-    public static /* synthetic */ void h(String str) {
+    public static /* synthetic */ void g(String str) {
         throw new xme(str);
     }
 

@@ -13,7 +13,7 @@ import org.telegram.tlgen.TLMethod_channels_setEmojiStickers;
 import org.telegram.tlgen.TLMethod_channels_setStickers;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class kk5 extends e implements tw7 {
     public int E;
@@ -103,14 +103,14 @@ public final class kk5 extends e implements tw7 {
         po4Var.setViewType(19);
         this.c.setIsSingleCell(true);
         this.c.setItemsCount((int) Math.ceil(bm.q.y / bm.O(58.0f)));
-        this.a.addView(this.c, n6f.c(-1.0f, -1));
+        this.a.addView(this.c, o6f.c(-1.0f, -1));
         teb tebVar = new teb(context, this.c, 1, null);
         this.b = tebVar;
         on9.b(tebVar);
         this.a.addView(this.b);
         this.a.setVisibility(8);
         this.d.setEmptyView(this.a);
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         frameLayout.addView(this.a);
         this.d.setAdapter(this.e);
         this.d.setOnItemClickListener(new wk4(this, (byte) 5));

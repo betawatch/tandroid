@@ -69,7 +69,7 @@ public final class pae implements yde {
             if (m >= i3) {
                 break;
             }
-            int d = kjf.d(bArr, m, ytdVar);
+            int d = ljf.d(bArr, m, ytdVar);
             if (i != ytdVar.a) {
                 break;
             }
@@ -91,7 +91,7 @@ public final class pae implements yde {
         int i3 = i + 1;
         int i4 = bArr[i];
         if (i4 < 0) {
-            i3 = kjf.c(i4, bArr, i3, ytdVar);
+            i3 = ljf.c(i4, bArr, i3, ytdVar);
             i4 = ytdVar.a;
         }
         int i5 = i3;
@@ -135,7 +135,7 @@ public final class pae implements yde {
         Field b2;
         Field b3;
         if (!(ideVar instanceof ide)) {
-            gic.e();
+            xhc.e();
             return null;
         }
         jde jdeVar = ideVar.b;
@@ -360,7 +360,7 @@ public final class pae implements yde {
             int i8 = i7 + 1;
             int i9 = bArr2[i7];
             if (i9 < 0) {
-                i8 = kjf.c(i9, bArr2, i8, ytdVar2);
+                i8 = ljf.c(i9, bArr2, i8, ytdVar2);
                 i9 = ytdVar2.a;
             }
             int i10 = i9;
@@ -379,7 +379,7 @@ public final class pae implements yde {
                             if (i13 != 1) {
                                 break;
                             } else {
-                                yie.d.m(obj, j2, Double.longBitsToDouble(kjf.h(i11, bArr2)));
+                                yie.d.m(obj, j2, Double.longBitsToDouble(ljf.h(i11, bArr2)));
                                 i7 = i11 + 8;
                                 break;
                             }
@@ -387,7 +387,7 @@ public final class pae implements yde {
                             if (i13 != 5) {
                                 break;
                             } else {
-                                yie.d.n(obj, j2, Float.intBitsToFloat(kjf.f(i11, bArr2)));
+                                yie.d.n(obj, j2, Float.intBitsToFloat(ljf.f(i11, bArr2)));
                                 i5 = i11 + 4;
                                 i7 = i5;
                                 break;
@@ -397,7 +397,7 @@ public final class pae implements yde {
                             if (i13 != 0) {
                                 break;
                             } else {
-                                e = kjf.e(bArr2, i11, ytdVar2);
+                                e = ljf.e(bArr2, i11, ytdVar2);
                                 j = ytdVar2.b;
                                 obj2 = obj;
                                 unsafe3 = unsafe3;
@@ -412,7 +412,7 @@ public final class pae implements yde {
                             if (i13 != 0) {
                                 break;
                             } else {
-                                i5 = kjf.d(bArr2, i11, ytdVar2);
+                                i5 = ljf.d(bArr2, i11, ytdVar2);
                                 unsafe.putInt(obj3, j2, ytdVar2.a);
                                 i7 = i5;
                                 break;
@@ -422,7 +422,7 @@ public final class pae implements yde {
                             if (i13 != 1) {
                                 break;
                             } else {
-                                unsafe3.putLong(obj, j2, kjf.h(i11, bArr2));
+                                unsafe3.putLong(obj, j2, ljf.h(i11, bArr2));
                                 i5 = i11 + 8;
                                 i7 = i5;
                                 break;
@@ -432,7 +432,7 @@ public final class pae implements yde {
                             if (i13 != 5) {
                                 break;
                             } else {
-                                unsafe3.putInt(obj, j2, kjf.f(i11, bArr2));
+                                unsafe3.putInt(obj, j2, ljf.f(i11, bArr2));
                                 i5 = i11 + 4;
                                 i7 = i5;
                                 break;
@@ -441,7 +441,7 @@ public final class pae implements yde {
                             if (i13 != 0) {
                                 break;
                             } else {
-                                i5 = kjf.e(bArr2, i11, ytdVar2);
+                                i5 = ljf.e(bArr2, i11, ytdVar2);
                                 yie.d.o(obj, j2, ytdVar2.b != 0);
                                 i7 = i5;
                                 break;
@@ -453,7 +453,7 @@ public final class pae implements yde {
                                 break;
                             } else {
                                 if ((i14 & TLObject.FLAG_29) == 0) {
-                                    i5 = kjf.d(bArr2, i11, ytdVar2);
+                                    i5 = ljf.d(bArr2, i11, ytdVar2);
                                     int i16 = ytdVar2.a;
                                     if (i16 == 0) {
                                         ytdVar2.c = "";
@@ -462,7 +462,7 @@ public final class pae implements yde {
                                         i5 += i16;
                                     }
                                 } else {
-                                    i5 = kjf.g(bArr2, i11, ytdVar2);
+                                    i5 = ljf.g(bArr2, i11, ytdVar2);
                                 }
                                 a = ytdVar2.c;
                                 unsafe2.putObject(obj4, j2, a);
@@ -494,7 +494,7 @@ public final class pae implements yde {
                             if (i13 != 2) {
                                 break;
                             } else {
-                                i5 = kjf.i(bArr2, i11, ytdVar2);
+                                i5 = ljf.i(bArr2, i11, ytdVar2);
                                 a = ytdVar2.c;
                                 unsafe2.putObject(obj4, j2, a);
                                 i7 = i5;
@@ -506,7 +506,7 @@ public final class pae implements yde {
                             if (i13 != 0) {
                                 break;
                             } else {
-                                i5 = kjf.d(bArr2, i11, ytdVar2);
+                                i5 = ljf.d(bArr2, i11, ytdVar2);
                                 unsafe.putInt(obj3, j2, ytdVar2.a);
                                 i7 = i5;
                                 break;
@@ -515,7 +515,7 @@ public final class pae implements yde {
                             if (i13 != 0) {
                                 break;
                             } else {
-                                i5 = kjf.d(bArr2, i11, ytdVar2);
+                                i5 = ljf.d(bArr2, i11, ytdVar2);
                                 int i17 = ytdVar2.a;
                                 unsafe3.putInt(obj, j2, (i17 >>> 1) ^ (-(i17 & 1)));
                                 i7 = i5;
@@ -525,7 +525,7 @@ public final class pae implements yde {
                             if (i13 != 0) {
                                 break;
                             } else {
-                                e = kjf.e(bArr2, i11, ytdVar2);
+                                e = ljf.e(bArr2, i11, ytdVar2);
                                 long j3 = ytdVar2.b;
                                 j = (-(j3 & 1)) ^ (j3 >>> 1);
                                 obj2 = obj;
@@ -553,7 +553,7 @@ public final class pae implements yde {
                             }
                             bArr2 = bArr;
                             ytdVar2 = ytdVar;
-                            i7 = kjf.b(i10, bArr, i4, i2, hheVar, ytdVar);
+                            i7 = ljf.b(i10, bArr, i4, i2, hheVar, ytdVar);
                             i6 = i2;
                             paeVar = this;
                         }
@@ -569,7 +569,7 @@ public final class pae implements yde {
                                 }
                                 bArr2 = bArr;
                                 ytdVar2 = ytdVar;
-                                i7 = kjf.b(i10, bArr, i4, i2, hheVar, ytdVar);
+                                i7 = ljf.b(i10, bArr, i4, i2, hheVar, ytdVar);
                                 i6 = i2;
                                 paeVar = this;
                             } else {
@@ -605,7 +605,7 @@ public final class pae implements yde {
                 }
                 bArr2 = bArr;
                 ytdVar2 = ytdVar;
-                i7 = kjf.b(i10, bArr, i4, i2, hheVar, ytdVar);
+                i7 = ljf.b(i10, bArr, i4, i2, hheVar, ytdVar);
                 i6 = i2;
                 paeVar = this;
             }
@@ -617,7 +617,7 @@ public final class pae implements yde {
             }
             bArr2 = bArr;
             ytdVar2 = ytdVar;
-            i7 = kjf.b(i10, bArr, i4, i2, hheVar, ytdVar);
+            i7 = ljf.b(i10, bArr, i4, i2, hheVar, ytdVar);
             i6 = i2;
             paeVar = this;
         }
@@ -1584,7 +1584,7 @@ public final class pae implements yde {
                 if (i5 != 1) {
                     return i9;
                 }
-                valueOf = Double.valueOf(Double.longBitsToDouble(kjf.h(i9, bArr)));
+                valueOf = Double.valueOf(Double.longBitsToDouble(ljf.h(i9, bArr)));
                 unsafe.putObject(obj, j, valueOf);
                 e = i9 + 8;
                 unsafe.putInt(obj, j2, i4);
@@ -1594,7 +1594,7 @@ public final class pae implements yde {
                 if (i5 != 5) {
                     return i10;
                 }
-                valueOf2 = Float.valueOf(Float.intBitsToFloat(kjf.f(i10, bArr)));
+                valueOf2 = Float.valueOf(Float.intBitsToFloat(ljf.f(i10, bArr)));
                 unsafe.putObject(obj, j, valueOf2);
                 e = i10 + 4;
                 unsafe.putInt(obj, j2, i4);
@@ -1604,7 +1604,7 @@ public final class pae implements yde {
                 if (i5 != 0) {
                     return i;
                 }
-                e = kjf.e(bArr, i, ytdVar);
+                e = ljf.e(bArr, i, ytdVar);
                 valueOf3 = Long.valueOf(ytdVar.b);
                 unsafe.putObject(obj, j, valueOf3);
                 unsafe.putInt(obj, j2, i4);
@@ -1614,7 +1614,7 @@ public final class pae implements yde {
                 if (i5 != 0) {
                     return i;
                 }
-                e = kjf.d(bArr, i, ytdVar);
+                e = ljf.d(bArr, i, ytdVar);
                 valueOf3 = Integer.valueOf(ytdVar.a);
                 unsafe.putObject(obj, j, valueOf3);
                 unsafe.putInt(obj, j2, i4);
@@ -1625,7 +1625,7 @@ public final class pae implements yde {
                 if (i5 != 1) {
                     return i9;
                 }
-                valueOf = Long.valueOf(kjf.h(i9, bArr));
+                valueOf = Long.valueOf(ljf.h(i9, bArr));
                 unsafe.putObject(obj, j, valueOf);
                 e = i9 + 8;
                 unsafe.putInt(obj, j2, i4);
@@ -1636,7 +1636,7 @@ public final class pae implements yde {
                 if (i5 != 5) {
                     return i10;
                 }
-                valueOf2 = Integer.valueOf(kjf.f(i10, bArr));
+                valueOf2 = Integer.valueOf(ljf.f(i10, bArr));
                 unsafe.putObject(obj, j, valueOf2);
                 e = i10 + 4;
                 unsafe.putInt(obj, j2, i4);
@@ -1645,7 +1645,7 @@ public final class pae implements yde {
                 if (i5 != 0) {
                     return i;
                 }
-                e = kjf.e(bArr, i, ytdVar);
+                e = ljf.e(bArr, i, ytdVar);
                 valueOf3 = Boolean.valueOf(ytdVar.b != 0);
                 unsafe.putObject(obj, j, valueOf3);
                 unsafe.putInt(obj, j2, i4);
@@ -1654,7 +1654,7 @@ public final class pae implements yde {
                 if (i5 != 2) {
                     return i;
                 }
-                e = kjf.d(bArr, i, ytdVar);
+                e = ljf.d(bArr, i, ytdVar);
                 i11 = ytdVar.a;
                 if (i11 == 0) {
                     valueOf3 = "";
@@ -1689,7 +1689,7 @@ public final class pae implements yde {
                 if (i5 != 2) {
                     return i;
                 }
-                e = kjf.d(bArr, i, ytdVar);
+                e = ljf.d(bArr, i, ytdVar);
                 i11 = ytdVar.a;
                 if (i11 == 0) {
                     valueOf3 = jwd.c;
@@ -1706,7 +1706,7 @@ public final class pae implements yde {
                 if (i5 != 0) {
                     return i;
                 }
-                int d = kjf.d(bArr, i, ytdVar);
+                int d = ljf.d(bArr, i, ytdVar);
                 int i12 = ytdVar.a;
                 u(i8);
                 unsafe.putObject(obj, j, Integer.valueOf(i12));
@@ -1717,7 +1717,7 @@ public final class pae implements yde {
                 if (i5 != 0) {
                     return i;
                 }
-                e = kjf.d(bArr, i, ytdVar);
+                e = ljf.d(bArr, i, ytdVar);
                 int i13 = ytdVar.a;
                 valueOf3 = Integer.valueOf((i13 >>> 1) ^ (-(i13 & 1)));
                 unsafe.putObject(obj, j, valueOf3);
@@ -1727,7 +1727,7 @@ public final class pae implements yde {
                 if (i5 != 0) {
                     return i;
                 }
-                e = kjf.e(bArr, i, ytdVar);
+                e = ljf.e(bArr, i, ytdVar);
                 long j3 = ytdVar.b;
                 valueOf3 = Long.valueOf((j3 >>> 1) ^ (-(j3 & 1)));
                 unsafe.putObject(obj, j, valueOf3);
@@ -1793,7 +1793,7 @@ public final class pae implements yde {
      */
     /* JADX WARN: Code restructure failed: missing block: B:29:0x017e, code lost:
     
-        gic.e();
+        xhc.e();
      */
     /* JADX WARN: Code restructure failed: missing block: B:30:0x0181, code lost:
     
@@ -1814,7 +1814,7 @@ public final class pae implements yde {
      */
     /* JADX WARN: Code restructure failed: missing block: B:40:0x009a, code lost:
     
-        r12 = kjf.d(r11, r9, r23);
+        r12 = ljf.d(r11, r9, r23);
      */
     /* JADX WARN: Code restructure failed: missing block: B:41:0x00a0, code lost:
     
@@ -1822,7 +1822,7 @@ public final class pae implements yde {
      */
     /* JADX WARN: Code restructure failed: missing block: B:42:0x00a2, code lost:
     
-        r9 = kjf.d(r11, r12, r23);
+        r9 = ljf.d(r11, r12, r23);
         r12 = r23.a;
      */
     /* JADX WARN: Code restructure failed: missing block: B:43:0x00a8, code lost:
@@ -1870,13 +1870,13 @@ public final class pae implements yde {
             case 35:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 19:
             case 36:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 20:
             case 21:
@@ -1884,7 +1884,7 @@ public final class pae implements yde {
             case 38:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 22:
             case 29:
@@ -1892,7 +1892,7 @@ public final class pae implements yde {
             case 43:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 23:
             case 32:
@@ -1900,7 +1900,7 @@ public final class pae implements yde {
             case 46:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 24:
             case 31:
@@ -1908,29 +1908,29 @@ public final class pae implements yde {
             case 45:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 25:
             case 42:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 26:
                 if (i5 == 2) {
                     if ((j & 536870912) == 0) {
-                        int d = kjf.d(bArr, i, ytdVar);
+                        int d = ljf.d(bArr, i, ytdVar);
                         int i8 = ytdVar.a;
                         if (i8 != 0) {
                             String str = new String(bArr, d, i8, k2e.a);
                             s3eVar.add(str);
                             d += i8;
                             while (d < i2) {
-                                int d2 = kjf.d(bArr, d, ytdVar);
+                                int d2 = ljf.d(bArr, d, ytdVar);
                                 if (i3 != ytdVar.a) {
                                     return d;
                                 }
-                                d = kjf.d(bArr, d2, ytdVar);
+                                d = ljf.d(bArr, d2, ytdVar);
                                 i8 = ytdVar.a;
                                 if (i8 != 0) {
                                     str = new String(bArr, d, i8, k2e.a);
@@ -1944,7 +1944,7 @@ public final class pae implements yde {
                         }
                         s3eVar.add("");
                     } else {
-                        int d3 = kjf.d(bArr, i, ytdVar);
+                        int d3 = ljf.d(bArr, i, ytdVar);
                         int i9 = ytdVar.a;
                         if (i9 != 0) {
                             int i10 = d3 + i9;
@@ -1955,11 +1955,11 @@ public final class pae implements yde {
                             s3eVar.add(str2);
                             d3 = i10;
                             while (d3 < i2) {
-                                int d4 = kjf.d(bArr, d3, ytdVar);
+                                int d4 = ljf.d(bArr, d3, ytdVar);
                                 if (i3 != ytdVar.a) {
                                     return d3;
                                 }
-                                d3 = kjf.d(bArr, d4, ytdVar);
+                                d3 = ljf.d(bArr, d4, ytdVar);
                                 int i11 = ytdVar.a;
                                 if (i11 != 0) {
                                     i10 = d3 + i11;
@@ -1986,7 +1986,7 @@ public final class pae implements yde {
                 return i;
             case 28:
                 if (i5 == 2) {
-                    int d5 = kjf.d(bArr, i, ytdVar);
+                    int d5 = ljf.d(bArr, i, ytdVar);
                     int i12 = ytdVar.a;
                     break;
                 }
@@ -1995,19 +1995,19 @@ public final class pae implements yde {
             case 44:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 33:
             case 47:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 34:
             case 48:
                 if (i5 != 2) {
                 }
-                gic.e();
+                xhc.e();
                 return 0;
             case 49:
                 if (i5 == 3) {
@@ -2018,7 +2018,7 @@ public final class pae implements yde {
                     ytd ytdVar2 = ytdVar;
                     s3eVar.add(ytdVar2.c);
                     while (l < i2) {
-                        int d6 = kjf.d(bArr, l, ytdVar2);
+                        int d6 = ljf.d(bArr, l, ytdVar2);
                         if (i3 != ytdVar2.a) {
                             return l;
                         }
@@ -2089,7 +2089,7 @@ public final class pae implements yde {
                 int i23 = i19 + 1;
                 int i24 = bArr5[i19];
                 if (i24 < 0) {
-                    i23 = kjf.c(i24, bArr5, i23, ytdVar4);
+                    i23 = ljf.c(i24, bArr5, i23, ytdVar4);
                     i24 = ytdVar4.a;
                 }
                 int i25 = i24;
@@ -2126,7 +2126,7 @@ public final class pae implements yde {
                                 unsafe2 = unsafe4;
                                 i13 = i26;
                                 if (i28 == i10) {
-                                    yie.d.m(obj3, j, Double.longBitsToDouble(kjf.h(i13, bArr)));
+                                    yie.d.m(obj3, j, Double.longBitsToDouble(ljf.h(i13, bArr)));
                                     Object obj4 = obj3;
                                     i19 = i13 + 8;
                                     int i34 = i12;
@@ -2160,7 +2160,7 @@ public final class pae implements yde {
                                             b2eVar.zzjp = hheVar;
                                         }
                                         int i35 = i21;
-                                        int b = kjf.b(i35, bArr, i9, i2, hheVar, ytdVar);
+                                        int b = ljf.b(i35, bArr, i9, i2, hheVar, ytdVar);
                                         i21 = i35;
                                         bArr5 = bArr;
                                         i17 = i2;
@@ -2178,7 +2178,7 @@ public final class pae implements yde {
                                 i13 = i26;
                                 ytdVar2 = ytdVar;
                                 if (i28 == 5) {
-                                    yie.d.n(obj3, j, Float.intBitsToFloat(kjf.f(i13, bArr2)));
+                                    yie.d.n(obj3, j, Float.intBitsToFloat(ljf.f(i13, bArr2)));
                                     i19 = i13 + 4;
                                     int i36 = i12;
                                     i22 = i11 | i32;
@@ -2205,7 +2205,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i352 = i21;
-                                    int b2 = kjf.b(i352, bArr, i9, i2, hheVar, ytdVar);
+                                    int b2 = ljf.b(i352, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i352;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2223,7 +2223,7 @@ public final class pae implements yde {
                                 i13 = i26;
                                 ytdVar2 = ytdVar;
                                 if (i28 == 0) {
-                                    int e = kjf.e(bArr, i13, ytdVar2);
+                                    int e = ljf.e(bArr, i13, ytdVar2);
                                     unsafe3.putLong(obj3, j, ytdVar2.b);
                                     int i37 = i12;
                                     i22 = i11 | i32;
@@ -2252,7 +2252,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i3522 = i21;
-                                    int b22 = kjf.b(i3522, bArr, i9, i2, hheVar, ytdVar);
+                                    int b22 = ljf.b(i3522, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i3522;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2270,7 +2270,7 @@ public final class pae implements yde {
                                 i13 = i26;
                                 ytdVar2 = ytdVar;
                                 if (i28 == 0) {
-                                    int d = kjf.d(bArr, i13, ytdVar2);
+                                    int d = ljf.d(bArr, i13, ytdVar2);
                                     unsafe3.putInt(obj3, j, ytdVar2.a);
                                     int i38 = i12;
                                     i22 = i11 | i32;
@@ -2299,7 +2299,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i35222 = i21;
-                                    int b222 = kjf.b(i35222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b222 = ljf.b(i35222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i35222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2318,7 +2318,7 @@ public final class pae implements yde {
                                 unsafe2 = unsafe4;
                                 ytdVar2 = ytdVar;
                                 if (i28 == i10) {
-                                    unsafe2.putLong(obj3, j, kjf.h(i14, bArr2));
+                                    unsafe2.putLong(obj3, j, ljf.h(i14, bArr2));
                                     i19 = i14 + 8;
                                     int i362 = i12;
                                     i22 = i11 | i32;
@@ -2346,7 +2346,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i352222 = i21;
-                                    int b2222 = kjf.b(i352222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b2222 = ljf.b(i352222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i352222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2365,7 +2365,7 @@ public final class pae implements yde {
                                 unsafe2 = unsafe4;
                                 ytdVar2 = ytdVar;
                                 if (i28 == 5) {
-                                    unsafe2.putInt(obj3, j, kjf.f(i14, bArr2));
+                                    unsafe2.putInt(obj3, j, ljf.f(i14, bArr2));
                                     i19 = i14 + 4;
                                     int i3622 = i12;
                                     i22 = i11 | i32;
@@ -2393,7 +2393,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i3522222 = i21;
-                                    int b22222 = kjf.b(i3522222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b22222 = ljf.b(i3522222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i3522222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2411,7 +2411,7 @@ public final class pae implements yde {
                                 unsafe2 = unsafe4;
                                 ytdVar2 = ytdVar;
                                 if (i28 == 0) {
-                                    i19 = kjf.e(bArr2, i14, ytdVar2);
+                                    i19 = ljf.e(bArr2, i14, ytdVar2);
                                     yie.d.o(obj3, j, ytdVar2.b != 0 ? i10 : 0);
                                     int i36222 = i12;
                                     i22 = i11 | i32;
@@ -2439,7 +2439,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i35222222 = i21;
-                                    int b222222 = kjf.b(i35222222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b222222 = ljf.b(i35222222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i35222222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2458,7 +2458,7 @@ public final class pae implements yde {
                                 ytdVar2 = ytdVar;
                                 if (i28 == 2) {
                                     if ((i29 & TLObject.FLAG_29) == 0) {
-                                        g = kjf.d(bArr2, i14, ytdVar2);
+                                        g = ljf.d(bArr2, i14, ytdVar2);
                                         int i39 = ytdVar2.a;
                                         if (i39 == 0) {
                                             ytdVar2.c = "";
@@ -2467,7 +2467,7 @@ public final class pae implements yde {
                                             g += i39;
                                         }
                                     } else {
-                                        g = kjf.g(bArr2, i14, ytdVar2);
+                                        g = ljf.g(bArr2, i14, ytdVar2);
                                     }
                                     i19 = g;
                                     unsafe2.putObject(obj3, j, ytdVar2.c);
@@ -2497,7 +2497,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i352222222 = i21;
-                                    int b2222222 = kjf.b(i352222222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b2222222 = ljf.b(i352222222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i352222222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2531,7 +2531,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i3522222222 = i21;
-                                    int b22222222 = kjf.b(i3522222222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b22222222 = ljf.b(i3522222222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i3522222222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2575,7 +2575,7 @@ public final class pae implements yde {
                                 unsafe2 = unsafe4;
                                 ytdVar2 = ytdVar;
                                 if (i28 == 2) {
-                                    i19 = kjf.i(bArr3, i14, ytdVar2);
+                                    i19 = ljf.i(bArr3, i14, ytdVar2);
                                     a = ytdVar2.c;
                                     unsafe2.putObject(obj3, j, a);
                                     int i4022 = i12;
@@ -2604,7 +2604,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i35222222222 = i21;
-                                    int b222222222 = kjf.b(i35222222222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b222222222 = ljf.b(i35222222222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i35222222222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2623,7 +2623,7 @@ public final class pae implements yde {
                                 unsafe2 = unsafe4;
                                 ytdVar2 = ytdVar;
                                 if (i28 == 0) {
-                                    i19 = kjf.d(bArr3, i14, ytdVar2);
+                                    i19 = ljf.d(bArr3, i14, ytdVar2);
                                     int i41 = ytdVar2.a;
                                     paeVar2.u(w);
                                     unsafe2.putInt(obj3, j, i41);
@@ -2653,7 +2653,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i352222222222 = i21;
-                                    int b2222222222 = kjf.b(i352222222222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b2222222222 = ljf.b(i352222222222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i352222222222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2672,7 +2672,7 @@ public final class pae implements yde {
                                 ytdVar3 = ytdVar;
                                 unsafe2 = unsafe4;
                                 if (i28 == 0) {
-                                    i19 = kjf.d(bArr4, i14, ytdVar3);
+                                    i19 = ljf.d(bArr4, i14, ytdVar3);
                                     int i42 = ytdVar3.a;
                                     unsafe2.putInt(obj3, j, (i42 >>> 1) ^ (-(i42 & 1)));
                                     int i43 = i12;
@@ -2701,7 +2701,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i3522222222222 = i21;
-                                    int b22222222222 = kjf.b(i3522222222222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b22222222222 = ljf.b(i3522222222222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i3522222222222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2717,7 +2717,7 @@ public final class pae implements yde {
                                 i16 = i2;
                                 ytdVar3 = ytdVar;
                                 if (i28 == 0) {
-                                    int e2 = kjf.e(bArr, i26, ytdVar3);
+                                    int e2 = ljf.e(bArr, i26, ytdVar3);
                                     long j2 = ytdVar3.b;
                                     unsafe4.putLong(obj3, j, (j2 >>> i10) ^ (-(j2 & 1)));
                                     int i44 = i12;
@@ -2748,7 +2748,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i35222222222222 = i21;
-                                    int b222222222222 = kjf.b(i35222222222222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b222222222222 = ljf.b(i35222222222222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i35222222222222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2794,7 +2794,7 @@ public final class pae implements yde {
                                     if (hheVar == hhe.e) {
                                     }
                                     int i352222222222222 = i21;
-                                    int b2222222222222 = kjf.b(i352222222222222, bArr, i9, i2, hheVar, ytdVar);
+                                    int b2222222222222 = ljf.b(i352222222222222, bArr, i9, i2, hheVar, ytdVar);
                                     i21 = i352222222222222;
                                     bArr5 = bArr;
                                     i17 = i2;
@@ -2824,7 +2824,7 @@ public final class pae implements yde {
                                 if (hheVar == hhe.e) {
                                 }
                                 int i3522222222222222 = i21;
-                                int b22222222222222 = kjf.b(i3522222222222222, bArr, i9, i2, hheVar, ytdVar);
+                                int b22222222222222 = ljf.b(i3522222222222222, bArr, i9, i2, hheVar, ytdVar);
                                 i21 = i3522222222222222;
                                 bArr5 = bArr;
                                 i17 = i2;
@@ -2901,7 +2901,7 @@ public final class pae implements yde {
                             if (hheVar == hhe.e) {
                             }
                             int i35222222222222222 = i21;
-                            int b222222222222222 = kjf.b(i35222222222222222, bArr, i9, i2, hheVar, ytdVar);
+                            int b222222222222222 = ljf.b(i35222222222222222, bArr, i9, i2, hheVar, ytdVar);
                             i21 = i35222222222222222;
                             bArr5 = bArr;
                             i17 = i2;
@@ -2954,7 +2954,7 @@ public final class pae implements yde {
                 if (hheVar == hhe.e) {
                 }
                 int i352222222222222222 = i21;
-                int b2222222222222222 = kjf.b(i352222222222222222, bArr, i9, i2, hheVar, ytdVar);
+                int b2222222222222222 = ljf.b(i352222222222222222, bArr, i9, i2, hheVar, ytdVar);
                 i21 = i352222222222222222;
                 bArr5 = bArr;
                 i17 = i2;

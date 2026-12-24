@@ -1,35 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class gnf {
-    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
-        if (!d(b2)) {
-            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
-                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
-                cArr[i] = (char) ((i2 >>> 10) + 55232);
-                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
-                return;
-            }
-        }
-        throw h8f.c();
+public final class gnf extends xxf {
+    private static final gnf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
+
+    static {
+        gnf gnfVar = new gnf();
+        zzb = gnfVar;
+        xxf.e(gnf.class, gnfVar);
     }
 
-    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
-        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
-            throw h8f.c();
-        }
-        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+    public static fnf l() {
+        return (fnf) zzb.j();
     }
 
-    public static void c(byte b, byte b2, char[] cArr, int i) {
-        if (b < -62 || d(b2)) {
-            throw h8f.c();
-        }
-        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+    public static /* synthetic */ void m(gnf gnfVar, int i) {
+        gnfVar.zzd |= 2;
+        gnfVar.zzf = i;
     }
 
-    public static boolean d(byte b) {
-        return b > -65;
+    public static /* synthetic */ void n(gnf gnfVar, int i) {
+        gnfVar.zzd |= 4;
+        gnfVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(gnf gnfVar, int i) {
+        gnfVar.zzd |= 8;
+        gnfVar.zzh = i;
+    }
+
+    public static /* synthetic */ void p(gnf gnfVar, int i) {
+        gnfVar.zzd |= 16;
+        gnfVar.zzi = i;
+    }
+
+    public static /* synthetic */ void q(gnf gnfVar, int i) {
+        gnfVar.zze = i - 1;
+        gnfVar.zzd |= 1;
+    }
+
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", eyf.y, "zzf", "zzg", "zzh", "zzi"});
+        }
+        if (i2 == 3) {
+            return new gnf();
+        }
+        if (i2 == 4) {
+            return new fnf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

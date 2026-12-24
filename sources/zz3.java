@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class zz3 extends View {
     public final Paint a;
@@ -69,11 +69,11 @@ public final class zz3 extends View {
             if (pk7.u1(b04Var.a).n4.K2.f) {
                 charSequence = m;
                 charSequence = m;
-                if (haf.d("android.permission.ACCESS_COARSE_LOCATION") && fbdVar == null) {
+                if (iaf.d("android.permission.ACCESS_COARSE_LOCATION") && fbdVar == null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("___");
                     spannableStringBuilder.setSpan(new fi6(bm.M(68.0f), this), 0, spannableStringBuilder.length(), 33);
                     wz3VarArr[0] = new wz3(this, spannableStringBuilder);
-                    haf.c(R.raw.permission_request_location, 2131746895, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new nx1(this, wz3VarArr, (byte) 17), z), z));
+                    iaf.c(R.raw.permission_request_location, 2131746895, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new nx1(this, wz3VarArr, (byte) 17), z), z));
                     charSequence = spannableStringBuilder;
                 }
             }

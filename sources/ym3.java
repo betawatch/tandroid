@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class ym3 extends ai9 implements ei3 {
     public boolean E;
@@ -1267,7 +1267,7 @@ public class ym3 extends ai9 implements ei3 {
                 xu2.r(textView, 1, 15.0f);
                 vu8.y(textView, p0c.F6, null, null, 2131745951);
                 textView.setGravity((wi6.a0 ? 3 : 5) | 16);
-                jm5Var.addView(textView, n6f.d(-1, -1.0f, (wi6.a0 ? 3 : 5) | 48, 17.0f, 15.0f, 17.0f, 0.0f));
+                jm5Var.addView(textView, o6f.d(-1, -1.0f, (wi6.a0 ? 3 : 5) | 48, 17.0f, 15.0f, 17.0f, 0.0f));
                 textView.setOnClickListener(new th3(this, b));
                 ii3Var = jm5Var;
                 r2 = ii3Var;
@@ -1277,7 +1277,7 @@ public class ym3 extends ai9 implements ei3 {
                 r1c.h(p0c.U6, null, r2);
                 View view = new View(context);
                 r1c.Z(view, context, R.drawable.greydivider, p0c.V6);
-                r2.addView(view, n6f.c(-1.0f, -1));
+                r2.addView(view, o6f.c(-1.0f, -1));
                 break;
             case 4:
                 r2 = new oi3(context);
@@ -1353,7 +1353,7 @@ public class ym3 extends ai9 implements ei3 {
                 break;
             case 19:
                 r2 = new xm3(this, context);
-                r2.addView(new xs(this.c, this.G, null, new sm3(this, (byte) 1), null), n6f.d(-1, -1.0f, 17, 0.0f, -40.0f, 0.0f, 0.0f));
+                r2.addView(new xs(this.c, this.G, null, new sm3(this, (byte) 1), null), o6f.d(-1, -1.0f, 17, 0.0f, -40.0f, 0.0f, 0.0f));
                 break;
             case 20:
                 r2 = new ec5(context, null);

@@ -32,7 +32,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ke7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -381,7 +381,7 @@ public final class ke7 implements Runnable {
                             GLES20.glVertexAttribPointer(1, 2, 5126, false, 8, (Buffer) v78Var.n);
                             GLES20.glEnableVertexAttribArray(1);
                             GLES20.glDrawArrays(5, 0, 4);
-                            dhf.a();
+                            ehf.a();
                         }
                         i = v78Var.q;
                         if (i != 0 && v78Var.d != null && v78Var.I > 0.0f) {

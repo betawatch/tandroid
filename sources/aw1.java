@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class aw1 extends LinearLayout {
     public final k0c a;
@@ -31,17 +31,17 @@ public final class aw1 extends LinearLayout {
         eqVar.a = c;
         byte b = 1;
         c.setOnClickListener(new f20(b));
-        bdf.b((cw1) eqVar.a, 0.065f, 2.0f);
+        cdf.b((cw1) eqVar.a, 0.065f, 2.0f);
         cw1 c2 = cw1.c(sm0Var, mr1Var, k0cVar, context);
         eqVar2.a = c2;
         c2.setOnClickListener(new f20(b));
-        bdf.b((cw1) eqVar2.a, 0.065f, 2.0f);
+        cdf.b((cw1) eqVar2.a, 0.065f, 2.0f);
         a(eqVar, wi6.M0(2131745853, null), R.drawable.input_reply, false);
         a(eqVar2, wi6.M0(2131750538, null), R.drawable.input_forward, true);
         setOrientation(0);
         setClipChildren(false);
-        addView((cw1) eqVar.a, n6f.m(1.0f, 0, 56, 1, -1, 0));
-        addView((cw1) eqVar2.a, n6f.m(1.0f, 0, 56, -1, 1, 0));
+        addView((cw1) eqVar.a, o6f.m(1.0f, 0, 56, 1, -1, 0));
+        addView((cw1) eqVar2.a, o6f.m(1.0f, 0, 56, -1, 1, 0));
     }
 
     public final void a(eq eqVar, String str, int i, boolean z) {
@@ -66,7 +66,7 @@ public final class aw1 extends LinearLayout {
         eqVar.b = textView;
         eqVar.c = mutate;
         b(eqVar);
-        ((cw1) eqVar.a).addView(textView, n6f.e(-2, -2, 17));
+        ((cw1) eqVar.a).addView(textView, o6f.e(-2, -2, 17));
     }
 
     public final void b(eq eqVar) {

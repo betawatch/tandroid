@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class j47 {
     public static int A(int i, int i2, int i3, int i4) {
@@ -38,7 +38,7 @@ public abstract /* synthetic */ class j47 {
 
     public static /* synthetic */ int D(String str) {
         if (str == null) {
-            hed.f("Name is null");
+            hed.e("Name is null");
             return 0;
         }
         if (str.equals("GET")) {

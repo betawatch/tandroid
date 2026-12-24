@@ -35,7 +35,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class hz extends Dialog {
     public static final DecelerateInterpolator q0 = new DecelerateInterpolator(1.5f);
@@ -480,7 +480,7 @@ public abstract class hz extends Dialog {
             ezVar.setSystemUiVisibility(ezVar.getSystemUiVisibility() | TLObject.FLAG_13);
         }
         this.d.setVisibility(4);
-        ezVar.addView(this.d, 0, n6f.e(-1, -2, 80));
+        ezVar.addView(this.d, 0, o6f.e(-1, -2, 80));
         View view = this.c;
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);
@@ -682,7 +682,7 @@ public abstract class hz extends Dialog {
                 float f4 = this.c;
                 float min2 = Math.min(f4, min);
                 fArr2[0] = min2;
-                hzVar.Y = this.g.getInterpolation(t7f.a((((min2 / f4) * (j5 + j6)) - j5) / j6, 0.0f, 1.0f));
+                hzVar.Y = this.g.getInterpolation(u7f.a((((min2 / f4) * (j5 + j6)) - j5) / j6, 0.0f, 1.0f));
                 if (fArr2[0] >= f4) {
                     hzVar.Z = null;
                     hzVar.W = false;

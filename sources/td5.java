@@ -12,7 +12,7 @@ import org.telegram.tlgen.TLMethod_phone_startScheduledGroupCall;
 import org.telegram.tlgen.TLMethod_phone_toggleGroupCallStartSubscription;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class td5 implements View.OnClickListener {
     public final gx3 a = new gx3(this, (byte) 13);
@@ -133,7 +133,7 @@ public final class td5 implements View.OnClickListener {
                 }
                 LaunchActivity launchActivity = jg5Var.X1;
                 if (launchActivity != null && launchActivity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                    haf.c(R.raw.permission_request_microphone, 2131742756, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new hn0((byte) 15));
+                    iaf.c(R.raw.permission_request_microphone, 2131742756, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new hn0((byte) 15));
                     return;
                 }
                 jg5Var.D1(1, true);

@@ -45,7 +45,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class lkc extends e {
     public gxa E;
@@ -917,23 +917,23 @@ public class lkc extends e {
         this.w.addView(this.x, new FrameLayout.LayoutParams(-1, -2));
         if (g0()) {
             this.x.setGravity(17);
-            this.x.addView(this.a, n6f.r(-2, -2, 1));
-            this.x.addView(this.c, n6f.t(-1, -2, 1, 0, 16, 0, 0));
-            this.x.addView(this.d, n6f.t(-1, -2, 1, 0, 12, 0, 0));
-            this.x.addView(new Space(context), n6f.o(-1, 82));
+            this.x.addView(this.a, o6f.r(-2, -2, 1));
+            this.x.addView(this.c, o6f.t(-1, -2, 1, 0, 16, 0, 0));
+            this.x.addView(this.d, o6f.t(-1, -2, 1, 0, 12, 0, 0));
+            this.x.addView(new Space(context), o6f.o(-1, 82));
             lnb lnbVar = new lnb((byte) 5, context, this);
-            lnbVar.addView(this.w, n6f.c(-1.0f, -1));
-            lnbVar.addView(this.b, n6f.d(-1, 50.0f, 80, 16.0f, 0.0f, 16.0f, 16.0f));
+            lnbVar.addView(this.w, o6f.c(-1.0f, -1));
+            lnbVar.addView(this.b, o6f.d(-1, 50.0f, 80, 16.0f, 0.0f, 16.0f, 16.0f));
             this.fragmentView = lnbVar;
         } else {
             ha1 ha1Var = new ha1((byte) 10, context, this);
             ha1Var.addView(this.w);
             this.w.M.add(new dkc(this, b5));
-            this.x.addView(this.a, n6f.t(-2, -2, 49, 0, 8, 0, 0));
-            this.x.addView(this.c, n6f.t(-1, -2, 49, 0, 12, 0, 0));
-            this.x.addView(this.d, n6f.t(-1, -2, 49, 0, 8, 0, 0));
+            this.x.addView(this.a, o6f.t(-2, -2, 49, 0, 8, 0, 0));
+            this.x.addView(this.c, o6f.t(-1, -2, 49, 0, 12, 0, 0));
+            this.x.addView(this.d, o6f.t(-1, -2, 49, 0, 8, 0, 0));
             byte b6 = 20;
-            this.x.addView(new Space(context), n6f.o(-1, 20));
+            this.x.addView(new Space(context), o6f.o(-1, 20));
             this.r = new FrameLayout(context);
             EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
             this.n = editTextBoldCursor;
@@ -952,7 +952,7 @@ public class lkc extends e {
             this.n.setOnEditorActionListener(new t6(this, (byte) 29));
             LinearLayout linearLayout = new LinearLayout(context);
             linearLayout.setOrientation(0);
-            linearLayout.addView(this.n, n6f.q(0, -2, 1.0f, 16, 21, 15, 0, 15));
+            linearLayout.addView(this.n, o6f.q(0, -2, 1.0f, 16, 21, 15, 0, 15));
             e7 e7Var = new e7((byte) 4, context, this);
             this.H = e7Var;
             e7Var.setImageResource(R.drawable.msg_message);
@@ -1079,10 +1079,10 @@ public class lkc extends e {
                     }
                 }
             });
-            linearLayout.addView(this.H, n6f.t(36, 36, 16, 6, 0, 12, 0));
+            linearLayout.addView(this.H, o6f.t(36, 36, 16, 6, 0, 12, 0));
             this.n.addTextChangedListener(new kkc(this, b2));
-            this.r.addView(linearLayout, n6f.e(-1, -2, 16));
-            this.x.addView(this.r, n6f.o(-1, -2));
+            this.r.addView(linearLayout, o6f.e(-1, -2, 16));
+            this.x.addView(this.r, o6f.o(-1, -2));
             a83 a83Var = new a83(context);
             this.b0 = a83Var;
             a83Var.setVisibility(8);
@@ -1097,16 +1097,16 @@ public class lkc extends e {
                 ym2Var.setOnFocusChangeListener(new yt0(this, b6));
             }
             this.s.setVisibility(8);
-            this.x.addView(this.s, n6f.t(-2, -2, 1, 0, 4, 0, 8));
+            this.x.addView(this.s, o6f.t(-2, -2, 1, 0, 4, 0, 8));
             aoa aoaVar = new aoa(context, (nu9) null);
             this.y = aoaVar;
-            this.x.addView(aoaVar, n6f.o(-1, -2));
-            this.x.addView(this.e, n6f.o(-1, 50));
+            this.x.addView(aoaVar, o6f.o(-1, -2));
+            this.x.addView(this.e, o6f.o(-1, 50));
             if (b3 == 4) {
                 TextView e03 = e0(context);
                 this.f = e03;
                 e03.setText(wi6.M0(2131745665, null));
-                this.x.addView(this.f, n6f.o(-1, 50));
+                this.x.addView(this.f, o6f.o(-1, 50));
                 final byte b8 = 4;
                 this.f.setOnClickListener(new View.OnClickListener(this) { // from class: ckc
                     public final /* synthetic */ lkc b;
@@ -1224,7 +1224,7 @@ public class lkc extends e {
                     }
                 });
             }
-            this.x.addView(this.h, n6f.o(-1, 50));
+            this.x.addView(this.h, o6f.o(-1, 50));
             this.fragmentView = ha1Var;
         }
         r1c.h(p0c.U6, null, this.fragmentView);

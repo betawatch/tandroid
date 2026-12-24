@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class o93 extends lsb implements ow4 {
     public Iterator a;
@@ -52,7 +52,7 @@ public final class o93 extends lsb implements ow4 {
         byte b = this.d;
         j03 j03Var = j03.a;
         if (b == 0) {
-            icf.b(obj);
+            jcf.b(obj);
             obj = this.e;
             it = this.f.iterator();
             list = this.h;
@@ -61,7 +61,7 @@ public final class o93 extends lsb implements ow4 {
             sua suaVar2 = this.b;
             it2 = this.a;
             List list2 = (List) this.e;
-            icf.b(obj);
+            jcf.b(obj);
             suaVar = suaVar2;
             list = list2;
             if (!((Boolean) obj).booleanValue()) {
@@ -86,7 +86,7 @@ public final class o93 extends lsb implements ow4 {
             }
             it = this.a;
             list = (List) this.e;
-            icf.b(obj);
+            jcf.b(obj);
         }
         if (!it.hasNext()) {
             sua suaVar3 = (sua) it.next();

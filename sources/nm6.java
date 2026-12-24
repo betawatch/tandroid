@@ -28,7 +28,7 @@ import org.telegram.tlgen.TLMethod_auth_resetLoginEmail;
 import org.telegram.tlgen.TLMethod_auth_signIn;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class nm6 extends uya {
     public Bundle E;
@@ -95,29 +95,29 @@ public final class nm6 extends uya {
         }
         final byte b2 = 0;
         fd9Var.setAutoRepeat(false);
-        frameLayout.addView(fd9Var, n6f.e(xw7.E1, xw7.E1, 1));
+        frameLayout.addView(fd9Var, o6f.e(xw7.E1, xw7.E1, 1));
         if (!bm.Q1()) {
             Point point = bm.q;
             if (point.x <= point.y || bm.S1()) {
                 i = 0;
                 frameLayout.setVisibility(i);
-                addView(frameLayout, n6f.e(-1, -2, 1));
+                addView(frameLayout, o6f.e(-1, -2, 1));
                 TextView textView = new TextView(context);
                 this.b = textView;
                 xu2.r(textView, 1, 18.0f);
                 textView.setText(wi6.M0(cp6Var.G != 3 ? 2131752099 : z ? 2131743096 : 2131752101, null));
                 textView.setGravity(17);
                 textView.setLineSpacing(bm.M(2.0f), 1.0f);
-                addView(textView, n6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+                addView(textView, o6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
                 j1b j1bVar = new j1b(null, context, false);
                 this.c = j1bVar;
                 j1bVar.setTextSize(1, 14.0f);
                 j1bVar.setGravity(17);
                 j1bVar.setLineSpacing(bm.M(2.0f), 1.0f);
-                addView(j1bVar, n6f.t(-2, -2, 1, 24, 8, 24, 0));
+                addView(j1bVar, o6f.t(-2, -2, 1, 24, 8, 24, 0));
                 lm6 lm6Var = new lm6((byte) 0, context, this);
                 this.a = lm6Var;
-                addView(lm6Var, n6f.t(-2, 42, 1, 0, !z ? 48 : 32, 0, 0));
+                addView(lm6Var, o6f.t(-2, 42, 1, 0, !z ? 48 : 32, 0, 0));
                 TextView textView2 = new TextView(context);
                 this.d = textView2;
                 textView2.setGravity(17);
@@ -152,7 +152,7 @@ public final class nm6 extends uya {
                                 HashSet hashSet = new HashSet();
                                 HashMap hashMap = new HashMap();
                                 String str = l21.h;
-                                raf.f(str);
+                                saf.f(str);
                                 hashSet.add(GoogleSignInOptions.x);
                                 if (hashSet.contains(GoogleSignInOptions.F)) {
                                     Scope scope = GoogleSignInOptions.E;
@@ -223,7 +223,7 @@ public final class nm6 extends uya {
                                 HashSet hashSet = new HashSet();
                                 HashMap hashMap = new HashMap();
                                 String str = l21.h;
-                                raf.f(str);
+                                saf.f(str);
                                 hashSet.add(GoogleSignInOptions.x);
                                 if (hashSet.contains(GoogleSignInOptions.F)) {
                                     Scope scope = GoogleSignInOptions.E;
@@ -287,7 +287,7 @@ public final class nm6 extends uya {
                                 HashSet hashSet = new HashSet();
                                 HashMap hashMap = new HashMap();
                                 String str = l21.h;
-                                raf.f(str);
+                                saf.f(str);
                                 hashSet.add(GoogleSignInOptions.x);
                                 if (hashSet.contains(GoogleSignInOptions.F)) {
                                     Scope scope = GoogleSignInOptions.E;
@@ -336,7 +336,7 @@ public final class nm6 extends uya {
                 mm6Var.setOutAnimation(loadAnimation2);
                 FrameLayout frameLayout3 = new FrameLayout(context);
                 this.e = frameLayout3;
-                frameLayout3.addView(textView3, n6f.e(-2, -2, 17));
+                frameLayout3.addView(textView3, o6f.e(-2, -2, 17));
                 mm6Var.addView(frameLayout3);
                 TextView textView4 = new TextView(context);
                 this.s = textView4;
@@ -348,35 +348,35 @@ public final class nm6 extends uya {
                 mm6Var.addView(textView4);
                 FrameLayout frameLayout4 = new FrameLayout(context);
                 if (z) {
-                    frameLayout4.addView(mm6Var, n6f.e(-1, -2, 48));
-                    frameLayout4.addView(frameLayout2, n6f.e(-1, -2, 48));
-                    frameLayout4.addView(dp6Var, n6f.d(-1, 16.0f, 17, 0.0f, 0.0f, 0.0f, 16.0f));
-                    frameLayout4.addView(textView2, n6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 16.0f));
+                    frameLayout4.addView(mm6Var, o6f.e(-1, -2, 48));
+                    frameLayout4.addView(frameLayout2, o6f.e(-1, -2, 48));
+                    frameLayout4.addView(dp6Var, o6f.d(-1, 16.0f, 17, 0.0f, 0.0f, 0.0f, 16.0f));
+                    frameLayout4.addView(textView2, o6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 16.0f));
                 } else {
-                    frameLayout4.addView(mm6Var, n6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
+                    frameLayout4.addView(mm6Var, o6f.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
                 }
-                addView(frameLayout4, n6f.l(1.0f, -1, 0));
+                addView(frameLayout4, o6f.l(1.0f, -1, 0));
             }
         }
         i = 8;
         frameLayout.setVisibility(i);
-        addView(frameLayout, n6f.e(-1, -2, 1));
+        addView(frameLayout, o6f.e(-1, -2, 1));
         TextView textView5 = new TextView(context);
         this.b = textView5;
         xu2.r(textView5, 1, 18.0f);
         textView5.setText(wi6.M0(cp6Var.G != 3 ? 2131752099 : z ? 2131743096 : 2131752101, null));
         textView5.setGravity(17);
         textView5.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView5, n6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+        addView(textView5, o6f.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
         j1b j1bVar2 = new j1b(null, context, false);
         this.c = j1bVar2;
         j1bVar2.setTextSize(1, 14.0f);
         j1bVar2.setGravity(17);
         j1bVar2.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(j1bVar2, n6f.t(-2, -2, 1, 24, 8, 24, 0));
+        addView(j1bVar2, o6f.t(-2, -2, 1, 24, 8, 24, 0));
         lm6 lm6Var2 = new lm6((byte) 0, context, this);
         this.a = lm6Var2;
-        addView(lm6Var2, n6f.t(-2, 42, 1, 0, !z ? 48 : 32, 0, 0));
+        addView(lm6Var2, o6f.t(-2, 42, 1, 0, !z ? 48 : 32, 0, 0));
         TextView textView22 = new TextView(context);
         this.d = textView22;
         textView22.setGravity(17);
@@ -411,7 +411,7 @@ public final class nm6 extends uya {
                         HashSet hashSet = new HashSet();
                         HashMap hashMap = new HashMap();
                         String str = l21.h;
-                        raf.f(str);
+                        saf.f(str);
                         hashSet.add(GoogleSignInOptions.x);
                         if (hashSet.contains(GoogleSignInOptions.F)) {
                             Scope scope = GoogleSignInOptions.E;
@@ -482,7 +482,7 @@ public final class nm6 extends uya {
                         HashSet hashSet = new HashSet();
                         HashMap hashMap = new HashMap();
                         String str = l21.h;
-                        raf.f(str);
+                        saf.f(str);
                         hashSet.add(GoogleSignInOptions.x);
                         if (hashSet.contains(GoogleSignInOptions.F)) {
                             Scope scope = GoogleSignInOptions.E;
@@ -546,7 +546,7 @@ public final class nm6 extends uya {
                         HashSet hashSet = new HashSet();
                         HashMap hashMap = new HashMap();
                         String str = l21.h;
-                        raf.f(str);
+                        saf.f(str);
                         hashSet.add(GoogleSignInOptions.x);
                         if (hashSet.contains(GoogleSignInOptions.F)) {
                             Scope scope = GoogleSignInOptions.E;
@@ -595,7 +595,7 @@ public final class nm6 extends uya {
         mm6Var2.setOutAnimation(loadAnimation22);
         FrameLayout frameLayout32 = new FrameLayout(context);
         this.e = frameLayout32;
-        frameLayout32.addView(textView32, n6f.e(-2, -2, 17));
+        frameLayout32.addView(textView32, o6f.e(-2, -2, 17));
         mm6Var2.addView(frameLayout32);
         TextView textView42 = new TextView(context);
         this.s = textView42;
@@ -608,7 +608,7 @@ public final class nm6 extends uya {
         FrameLayout frameLayout42 = new FrameLayout(context);
         if (z) {
         }
-        addView(frameLayout42, n6f.l(1.0f, -1, 0));
+        addView(frameLayout42, o6f.l(1.0f, -1, 0));
     }
 
     @Override // uya
@@ -857,7 +857,7 @@ public final class nm6 extends uya {
         bm.V3(this.h, (z || this.a0.G == 3 || this.Q) ? false : true);
         dp6 dp6Var = this.w;
         if (dp6Var.getVisibility() != 8) {
-            dp6Var.setLayoutParams(n6f.d(-1, 16.0f, 17, 0.0f, 0.0f, 0.0f, z ? 8.0f : 16.0f));
+            dp6Var.setLayoutParams(o6f.d(-1, 16.0f, 17, 0.0f, 0.0f, 0.0f, z ? 8.0f : 16.0f));
             dp6Var.requestLayout();
         }
     }

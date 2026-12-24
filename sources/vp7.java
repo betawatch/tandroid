@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class vp7 implements dy3 {
     public String e;
@@ -65,10 +65,10 @@ public final class vp7 implements dy3 {
                         jf1 jf1Var = this.b;
                         jf1Var.j(i9, bArr2);
                         jf1Var.d();
-                        int a2 = u8f.a(jf1Var, 3, 8, 8);
+                        int a2 = v8f.a(jf1Var, 3, 8, 8);
                         w01Var.b = a2;
                         if (a2 != -1) {
-                            k7f.a(k7f.a(3L, 255L), 4294967296L);
+                            l7f.a(l7f.a(3L, 255L), 4294967296L);
                             if (jf1Var.b() >= 2) {
                                 long h = jf1Var.h(2);
                                 if (h == 3) {
@@ -100,7 +100,7 @@ public final class vp7 implements dy3 {
                                             throw p88.a("AudioTruncation packet with invalid packet label 0", null);
                                         }
                                     }
-                                    int a3 = u8f.a(jf1Var, 11, 24, 24);
+                                    int a3 = v8f.a(jf1Var, 11, 24, 24);
                                     w01Var.d = a3;
                                     if (a3 != -1) {
                                         this.n = 0;
@@ -268,7 +268,7 @@ public final class vp7 implements dy3 {
                                 c = 1;
                             }
                             jf1Var2.n(2);
-                            u8f.c(jf1Var2);
+                            v8f.c(jf1Var2);
                             int f4 = jf1Var2.f(5);
                             int i17 = 0;
                             int i18 = 0;
@@ -277,14 +277,14 @@ public final class vp7 implements dy3 {
                                 int i20 = 16;
                                 if (i17 < f4 + 1) {
                                     int f5 = jf1Var2.f(3);
-                                    i18 = u8f.a(jf1Var2, 5, 8, 16) + 1 + i18;
+                                    i18 = v8f.a(jf1Var2, 5, 8, 16) + 1 + i18;
                                     if ((f5 == 0 || f5 == 2) && jf1Var2.e()) {
-                                        u8f.c(jf1Var2);
+                                        v8f.c(jf1Var2);
                                     }
                                     i17++;
                                     i8 = i19;
                                 } else {
-                                    int a4 = u8f.a(jf1Var2, 4, 8, 16) + 1;
+                                    int a4 = v8f.a(jf1Var2, 4, 8, 16) + 1;
                                     jf1Var2.m();
                                     int i21 = 0;
                                     while (i21 < a4) {
@@ -295,7 +295,7 @@ public final class vp7 implements dy3 {
                                                 jf1Var2.n(13);
                                             }
                                             if (c > 0) {
-                                                u8f.b(jf1Var2);
+                                                v8f.b(jf1Var2);
                                             }
                                         } else if (f6 == i19) {
                                             jf1Var2.n(i7);
@@ -304,7 +304,7 @@ public final class vp7 implements dy3 {
                                                 jf1Var2.m();
                                             }
                                             if (c > 0) {
-                                                u8f.b(jf1Var2);
+                                                v8f.b(jf1Var2);
                                                 i5 = jf1Var2.f(2);
                                             } else {
                                                 i5 = 0;
@@ -335,10 +335,10 @@ public final class vp7 implements dy3 {
                                                 jf1Var2.m();
                                             }
                                         } else if (f6 == i7) {
-                                            u8f.a(jf1Var2, 4, i6, i20);
-                                            int a5 = u8f.a(jf1Var2, 4, i6, i20);
+                                            v8f.a(jf1Var2, 4, i6, i20);
+                                            int a5 = v8f.a(jf1Var2, 4, i6, i20);
                                             if (jf1Var2.e()) {
-                                                u8f.a(jf1Var2, i6, i20, 0);
+                                                v8f.a(jf1Var2, i6, i20, 0);
                                             }
                                             jf1Var2.m();
                                             if (a5 > 0) {
@@ -353,12 +353,12 @@ public final class vp7 implements dy3 {
                                     }
                                     if (jf1Var2.e()) {
                                         int i22 = 8;
-                                        int a6 = u8f.a(jf1Var2, 2, 4, 8) + 1;
+                                        int a6 = v8f.a(jf1Var2, 2, 4, 8) + 1;
                                         int i23 = 0;
                                         bArr = null;
                                         while (i23 < a6) {
-                                            int a7 = u8f.a(jf1Var2, 4, i22, 16);
-                                            int a8 = u8f.a(jf1Var2, 4, i22, 16);
+                                            int a7 = v8f.a(jf1Var2, 4, i22, 16);
+                                            int a8 = v8f.a(jf1Var2, 4, i22, 16);
                                             if (a7 == 7) {
                                                 int f9 = jf1Var2.f(4) + 1;
                                                 jf1Var2.n(4);

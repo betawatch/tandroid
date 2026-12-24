@@ -1,9 +1,43 @@
 // default package
 
-import android.database.Cursor;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class amf {
-    public Cursor a;
+    public final String a;
+    public final String b;
+    public final boolean c;
+
+    public amf(String str, String str2, boolean z) {
+        saf.f(str);
+        this.a = str;
+        saf.f(str2);
+        this.b = str2;
+        this.c = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof amf)) {
+            return false;
+        }
+        amf amfVar = (amf) obj;
+        return p9f.a(this.a, amfVar.a) && p9f.a(this.b, amfVar.b) && p9f.a(null, null) && this.c == amfVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str = this.a;
+        if (str != null) {
+            return str;
+        }
+        saf.h(null);
+        throw null;
+    }
 }

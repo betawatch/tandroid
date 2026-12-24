@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class nc4 extends xkc {
     public static final /* synthetic */ int b = 0;
@@ -77,7 +77,7 @@ public final class nc4 extends xkc {
                 nd4Var2.setCompoundDrawablePadding(bm.M(5.0f));
             }
             nd4Var2.a(oc4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
-            bdf.a(nd4Var2);
+            cdf.a(nd4Var2);
             nd4Var2.setContentDescription(interestCategory.title);
             nd4Var2.setOnClickListener(new bh3(oc4Var, interestCategory, (byte) 11));
             arrayList.add(nd4Var2);

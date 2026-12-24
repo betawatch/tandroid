@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class fye extends uye {
     public final int a;
@@ -96,7 +96,7 @@ public final class fye extends uye {
         nvd nvdVar = new nvd();
         StringBuilder sb = new StringBuilder("{\n  ");
         try {
-            njf.a(sb, linkedHashMap.entrySet().iterator(), nvdVar);
+            ojf.a(sb, linkedHashMap.entrySet().iterator(), nvdVar);
             sb.append("\n}");
             return sb.toString();
         } catch (IOException e) {

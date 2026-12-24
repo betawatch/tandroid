@@ -18,7 +18,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class re9 extends FrameLayout implements h0c {
     public final Paint a;
@@ -43,22 +43,22 @@ public final class re9 extends FrameLayout implements h0c {
         this.d = bm.M(32.0f);
         View view = new View(context);
         this.n = view;
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         Drawable mutate = context.getDrawable(R.drawable.msg_reactions_filled).mutate();
         this.s = mutate;
         imageView.setImageDrawable(mutate);
-        addView(imageView, n6f.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(imageView, o6f.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
-        addView(mf0Var, n6f.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(mf0Var, o6f.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
         TextView textView = new TextView(context);
         this.h = textView;
         textView.setImportantForAccessibility(2);
         textView.setTextColor(p0c.v0(null, p0c.h8, false));
         textView.setTypeface(bm.o());
-        addView(textView, n6f.i(-1.0f, -2.0f, 8388627, 40.0f, 0.0f, 8.0f, 0.0f));
+        addView(textView, o6f.i(-1.0f, -2.0f, 8388627, 40.0f, 0.0f, 8.0f, 0.0f));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(bm.M(1.0f));
         setWillNotDraw(false);

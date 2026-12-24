@@ -5,7 +5,7 @@ import android.content.pm.PackageManager;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class LogUtils {
     public static ble zza(long j, int i, String str, String str2, List<zke> list, xvf xvfVar) {
@@ -84,7 +84,7 @@ public class LogUtils {
         try {
             return vhd.a(context).b(0, context.getPackageName()).versionName;
         } catch (PackageManager.NameNotFoundException e) {
-            p5f.a(e, "Unable to find calling package info for %s", context.getPackageName());
+            q5f.a(e, "Unable to find calling package info for %s", context.getPackageName());
             return null;
         }
     }

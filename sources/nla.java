@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import java.util.Arrays;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class nla extends c4 {
     public static final Parcelable.Creator<nla> CREATOR = new u8e((byte) 4);
@@ -27,7 +27,7 @@ public final class nla extends c4 {
         }
         nla nlaVar = (nla) obj;
         if (a46.a(this.c, nlaVar.c)) {
-            return o9f.a(this.a, nlaVar.a);
+            return p9f.a(this.a, nlaVar.a);
         }
         return false;
     }
@@ -40,9 +40,9 @@ public final class nla extends c4 {
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.c;
         this.b = jSONObject == null ? null : jSONObject.toString();
-        int r = ucf.r(parcel, 20293);
-        ucf.k(parcel, 2, this.a, i);
-        ucf.l(parcel, 3, this.b);
-        ucf.s(parcel, r);
+        int r = vcf.r(parcel, 20293);
+        vcf.k(parcel, 2, this.a, i);
+        vcf.l(parcel, 3, this.b);
+        vcf.s(parcel, r);
     }
 }

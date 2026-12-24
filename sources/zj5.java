@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_exportChatInvite;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zj5 extends e implements tw7 {
     public yj5 a;
@@ -74,8 +74,8 @@ public final class zj5 extends e implements tw7 {
         this.b.setLayoutManager(new cc6(1, false));
         this.b.setEmptyView(this.c);
         this.b.setVerticalScrollBarEnabled(false);
-        frameLayout.addView(this.b, n6f.e(-1, -1, 51));
-        frameLayout.addView(this.c, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.b, o6f.e(-1, -1, 51));
+        frameLayout.addView(this.c, o6f.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setOnItemClickListener(new wk4(this, (byte) 4));
         return this.fragmentView;

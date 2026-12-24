@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ur2 extends AbstractMap implements Serializable {
     public static final Object w = new Object();
@@ -42,7 +42,7 @@ public final class ur2 extends AbstractMap implements Serializable {
 
     public static ur2 c(int i) {
         ur2 ur2Var = new ur2();
-        uaf.e("Expected size must be >= 0", i >= 0);
+        vaf.e("Expected size must be >= 0", i >= 0);
         ur2Var.f = Math.min(Math.max(i, 1), 1073741823);
         return ur2Var;
     }
@@ -201,7 +201,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                     return d.containsValue(obj);
                 }
                 for (int i = 0; i < this.h; i++) {
-                    if (n9f.a(obj, l(i))) {
+                    if (o9f.a(obj, l(i))) {
                         return true;
                     }
                 }
@@ -214,7 +214,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                 for (int i2 = 0; i2 < this.h; i2++) {
                     Object[] objArr = this.e;
                     objArr.getClass();
-                    if (ukf.a(obj, objArr[i2])) {
+                    if (vkf.a(obj, objArr[i2])) {
                         return true;
                     }
                 }
@@ -227,7 +227,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                 for (int i3 = 0; i3 < this.h; i3++) {
                     Object[] objArr2 = this.e;
                     objArr2.getClass();
-                    if (mnf.a(obj, objArr2[i3])) {
+                    if (nnf.a(obj, objArr2[i3])) {
                         return true;
                     }
                 }
@@ -297,7 +297,7 @@ public final class ur2 extends AbstractMap implements Serializable {
             int[] iArr = this.c;
             Objects.requireNonNull(iArr);
             int i4 = iArr[i3];
-            if ((i4 & i) == i2 && n9f.a(obj, g(i3))) {
+            if ((i4 & i) == i2 && o9f.a(obj, g(i3))) {
                 return i3;
             }
             d = i4 & e;
@@ -543,10 +543,10 @@ public final class ur2 extends AbstractMap implements Serializable {
         objArr2[i3] = null;
         iArr[i] = iArr[i3];
         iArr[i3] = 0;
-        int a = vif.a(obj2) & i2;
-        int b = uif.b(a, obj);
+        int a = wif.a(obj2) & i2;
+        int b = vif.b(a, obj);
         if (b == size) {
-            uif.d(a, i4, obj);
+            vif.d(a, i4, obj);
             return;
         }
         while (true) {
@@ -599,7 +599,7 @@ public final class ur2 extends AbstractMap implements Serializable {
         switch (this.a) {
             case 0:
                 if (i()) {
-                    uaf.o("Arrays already allocated", i());
+                    vaf.o("Arrays already allocated", i());
                     int i12 = this.f;
                     i2 = 2;
                     int max = Math.max(i12 + 1, 2);
@@ -655,7 +655,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                     while (true) {
                         int i19 = d2 - 1;
                         int i20 = iArr[i19];
-                        if ((i20 & i16) == i17 && n9f.a(obj, objArr[i19])) {
+                        if ((i20 & i16) == i17 && o9f.a(obj, objArr[i19])) {
                             Object obj6 = objArr2[i19];
                             objArr2[i19] = obj2;
                             return obj6;
@@ -736,7 +736,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                         i6 = TLObject.FLAG_30;
                     }
                     int max4 = Math.max(i7, i6);
-                    this.b = uif.c(max4);
+                    this.b = vif.c(max4);
                     this.f = (this.f & (-32)) | ((32 - Integer.numberOfLeadingZeros(max4 - 1)) & 31);
                     this.c = new int[i22];
                     this.d = new Object[i22];
@@ -754,12 +754,12 @@ public final class ur2 extends AbstractMap implements Serializable {
                 objArr8.getClass();
                 int i23 = this.h;
                 int i24 = i23 + 1;
-                int a = vif.a(obj);
+                int a = wif.a(obj);
                 int q = q();
                 int i25 = a & q;
                 Object obj7 = this.b;
                 obj7.getClass();
-                int b3 = uif.b(i25, obj7);
+                int b3 = vif.b(i25, obj7);
                 if (b3 != 0) {
                     int i26 = ~q;
                     int i27 = a & i26;
@@ -769,7 +769,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                         int i30 = iArr5[i29];
                         int i31 = i30 & i26;
                         int i32 = i28;
-                        if (i31 == i27 && ukf.a(obj, objArr7[i29])) {
+                        if (i31 == i27 && vkf.a(obj, objArr7[i29])) {
                             Object obj8 = objArr8[i29];
                             objArr8[i29] = obj2;
                             return obj8;
@@ -813,7 +813,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                 } else {
                     Object obj10 = this.b;
                     obj10.getClass();
-                    uif.d(i25, i24, obj10);
+                    vif.d(i25, i24, obj10);
                 }
                 int[] iArr6 = this.c;
                 iArr6.getClass();
@@ -855,7 +855,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                     i8 = -1;
                     int highestOneBit3 = Integer.highestOneBit(max5);
                     int max6 = Math.max(4, (max5 <= ((int) ((double) highestOneBit3)) || (highestOneBit3 = highestOneBit3 << 1) > 0) ? highestOneBit3 : TLObject.FLAG_30);
-                    this.b = xif.c(max6);
+                    this.b = yif.c(max6);
                     this.f = (this.f & (-32)) | ((32 - Integer.numberOfLeadingZeros(max6 - 1)) & 31);
                     this.c = new int[i36];
                     this.d = new Object[i36];
@@ -873,19 +873,19 @@ public final class ur2 extends AbstractMap implements Serializable {
                 objArr16.getClass();
                 int i37 = this.h;
                 int i38 = i37 + 1;
-                int a2 = jjf.a(obj);
+                int a2 = kjf.a(obj);
                 int w2 = w();
                 int i39 = a2 & w2;
                 Object obj11 = this.b;
                 obj11.getClass();
-                int b4 = xif.b(i39, obj11);
+                int b4 = yif.b(i39, obj11);
                 if (b4 == 0) {
                     if (i38 > w2) {
                         w2 = y(w2, (w2 + 1) * (w2 < 32 ? 4 : 2), a2, i37);
                     } else {
                         Object obj12 = this.b;
                         obj12.getClass();
-                        xif.d(i39, i38, obj12);
+                        yif.d(i39, i38, obj12);
                     }
                     i9 = 1;
                 } else {
@@ -898,7 +898,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                         int i44 = iArr9[i43];
                         int i45 = i11;
                         int i46 = i44 & i40;
-                        if (i46 == i41 && mnf.a(obj, objArr15[i43])) {
+                        if (i46 == i41 && nnf.a(obj, objArr15[i43])) {
                             Object obj13 = objArr16[i43];
                             objArr16[i43] = obj2;
                             return obj13;
@@ -1003,10 +1003,10 @@ public final class ur2 extends AbstractMap implements Serializable {
         objArr2[i3] = null;
         iArr[i] = iArr[i3];
         iArr[i3] = 0;
-        int a = jjf.a(obj2) & i2;
-        int b = xif.b(a, obj);
+        int a = kjf.a(obj2) & i2;
+        int b = yif.b(a, obj);
         if (b == size) {
-            xif.d(a, i + 1, obj);
+            yif.d(a, i + 1, obj);
             return;
         }
         while (true) {
@@ -1061,11 +1061,11 @@ public final class ur2 extends AbstractMap implements Serializable {
         if (p()) {
             return -1;
         }
-        int a = vif.a(obj);
+        int a = wif.a(obj);
         int q = q();
         Object obj2 = this.b;
         obj2.getClass();
-        int b = uif.b(a & q, obj2);
+        int b = vif.b(a & q, obj2);
         if (b != 0) {
             int i = ~q;
             int i2 = a & i;
@@ -1077,7 +1077,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                 if ((i4 & i) == i2) {
                     Object[] objArr = this.d;
                     objArr.getClass();
-                    if (ukf.a(obj, objArr[i3])) {
+                    if (vkf.a(obj, objArr[i3])) {
                         return i3;
                     }
                 }
@@ -1121,23 +1121,23 @@ public final class ur2 extends AbstractMap implements Serializable {
 
     public final int u(int i, int i2, int i3, int i4) {
         int i5 = i2 - 1;
-        Object c = uif.c(i2);
+        Object c = vif.c(i2);
         if (i4 != 0) {
-            uif.d(i3 & i5, i4 + 1, c);
+            vif.d(i3 & i5, i4 + 1, c);
         }
         Object obj = this.b;
         obj.getClass();
         int[] iArr = this.c;
         iArr.getClass();
         for (int i6 = 0; i6 <= i; i6++) {
-            int b = uif.b(i6, obj);
+            int b = vif.b(i6, obj);
             while (b != 0) {
                 int i7 = b - 1;
                 int i8 = iArr[i7];
                 int i9 = ((~i) & i8) | i6;
                 int i10 = i9 & i5;
-                int b2 = uif.b(i10, c);
-                uif.d(i10, b, c);
+                int b2 = vif.b(i10, c);
+                vif.d(i10, b, c);
                 iArr[i7] = (i9 & (~i5)) | (b2 & i5);
                 b = i8 & i;
             }
@@ -1156,7 +1156,7 @@ public final class ur2 extends AbstractMap implements Serializable {
             iArr.getClass();
             Object[] objArr = this.d;
             objArr.getClass();
-            int a = uif.a(obj, null, q, obj2, iArr, objArr, null);
+            int a = vif.a(obj, null, q, obj2, iArr, objArr, null);
             if (a != -1) {
                 Object[] objArr2 = this.e;
                 objArr2.getClass();
@@ -1208,11 +1208,11 @@ public final class ur2 extends AbstractMap implements Serializable {
         if (t()) {
             return -1;
         }
-        int a = jjf.a(obj);
+        int a = kjf.a(obj);
         int w2 = w();
         Object obj2 = this.b;
         obj2.getClass();
-        int b = xif.b(a & w2, obj2);
+        int b = yif.b(a & w2, obj2);
         if (b != 0) {
             int i = ~w2;
             int i2 = a & i;
@@ -1224,7 +1224,7 @@ public final class ur2 extends AbstractMap implements Serializable {
                 if ((i4 & i) == i2) {
                     Object[] objArr = this.d;
                     objArr.getClass();
-                    if (mnf.a(obj, objArr[i3])) {
+                    if (nnf.a(obj, objArr[i3])) {
                         return i3;
                     }
                 }
@@ -1235,24 +1235,24 @@ public final class ur2 extends AbstractMap implements Serializable {
     }
 
     public final int y(int i, int i2, int i3, int i4) {
-        Object c = xif.c(i2);
+        Object c = yif.c(i2);
         int i5 = i2 - 1;
         if (i4 != 0) {
-            xif.d(i3 & i5, i4 + 1, c);
+            yif.d(i3 & i5, i4 + 1, c);
         }
         Object obj = this.b;
         obj.getClass();
         int[] iArr = this.c;
         iArr.getClass();
         for (int i6 = 0; i6 <= i; i6++) {
-            int b = xif.b(i6, obj);
+            int b = yif.b(i6, obj);
             while (b != 0) {
                 int i7 = b - 1;
                 int i8 = iArr[i7];
                 int i9 = ((~i) & i8) | i6;
                 int i10 = i9 & i5;
-                int b2 = xif.b(i10, c);
-                xif.d(i10, b, c);
+                int b2 = yif.b(i10, c);
+                yif.d(i10, b, c);
                 iArr[i7] = (i9 & (~i5)) | (b2 & i5);
                 b = i8 & i;
             }
@@ -1271,7 +1271,7 @@ public final class ur2 extends AbstractMap implements Serializable {
             iArr.getClass();
             Object[] objArr = this.d;
             objArr.getClass();
-            int a = xif.a(obj, null, w2, obj2, iArr, objArr, null);
+            int a = yif.a(obj, null, w2, obj2, iArr, objArr, null);
             if (a != -1) {
                 Object[] objArr2 = this.e;
                 objArr2.getClass();

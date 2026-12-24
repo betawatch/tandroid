@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class l2b {
     public static final float[][] a;
@@ -178,7 +178,7 @@ public abstract class l2b {
                     f37 = 1.0f;
                     f6 = 1.0f;
                 }
-                float l3 = (f37 - Utilities.l(s7f.a(f13, f15, f38, z) / (max * 2.0f))) * f3 * 0.5f * f6;
+                float l3 = (f37 - Utilities.l(t7f.a(f13, f15, f38, z) / (max * 2.0f))) * f3 * 0.5f * f6;
                 if (f5 < f44) {
                     l3 = bm.V1(0.0f, l3, f5);
                 }

@@ -26,7 +26,7 @@ import org.telegram.tgnet.SerializedData;
 import org.xml.sax.InputSource;
 import org.xml.sax.XMLReader;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class w9d {
     public static final ConcurrentHashMap a = new ConcurrentHashMap();
@@ -71,7 +71,7 @@ public abstract class w9d {
 
     public static i9d c() {
         Point point = bm.q;
-        return e(new mp5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new gic((byte) 20));
+        return e(new mp5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new xhc((byte) 21));
     }
 
     public static i9d d(String str) {
@@ -204,7 +204,7 @@ public abstract class w9d {
                             GZIPInputStream gZIPInputStream = new GZIPInputStream(fileInputStream, 65536);
                             try {
                                 ArrayList arrayList2 = new ArrayList(1);
-                                bitmap = y9f.d(gZIPInputStream, arrayList2);
+                                bitmap = z9f.d(gZIPInputStream, arrayList2);
                                 do {
                                     try {
                                     } catch (Throwable th) {
@@ -345,7 +345,7 @@ public abstract class w9d {
         }
         try {
             GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(fileOutputStream, 65536));
-            y9f.e(bitmap2, gZIPOutputStream, singletonList);
+            z9f.e(bitmap2, gZIPOutputStream, singletonList);
             gZIPOutputStream.finish();
             gZIPOutputStream.flush();
             fileOutputStream.getFD().sync();

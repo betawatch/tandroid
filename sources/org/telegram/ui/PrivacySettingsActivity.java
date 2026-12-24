@@ -25,7 +25,7 @@ import org.telegram.tlgen.TLMethod_contacts_toggleTopPeers;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e implements tw7 {
     public int E;
@@ -530,7 +530,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                 dj2Var.setTag(Integer.valueOf(i5));
                 dj2Var.setBackgroundDrawable(p0c.L0(false));
                 dj2Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-                linearLayout2.addView(dj2Var, n6f.o(-1, 50));
+                linearLayout2.addView(dj2Var, o6f.o(-1, 50));
                 dj2Var.e(M05, null, true, false, false);
                 dj2Var.setTextColor(p0c.v0(null, p0c.d5, false));
                 dj2Var.setOnClickListener(new aw8(this, r8));
@@ -728,7 +728,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setLayoutAnimation(null);
         this.b.setItemAnimator(null);
-        frameLayout.addView(this.b, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.b, o6f.c(-1.0f, -1));
         this.b.setAdapter(this.a);
         this.b.setOnItemClickListener(new l0(this, context, (byte) 19));
         bq0.c(getParentActivity(), this.currentAccount, new qc7(this, (byte) 20));

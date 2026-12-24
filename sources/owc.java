@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class owc extends FrameLayout {
     public static final si3 V = new si3((byte) 4);
@@ -887,7 +887,7 @@ public class owc extends FrameLayout {
     }
 
     public final float q(int i) {
-        return getMeasuredWidth() == 0 ? t7f.b(1 - Math.abs(getCurrentPosition() - i), 0, 1) : t7f.a(1.0f - Math.abs(getPositionAnimated() - i), 0.0f, 1.0f);
+        return getMeasuredWidth() == 0 ? u7f.b(1 - Math.abs(getCurrentPosition() - i), 0, 1) : u7f.a(1.0f - Math.abs(getPositionAnimated() - i), 0.0f, 1.0f);
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent

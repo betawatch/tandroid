@@ -5,7 +5,7 @@ import android.os.SystemClock;
 import android.util.SparseArray;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class uc3 implements oq8, j77, ou3 {
     public final itb a;
@@ -202,13 +202,13 @@ public final class uc3 implements oq8, j77, ou3 {
     }
 
     public final void W(o94 o94Var, Looper looper) {
-        uaf.p(this.h == null || ((lv5) this.d.b).isEmpty());
+        vaf.p(this.h == null || ((lv5) this.d.b).isEmpty());
         this.h = o94Var;
         this.n = this.a.a(looper, null);
         jf6 jf6Var = this.f;
         g92 g92Var = new g92((Object) this, (Object) o94Var, (byte) 19);
         itb itbVar = this.a;
-        uaf.p(itbVar != null);
+        vaf.p(itbVar != null);
         this.f = new jf6(jf6Var.d, looper, looper.getThread(), itbVar, g92Var, jf6Var.i);
     }
 

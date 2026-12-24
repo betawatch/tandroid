@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class nr6 extends ai9 {
     public final Context c;
@@ -316,13 +316,13 @@ public final class nr6 extends ai9 {
                 break;
             default:
                 FrameLayout b6Var = new b6(context, (byte) 20);
-                b6Var.addView(new hr6(context), n6f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+                b6Var.addView(new hr6(context), o6f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
                 TextView textView = new TextView(context);
                 r1c.X(textView, p0c.a9, null);
                 textView.setTextSize(1, 14.0f);
                 textView.setGravity(17);
                 textView.setText(wi6.M0(or6Var.h ? 2131746464 : 2131746465, null));
-                b6Var.addView(textView, n6f.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
+                b6Var.addView(textView, o6f.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
                 b6Var.setTag(-33024);
                 view = b6Var;
                 break;

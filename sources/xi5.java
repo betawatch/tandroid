@@ -26,7 +26,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class xi5 extends FrameLayout implements h0c {
     public final ad0 E;
@@ -377,14 +377,14 @@ public class xi5 extends FrameLayout implements h0c {
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(24.0f));
         boolean z = wi6.a0;
-        addView(mf0Var, n6f.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 6.0f, z ? 11.0f : 0.0f, 0.0f));
+        addView(mf0Var, o6f.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 6.0f, z ? 11.0f : 0.0f, 0.0f));
         ti5 ti5Var = new ti5(this, context);
         this.y = ti5Var;
         ti5Var.setSize(bm.M(26.0f));
         ti5Var.setProgressColor(-1);
         ti5Var.setNoProgress(false);
         boolean z2 = wi6.a0;
-        addView(ti5Var, n6f.d(46, 46.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 11.0f, 6.0f, z2 ? 11.0f : 0.0f, 0.0f));
+        addView(ti5Var, o6f.d(46, 46.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : 11.0f, 6.0f, z2 ? 11.0f : 0.0f, 0.0f));
         bm.X3(ti5Var, false, 1.0f, true, false);
         xxa xxaVar = new xxa(context);
         this.c = xxaVar;
@@ -394,7 +394,7 @@ public class xi5 extends FrameLayout implements h0c {
         xxaVar.setDrawablePadding(bm.M(6.0f));
         xxaVar.setGravity((wi6.a0 ? 5 : 3) | 48);
         boolean z3 = wi6.a0;
-        addView(xxaVar, n6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 54.0f : 67.0f, 10.0f, z3 ? 67.0f : 54.0f, 0.0f));
+        addView(xxaVar, o6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 54.0f : 67.0f, 10.0f, z3 ? 67.0f : 54.0f, 0.0f));
         this.r = new om(bm.M(20.0f), 9, xxaVar, false);
         this.s = new om(bm.M(20.0f), 9, xxaVar, false);
         Drawable drawable = context.getResources().getDrawable(R.drawable.voice_volume_mini);
@@ -414,7 +414,7 @@ public class xi5 extends FrameLayout implements h0c {
                 r1c.W(this.d[i], p0c.ah, null);
                 View view = this.d[i];
                 boolean z4 = wi6.a0;
-                addView(view, n6f.d(-1, -2.0f, (z4 ? 5 : 3) | 48, z4 ? 54.0f : 67.0f, 32.0f, z4 ? 67.0f : 54.0f, 0.0f));
+                addView(view, o6f.d(-1, -2.0f, (z4 ? 5 : 3) | 48, z4 ? 54.0f : 67.0f, 32.0f, z4 ? 67.0f : 54.0f, 0.0f));
             } else {
                 if (i == 0) {
                     r1c.W(this.d[i], p0c.Yg, null);
@@ -432,7 +432,7 @@ public class xi5 extends FrameLayout implements h0c {
                 }
                 View view2 = this.d[i];
                 boolean z5 = wi6.a0;
-                addView(view2, n6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? 54.0f : 67.0f, 32.0f, z5 ? 67.0f : 54.0f, 0.0f));
+                addView(view2, o6f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? 54.0f : 67.0f, 32.0f, z5 ? 67.0f : 54.0f, 0.0f));
             }
             i++;
         }
@@ -442,7 +442,7 @@ public class xi5 extends FrameLayout implements h0c {
         xxaVar2.setTextSize(15);
         r1c.W(xxaVar2, p0c.ah, null);
         xxaVar2.setVisibility(8);
-        addView(xxaVar2, n6f.d(-1, 60.0f, (wi6.a0 ? 5 : 3) | 48, 14.0f, 32.0f, 14.0f, 0.0f));
+        addView(xxaVar2, o6f.d(-1, 60.0f, (wi6.a0 ? 5 : 3) | 48, 14.0f, 32.0f, 14.0f, 0.0f));
         cd9 cd9Var = new cd9(R.raw.voice_outlined2, bm.M(34.0f), bm.M(32.0f), true, null);
         this.h = cd9Var;
         this.n = new cd9(R.raw.hand_1, bm.M(34.0f), bm.M(32.0f), true, null);
@@ -457,7 +457,7 @@ public class xi5 extends FrameLayout implements h0c {
         }
         fd9Var.setBackground(d0);
         fd9Var.setImportantForAccessibility(2);
-        addView(fd9Var, n6f.d(48, -1.0f, (wi6.a0 ? 3 : 5) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+        addView(fd9Var, o6f.d(48, -1.0f, (wi6.a0 ? 3 : 5) | 16, 6.0f, 0.0f, 6.0f, 0.0f));
         fd9Var.setOnClickListener(new uf5(this, (byte) 6));
         this.a = new wi5(bm.M(26.0f), bm.M(29.0f));
         setWillNotDraw(false);

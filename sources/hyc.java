@@ -55,7 +55,7 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.RendererCommon;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hyc implements VoIPService.StateListener, tw7 {
     public static hyc m1;
@@ -267,11 +267,11 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         hycVar3.d0.d.setEnableHardwareScaler(true);
         hycVar3.d0.d.setRotateTextureWithScreen(true);
         hycVar3.d0.b0 = (byte) 1;
-        cycVar.addView(hycVar3.w, n6f.c(-1.0f, -1));
+        cycVar.addView(hycVar3.w, o6f.c(-1.0f, -1));
         TLRPC.User user = hycVar3.d;
         p0d p0dVar = new p0d(activity, user, dxcVar);
         hycVar3.x = p0dVar;
-        cycVar.addView(p0dVar, n6f.c(-1.0f, -1));
+        cycVar.addView(p0dVar, o6f.c(-1.0f, -1));
         u0d u0dVar = new u0d(activity);
         byte b = 2;
         if (nf6.e(512)) {
@@ -287,7 +287,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
             }
         }
         hycVar3.y = u0dVar;
-        cycVar.addView(u0dVar, n6f.c(220.0f, -1));
+        cycVar.addView(u0dVar, o6f.c(220.0f, -1));
         cycVar.addView(hycVar3.d0);
         GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
         new hf0(orientation, new int[]{-14994098, -14328963}).f(mnd.S0(1), new t2c(hycVar3, (byte) 1), 0L);
@@ -313,19 +313,19 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         hycVar3.c0.setIsCamera(false);
         hycVar3.c0.setFpsReduction(30.0f);
         hycVar3.c0.setScalingType(scalingType);
-        hycVar3.a0.addView(hycVar3.c0, n6f.e(-1, -2, 17));
+        hycVar3.a0.addView(hycVar3.c0, o6f.e(-1, -2, 17));
         hycVar3.a0.setOnTapListener(new sxc(hycVar3, b));
         hycVar3.a0.setVisibility(8);
-        cycVar.addView(hycVar3.Z, n6f.c(-2.0f, -2));
+        cycVar.addView(hycVar3.Z, o6f.c(-2.0f, -2));
         cycVar.addView(hycVar3.a0);
         View view = new View(activity);
         hycVar3.h0 = view;
         view.setBackground(new GradientDrawable(orientation, new int[]{0, fp2.p(-16777216, xw7.K1)}));
-        cycVar.addView(hycVar3.h0, n6f.e(-1, xw7.p2, 80));
+        cycVar.addView(hycVar3.h0, o6f.e(-1, xw7.p2, 80));
         View view2 = new View(activity);
         hycVar3.i0 = view2;
         view2.setBackground(new GradientDrawable(orientation, new int[]{fp2.p(-16777216, xw7.m1), 0}));
-        cycVar.addView(hycVar3.i0, n6f.e(-1, xw7.p2, 48));
+        cycVar.addView(hycVar3.i0, o6f.e(-1, xw7.p2, 48));
         d1c d1cVar = new d1c((byte) 21, activity, hycVar3);
         hycVar3.O = d1cVar;
         d1cVar.setOrientation(0);
@@ -336,7 +336,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         hycVar3.Q = new w8(activity, dxcVar);
         FrameLayout frameLayout = new FrameLayout(activity);
         hycVar3.P = frameLayout;
-        frameLayout.addView(hycVar3.Q, n6f.d(-2, -2.0f, 3, 0.0f, 16.0f, 0.0f, 0.0f));
+        frameLayout.addView(hycVar3.Q, o6f.d(-2, -2.0f, 3, 0.0f, 16.0f, 0.0f, 0.0f));
         hycVar3.P.setVisibility(8);
         hycVar3.P.setOnClickListener(new sxc(hycVar3, (byte) 4));
         h7 h7Var = new h7(activity, dxcVar);
@@ -357,7 +357,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         hycVar3.U.setText(wi6.a0("CallEmojiKeyTooltip", null, 2131752602, TextUtils.ellipsize(moc.k(user, true), hycVar3.U.getPaint(), bm.M(300.0f), TextUtils.TruncateAt.END)));
         hycVar3.S.setVisibility(8);
         hycVar3.S.addView(hycVar3.T);
-        hycVar3.S.addView(hycVar3.U, n6f.k(0.0f, 8.0f, 0.0f, 0.0f, -2, -2));
+        hycVar3.S.addView(hycVar3.U, o6f.k(0.0f, 8.0f, 0.0f, 0.0f, -2, -2));
         hycVar3.S.setPadding(bm.M(18.0f), bm.M(80.0f), bm.M(18.0f), bm.M(18.0f));
         int i5 = 0;
         while (i5 < 4) {
@@ -365,7 +365,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
             mf0[] mf0VarArr = hycVar3.W;
             mf0VarArr[i5] = mf0Var;
             mf0VarArr[i5].getImageReceiver().S0 = true;
-            hycVar3.O.addView(mf0VarArr[i5], n6f.k(i5 == 0 ? 0.0f : 6.0f, 0.0f, 0.0f, 0.0f, 25, 25));
+            hycVar3.O.addView(mf0VarArr[i5], o6f.k(i5 == 0 ? 0.0f : 6.0f, 0.0f, 0.0f, 0.0f, 25, 25));
             i5++;
         }
         dyc dycVar = new dyc(hycVar3, activity);
@@ -389,7 +389,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         hycVar3.F.setTextColor(-1);
         hycVar3.F.setGravity(1);
         hycVar3.F.setImportantForAccessibility(2);
-        hycVar3.Y.addView(hycVar3.F, n6f.t(-2, -2, 1, 8, 0, 8, 6));
+        hycVar3.Y.addView(hycVar3.F, o6f.t(-2, -2, 1, 8, 0, 8, 6));
         zzc zzcVar = new zzc(activity);
         zzcVar.a = new TextView[2];
         int i7 = 0;
@@ -409,15 +409,15 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         qy8Var.setGravity(1);
         qy8Var.setPadding(bm.M(12.0f), bm.M(2.0f), bm.M(12.0f), bm.M(2.0f));
         qy8Var.setText(wi6.M0(2131742690, null));
-        frameLayout2.addView(qy8Var, n6f.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout2.addView(qy8Var, o6f.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
         frameLayout2.setVisibility(8);
-        zzcVar.addView(frameLayout2, n6f.d(-1, -2.0f, 0, 0.0f, 44.0f, 0.0f, 0.0f));
+        zzcVar.addView(frameLayout2, o6f.d(-1, -2.0f, 0, 0.0f, 44.0f, 0.0f, 0.0f));
         TextView textView3 = new TextView(activity);
         zzcVar.b = textView3;
         textView3.setTextSize(1, 15.0f);
         textView3.setTextColor(-1);
         textView3.setGravity(1);
-        zzcVar.addView(textView3, n6f.d(-1, -2.0f, 0, 0.0f, 22.0f, 0.0f, 0.0f));
+        zzcVar.addView(textView3, o6f.d(-1, -2.0f, 0, 0.0f, 22.0f, 0.0f, 0.0f));
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(wi6.M0(2131742726, null));
         SpannableString spannableString = new SpannableString(".");
         spannableString.setSpan(new lxc(new View[]{textView3}), 0, 1, 33);
@@ -426,11 +426,11 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         textView3.setVisibility(8);
         d0d d0dVar = new d0d(activity);
         zzcVar.d = d0dVar;
-        zzcVar.addView(d0dVar, n6f.c(-2.0f, -1));
+        zzcVar.addView(d0dVar, o6f.c(-2.0f, -1));
         hycVar3.G = zzcVar;
         WeakHashMap weakHashMap2 = cvc.a;
         zzcVar.setImportantForAccessibility(4);
-        hycVar3.Y.addView(hycVar3.G, n6f.t(-2, -2, 1, 0, 0, 0, 6));
+        hycVar3.Y.addView(hycVar3.G, o6f.t(-2, -2, 1, 0, 0, 0, 6));
         if (sharedState != null && sharedState.getUser() != null && sharedState.isConference() && sharedState.getGroupCall() != null) {
             gyc gycVar = new gyc(activity);
             hycVar3.H = gycVar;
@@ -441,7 +441,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
                 size = groupParticipants.size();
             } else if (i9 <= 0) {
                 gycVar.setVisibility(8);
-                hycVar3.Y.addView(hycVar3.H, n6f.k(0.0f, 22.0f, 0.0f, 0.0f, -1, 30));
+                hycVar3.Y.addView(hycVar3.H, o6f.k(0.0f, 22.0f, 0.0f, 0.0f, -1, 30));
             } else {
                 size = 0;
             }
@@ -464,7 +464,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
                 gycVar.setVisibility(0);
                 gycVar.invalidate();
             }
-            hycVar3.Y.addView(hycVar3.H, n6f.k(0.0f, 22.0f, 0.0f, 0.0f, -1, 30));
+            hycVar3.Y.addView(hycVar3.H, o6f.k(0.0f, 22.0f, 0.0f, 0.0f, -1, 30));
         }
         hycVar3.Y.setClipChildren(false);
         hycVar3.Y.setClipToPadding(false);
@@ -473,13 +473,13 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         hycVar3.R = new qp0(activity, dxcVar);
         hycVar3.V.setAlpha(0.0f);
         hycVar3.R.setVisibility(8);
-        cycVar.addView(hycVar3.E, n6f.d(xw7.h3, 204.0f, 1, 0.0f, 93.0f, 0.0f, 0.0f));
-        cycVar.addView(hycVar3.Y, n6f.d(-1, -2.0f, 0, 0.0f, 135.0f, 0.0f, 0.0f));
-        cycVar.addView(hycVar3.P, n6f.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
-        cycVar.addView(hycVar3.S, n6f.d(xw7.a5, -2.0f, 49, 0.0f, 118.0f, 0.0f, 0.0f));
-        cycVar.addView(hycVar3.O, n6f.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
-        cycVar.addView(hycVar3.V, n6f.d(-1, 52.0f, 5, 0.0f, 0.0f, 0.0f, 0.0f));
-        cycVar.addView(hycVar3.R, n6f.d(-1, -2.0f, 3, 0.0f, 380.0f, 0.0f, 0.0f));
+        cycVar.addView(hycVar3.E, o6f.d(xw7.h3, 204.0f, 1, 0.0f, 93.0f, 0.0f, 0.0f));
+        cycVar.addView(hycVar3.Y, o6f.d(-1, -2.0f, 0, 0.0f, 135.0f, 0.0f, 0.0f));
+        cycVar.addView(hycVar3.P, o6f.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
+        cycVar.addView(hycVar3.S, o6f.d(xw7.a5, -2.0f, 49, 0.0f, 118.0f, 0.0f, 0.0f));
+        cycVar.addView(hycVar3.O, o6f.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
+        cycVar.addView(hycVar3.V, o6f.d(-1, 52.0f, 5, 0.0f, 0.0f, 0.0f, 0.0f));
+        cycVar.addView(hycVar3.R, o6f.d(-1, -2.0f, 3, 0.0f, 380.0f, 0.0f, 0.0f));
         hycVar3.j0 = new exc(activity);
         hycVar3.e = new a1d(activity, dxcVar);
         hycVar3.f = new a1d(activity, dxcVar);
@@ -510,30 +510,30 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         o4Var.setListener(new fyc(hycVar3));
         hycVar3.f0.setScaleX(1.15f);
         hycVar3.f0.setScaleY(1.15f);
-        cycVar.addView(hycVar3.j0, n6f.e(-1, -2, 80));
+        cycVar.addView(hycVar3.j0, o6f.e(-1, -2, 80));
         float f = bm.S1() ? 100 : 27;
-        cycVar.addView(hycVar3.f0, n6f.d(-1, 186.0f, 80, f, 0.0f, f, 0.0f));
+        cycVar.addView(hycVar3.f0, o6f.d(-1, 186.0f, 80, f, 0.0f, f, 0.0f));
         ImageView imageView = new ImageView(activity);
         hycVar3.J = imageView;
         imageView.setBackground(p0c.d0(fp2.p(-1, 76), 1, -1));
         hycVar3.J.setImageResource(R.drawable.msg_addcontact);
         hycVar3.J.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
-        cycVar.addView(hycVar3.J, n6f.e(56, 56, 53));
-        bdf.a(hycVar3.J);
+        cycVar.addView(hycVar3.J, o6f.e(56, 56, 53));
+        cdf.a(hycVar3.J);
         ImageView imageView2 = new ImageView(activity);
         hycVar3.I = imageView2;
         imageView2.setBackground(p0c.d0(fp2.p(-1, 76), 1, -1));
         hycVar3.I.setImageResource(R.drawable.msg_call_minimize_shadow);
         hycVar3.I.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
         hycVar3.I.setContentDescription(wi6.M0(2131753742, null));
-        cycVar.addView(hycVar3.I, n6f.e(56, 56, 51));
-        bdf.a(hycVar3.I);
+        cycVar.addView(hycVar3.I, o6f.e(56, 56, 51));
+        cdf.a(hycVar3.I);
         j51 j51Var = new j51((Context) activity, (byte) 5);
         hycVar3.L = j51Var;
         j51Var.setContentDescription(wi6.M0(2131742712, null));
         hycVar3.L.setBackground(p0c.d0(fp2.p(-1, 76), 1, -1));
         hycVar3.L.setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(12.0f));
-        cycVar.addView(hycVar3.L, n6f.d(56, 56.0f, 53, 0.0f, 56.0f, 0.0f, 0.0f));
+        cycVar.addView(hycVar3.L, o6f.d(56, 56.0f, 53, 0.0f, 56.0f, 0.0f, 0.0f));
         hycVar3.L.setAlpha(0.0f);
         hycVar3.L.setOnClickListener(new sxc(hycVar3, (byte) 5));
         byte b2 = 6;
@@ -560,7 +560,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         hycVar3.M0 = uycVar;
         uycVar.setGravity(80);
         hycVar3.M0.setOnViewsUpdated(new rxc(hycVar3, b3));
-        cycVar.addView(hycVar3.M0, n6f.d(-1, 200.0f, 80, 16.0f, 0.0f, 16.0f, 0.0f));
+        cycVar.addView(hycVar3.M0, o6f.d(-1, 200.0f, 80, 16.0f, 0.0f, 16.0f, 0.0f));
         t0d t0dVar = new t0d(activity, 3, dxcVar, true);
         t0dVar.q(true);
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
@@ -574,7 +574,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         t0dVar.r(8.0f);
         hycVar3.N0 = t0dVar;
         t0dVar.u(wi6.M0(2131743731, null));
-        cycVar.addView(hycVar3.N0, n6f.d(-2, -2.0f, 80, 19.0f, 0.0f, 19.0f, 0.0f));
+        cycVar.addView(hycVar3.N0, o6f.d(-2, -2.0f, 80, 19.0f, 0.0f, 19.0f, 0.0f));
         t0d t0dVar2 = new t0d(activity, 1, dxcVar, false);
         t0dVar2.q(true);
         t0dVar2.L = alignment;
@@ -586,7 +586,7 @@ public final class hyc implements VoIPService.StateListener, tw7 {
         t0dVar2.r(8.0f);
         hycVar3.O0 = t0dVar2;
         t0dVar2.u(wi6.M0(2131742775, null));
-        cycVar.addView(hycVar3.O0, n6f.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
+        cycVar.addView(hycVar3.O0, o6f.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
         hycVar3.y();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {

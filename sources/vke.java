@@ -1,10 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class vke extends p6f {
+public final class vke extends q6f {
     private static final vke zzi;
-    private static volatile fff zzj;
+    private static volatile gff zzj;
     private int zzc;
     private int zzd;
     private long zze;
@@ -15,41 +15,41 @@ public final class vke extends p6f {
     static {
         vke vkeVar = new vke();
         zzi = vkeVar;
-        p6f.g(vke.class, vkeVar);
+        q6f.g(vke.class, vkeVar);
     }
 
     public static uke j() {
-        return (uke) ((l6f) zzi.d(5));
+        return (uke) ((m6f) zzi.d(5));
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [fff, java.lang.Object] */
-    @Override // p6f
+    /* JADX WARN: Type inference failed for: r2v12, types: [gff, java.lang.Object] */
+    @Override // q6f
     public final Object d(int i) {
-        fff fffVar;
+        gff gffVar;
         switch (ple.a[i - 1]) {
             case 1:
                 return new vke();
             case 2:
                 return new uke(zzi);
             case 3:
-                return new uff(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", fme.g, "zze", "zzf", "zzh", "zzg"});
+                return new vff(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", fme.g, "zze", "zzf", "zzh", "zzg"});
             case 4:
                 return zzi;
             case 5:
-                fff fffVar2 = zzj;
-                if (fffVar2 != null) {
-                    return fffVar2;
+                gff gffVar2 = zzj;
+                if (gffVar2 != null) {
+                    return gffVar2;
                 }
                 synchronized (vke.class) {
-                    fff fffVar3 = zzj;
-                    fffVar = fffVar3;
-                    if (fffVar3 == null) {
-                        ?? k6fVar = new k6f();
-                        zzj = k6fVar;
-                        fffVar = k6fVar;
+                    gff gffVar3 = zzj;
+                    gffVar = gffVar3;
+                    if (gffVar3 == null) {
+                        ?? l6fVar = new l6f();
+                        zzj = l6fVar;
+                        gffVar = l6fVar;
                     }
                 }
-                return fffVar;
+                return gffVar;
             case 6:
                 return (byte) 1;
             default:

@@ -13,7 +13,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tlgen.TLMethod_stories_getStoryReactionsList;
 import org.telegram.tlgen.TLMethod_stories_getStoryViewsList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class vea {
     public int a;
@@ -245,7 +245,7 @@ public final class vea {
                                                             int min = Math.min(3, storyViewsList.users.size());
                                                             TL_stories.StoryViews storyViews2 = storyItem2.views;
                                                             if (i6 < min) {
-                                                                i6 = odf.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
+                                                                i6 = pdf.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
                                                             } else {
                                                                 z3 = true;
                                                                 storyViews2.views_count = storyViewsList.count;
@@ -442,7 +442,7 @@ public final class vea {
                                                             int min = Math.min(3, storyViewsList.users.size());
                                                             TL_stories.StoryViews storyViews2 = storyItem2.views;
                                                             if (i6 < min) {
-                                                                i6 = odf.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
+                                                                i6 = pdf.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
                                                             } else {
                                                                 z3 = true;
                                                                 storyViews2.views_count = storyViewsList.count;
@@ -677,7 +677,7 @@ public final class vea {
                                                         int min = Math.min(3, storyViewsList.users.size());
                                                         TL_stories.StoryViews storyViews2 = storyItem2.views;
                                                         if (i6 < min) {
-                                                            i6 = odf.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
+                                                            i6 = pdf.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
                                                         } else {
                                                             z3 = true;
                                                             storyViews2.views_count = storyViewsList.count;
@@ -874,7 +874,7 @@ public final class vea {
                                                         int min = Math.min(3, storyViewsList.users.size());
                                                         TL_stories.StoryViews storyViews2 = storyItem2.views;
                                                         if (i6 < min) {
-                                                            i6 = odf.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
+                                                            i6 = pdf.c(i6, 1, storyViewsList.users.get(i6).id, storyViews2.recent_viewers);
                                                         } else {
                                                             z3 = true;
                                                             storyViews2.views_count = storyViewsList.count;

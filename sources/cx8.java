@@ -40,7 +40,7 @@ import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class cx8 extends FrameLayout {
     public static final /* synthetic */ int C0 = 0;
@@ -1312,7 +1312,7 @@ public abstract class cx8 extends FrameLayout {
         v10 v10Var2 = this.I;
         if (v10Var2 == null || !v10Var2.g) {
             this.n.setAlpha(ijbVar != null ? 1.0f : 0.0f);
-            addView(this.n, n6f.e(-2, -2, 51));
+            addView(this.n, o6f.e(-2, -2, 51));
         } else {
             v10Var2.a(this.n);
         }
@@ -1420,7 +1420,7 @@ public abstract class cx8 extends FrameLayout {
             if (z) {
                 pointF2.x = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
                 pointF2.y = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
-                f = s7f.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
+                f = t7f.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
                 d = Math.atan2(motionEvent.getY(1) - motionEvent.getY(0), motionEvent.getX(1) - motionEvent.getX(0));
             } else {
                 pointF2.x = motionEvent.getX(0);

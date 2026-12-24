@@ -6,7 +6,7 @@ import java.util.Set;
 import java.util.concurrent.CancellationException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ma3 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -73,19 +73,19 @@ public final class ma3 extends lsb implements ow4 {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                icf.b(obj);
+                jcf.b(obj);
                 acb acbVar = (acb) this.b;
                 if ((acbVar instanceof a93) && acbVar.a <= ((acb) obj2).a) {
                     z = true;
                 }
                 return Boolean.valueOf(z);
             case 1:
-                icf.b(obj);
+                jcf.b(obj);
                 a03 c = ((i03) this.b).c();
                 ps2 ps2Var = (ps2) obj2;
                 try {
                     b4c b4cVar = new b4c();
-                    b4cVar.f = x4f.c(x4f.b(c), true, b4cVar);
+                    b4cVar.f = y4f.c(y4f.b(c), true, b4cVar);
                     try {
                         do {
                             unsafe = cy.a;
@@ -109,11 +109,11 @@ public final class ma3 extends lsb implements ow4 {
                     throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
                 }
             case 2:
-                icf.b(obj);
+                jcf.b(obj);
                 ((aw4) obj2).invoke((ir7) this.b);
                 return emcVar;
             default:
-                icf.b(obj);
+                jcf.b(obj);
                 Set keySet = ((ir7) this.b).a().keySet();
                 ArrayList arrayList = new ArrayList(eo2.c(keySet, 10));
                 Iterator it = keySet.iterator();

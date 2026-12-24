@@ -15,11 +15,11 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class i57 {
     public static final mla B = new mla(1);
-    public static final zrb C = gef.a(new u50((byte) 5));
+    public static final zrb C = hef.a(new u50((byte) 5));
     public final Bundle A;
     public final Object a = new Object();
     public final Uri b;

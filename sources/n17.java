@@ -11,7 +11,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class n17 extends c4 {
     public static final Parcelable.Creator<n17> CREATOR = new nzd(14);
@@ -71,7 +71,7 @@ public final class n17 extends c4 {
             if (m17Var != null) {
                 jSONObject.put("containerMetadata", m17Var.b());
             }
-            String b = y7f.b(Integer.valueOf(this.f));
+            String b = z7f.b(Integer.valueOf(this.f));
             if (b != null) {
                 jSONObject.put("repeatMode", b);
             }
@@ -108,7 +108,7 @@ public final class n17 extends c4 {
             return false;
         }
         n17 n17Var = (n17) obj;
-        return TextUtils.equals(this.a, n17Var.a) && TextUtils.equals(this.b, n17Var.b) && this.c == n17Var.c && TextUtils.equals(this.d, n17Var.d) && o9f.a(this.e, n17Var.e) && this.f == n17Var.f && o9f.a(this.h, n17Var.h) && this.n == n17Var.n && this.r == n17Var.r && this.s == n17Var.s;
+        return TextUtils.equals(this.a, n17Var.a) && TextUtils.equals(this.b, n17Var.b) && this.c == n17Var.c && TextUtils.equals(this.d, n17Var.d) && p9f.a(this.e, n17Var.e) && this.f == n17Var.f && p9f.a(this.h, n17Var.h) && this.n == n17Var.n && this.r == n17Var.r && this.s == n17Var.s;
     }
 
     public final int hashCode() {
@@ -117,28 +117,28 @@ public final class n17 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
-        ucf.l(parcel, 2, this.a);
-        ucf.l(parcel, 3, this.b);
+        int r = vcf.r(parcel, 20293);
+        vcf.l(parcel, 2, this.a);
+        vcf.l(parcel, 3, this.b);
         int i2 = this.c;
-        ucf.q(parcel, 4, 4);
+        vcf.q(parcel, 4, 4);
         parcel.writeInt(i2);
-        ucf.l(parcel, 5, this.d);
-        ucf.k(parcel, 6, this.e, i);
+        vcf.l(parcel, 5, this.d);
+        vcf.k(parcel, 6, this.e, i);
         int i3 = this.f;
-        ucf.q(parcel, 7, 4);
+        vcf.q(parcel, 7, 4);
         parcel.writeInt(i3);
         ArrayList arrayList = this.h;
-        ucf.p(parcel, 8, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        vcf.p(parcel, 8, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
         int i4 = this.n;
-        ucf.q(parcel, 9, 4);
+        vcf.q(parcel, 9, 4);
         parcel.writeInt(i4);
         long j = this.r;
-        ucf.q(parcel, 10, 8);
+        vcf.q(parcel, 10, 8);
         parcel.writeLong(j);
         boolean z = this.s;
-        ucf.q(parcel, 11, 4);
+        vcf.q(parcel, 11, 4);
         parcel.writeInt(z ? 1 : 0);
-        ucf.s(parcel, r);
+        vcf.s(parcel, r);
     }
 }

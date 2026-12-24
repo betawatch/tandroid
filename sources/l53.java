@@ -18,7 +18,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class l53 extends g53 {
     public final Context e;
@@ -134,7 +134,7 @@ public final class l53 extends g53 {
             }
         }
         JSONObject jSONObject = new JSONObject(str2);
-        byte[] a = obf.a(jSONObject);
+        byte[] a = pbf.a(jSONObject);
         JSONObject jSONObject2 = jSONObject.getJSONObject("user");
         String str3 = "id";
         String string = jSONObject2.getString("id");
@@ -228,7 +228,7 @@ public final class l53 extends g53 {
                             int i7 = i6;
                             arrayList.add(Transport.a(jSONArray4.getString(i6)));
                             i6 = i7 + 1;
-                        } catch (bic e) {
+                        } catch (cic e) {
                             throw new h43(new i1((byte) 4), e.getMessage());
                         }
                     }

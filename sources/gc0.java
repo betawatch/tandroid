@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gc0 extends FrameLayout {
     public final xxa a;
@@ -35,30 +35,30 @@ public final class gc0 extends FrameLayout {
         xxaVar.setTypeface(bm.o());
         xxaVar.setMaxLines(1);
         xxaVar.setMaxLines(1);
-        xxaVar.setGravity(n6f.y() | 16);
-        addView(xxaVar, n6f.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
+        xxaVar.setGravity(o6f.y() | 16);
+        addView(xxaVar, o6f.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setAspectFit(true);
         mf0Var.setLayerNum(1);
-        addView(mf0Var, n6f.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, o6f.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
         if (z) {
             yi2 yi2Var = new yi2(26, null, context);
             this.d = yi2Var;
             yi2Var.setDrawUnchecked(false);
             yi2Var.b(-1, -1, p0c.b7);
             yi2Var.setDrawBackgroundAsArc(-1);
-            addView(yi2Var, n6f.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+            addView(yi2Var, o6f.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
         } else {
             Switch r14 = new Switch(context, null);
             this.c = r14;
             r14.d(p0c.G6, p0c.H6, p0c.K6, p0c.L6);
-            addView(r14, n6f.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+            addView(r14, o6f.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
         }
         View view = new View(context);
         this.e = view;
         view.setBackground(p0c.L0(false));
-        addView(view, n6f.c(-1.0f, -1));
+        addView(view, o6f.c(-1.0f, -1));
         setWillNotDraw(false);
     }
 

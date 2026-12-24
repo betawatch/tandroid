@@ -9,7 +9,7 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class f59 implements h59 {
     public Bitmap a;
@@ -65,7 +65,7 @@ public final class f59 implements h59 {
         if (bitmap == null || bitmap.isRecycled()) {
             return;
         }
-        int a = (int) ((1.0f - ((t7f.a(i59Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
+        int a = (int) ((1.0f - ((u7f.a(i59Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
         float width = (i59Var2.getWidth() - this.f) / 2.0f;
         canvas.save();
         canvas.translate(0.0f, -bm.M(32.0f));

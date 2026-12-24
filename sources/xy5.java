@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xy5 extends AbstractList implements RandomAccess, Serializable {
     public final int[] a;
@@ -62,7 +62,7 @@ public final class xy5 extends AbstractList implements RandomAccess, Serializabl
 
     @Override // java.util.AbstractList, java.util.List
     public final Object get(int i) {
-        uaf.j(i, size());
+        vaf.j(i, size());
         return Integer.valueOf(this.a[this.b + i]);
     }
 
@@ -130,7 +130,7 @@ public final class xy5 extends AbstractList implements RandomAccess, Serializabl
     @Override // java.util.AbstractList, java.util.List
     public final Object set(int i, Object obj) {
         Integer num = (Integer) obj;
-        uaf.j(i, size());
+        vaf.j(i, size());
         int i2 = this.b + i;
         int[] iArr = this.a;
         int i3 = iArr[i2];
@@ -146,7 +146,7 @@ public final class xy5 extends AbstractList implements RandomAccess, Serializabl
 
     @Override // java.util.AbstractList, java.util.List
     public final List subList(int i, int i2) {
-        uaf.n(i, i2, size());
+        vaf.n(i, i2, size());
         if (i == i2) {
             return Collections.EMPTY_LIST;
         }

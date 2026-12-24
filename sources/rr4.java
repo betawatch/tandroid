@@ -16,7 +16,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class rr4 {
     public static final up6 a = new up6(2);
@@ -24,7 +24,7 @@ public abstract class rr4 {
 
     public static ds4 a(Context context, List list) {
         ds4 ds4Var;
-        cgf.a("FontProvider.getFontFamilyResult");
+        dgf.a("FontProvider.getFontFamilyResult");
         try {
             ArrayList arrayList = new ArrayList();
             int i = 0;
@@ -51,7 +51,7 @@ public abstract class rr4 {
     public static ProviderInfo b(PackageManager packageManager, sr4 sr4Var, Resources resources) {
         t23 t23Var = b;
         up6 up6Var = a;
-        cgf.a("FontProvider.getProvider");
+        dgf.a("FontProvider.getProvider");
         try {
             List list = sr4Var.d;
             String str = sr4Var.a;
@@ -101,7 +101,7 @@ public abstract class rr4 {
 
     /* JADX WARN: Finally extract failed */
     public static es4[] c(Context context, sr4 sr4Var, String str) {
-        cgf.a("FontProvider.query");
+        dgf.a("FontProvider.query");
         try {
             ArrayList arrayList = new ArrayList();
             Uri build = new Uri.Builder().scheme("content").authority(str).build();
@@ -110,7 +110,7 @@ public abstract class rr4 {
             Cursor cursor = null;
             try {
                 String[] strArr = {"_id", "file_id", "font_ttc_index", "font_variation_settings", "font_weight", "font_italic", "result_code"};
-                cgf.a("ContentQueryWrapper.query");
+                dgf.a("ContentQueryWrapper.query");
                 try {
                     cursor = pr4Var.C(build, strArr, new String[]{sr4Var.c});
                     Trace.endSection();

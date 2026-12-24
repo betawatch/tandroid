@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class k2f implements m08 {
     public static final k2f a = new k2f();
@@ -21,21 +21,21 @@ public final class k2f implements m08 {
 
     @Override // k64
     public final void a(Object obj, Object obj2) {
-        fkf fkfVar = (fkf) obj;
+        gkf gkfVar = (gkf) obj;
         n08 n08Var = (n08) obj2;
-        n08Var.a(b, fkfVar.a);
-        n08Var.a(c, fkfVar.b);
+        n08Var.a(b, gkfVar.a);
+        n08Var.a(c, gkfVar.b);
         n08Var.a(d, null);
-        n08Var.a(e, fkfVar.c);
-        n08Var.a(f, fkfVar.d);
+        n08Var.a(e, gkfVar.c);
+        n08Var.a(f, gkfVar.d);
         n08Var.a(g, null);
         n08Var.a(h, null);
-        n08Var.a(i, fkfVar.e);
-        n08Var.a(j, fkfVar.f);
-        n08Var.a(k, fkfVar.g);
-        n08Var.a(l, fkfVar.h);
-        n08Var.a(m, fkfVar.i);
-        n08Var.a(n, fkfVar.j);
-        n08Var.a(o, fkfVar.k);
+        n08Var.a(i, gkfVar.e);
+        n08Var.a(j, gkfVar.f);
+        n08Var.a(k, gkfVar.g);
+        n08Var.a(l, gkfVar.h);
+        n08Var.a(m, gkfVar.i);
+        n08Var.a(n, gkfVar.j);
+        n08Var.a(o, gkfVar.k);
     }
 }

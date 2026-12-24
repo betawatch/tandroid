@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class FirebaseCommonRegistrar implements ComponentRegistrar {
     public static /* synthetic */ String a(Context context) {
@@ -37,15 +37,15 @@ public class FirebaseCommonRegistrar implements ComponentRegistrar {
         ns2Var.a(new ih3(kb9Var, 1, 0));
         ns2Var.f = new vd3(kb9Var, (byte) 0);
         arrayList.add(ns2Var.b());
-        arrayList.add(z6f.a("fire-android", String.valueOf(Build.VERSION.SDK_INT)));
-        arrayList.add(z6f.a("fire-core", "22.2.1"));
-        arrayList.add(z6f.a("device-name", b(Build.PRODUCT)));
-        arrayList.add(z6f.a("device-model", b(Build.DEVICE)));
-        arrayList.add(z6f.a("device-brand", b(Build.BRAND)));
-        arrayList.add(z6f.b("android-target-sdk", new xu3((byte) 25)));
-        arrayList.add(z6f.b("android-min-sdk", new xu3((byte) 26)));
-        arrayList.add(z6f.b("android-platform", new xu3((byte) 27)));
-        arrayList.add(z6f.b("android-installer", new xu3((byte) 28)));
+        arrayList.add(a7f.a("fire-android", String.valueOf(Build.VERSION.SDK_INT)));
+        arrayList.add(a7f.a("fire-core", "22.2.1"));
+        arrayList.add(a7f.a("device-name", b(Build.PRODUCT)));
+        arrayList.add(a7f.a("device-model", b(Build.DEVICE)));
+        arrayList.add(a7f.a("device-brand", b(Build.BRAND)));
+        arrayList.add(a7f.b("android-target-sdk", new xu3((byte) 25)));
+        arrayList.add(a7f.b("android-min-sdk", new xu3((byte) 26)));
+        arrayList.add(a7f.b("android-platform", new xu3((byte) 27)));
+        arrayList.add(a7f.b("android-installer", new xu3((byte) 28)));
         try {
             w46.b.getClass();
             str = "2.2.10";
@@ -53,7 +53,7 @@ public class FirebaseCommonRegistrar implements ComponentRegistrar {
             str = null;
         }
         if (str != null) {
-            arrayList.add(z6f.a("kotlin", str));
+            arrayList.add(a7f.a("kotlin", str));
         }
         return arrayList;
     }

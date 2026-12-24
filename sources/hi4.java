@@ -15,7 +15,7 @@ import org.telegram.tlgen.TLMethod_chatlists_editExportedInvite;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hi4 extends e {
     public boolean E;
@@ -203,7 +203,7 @@ public final class hi4 extends e {
         this.a.setVerticalScrollBarEnabled(false);
         this.a.z1();
         this.a.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
         f1c f1cVar2 = this.a;
         gi4 gi4Var2 = new gi4(this);
         this.b = gi4Var2;

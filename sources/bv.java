@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tlgen.TLMethod_contacts_resolveUsername;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bv extends FrameLayout implements pyb, h0c {
     public AnimatorSet E;
@@ -62,16 +62,16 @@ public final class bv extends FrameLayout implements pyb, h0c {
         textView.setTypeface(bm.o());
         textView.setText(wi6.M0(2131752360, null));
         textView.setGravity(19);
-        addView(textView, n6f.e(-2, 39, 53));
+        addView(textView, o6f.e(-2, 39, 53));
         textView.setOnClickListener(new t(this, up5Var, (byte) 18));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(R.drawable.list_check);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, n6f.e(39, 39, 53));
+        addView(imageView, o6f.e(39, 39, 53));
         kz2 kz2Var = new kz2(context, 0);
         this.d = kz2Var;
-        addView(kz2Var, n6f.e(39, 39, 53));
+        addView(kz2Var, o6f.e(39, 39, 53));
     }
 
     /* JADX WARN: Multi-variable type inference failed */

@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bd7 extends FrameLayout {
     public static final /* synthetic */ int e0 = 0;
@@ -166,8 +166,8 @@ public final class bd7 extends FrameLayout {
         cvVar.setLayoutManager(mb7Var);
         cvVar.i(new ej3((byte) 8));
         ha1Var.addView(cvVar);
-        addView(ha1Var, n6f.d(-1, 400.0f, 0, 8.0f, 0.0f, 8.0f, 0.0f));
-        ha1Var.addView(nc7Var, n6f.c(-2.0f, -1));
+        addView(ha1Var, o6f.d(-1, 400.0f, 0, 8.0f, 0.0f, 8.0f, 0.0f));
+        ha1Var.addView(nc7Var, o6f.c(-2.0f, -1));
         ?? actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 1, dd7Var, getContext());
         this.s = actionBarPopupWindow$ActionBarPopupWindowLayout;
         actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().setOnForegroundOpenFinished(new sc7(this, (byte) 1));
@@ -177,7 +177,7 @@ public final class bd7 extends FrameLayout {
         c.S.e = true;
         c.s(bm.M(12.0f));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        addView(actionBarPopupWindow$ActionBarPopupWindowLayout, n6f.c(-2.0f, -2));
+        addView(actionBarPopupWindow$ActionBarPopupWindowLayout, o6f.c(-2.0f, -2));
         if (i == 0) {
             hc7 hc7Var = jc7Var3.a;
             boolean z4 = jc7Var3.s;
@@ -389,11 +389,11 @@ public final class bd7 extends FrameLayout {
                                 }
                             }
                         });
-                        i4.addView(c8Var, n6f.o(-1, 48));
+                        i4.addView(c8Var, o6f.o(-1, 48));
                         l8 l8Var = new l8(context3, dd7Var);
                         r1c.i(l8Var, r1c.K(0.06f, p0c.y8), dd7Var);
                         l8Var.setTag(R.id.fit_width_tag, 1);
-                        i4.addView(l8Var, n6f.o(-1, 8));
+                        i4.addView(l8Var, o6f.o(-1, 8));
                         c8 c8Var2 = new c8(0, hd7Var.G, context3, false, true);
                         c8Var2.k(wi6.M0(2131746022, null), R.drawable.menu_quote_specific, null);
                         z2 = true;
@@ -590,7 +590,7 @@ public final class bd7 extends FrameLayout {
                                 }
                             }
                         });
-                        i4.addView(c8Var2, n6f.o(-1, 48));
+                        i4.addView(c8Var2, o6f.o(-1, 48));
                     }
                     this.J = actionBarPopupWindow$ActionBarPopupWindowLayout.b(i4);
                     actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().setStickToRight(z2);
@@ -800,10 +800,10 @@ public final class bd7 extends FrameLayout {
                             }
                         }
                     });
-                    frameLayout.addView(uc7Var, n6f.c(48.0f, -1));
-                    frameLayout.addView(uc7Var2, n6f.c(48.0f, -1));
+                    frameLayout.addView(uc7Var, o6f.c(48.0f, -1));
+                    frameLayout.addView(uc7Var2, o6f.c(48.0f, -1));
                     ?? r2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                    r2.a(frameLayout, n6f.o(-1, 48));
+                    r2.a(frameLayout, o6f.o(-1, 48));
                     jc7Var = jc7Var2;
                     obj = r2;
                     r11 = r112;
@@ -1206,16 +1206,16 @@ public final class bd7 extends FrameLayout {
                             }
                         }
                     });
-                    frameLayout2.addView(c8Var4, n6f.c(48.0f, -1));
-                    frameLayout2.addView(c8Var3, n6f.c(48.0f, -1));
-                    r82.a(frameLayout2, n6f.o(-1, 48));
+                    frameLayout2.addView(c8Var4, o6f.c(48.0f, -1));
+                    frameLayout2.addView(c8Var3, o6f.c(48.0f, -1));
+                    r82.a(frameLayout2, o6f.o(-1, 48));
                     r8 = r82;
                 }
                 if (!z4 && !jc7Var.u) {
                     l8 l8Var2 = new l8(context3, dd7Var);
                     r1c.i(l8Var2, r1c.K(0.06f, p0c.y8), dd7Var);
                     l8Var2.setTag(R.id.fit_width_tag, 1);
-                    r8.a(l8Var2, n6f.o(-1, 8));
+                    r8.a(l8Var2, o6f.o(-1, 8));
                 }
                 g(jc7Var.d != null, false);
                 ?? c8Var5 = new c8(1, hd7Var.G, context3, false, false);
@@ -1413,7 +1413,7 @@ public final class bd7 extends FrameLayout {
                         }
                     }
                 });
-                r8.a(c8Var5, n6f.o(-1, 48));
+                r8.a(c8Var5, o6f.o(-1, 48));
                 ?? c8Var6 = new c8(1, hd7Var.G, context, false, true);
                 c8Var6.k(wi6.M0(z3 ? 2131751316 : 2131751315, r11), R.drawable.msg_delete, r11);
                 int i6 = p0c.k7;
@@ -1613,7 +1613,7 @@ public final class bd7 extends FrameLayout {
                         }
                     }
                 });
-                r8.a(c8Var6, n6f.o(-1, 48));
+                r8.a(c8Var6, o6f.o(-1, 48));
                 context2 = context;
                 bd7Var2 = this;
                 viewOutlineProvider = r11;
@@ -1632,7 +1632,7 @@ public final class bd7 extends FrameLayout {
                 if (m.getParent() instanceof ViewGroup) {
                     ((ViewGroup) m.getParent()).removeView(m);
                 }
-                bd7Var2.addView(m, n6f.d(-1, -1.0f, 51, 0.0f, a.getCurrentActionBarHeight() / bm.p, 0.0f, 0.0f));
+                bd7Var2.addView(m, o6f.d(-1, -1.0f, 51, 0.0f, a.getCurrentActionBarHeight() / bm.p, 0.0f, 0.0f));
                 bd7Var2.e.Q(bd7Var2.f);
             }
         }
@@ -1648,7 +1648,7 @@ public final class bd7 extends FrameLayout {
                     gd7 gd7Var3 = new gd7(context, R.raw.position_below, wi6.M0(2131748596, null), R.raw.position_above, wi6.M0(2131748592, null), hd7Var.G);
                     bd7Var3.F = gd7Var3;
                     gd7Var3.a(!jc7Var.r, false);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(gd7Var3, n6f.o(-1, 48));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(gd7Var3, o6f.o(-1, 48));
                     FrameLayout frameLayout3 = new FrameLayout(context);
                     bd7Var3.G = frameLayout3;
                     int i8 = p0c.C5;
@@ -1660,21 +1660,21 @@ public final class bd7 extends FrameLayout {
                     bd7Var3.H = gd7Var4;
                     gd7Var4.setBackground(null);
                     gd7Var4.setVisibility(jc7Var.p ? 4 : 0);
-                    frameLayout3.addView(gd7Var4, n6f.o(-1, 48));
+                    frameLayout3.addView(gd7Var4, o6f.o(-1, 48));
                     gd7 gd7Var5 = new gd7(context, R.raw.media_shrink, wi6.M0(2131748554, null), R.raw.media_enlarge, wi6.M0(2131748553, null), hd7Var.G);
                     bd7Var3.I = gd7Var5;
                     gd7Var5.setBackground(null);
                     gd7Var5.setVisibility(!jc7Var.p ? 4 : 0);
                     frameLayout3.setAlpha(jc7Var.o ? 1.0f : 0.5f);
-                    frameLayout3.addView(gd7Var5, n6f.o(-1, 48));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout3, n6f.o(-1, 48));
+                    frameLayout3.addView(gd7Var5, o6f.o(-1, 48));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout3, o6f.o(-1, 48));
                     frameLayout3.setVisibility((!jc7Var.n || jc7Var.o) ? 0 : 8);
                     gd7Var4.a(jc7Var.q, false);
                     gd7Var5.a(jc7Var.q, false);
                     l8 l8Var3 = new l8(context, dd7Var);
                     r1c.i(l8Var3, r1c.K(0.06f, p0c.y8), dd7Var);
                     l8Var3.setTag(R.id.fit_width_tag, 1);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var3, n6f.o(-1, 8));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var3, o6f.o(-1, 8));
                     c8 c8Var7 = new c8(1, hd7Var.G, context, false, false);
                     c8Var7.k(wi6.M0(2131754203, null), R.drawable.msg_select, null);
                     final byte b10 = 10;
@@ -1870,7 +1870,7 @@ public final class bd7 extends FrameLayout {
                             }
                         }
                     });
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var7, n6f.o(-1, 48));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var7, o6f.o(-1, 48));
                     c8 c8Var8 = new c8(1, hd7Var.G, context, false, true);
                     context2 = context;
                     c8Var8.k(wi6.M0(2131751317, null), R.drawable.msg_delete, null);
@@ -2071,7 +2071,7 @@ public final class bd7 extends FrameLayout {
                         }
                     });
                     c8Var8.i(0.12f, i10);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var8, n6f.o(-1, 48));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var8, o6f.o(-1, 48));
                     final byte b12 = 12;
                     frameLayout3.setOnClickListener(new View.OnClickListener(bd7Var3) { // from class: oc7
                         public final /* synthetic */ bd7 b;
@@ -2468,7 +2468,7 @@ public final class bd7 extends FrameLayout {
                     m.setOutlineProvider(viewOutlineProvider);
                     if (m.getParent() instanceof ViewGroup) {
                     }
-                    bd7Var2.addView(m, n6f.d(-1, -1.0f, 51, 0.0f, a.getCurrentActionBarHeight() / bm.p, 0.0f, 0.0f));
+                    bd7Var2.addView(m, o6f.d(-1, -1.0f, 51, 0.0f, a.getCurrentActionBarHeight() / bm.p, 0.0f, 0.0f));
                     bd7Var2.e.Q(bd7Var2.f);
                 }
             }
@@ -2483,12 +2483,12 @@ public final class bd7 extends FrameLayout {
             }
             z = true;
             gd7 gd7Var6 = new gd7(context, R.raw.name_hide, wi6.M0(jc7Var.j ? 2131744916 : 2131744915, null), R.raw.name_show, wi6.M0(jc7Var.j ? 2131748981 : 2131748980, null), hd7Var.G);
-            this.s.a(gd7Var6, n6f.o(-1, 48));
+            this.s.a(gd7Var6, o6f.o(-1, 48));
             if (jc7Var.g) {
                 gd7Var = gd7Var6;
                 gd7 gd7Var7 = new gd7(context, R.raw.caption_hide, wi6.M0(2131744928, null), R.raw.caption_show, wi6.M0(2131748993, null), hd7Var.G);
                 gd7Var7.a(jc7Var.l, false);
-                this.s.a(gd7Var7, n6f.o(-1, 48));
+                this.s.a(gd7Var7, o6f.o(-1, 48));
                 gd7Var2 = gd7Var7;
             } else {
                 gd7Var = gd7Var6;
@@ -2689,12 +2689,12 @@ public final class bd7 extends FrameLayout {
                 }
             });
             c8Var9.k(wi6.M0(2131752507, null), R.drawable.msg_forward_replace, null);
-            this.s.a(c8Var9, n6f.o(-1, 48));
+            this.s.a(c8Var9, o6f.o(-1, 48));
             l8 l8Var4 = new l8(context, dd7Var);
             r1c.i(l8Var4, r1c.K(0.06f, p0c.y8), dd7Var);
             l8Var4.setTag(R.id.fit_width_tag, 1);
             final byte b15 = 8;
-            this.s.a(l8Var4, n6f.o(-1, 8));
+            this.s.a(l8Var4, o6f.o(-1, 8));
             c8 c8Var10 = new c8(1, hd7Var.G, context, false, false);
             c8Var10.k(wi6.M0(2131754203, null), R.drawable.msg_select, null);
             c8Var10.setOnClickListener(new View.OnClickListener(this) { // from class: oc7
@@ -2889,7 +2889,7 @@ public final class bd7 extends FrameLayout {
                     }
                 }
             });
-            this.s.a(c8Var10, n6f.o(-1, 48));
+            this.s.a(c8Var10, o6f.o(-1, 48));
             c8 c8Var11 = new c8(1, hd7Var.G, context, false, true);
             c8Var11.k(wi6.M0(2131751318, null), R.drawable.msg_delete, null);
             int i12 = p0c.k7;
@@ -3089,7 +3089,7 @@ public final class bd7 extends FrameLayout {
                 }
             });
             c8Var11.i(0.12f, i13);
-            this.s.a(c8Var11, n6f.o(-1, 48));
+            this.s.a(c8Var11, o6f.o(-1, 48));
             gd7 gd7Var8 = gd7Var;
             gd7Var8.a(jc7Var.k, false);
             gd7 gd7Var9 = gd7Var2;
@@ -3113,7 +3113,7 @@ public final class bd7 extends FrameLayout {
         m.setOutlineProvider(viewOutlineProvider);
         if (m.getParent() instanceof ViewGroup) {
         }
-        bd7Var2.addView(m, n6f.d(-1, -1.0f, 51, 0.0f, a.getCurrentActionBarHeight() / bm.p, 0.0f, 0.0f));
+        bd7Var2.addView(m, o6f.d(-1, -1.0f, 51, 0.0f, a.getCurrentActionBarHeight() / bm.p, 0.0f, 0.0f));
         bd7Var2.e.Q(bd7Var2.f);
     }
 

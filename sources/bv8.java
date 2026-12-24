@@ -8,7 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class bv8 extends FrameLayout {
     public final /* synthetic */ byte a = 1;
@@ -17,13 +17,13 @@ public final class bv8 extends FrameLayout {
     public bv8(Context context, k0c k0cVar) {
         super(context);
         LinearLayout linearLayout = new LinearLayout(context);
-        addView(linearLayout, n6f.e(-1, -2, 80));
+        addView(linearLayout, o6f.e(-1, -2, 80));
         linearLayout.setOrientation(1);
         TextView textView = new TextView(context);
         r1c.Y(textView, r1c.g(p0c.A6, 100), k0cVar);
         textView.setTextSize(1, 13.0f);
         nu9.q(textView, 17, null, 2131743333);
-        linearLayout.addView(textView, n6f.t(-1, -2, 0, 16, 17, 17, 16));
+        linearLayout.addView(textView, o6f.t(-1, -2, 0, 16, 17, 17, 16));
         cv8 cv8Var = new cv8(k0cVar, context, false);
         this.b = cv8Var;
         String M0 = wi6.M0(2131743334, null);
@@ -31,7 +31,7 @@ public final class bv8 extends FrameLayout {
         spannableStringBuilder.append((CharSequence) "d ").setSpan(new gp2(0, context.getDrawable(R.drawable.msg_premium_normal)), 0, 1, 0);
         spannableStringBuilder.append((CharSequence) M0);
         cv8Var.n.setText(spannableStringBuilder);
-        linearLayout.addView(cv8Var, n6f.t(-1, 48, 0, 16, 0, 16, 16));
+        linearLayout.addView(cv8Var, o6f.t(-1, 48, 0, 16, 0, 16, 16));
     }
 
     @Override // android.view.View

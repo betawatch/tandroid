@@ -4,7 +4,7 @@ import android.content.Context;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class oe7 extends LinearLayout {
     public static final /* synthetic */ int d = 0;
@@ -36,9 +36,9 @@ public final class oe7 extends LinearLayout {
                 i5.addView(this.a[i6]);
                 i4.addView(i5);
                 i4.addView(this.b[i6]);
-                i2.addView(i4, n6f.l(1.0f, -1, -2));
+                i2.addView(i4, o6f.l(1.0f, -1, -2));
             }
-            addView(i2, n6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, i == 0 ? 16.0f : 0.0f));
+            addView(i2, o6f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, i == 0 ? 16.0f : 0.0f));
             i++;
         }
     }

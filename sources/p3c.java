@@ -15,7 +15,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class p3c extends LinearLayout {
     public int E;
@@ -308,7 +308,7 @@ public class p3c extends LinearLayout {
                 fc7 fc7Var7 = i3 == 0 ? fc7Var : fc7Var2;
                 if (fc7Var7 != null) {
                     this.r[i3].K3(fc7Var7, null, false, false, false);
-                    addView(this.r[i3], n6f.o(-1, -2));
+                    addView(this.r[i3], o6f.o(-1, -2));
                 }
                 i3++;
                 context2 = context;

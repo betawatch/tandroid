@@ -8,7 +8,7 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public abstract class rs6 {
     public static boolean a = false;
@@ -293,20 +293,20 @@ public abstract class rs6 {
 
     public static synchronized int f(Context context) {
         synchronized (rs6.class) {
-            raf.i(context, "Context is null");
+            saf.i(context, "Context is null");
             Log.d("rs6", "preferredRenderer: null");
             if (a) {
                 return 0;
             }
             try {
-                lce a2 = gkf.a(context);
+                lce a2 = hkf.a(context);
                 try {
                     nud Z = a2.Z();
-                    raf.h(Z);
+                    saf.h(Z);
                     l9e.a = Z;
                     r0f b0 = a2.b0();
                     if (j7e.a == null) {
-                        raf.i(b0, "delegate must not be null");
+                        saf.i(b0, "delegate must not be null");
                         j7e.a = b0;
                     }
                     a = true;

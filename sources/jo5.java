@@ -22,7 +22,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class jo5 implements q88 {
     public final go5 a;
@@ -152,7 +152,7 @@ public final class jo5 implements q88 {
         String k2 = k(str, pattern, hashMap, xv4Var);
         byte[] decode = Base64.decode(k2.substring(k2.indexOf(44)), 0);
         UUID uuid2 = x61.f;
-        return new hu3(uuid2, null, "video/mp4", nbf.a(uuid2, null, decode));
+        return new hu3(uuid2, null, "video/mp4", obf.a(uuid2, null, decode));
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -302,7 +302,7 @@ public final class jo5 implements q88 {
                     }
                     int i15 = yn5Var.c;
                     if (i15 == -1 && j7 != -9223372036854775807L) {
-                        i15 = (arrayList17.isEmpty() ? ((zn5) s4f.b(arrayList16)).y : arrayList17).size() - 1;
+                        i15 = (arrayList17.isEmpty() ? ((zn5) t4f.b(arrayList16)).y : arrayList17).size() - 1;
                     }
                     Uri uri3 = yn5Var.a;
                     hashMap5.put(uri3, new yn5(uri3, j18, i15));
@@ -499,7 +499,7 @@ public final class jo5 implements q88 {
                                     str15 = j(A, e0, str14, hashMap3, xv4Var);
                                 } else if (A.startsWith("#EXT-X-SKIP")) {
                                     int parseInt = Integer.parseInt(k(A, Y, Collections.EMPTY_MAP, xv4Var));
-                                    uaf.p((co5Var2 == null || !arrayList12.isEmpty()) ? i7 : 1);
+                                    vaf.p((co5Var2 == null || !arrayList12.isEmpty()) ? i7 : 1);
                                     String str28 = spc.a;
                                     long j32 = co5Var2.k;
                                     lv5 lv5Var = co5Var2.r;
@@ -679,7 +679,7 @@ public final class jo5 implements q88 {
                                                 str14 = str2;
                                                 z6 = true;
                                             } else if (A.startsWith("#EXT-X-RENDITION-REPORT")) {
-                                                arrayList27.add(new yn5(Uri.parse(xgf.c(uri2, k(A, pattern2, hashMap3, xv4Var))), i(A, f0, xv4Var), h(A, g0, xv4Var)));
+                                                arrayList27.add(new yn5(Uri.parse(ygf.c(uri2, k(A, pattern2, hashMap3, xv4Var))), i(A, f0, xv4Var), h(A, g0, xv4Var)));
                                             } else if (A.startsWith("#EXT-X-PRELOAD-HINT")) {
                                                 xn5 xn5Var5 = xn5Var2;
                                                 if (xn5Var5 == null && "PART".equals(k(A, s0, hashMap3, xv4Var))) {
@@ -1158,42 +1158,42 @@ public final class jo5 implements q88 {
                                                                             } else {
                                                                                 Uri uri6 = vn5Var2.c;
                                                                                 if (uri6 != null) {
-                                                                                    uaf.i(uri6.equals(parse), "Can't change assetUri from %s to %s", vn5Var2.c, parse);
+                                                                                    vaf.i(uri6.equals(parse), "Can't change assetUri from %s to %s", vn5Var2.c, parse);
                                                                                 }
                                                                                 vn5Var2.c = parse;
                                                                             }
                                                                             if (parse2 != null) {
                                                                                 Uri uri7 = vn5Var2.d;
                                                                                 if (uri7 != null) {
-                                                                                    uaf.i(uri7.equals(parse2), "Can't change assetListUri from %s to %s", vn5Var2.d, parse2);
+                                                                                    vaf.i(uri7.equals(parse2), "Can't change assetListUri from %s to %s", vn5Var2.d, parse2);
                                                                                 }
                                                                                 vn5Var2.d = parse2;
                                                                             }
                                                                             if (T2 != -9223372036854775807L) {
                                                                                 long j57 = vn5Var2.e;
                                                                                 if (j57 != -9223372036854775807L) {
-                                                                                    uaf.g(j57 == T2, "Can't change startDateUnixUs from %s to %s", j57, T2);
+                                                                                    vaf.g(j57 == T2, "Can't change startDateUnixUs from %s to %s", j57, T2);
                                                                                 }
                                                                                 vn5Var2.e = T2;
                                                                             }
                                                                             if (T3 != -9223372036854775807L) {
                                                                                 long j58 = vn5Var2.f;
                                                                                 if (j58 != -9223372036854775807L) {
-                                                                                    uaf.g(j58 == T3, "Can't change endDateUnixUs from %s to %s", j58, T3);
+                                                                                    vaf.g(j58 == T3, "Can't change endDateUnixUs from %s to %s", j58, T3);
                                                                                 }
                                                                                 vn5Var2.f = T3;
                                                                             }
                                                                             if (j47 != -9223372036854775807L) {
                                                                                 long j59 = vn5Var2.g;
                                                                                 if (j59 != -9223372036854775807L) {
-                                                                                    uaf.g(j59 == j47, "Can't change durationUs from %s to %s", j59, j47);
+                                                                                    vaf.g(j59 == j47, "Can't change durationUs from %s to %s", j59, j47);
                                                                                 }
                                                                                 vn5Var2.g = j47;
                                                                             }
                                                                             if (j48 != -9223372036854775807L) {
                                                                                 long j60 = vn5Var2.h;
                                                                                 if (j60 != -9223372036854775807L) {
-                                                                                    uaf.g(j60 == j48, "Can't change plannedDurationUs from %s to %s", j60, j48);
+                                                                                    vaf.g(j60 == j48, "Can't change plannedDurationUs from %s to %s", j60, j48);
                                                                                 }
                                                                                 vn5Var2.h = j48;
                                                                             }
@@ -1238,7 +1238,7 @@ public final class jo5 implements q88 {
                                                                                         }
                                                                                     }
                                                                                     sb.append(sb3.toString());
-                                                                                    uaf.e(sb.toString(), equals);
+                                                                                    vaf.e(sb.toString(), equals);
                                                                                 }
                                                                                 vn5Var2.i = arrayList6;
                                                                             }
@@ -1248,14 +1248,14 @@ public final class jo5 implements q88 {
                                                                             if (j49 != -9223372036854775807L) {
                                                                                 long j61 = vn5Var2.k;
                                                                                 if (j61 != -9223372036854775807L) {
-                                                                                    uaf.g(j61 == j49, "Can't change resumeOffsetUs from %s to %s", j61, j49);
+                                                                                    vaf.g(j61 == j49, "Can't change resumeOffsetUs from %s to %s", j61, j49);
                                                                                 }
                                                                                 vn5Var2.k = j49;
                                                                             }
                                                                             if (j50 != -9223372036854775807L) {
                                                                                 long j62 = vn5Var2.l;
                                                                                 if (j62 != -9223372036854775807L) {
-                                                                                    uaf.g(j62 == j50, "Can't change playoutLimitUs from %s to %s", j62, j50);
+                                                                                    vaf.g(j62 == j50, "Can't change playoutLimitUs from %s to %s", j62, j50);
                                                                                 }
                                                                                 vn5Var2.l = j50;
                                                                             }
@@ -1294,7 +1294,7 @@ public final class jo5 implements q88 {
                                                                                         }
                                                                                     }
                                                                                     sb4.append(sb6.toString());
-                                                                                    uaf.e(sb4.toString(), equals2);
+                                                                                    vaf.e(sb4.toString(), equals2);
                                                                                 }
                                                                                 vn5Var2.m = arrayList9;
                                                                             }
@@ -1331,7 +1331,7 @@ public final class jo5 implements q88 {
                                                                                         }
                                                                                     }
                                                                                     sb7.append(sb9.toString());
-                                                                                    uaf.e(sb7.toString(), equals3);
+                                                                                    vaf.e(sb7.toString(), equals3);
                                                                                 }
                                                                                 vn5Var2.n = arrayList8;
                                                                             }
@@ -1347,7 +1347,7 @@ public final class jo5 implements q88 {
                                                                                         arrayList7 = arrayList32;
                                                                                         Object[] objArr = {str38, un5Var3.d, Double.valueOf(un5Var3.c), un5Var2.d, Double.valueOf(un5Var2.c)};
                                                                                         if (!equals4) {
-                                                                                            vi6.i(ydf.a("Can't change %s from %s %s to %s %s", objArr));
+                                                                                            vi6.i(zdf.a("Can't change %s from %s %s to %s %s", objArr));
                                                                                             return null;
                                                                                         }
                                                                                     } else {
@@ -1361,42 +1361,42 @@ public final class jo5 implements q88 {
                                                                             if (valueOf != null) {
                                                                                 Boolean bool2 = vn5Var2.o;
                                                                                 if (bool2 != null) {
-                                                                                    uaf.i(bool2.equals(valueOf), "Can't change contentMayVary from %s to %s", vn5Var2.o, valueOf);
+                                                                                    vaf.i(bool2.equals(valueOf), "Can't change contentMayVary from %s to %s", vn5Var2.o, valueOf);
                                                                                 }
                                                                                 vn5Var2.o = valueOf;
                                                                             }
                                                                             if (str12 != null) {
                                                                                 String str39 = vn5Var2.p;
                                                                                 if (str39 != null) {
-                                                                                    uaf.i(str39.equals(str12), "Can't change timelineOccupies from %s to %s", vn5Var2.p, str12);
+                                                                                    vaf.i(str39.equals(str12), "Can't change timelineOccupies from %s to %s", vn5Var2.p, str12);
                                                                                 }
                                                                                 vn5Var2.p = str12;
                                                                             }
                                                                             if (str10 != null) {
                                                                                 String str40 = vn5Var2.q;
                                                                                 if (str40 != null) {
-                                                                                    uaf.i(str40.equals(str10), "Can't change timelineStyle from %s to %s", vn5Var2.q, str10);
+                                                                                    vaf.i(str40.equals(str10), "Can't change timelineStyle from %s to %s", vn5Var2.q, str10);
                                                                                 }
                                                                                 vn5Var2.q = str10;
                                                                             }
                                                                             if (j54 != -9223372036854775807L) {
                                                                                 long j63 = vn5Var2.r;
                                                                                 if (j63 != -9223372036854775807L) {
-                                                                                    uaf.g(j63 == j54, "Can't change skipControlOffsetUs from %s to %s", j63, j54);
+                                                                                    vaf.g(j63 == j54, "Can't change skipControlOffsetUs from %s to %s", j63, j54);
                                                                                 }
                                                                                 vn5Var2.r = j54;
                                                                             }
                                                                             if (j55 != -9223372036854775807L) {
                                                                                 long j64 = vn5Var2.s;
                                                                                 if (j64 != -9223372036854775807L) {
-                                                                                    uaf.g(j64 == j55, "Can't change skipControlDurationUs from %s to %s", j64, j55);
+                                                                                    vaf.g(j64 == j55, "Can't change skipControlDurationUs from %s to %s", j64, j55);
                                                                                 }
                                                                                 vn5Var2.s = j55;
                                                                             }
                                                                             if (j56 != null) {
                                                                                 String str41 = vn5Var2.t;
                                                                                 if (str41 != null) {
-                                                                                    uaf.i(str41.equals(j56), "Can't change skipControlLabelId from %s to %s", vn5Var2.t, j56);
+                                                                                    vaf.i(str41.equals(j56), "Can't change skipControlLabelId from %s to %s", vn5Var2.t, j56);
                                                                                 }
                                                                                 vn5Var2.t = j56;
                                                                             }
@@ -1771,7 +1771,7 @@ public final class jo5 implements q88 {
                     Uri uri3 = fo5Var4.a;
                     is4 is4Var = fo5Var4.b;
                     if (hashSet2.add(uri3)) {
-                        uaf.p(is4Var.m == null);
+                        vaf.p(is4Var.m == null);
                         ArrayList arrayList27 = (ArrayList) hashMap5.get(fo5Var4.a);
                         arrayList27.getClass();
                         hashMap = hashMap5;
@@ -1832,7 +1832,7 @@ public final class jo5 implements q88 {
                     hs4Var.f = i;
                     hs4Var.d = j(str7, t0, null, hashMap4, xv4Var);
                     String j4 = j(str7, pattern, null, hashMap4, xv4Var);
-                    Uri d3 = j4 == null ? null : xgf.d(uri2, j4);
+                    Uri d3 = j4 == null ? null : ygf.d(uri2, j4);
                     String str9 = uri2;
                     pn7 pn7Var2 = new pn7(new uo5(k, k2, Collections.EMPTY_LIST));
                     String k3 = k(str7, r0, hashMap4, xv4Var);
@@ -2079,7 +2079,7 @@ public final class jo5 implements q88 {
                     arrayList6 = arrayList15;
                     arrayList5 = arrayList11;
                     arrayList4 = arrayList12;
-                    fn4Var = new fn4(xgf.d(uri2, k(A, M, hashMap4, xv4Var)), j(A, pattern3, null, hashMap4, xv4Var), (byte) 5);
+                    fn4Var = new fn4(ygf.d(uri2, k(A, M, hashMap4, xv4Var)), j(A, pattern3, null, hashMap4, xv4Var), (byte) 5);
                     arrayList3 = arrayList16;
                     z = z3;
                     z2 = z4;
@@ -2194,12 +2194,12 @@ public final class jo5 implements q88 {
                             String j20 = j(A, h, null, hashMap4, xv4Var);
                             String j21 = j(A, O, null, hashMap4, xv4Var);
                             if (!startsWith) {
-                                d2 = xgf.d(uri2, k(A, pattern, hashMap4, xv4Var));
+                                d2 = ygf.d(uri2, k(A, pattern, hashMap4, xv4Var));
                             } else {
                                 if (!ue3Var.y()) {
                                     throw p88.b("#EXT-X-STREAM-INF must be followed by another line", null);
                                 }
-                                d2 = xgf.d(uri2, l(ue3Var.A(), hashMap4, xv4Var));
+                                d2 = ygf.d(uri2, l(ue3Var.A(), hashMap4, xv4Var));
                             }
                             Uri uri4 = d2;
                             hs4 hs4Var2 = new hs4();

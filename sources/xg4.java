@@ -4,7 +4,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class xg4 extends c66 implements aw4 {
     public static final xg4 c;
@@ -76,7 +76,7 @@ public final class xg4 extends c66 implements aw4 {
                             if (i4 != 3) {
                                 i = 4;
                                 if (i4 != 4) {
-                                    hed.d(fjdVar.c, "Unknown capability status: ");
+                                    hed.c(fjdVar.c, "Unknown capability status: ");
                                     return null;
                                 }
                             } else {

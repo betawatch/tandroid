@@ -18,7 +18,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class ltb {
     public final xe3 a;
@@ -217,7 +217,7 @@ public final class ltb {
                         zo8Var.c = (byte) 1;
                         tp4Var.l = ap8Var;
                         bm.F2(ap8Var);
-                        tp4Var.k.addView(ap8Var, 0, n6f.c(-1.0f, -1));
+                        tp4Var.k.addView(ap8Var, 0, o6f.c(-1.0f, -1));
                         tp4Var.a();
                         tp4Var.l();
                     }
@@ -380,7 +380,7 @@ public final class ltb {
             k(this.f);
             return;
         }
-        if (!jaf.a(launchActivity) || Settings.canDrawOverlays(this.b)) {
+        if (!kaf.a(launchActivity) || Settings.canDrawOverlays(this.b)) {
             zo8Var = null;
         } else {
             ArrayList arrayList = (ArrayList) this.a.c;

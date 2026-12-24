@@ -46,7 +46,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class li7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -824,13 +824,13 @@ public final /* synthetic */ class li7 implements Runnable {
                 c();
                 break;
             default:
-                aic aicVar = (aic) obj7;
+                bic bicVar = (bic) obj7;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj6;
-                aicVar.getClass();
+                bicVar.getClass();
                 storyItem.translatedLng = (String) obj5;
                 storyItem.translatedText = qgc.I0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
-                aicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
-                aicVar.L.remove((yhc) obj2);
+                bicVar.getMessagesController().Q1().k.h(storyItem.dialogId, storyItem);
+                bicVar.L.remove((zhc) obj2);
                 ((hu) obj).run();
                 break;
         }

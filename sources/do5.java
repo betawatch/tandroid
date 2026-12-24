@@ -9,14 +9,14 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class do5 extends bi0 {
     public final yd3 i;
     public final mnd j;
     public final mo7 k;
     public final qu3 l;
-    public final klf m;
+    public final llf m;
     public final boolean n;
     public final boolean o;
     public final de3 p;
@@ -30,14 +30,14 @@ public final class do5 extends bi0 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public do5(p07 p07Var, mnd mndVar, yd3 yd3Var, mo7 mo7Var, qu3 qu3Var, klf klfVar, de3 de3Var, long j, boolean z, int i) {
+    public do5(p07 p07Var, mnd mndVar, yd3 yd3Var, mo7 mo7Var, qu3 qu3Var, llf llfVar, de3 de3Var, long j, boolean z, int i) {
         this.t = p07Var;
         this.r = p07Var.c;
         this.j = mndVar;
         this.i = yd3Var;
         this.k = mo7Var;
         this.l = qu3Var;
-        this.m = klfVar;
+        this.m = llfVar;
         this.p = de3Var;
         this.q = j;
         this.n = z;
@@ -122,9 +122,9 @@ public final class do5 extends bi0 {
         de3Var.r = this;
         de3Var.s = bd3Var;
         Map map = Collections.EMPTY_MAP;
-        uaf.l(uri, "The uri must be set.");
+        vaf.l(uri, "The uri must be set.");
         r88 r88Var = new r88(((v93) de3Var.a.b).createDataSource(), new da3(uri, 1, null, map, 0L, -1L, null, 1), 4, de3Var.b.q());
-        uaf.p(de3Var.h == null);
+        vaf.p(de3Var.h == null);
         b57 b57Var = new b57("DefaultHlsPlaylistTracker:MultivariantPlaylist");
         de3Var.h = b57Var;
         b57Var.x0(r88Var, de3Var, de3Var.c.v3(r88Var.c));
@@ -185,7 +185,7 @@ public final class do5 extends bi0 {
         long j8 = (b == 2 || b == 1) ? i0 : -9223372036854775807L;
         de3 de3Var = this.p;
         de3Var.w.getClass();
-        klf klfVar = new klf((byte) 20);
+        llf llfVar = new llf((byte) 20);
         if (de3Var.L) {
             bo5 bo5Var = co5Var.v;
             long j9 = bo5Var.c;
@@ -232,7 +232,7 @@ public final class do5 extends bi0 {
             if (b == 2 && co5Var.f) {
                 z4 = true;
             }
-            zxaVar = new zxa(j8, i0, j12, co5Var.u, j11, j4, true, !z3, z4, klfVar, i(), this.r);
+            zxaVar = new zxa(j8, i0, j12, co5Var.u, j11, j4, true, !z3, z4, llfVar, i(), this.r);
         } else {
             if (j6 == -9223372036854775807L || lv5Var.isEmpty()) {
                 j = 0;
@@ -243,7 +243,7 @@ public final class do5 extends bi0 {
                 j = j6;
             }
             long j16 = co5Var.u;
-            zxaVar = new zxa(j8, i0, j16, j16, 0L, j, true, false, true, klfVar, i(), null);
+            zxaVar = new zxa(j8, i0, j16, j16, 0L, j, true, false, true, llfVar, i(), null);
         }
         n(zxaVar);
     }

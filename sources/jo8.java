@@ -17,7 +17,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class jo8 extends f31 {
     public final LinearLayout a;
@@ -51,7 +51,7 @@ public final class jo8 extends f31 {
         this.c = fd9Var;
         fd9Var.setImageDrawable(drawable);
         fd9Var.setColorFilter(-1);
-        linearLayout.addView(fd9Var, n6f.o(24, 24));
+        linearLayout.addView(fd9Var, o6f.o(24, 24));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextColor(-1);
@@ -60,8 +60,8 @@ public final class jo8 extends f31 {
         textView.setMaxLines(2);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setText(spannableStringBuilder);
-        linearLayout.addView(textView, n6f.m(1.0f, 0, -1, 12, 0, 0));
-        addView(linearLayout, n6f.e(-1, 48, 17));
+        linearLayout.addView(textView, o6f.m(1.0f, 0, -1, 12, 0, 0));
+        addView(linearLayout, o6f.e(-1, 48, 17));
         this.f = new hm0(new e78(this, (byte) 10));
     }
 

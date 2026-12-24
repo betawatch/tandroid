@@ -27,7 +27,7 @@ import java.util.HashSet;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public class q9a extends FrameLayout implements h0c {
     public static float[] l0;
@@ -109,7 +109,7 @@ public class q9a extends FrameLayout implements h0c {
         g30 g30Var = new g30(this, context, context, (byte) 2);
         this.P = g30Var;
         g30Var.y = true;
-        addView(g30Var, n6f.c(-2.0f, -1));
+        addView(g30Var, o6f.c(-2.0f, -1));
         setImportantForAccessibility(1);
         w7 w7Var = new w7(this, z);
         this.b = w7Var;

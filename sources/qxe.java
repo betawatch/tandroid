@@ -5,9 +5,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class qxe extends AbstractList implements m8f {
+public abstract class qxe extends AbstractList implements n8f {
     public boolean a = true;
 
     @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -95,12 +95,12 @@ public abstract class qxe extends AbstractList implements m8f {
         return super.retainAll(collection);
     }
 
-    @Override // m8f
+    @Override // n8f
     public final boolean zza() {
         return this.a;
     }
 
-    @Override // m8f
+    @Override // n8f
     public final void zzb() {
         this.a = false;
     }

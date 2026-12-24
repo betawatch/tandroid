@@ -34,7 +34,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class gt2 implements zs2, frb, w79 {
     public static final et2 n = new et2((byte) 0);
@@ -612,7 +612,7 @@ public final class gt2 implements zs2, frb, w79 {
         Executor executor = (Executor) ((w79) this.e).get();
         w2a w2aVar2 = (w2a) ((w79) this.f).get();
         gpe gpeVar = new gpe();
-        klf klfVar = new klf((byte) 28);
+        llf llfVar = new llf((byte) 28);
         w2a w2aVar3 = (w2a) ((w79) this.h).get();
         kb0 kb0Var = new kb0();
         kb0Var.a = context;
@@ -622,7 +622,7 @@ public final class gt2 implements zs2, frb, w79 {
         kb0Var.e = executor;
         kb0Var.f = w2aVar2;
         kb0Var.g = gpeVar;
-        kb0Var.h = klfVar;
+        kb0Var.h = llfVar;
         kb0Var.i = w2aVar3;
         return kb0Var;
     }
@@ -635,7 +635,7 @@ public final class gt2 implements zs2, frb, w79 {
 
     @Override // zs2
     public final synchronized x79 i(kb9 kb9Var) {
-        vaf.a(kb9Var, "Null interface requested.");
+        waf.a(kb9Var, "Null interface requested.");
         return (x79) ((HashMap) this.b).get(kb9Var);
     }
 
@@ -1172,7 +1172,7 @@ public final class gt2 implements zs2, frb, w79 {
             synchronized (rs6.class) {
                 rs6.f(context);
             }
-            mff a0 = gkf.a(context).a0(new o08(context));
+            nff a0 = hkf.a(context).a0(new o08(context));
             if (a0 != null) {
                 ((k59) this.f).q(new on9((k9a) this.d, a0));
                 int size = arrayList.size();
@@ -1185,7 +1185,7 @@ public final class gt2 implements zs2, frb, w79 {
                 arrayList.clear();
             }
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         } catch (h75 unused) {
         }
     }

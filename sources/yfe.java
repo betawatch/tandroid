@@ -6,7 +6,7 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import java.io.IOException;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class yfe implements pk9, nre, cod {
     public Object a;
@@ -26,12 +26,12 @@ public final class yfe implements pk9, nre, cod {
     @Override // pk9
     public final void accept(Object obj, Object obj2) {
         i84 i84Var = (i84) this.a;
-        u5f u5fVar = new u5f((TaskCompletionSource) obj2, (byte) 0);
-        the theVar = (the) ((bjf) obj).k();
+        v5f v5fVar = new v5f((TaskCompletionSource) obj2, (byte) 0);
+        the theVar = (the) ((cjf) obj).k();
         Parcel obtain = Parcel.obtain();
         obtain.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
         int i = e0e.a;
-        obtain.writeStrongBinder(u5fVar);
+        obtain.writeStrongBinder(v5fVar);
         obtain.writeInt(1);
         i84Var.writeToParcel(obtain, 0);
         theVar.a(obtain, 2);
@@ -104,7 +104,7 @@ public final class yfe implements pk9, nre, cod {
                 return nreVar.zzb(cls);
             }
         }
-        gic.g("No factory is available for message type: ".concat(cls.getName()));
+        xhc.g("No factory is available for message type: ".concat(cls.getName()));
         return null;
     }
 

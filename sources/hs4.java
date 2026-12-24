@@ -2,7 +2,7 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class hs4 {
     public int A;
@@ -87,7 +87,7 @@ public final class hs4 {
     }
 
     public final void a(float f) {
-        uaf.f(f == -1.0f || f > 0.0f);
+        vaf.f(f == -1.0f || f > 0.0f);
         this.E = f;
     }
 }

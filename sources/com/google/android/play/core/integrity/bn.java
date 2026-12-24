@@ -10,7 +10,7 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class bn {
     final lid a;
@@ -55,7 +55,7 @@ final class bn {
         bundle.putIntegerArrayList("request.verdict.opt.out", new ArrayList<>(standardIntegrityTokenRequest.verdictOptOut()));
         ArrayList arrayList = new ArrayList();
         arrayList.add(new djd(5, System.currentTimeMillis()));
-        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(gif.a(arrayList)));
+        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(hif.a(arrayList)));
         return bundle;
     }
 
@@ -69,7 +69,7 @@ final class bn {
         bundle.putInt("webview.request.mode", 0);
         ArrayList arrayList = new ArrayList();
         arrayList.add(new djd(4, System.currentTimeMillis()));
-        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(gif.a(arrayList)));
+        bundle.putParcelableArrayList("event_timestamps", new ArrayList<>(hif.a(arrayList)));
         return bundle;
     }
 

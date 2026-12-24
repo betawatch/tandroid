@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 final class zzfq extends lsb implements ow4 {
     Object zza;
@@ -71,7 +71,7 @@ final class zzfq extends lsb implements ow4 {
         try {
             switch (i) {
                 case 0:
-                    icf.b(obj);
+                    jcf.b(obj);
                     zzhkVar = (zzhk) this.zzh;
                     zzgb zzgbVar = this.zzd;
                     long j = this.zze;
@@ -145,7 +145,7 @@ final class zzfq extends lsb implements ow4 {
                 case 1:
                     zzhkVar = (zzhk) this.zza;
                     zzhkVar2 = (zzhk) this.zzh;
-                    icf.b(obj);
+                    jcf.b(obj);
                     this.zzh = zzhkVar2;
                     this.zza = null;
                     this.zzc = 2;
@@ -155,7 +155,7 @@ final class zzfq extends lsb implements ow4 {
                     return j03Var;
                 case 2:
                     zzhkVar3 = (zzhk) this.zzh;
-                    icf.b(obj);
+                    jcf.b(obj);
                     double longValue2 = ((Number) obj).longValue();
                     zzfpVar = this.zzd.zza;
                     String str2 = this.zzf;
@@ -173,7 +173,7 @@ final class zzfq extends lsb implements ow4 {
                     d = this.zzb;
                     zzhkVar3 = (zzhk) this.zza;
                     zzhkVar4 = (zzhk) this.zzh;
-                    icf.b(obj);
+                    jcf.b(obj);
                     this.zzh = zzhkVar4;
                     this.zza = null;
                     this.zzb = d;
@@ -185,7 +185,7 @@ final class zzfq extends lsb implements ow4 {
                 case 4:
                     d = this.zzb;
                     zzhkVar5 = (zzhk) this.zzh;
-                    icf.b(obj);
+                    jcf.b(obj);
                     zzxx zzxxVar2 = (zzxx) obj;
                     zzgb zzgbVar22 = this.zzd;
                     zzfpVar2 = zzgbVar22.zza;
@@ -205,7 +205,7 @@ final class zzfq extends lsb implements ow4 {
                 case 5:
                     zzhkVar5 = (zzhk) this.zza;
                     zzhkVar6 = (zzhk) this.zzh;
-                    icf.b(obj);
+                    jcf.b(obj);
                     this.zzh = zzhkVar6;
                     this.zza = null;
                     this.zzc = 6;
@@ -215,7 +215,7 @@ final class zzfq extends lsb implements ow4 {
                     return j03Var;
                 case 6:
                     zzhkVar7 = (zzhk) this.zzh;
-                    icf.b(obj);
+                    jcf.b(obj);
                     zzygVar = (zzyg) obj;
                     zzfpVar4 = this.zzd.zza;
                     this.zzh = zzygVar;
@@ -226,7 +226,7 @@ final class zzfq extends lsb implements ow4 {
                 case 7:
                     zzhkVar7 = (zzhk) this.zza;
                     zzyg zzygVar3 = (zzyg) this.zzh;
-                    icf.b(obj);
+                    jcf.b(obj);
                     zzo = obj;
                     zzygVar = zzygVar3;
                     this.zzh = zzygVar;
@@ -239,7 +239,7 @@ final class zzfq extends lsb implements ow4 {
                     return j03Var;
                 default:
                     zzygVar2 = (zzyg) this.zzh;
-                    icf.b(obj);
+                    jcf.b(obj);
                     return zzygVar2.zzj();
             }
         } catch (zzcg e) {

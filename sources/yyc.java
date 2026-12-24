@@ -18,7 +18,7 @@ import org.telegram.messenger.voip.VideoCapturerDevice;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yyc implements VoIPService.StateListener, tw7 {
     public static boolean T = false;
@@ -90,12 +90,12 @@ public final class yyc implements VoIPService.StateListener, tw7 {
             imageView.setImageResource(R.drawable.pip_close);
             imageView.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
             imageView.setContentDescription(wi6.M0(2131751997, null));
-            xycVar.addView(imageView, n6f.d(40, 40.0f, 53, 4.0f, 4.0f, 4.0f, 0.0f));
+            xycVar.addView(imageView, o6f.d(40, 40.0f, 53, 4.0f, 4.0f, 4.0f, 0.0f));
             ImageView imageView2 = new ImageView(context);
             imageView2.setImageResource(R.drawable.pip_enlarge);
             imageView2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
             imageView2.setContentDescription(wi6.M0(2131747410, null));
-            xycVar.addView(imageView2, n6f.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
+            xycVar.addView(imageView2, o6f.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
             byte b = 18;
             imageView.setOnClickListener(new f20(b));
             imageView2.setOnClickListener(new sub(this, context, b));
@@ -266,7 +266,7 @@ public final class yyc implements VoIPService.StateListener, tw7 {
 
     public final void e() {
         VoIPService sharedInstance;
-        if (this.e || jaf.a(a.b) || (sharedInstance = VoIPService.getSharedInstance()) == null || !this.H) {
+        if (this.e || kaf.a(a.b) || (sharedInstance = VoIPService.getSharedInstance()) == null || !this.H) {
             return;
         }
         sharedInstance.setVideoState(false, 1);

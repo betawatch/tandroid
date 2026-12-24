@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class me4 extends y1 {
     public final le4 a;
@@ -50,8 +50,8 @@ public final class me4 extends y1 {
         if (i3 < 4) {
             char c = le4Var.g;
             int i4 = le4Var.h;
-            int b = z9f.b(c, str, i, str.length()) - i;
-            if (b >= i4 && z9f.c(i + b, str.length(), str) == str.length()) {
+            int b = aaf.b(c, str, i, str.length()) - i;
+            if (b >= i4 && aaf.c(i + b, str.length(), str) == str.length()) {
                 return new an2(-1, -1, true);
             }
         }

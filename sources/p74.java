@@ -7,7 +7,7 @@ import android.app.DialogFragment;
 import android.content.DialogInterface;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class p74 extends DialogFragment {
     public AlertDialog a;
@@ -34,7 +34,7 @@ public class p74 extends DialogFragment {
             return alertDialog2;
         }
         Activity activity = getActivity();
-        raf.h(activity);
+        saf.h(activity);
         AlertDialog create = new AlertDialog.Builder(activity).create();
         this.c = create;
         return create;

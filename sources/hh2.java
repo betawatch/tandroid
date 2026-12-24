@@ -20,7 +20,7 @@ import org.telegram.tlgen.TLMethod_account_getChatThemes;
 import org.telegram.tlgen.TLMethod_messages_setChatTheme;
 import org.telegram.tlgen.TLMethod_messages_setChatWallPaper;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class hh2 extends zg0 {
     public static volatile wr3 s = new wr3("chatThemeQueue");
@@ -282,7 +282,7 @@ public final class hh2 extends zg0 {
             e24 e24Var = (e24) obj;
             if (e24Var.h(z ? 1 : 0) != 0) {
                 TLRPC.WallPaper j = e24Var.j(z ? 1 : 0);
-                if (!((j == null || j.document == null) ? true : j.pattern ? w9d.b(mp5.c(u9d.b(j))).exists() : phf.a(phf.c(j.id)).exists())) {
+                if (!((j == null || j.document == null) ? true : j.pattern ? w9d.b(mp5.c(u9d.b(j))).exists() : qhf.a(qhf.c(j.id)).exists())) {
                     e24Var.n(z ? 1 : 0, null);
                 }
             }

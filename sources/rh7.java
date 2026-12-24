@@ -43,7 +43,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rh7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -81,12 +81,12 @@ public final /* synthetic */ class rh7 implements Runnable {
         int i5;
         TLRPC.TL_textWithEntities tL_textWithEntities4;
         TLRPC.TL_textWithEntities tL_textWithEntities5;
-        aic aicVar = (aic) this.d;
+        bic bicVar = (bic) this.d;
         uhc uhcVar = (uhc) this.e;
         TLObject tLObject = (TLObject) this.c;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
         long j = this.b;
-        synchronized (aicVar) {
+        synchronized (bicVar) {
             arrayList = uhcVar.b;
             arrayList2 = uhcVar.d;
             arrayList3 = uhcVar.c;
@@ -101,22 +101,22 @@ public final /* synthetic */ class rh7 implements Runnable {
                 Object obj = arrayList3.get(i7);
                 int i8 = i7 + 1;
                 Pair pair = (Pair) obj;
-                xhc xhcVar = (xhc) pair.first;
-                xhc xhcVar2 = (xhc) pair.second;
-                xhc xhcVar3 = new xhc();
-                if (xhcVar2 != null && (tL_textWithEntities5 = xhcVar2.a) != null) {
-                    xhcVar3.a = tL_textWithEntities5;
-                } else if (xhcVar.a != null) {
+                yhc yhcVar = (yhc) pair.first;
+                yhc yhcVar2 = (yhc) pair.second;
+                yhc yhcVar3 = new yhc();
+                if (yhcVar2 != null && (tL_textWithEntities5 = yhcVar2.a) != null) {
+                    yhcVar3.a = tL_textWithEntities5;
+                } else if (yhcVar.a != null) {
                     if (i6 >= arrayList4.size()) {
                         tL_textWithEntities = new TLRPC.TL_textWithEntities();
                     } else {
                         tL_textWithEntities = arrayList4.get(i6);
                         i6++;
                     }
-                    xhcVar3.a = qgc.I0(xhcVar.a, tL_textWithEntities);
+                    yhcVar3.a = qgc.I0(yhcVar.a, tL_textWithEntities);
                 }
-                if (xhcVar.b.size() != (xhcVar2 == null ? 0 : xhcVar2.b.size())) {
-                    ArrayList arrayList6 = xhcVar.b;
+                if (yhcVar.b.size() != (yhcVar2 == null ? 0 : yhcVar2.b.size())) {
+                    ArrayList arrayList6 = yhcVar.b;
                     int size2 = arrayList6.size();
                     int i9 = 0;
                     while (i9 < size2) {
@@ -135,7 +135,7 @@ public final /* synthetic */ class rh7 implements Runnable {
                         TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
                         tL_pollAnswer.text = tL_textWithEntities4;
                         tL_pollAnswer.option = pollAnswer.option;
-                        xhcVar3.b.add(tL_pollAnswer);
+                        yhcVar3.b.add(tL_pollAnswer);
                         i8 = i11;
                         size = i10;
                         i6 = i5;
@@ -145,13 +145,13 @@ public final /* synthetic */ class rh7 implements Runnable {
                 } else {
                     i3 = size;
                     i4 = i8;
-                    if (xhcVar2 != null) {
-                        xhcVar3.b = xhcVar2.b;
+                    if (yhcVar2 != null) {
+                        yhcVar3.b = yhcVar2.b;
                     }
                 }
-                if (xhcVar2 != null && (tL_textWithEntities3 = xhcVar2.c) != null) {
-                    xhcVar3.c = tL_textWithEntities3;
-                } else if (xhcVar.c != null) {
+                if (yhcVar2 != null && (tL_textWithEntities3 = yhcVar2.c) != null) {
+                    yhcVar3.c = tL_textWithEntities3;
+                } else if (yhcVar.c != null) {
                     if (i6 >= arrayList4.size()) {
                         tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
                     } else {
@@ -160,20 +160,20 @@ public final /* synthetic */ class rh7 implements Runnable {
                         i6 = i12;
                         tL_textWithEntities2 = tL_textWithEntities6;
                     }
-                    xhcVar3.c = qgc.I0(xhcVar.c, tL_textWithEntities2);
+                    yhcVar3.c = qgc.I0(yhcVar.c, tL_textWithEntities2);
                 }
-                arrayList5.add(xhcVar3);
+                arrayList5.add(yhcVar3);
                 i7 = i4;
                 size = i3;
             }
             int min = Math.min(arrayList2.size(), arrayList5.size());
             for (int i13 = 0; i13 < min; i13++) {
-                ((xpc) arrayList2.get(i13)).a((Integer) arrayList.get(i13), (xhc) arrayList5.get(i13), uhcVar.e);
+                ((xpc) arrayList2.get(i13)).a((Integer) arrayList.get(i13), (yhc) arrayList5.get(i13), uhcVar.e);
             }
         } else {
             if (tL_error != null) {
                 if ("TO_LANG_INVALID".equals(tL_error.text)) {
-                    aicVar.L(j, false);
+                    bicVar.L(j, false);
                     xw7.e().k(xw7.X4, 1, wi6.M0(2131743423, null));
                 } else if ("QUOTA_EXCEEDED".equals(tL_error.text)) {
                     i = 0;
@@ -181,9 +181,9 @@ public final /* synthetic */ class rh7 implements Runnable {
                     for (i2 = i; i2 < arrayList2.size(); i2++) {
                         ((xpc) arrayList2.get(i2)).a((Integer) arrayList.get(i2), null, uhcVar.e);
                     }
-                    synchronized (aicVar) {
+                    synchronized (bicVar) {
                         for (int i14 = i; i14 < arrayList.size(); i14++) {
-                            aicVar.y.remove(arrayList.get(i14));
+                            bicVar.y.remove(arrayList.get(i14));
                         }
                     }
                     return;
@@ -192,11 +192,11 @@ public final /* synthetic */ class rh7 implements Runnable {
             i = 0;
             while (i2 < arrayList2.size()) {
             }
-            synchronized (aicVar) {
+            synchronized (bicVar) {
             }
         }
         i = 0;
-        synchronized (aicVar) {
+        synchronized (bicVar) {
         }
     }
 
@@ -1019,12 +1019,12 @@ public final /* synthetic */ class rh7 implements Runnable {
                     return;
                 }
             case 22:
-                aic aicVar = (aic) this.d;
+                bic bicVar = (bic) this.d;
                 vhc vhcVar = (vhc) this.e;
                 TLObject tLObject11 = (TLObject) this.c;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) this.f;
                 long j24 = this.b;
-                synchronized (aicVar) {
+                synchronized (bicVar) {
                     arrayList2 = vhcVar.b;
                     arrayList3 = vhcVar.c;
                 }
@@ -1037,7 +1037,7 @@ public final /* synthetic */ class rh7 implements Runnable {
                 } else {
                     if (tL_error4 != null) {
                         if ("TO_LANG_INVALID".equals(tL_error4.text)) {
-                            aicVar.L(j24, false);
+                            bicVar.L(j24, false);
                             xw7.e().k(xw7.X4, 1, wi6.M0(2131743423, null));
                         } else if ("QUOTA_EXCEEDED".equals(tL_error4.text)) {
                             xw7.e().k(xw7.X4, 1, wi6.M0(2131743424, null));
@@ -1047,9 +1047,9 @@ public final /* synthetic */ class rh7 implements Runnable {
                         ((xpc) arrayList3.get(i16)).a((Integer) arrayList2.get(i16), null, vhcVar.d);
                     }
                 }
-                synchronized (aicVar) {
+                synchronized (bicVar) {
                     for (int i17 = 0; i17 < arrayList2.size(); i17++) {
-                        aicVar.y.remove(arrayList2.get(i17));
+                        bicVar.y.remove(arrayList2.get(i17));
                     }
                 }
                 return;

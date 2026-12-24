@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class rw extends FrameLayout implements nvb, pyb {
     public final up5 a;
@@ -39,7 +39,7 @@ public final class rw extends FrameLayout implements nvb, pyb {
         this.c = qwVar;
         qwVar.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
         qwVar.setClipToPadding(false);
-        addView(qwVar, n6f.c(-2.0f, -1));
+        addView(qwVar, o6f.c(-2.0f, -1));
         ovb ovbVar = new ovb(activity, this, ((o) up5Var).Q0);
         this.e = ovbVar;
         ovbVar.setOrientation(0);

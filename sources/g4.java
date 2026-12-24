@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class g4 implements dy3 {
     public final /* synthetic */ byte a;
@@ -401,7 +401,7 @@ public final class g4 implements dy3 {
                         int i31 = this.j + min2;
                         this.j = i31;
                         if (i31 == this.n) {
-                            uaf.p(this.o != -9223372036854775807L ? b3 : b2);
+                            vaf.p(this.o != -9223372036854775807L ? b3 : b2);
                             this.h.a(this.o, 1, this.n, 0, null);
                             this.o += this.l;
                             this.i = b2;
@@ -469,7 +469,7 @@ public final class g4 implements dy3 {
                         int i33 = this.j + min4;
                         this.j = i33;
                         if (i33 == this.n) {
-                            uaf.p(this.o != j2);
+                            vaf.p(this.o != j2);
                             j = j2;
                             this.h.a(this.o, 1, this.n, 0, null);
                             this.o += this.l;

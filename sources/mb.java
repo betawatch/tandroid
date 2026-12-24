@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class mb extends sz0 {
     public jmc O1;
@@ -94,10 +94,10 @@ public final class mb extends sz0 {
         l61Var.f();
         l61Var.i(wi6.M0(2131750959, null), false, true);
         l61Var.setOnClickListener(new k1(this, (byte) 6));
-        is0Var.addView(l61Var, n6f.r(-1, 48, 87));
+        is0Var.addView(l61Var, o6f.r(-1, 48, 87));
         ViewGroup viewGroup = this.b;
         int i2 = this.s0;
-        viewGroup.addView(is0Var, n6f.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        viewGroup.addView(is0Var, o6f.f(-2.0f, -1, 87, i2, 0, i2, 0));
         bi9 bi9Var = this.j1;
         int i3 = this.s0;
         bi9Var.setPadding(i3, 0, i3, bm.M(68.0f));

@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class u4e extends d1e {
     public static final u4e w = new u4e(0, new Object[0]);
@@ -17,7 +17,7 @@ public final class u4e extends d1e {
 
     @Override // java.util.List
     public final Object get(int i) {
-        ujf.a(i, this.s);
+        vjf.a(i, this.s);
         Object obj = this.r[i];
         Objects.requireNonNull(obj);
         return obj;

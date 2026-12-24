@@ -9,7 +9,7 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class qw3 extends FrameLayout implements h0c {
     public boolean E;
@@ -69,7 +69,7 @@ public abstract class qw3 extends FrameLayout implements h0c {
         editText.setCursorWidth(1.5f);
         editText.addTextChangedListener(new ow3(this, i, editText, z));
         editText.setOnFocusChangeListener(new pw3(this, objArr == true ? 1 : 0));
-        addView(nw3Var, n6f.e(-1, -1, 48));
+        addView(nw3Var, o6f.e(-1, -1, 48));
         c();
     }
 

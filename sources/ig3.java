@@ -5,7 +5,7 @@ import java.util.ArrayDeque;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ig3 implements auc {
     public final msc a;
@@ -89,7 +89,7 @@ public final class ig3 implements auc {
 
     @Override // auc
     public final void h(is4 is4Var, long j, int i, List list) {
-        uaf.p(list.isEmpty());
+        vaf.p(list.isEmpty());
         int i2 = is4Var.A;
         int i3 = is4Var.B;
         is4 is4Var2 = this.g;
@@ -224,7 +224,7 @@ public final class ig3 implements auc {
         sscVar.k = -9223372036854775807L;
         ir irVar2 = sscVar.e;
         if (irVar2.s() > 0) {
-            uaf.f(irVar2.s() > 0);
+            vaf.f(irVar2.s() > 0);
             while (irVar2.s() > 1) {
                 irVar2.l();
             }
@@ -233,7 +233,7 @@ public final class ig3 implements auc {
             sscVar.m = ((Long) l).longValue();
         }
         if (irVar.s() > 0) {
-            uaf.f(irVar.s() > 0);
+            vaf.f(irVar.s() > 0);
             while (irVar.s() > 1) {
                 irVar.l();
             }

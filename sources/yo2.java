@@ -13,7 +13,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yo2 extends View {
     public final Paint a;
@@ -87,9 +87,9 @@ public final class yo2 extends View {
         int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
         int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
         float f = width;
-        float a = t7f.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float a = u7f.a(this.d * f, M2, f - M2) + getPaddingLeft();
         float f2 = height;
-        float a2 = t7f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        float a2 = u7f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
         Rect rect = bm.Q;
         Drawable drawable = this.f;
         drawable.getPadding(rect);

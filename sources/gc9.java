@@ -2,7 +2,7 @@
 
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gc9 implements Interpolator {
     public final /* synthetic */ boolean a;
@@ -24,6 +24,6 @@ public final /* synthetic */ class gc9 implements Interpolator {
         float f3 = this.c;
         Interpolator interpolator = this.d;
         float f4 = (f - f2) / (f3 - f2);
-        return z ? 1.0f - interpolator.getInterpolation(1.0f - t7f.a(f4, 0.0f, 1.0f)) : interpolator.getInterpolation(t7f.a(f4, 0.0f, 1.0f));
+        return z ? 1.0f - interpolator.getInterpolation(1.0f - u7f.a(f4, 0.0f, 1.0f)) : interpolator.getInterpolation(u7f.a(f4, 0.0f, 1.0f));
     }
 }

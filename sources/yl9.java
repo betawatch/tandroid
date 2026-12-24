@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class yl9 {
     public int A;
@@ -478,7 +478,7 @@ public final class yl9 {
             Paint paint = this.g;
             paint.setColor(p1);
             float[] fArr = this.e;
-            if (sbf.a(fArr)) {
+            if (tbf.a(fArr)) {
                 float f2 = fArr[0];
                 canvas.drawRoundRect(rectF, f2, f2, paint);
             } else {
@@ -600,7 +600,7 @@ public final class yl9 {
             paint.setAlpha(alpha);
             i();
             float pow = ((float) Math.pow((this.X / 240.0f) / 4.0f, 0.8500000238418579d)) * 4.0f;
-            rectF2.set(rectF.left, (bm.V1(0.0f, 1.0f - a73.i.getInterpolation(t7f.a(((Math.max(pow, 0.5f) + 1.5f) % 3.5f) * 0.5f, 0.0f, 1.0f)), e) * rectF.height()) + rectF.top, rectF.left + bm.M(6.0f), (bm.V1(1.0f, 1.0f - a73.g.getInterpolation(t7f.a((((pow + 1.5f) % 3.5f) - 1.5f) * 0.5f, 0.0f, 1.0f)), e) * rectF.height()) + rectF.top);
+            rectF2.set(rectF.left, (bm.V1(0.0f, 1.0f - a73.i.getInterpolation(u7f.a(((Math.max(pow, 0.5f) + 1.5f) % 3.5f) * 0.5f, 0.0f, 1.0f)), e) * rectF.height()) + rectF.top, rectF.left + bm.M(6.0f), (bm.V1(1.0f, 1.0f - a73.g.getInterpolation(u7f.a((((pow + 1.5f) % 3.5f) - 1.5f) * 0.5f, 0.0f, 1.0f)), e) * rectF.height()) + rectF.top);
             canvas.drawRoundRect(rectF2, bm.M(4.0f), bm.M(4.0f), paint);
             canvas.restore();
             View view = this.D;

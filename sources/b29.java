@@ -28,7 +28,7 @@ import org.telegram.ui.Components.c0;
 import org.telegram.ui.Components.d0;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b29 implements Runnable {
     public final /* synthetic */ byte a;
@@ -492,7 +492,7 @@ public final /* synthetic */ class b29 implements Runnable {
                 FrameLayout frameLayout = new FrameLayout(n5bVar.getContext());
                 fd9 fd9Var = new fd9(n5bVar.getContext());
                 fd9Var.f(R.raw.gift_broken, 32, 32, null);
-                frameLayout.addView(fd9Var, n6f.e(32, 32, 17));
+                frameLayout.addView(fd9Var, o6f.e(32, 32, 17));
                 fd9Var.setScaleX(0.5f);
                 fd9Var.setScaleY(0.5f);
                 fd9Var.setAlpha(0.0f);
@@ -768,7 +768,7 @@ public final /* synthetic */ class b29 implements Runnable {
                     int size8 = c0Var.d.size();
                     for (int i43 = 0; i43 < size8; i43++) {
                         ArrayList arrayList18 = (ArrayList) c0Var.d.get(i43);
-                        String c = xef.c(((t1c) arrayList18.get(0)).e);
+                        String c = yef.c(((t1c) arrayList18.get(0)).e);
                         String lowerCase2 = c.toLowerCase();
                         int i44 = 0;
                         while (true) {

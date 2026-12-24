@@ -15,7 +15,7 @@ import org.telegram.tlgen.TLMethod_channels_searchPosts;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class zt8 extends FrameLayout {
     public final u1 E;
@@ -66,17 +66,17 @@ public final class zt8 extends FrameLayout {
         pmc pmcVar = new pmc(activity, currentAccount, 0, false, new ys8(this, (byte) 3), new e78(this, (byte) 16), null, null);
         this.c = pmcVar;
         pmcVar.l(new lk1(this, eVar, (byte) 7));
-        addView(pmcVar, n6f.e(-1, -1, xw7.D1));
+        addView(pmcVar, o6f.e(-1, -1, xw7.D1));
         FrameLayout frameLayout = new FrameLayout(activity);
         this.y = frameLayout;
         u1 u1Var = new u1((byte) 7, activity, false);
         this.E = u1Var;
         u1Var.setOrientation(1);
-        frameLayout.addView(u1Var, n6f.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
+        frameLayout.addView(u1Var, o6f.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
         mf0 mf0Var = new mf0(activity);
         this.F = mf0Var;
         mf0Var.setVisibility(8);
-        u1Var.addView(mf0Var, n6f.t(xw7.N1, xw7.N1, 1, 0, 0, 0, 12));
+        u1Var.addView(mf0Var, o6f.t(xw7.N1, xw7.N1, 1, 0, 0, 0, 12));
         TextView textView = new TextView(activity);
         this.G = textView;
         textView.setTextSize(1, 16.0f);
@@ -86,7 +86,7 @@ public final class zt8 extends FrameLayout {
         textView.setMaxLines(4);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        u1Var.addView(textView, n6f.r(-2, -2, 1));
+        u1Var.addView(textView, o6f.r(-2, -2, 1));
         TextView textView2 = new TextView(activity);
         this.H = textView2;
         textView2.setTextSize(1, 14.0f);
@@ -94,17 +94,17 @@ public final class zt8 extends FrameLayout {
         textView2.setSingleLine(false);
         textView2.setMaxLines(4);
         textView2.setEllipsize(truncateAt);
-        u1Var.addView(textView2, n6f.t(-2, -2, 1, 0, 9, 0, 0));
+        u1Var.addView(textView2, o6f.t(-2, -2, 1, 0, 9, 0, 0));
         l61 l61Var = new l61(null, activity, true);
         l61Var.setRoundRadius(24);
         this.I = l61Var;
-        u1Var.addView(l61Var, n6f.t(-1, 44, 7, 0, 19, 0, 0));
+        u1Var.addView(l61Var, o6f.t(-1, 44, 7, 0, 19, 0, 0));
         TextView textView3 = new TextView(activity);
         this.J = textView3;
         textView3.setTextSize(1, 12.0f);
         textView3.setGravity(17);
-        u1Var.addView(textView3, n6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-        addView(frameLayout, n6f.e(-1, -1, xw7.D1));
+        u1Var.addView(textView3, o6f.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+        addView(frameLayout, o6f.e(-1, -1, xw7.D1));
         pmcVar.setHideIfEmpty(false);
         pmcVar.setEmptyView(frameLayout);
         pmcVar.X1 = true;

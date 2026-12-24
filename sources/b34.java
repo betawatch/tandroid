@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_reorderStickerSets;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class b34 extends w34 {
     public final /* synthetic */ e F0;
@@ -60,7 +60,7 @@ public final class b34 extends w34 {
         TLMethod_messages_reorderStickerSets tLMethod_messages_reorderStickerSets = new TLMethod_messages_reorderStickerSets();
         tLMethod_messages_reorderStickerSets.masks = false;
         tLMethod_messages_reorderStickerSets.emojis = false;
-        for (int i7 = n54Var.f0; i7 < arrayList.size(); i7 = odf.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tLMethod_messages_reorderStickerSets.order)) {
+        for (int i7 = n54Var.f0; i7 < arrayList.size(); i7 = pdf.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tLMethod_messages_reorderStickerSets.order)) {
         }
         ConnectionsManager.getInstance(i6).sendRequest(tLMethod_messages_reorderStickerSets, new eh2(b));
         xw7 f = xw7.f(i6);

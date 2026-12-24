@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.text.Layout;
 import android.text.Spanned;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class nyb implements Runnable {
     public final /* synthetic */ byte a;
@@ -174,9 +174,9 @@ public final class nyb implements Runnable {
                         if (xybVar3 != null) {
                             xybVar3.invalidate();
                         }
-                        tef tefVar = czbVar2.D;
-                        if (tefVar != null) {
-                            tefVar.a(true);
+                        uef uefVar = czbVar2.D;
+                        if (uefVar != null) {
+                            uefVar.a(true);
                         }
                         czbVar2.i = true;
                         czbVar2.R = true;

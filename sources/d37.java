@@ -15,7 +15,7 @@ import android.widget.TextView;
 import androidx.mediarouter.app.MediaRouteVolumeSlider;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class d37 extends y27 {
     public final ImageView A;
@@ -48,12 +48,12 @@ public final class d37 extends y27 {
         this.E = checkBox;
         Context context = g37Var.E;
         Drawable a = q5e.a(context, R.drawable.mr_cast_checkbox);
-        if (d8f.h(context)) {
+        if (e8f.h(context)) {
             a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
         checkBox.setButtonDrawable(a);
-        d8f.i(context, progressBar);
-        this.F = d8f.c(context);
+        e8f.i(context, progressBar);
+        this.F = e8f.c(context);
         Resources resources = context.getResources();
         DisplayMetrics displayMetrics = resources.getDisplayMetrics();
         TypedValue typedValue = new TypedValue();

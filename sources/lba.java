@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class lba extends bi9 {
     public final SparseArray f3;
@@ -250,7 +250,7 @@ public abstract class lba extends bi9 {
                             boolean z5 = z3;
                             if (z && childAt != null && RecyclerView.U(childAt) == this.k3.P1 - 1) {
                                 f4 = 1.0f;
-                                float interpolation = a73.g.getInterpolation(t7f.a((SystemClock.elapsedRealtime() - this.k3.R1) / 200.0f, 0.0f, 1.0f));
+                                float interpolation = a73.g.getInterpolation(u7f.a((SystemClock.elapsedRealtime() - this.k3.R1) / 200.0f, 0.0f, 1.0f));
                                 if (interpolation < 1.0f) {
                                     float f15 = 1.0f - interpolation;
                                     i6 = i11;
@@ -302,7 +302,7 @@ public abstract class lba extends bi9 {
                                 if (!arrayList4.isEmpty()) {
                                     View view = (View) kbaVar.b.get(0);
                                     if (view.getY() > (kbaVar.e.getHeight() - kbaVar.e.getPaddingBottom()) - view.getHeight()) {
-                                        kbaVar.c = (t7f.a((-((view.getY() - kbaVar.e.getHeight()) + kbaVar.e.getPaddingBottom())) / view.getHeight(), f18, f17) * 0.75f) + 0.25f;
+                                        kbaVar.c = (u7f.a((-((view.getY() - kbaVar.e.getHeight()) + kbaVar.e.getPaddingBottom())) / view.getHeight(), f18, f17) * 0.75f) + 0.25f;
                                     }
                                 }
                                 if (op5.b) {
@@ -339,7 +339,7 @@ public abstract class lba extends bi9 {
                                                             alpha = 1.0f;
                                                         } else {
                                                             float f19 = i17;
-                                                            alpha = bm.s(t7f.a((SystemClock.elapsedRealtime() - lbaVar.k3.R1) / jcaVar7.d(), 0.0f, 1.0f), i16, f19, f19 / 4.0f) * 1.0f;
+                                                            alpha = bm.s(u7f.a((SystemClock.elapsedRealtime() - lbaVar.k3.R1) / jcaVar7.d(), 0.0f, 1.0f), i16, f19, f19 / 4.0f) * 1.0f;
                                                         }
                                                         if (!sbaVar3.r || sbaVar3.P) {
                                                             imageReceiver = sbaVar3.f;
@@ -429,7 +429,7 @@ public abstract class lba extends bi9 {
                                                             int i21 = U2 - i20;
                                                             int i22 = jcaVar11.Q1 - i20;
                                                             if (i21 >= 0 && i21 < i22) {
-                                                                float a = t7f.a((SystemClock.elapsedRealtime() - lbaVar2.k3.R1) / jcaVar11.d(), 0.0f, 1.0f);
+                                                                float a = u7f.a((SystemClock.elapsedRealtime() - lbaVar2.k3.R1) / jcaVar11.d(), 0.0f, 1.0f);
                                                                 float f22 = i21;
                                                                 float f23 = i22;
                                                                 float f24 = f23 / 4.0f;

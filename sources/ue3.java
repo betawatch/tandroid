@@ -80,7 +80,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, ek7, f9a, atc, di8, im9 {
     public final /* synthetic */ byte a;
@@ -377,7 +377,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
                 int i2 = next.getExtras().getInt("attemptNumber");
                 if (next.getId() == value) {
                     if (i2 >= i) {
-                        f7f.a(cc0Var, "JobInfoScheduler", "Upload for context %s is already scheduled. Returning...");
+                        g7f.a(cc0Var, "JobInfoScheduler", "Upload for context %s is already scheduled. Returning...");
                         return;
                     }
                 }
@@ -423,7 +423,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
             objArr[2] = valueOf3;
             objArr[3] = l;
             objArr[4] = valueOf4;
-            String c2 = f7f.c("JobInfoScheduler");
+            String c2 = g7f.c("JobInfoScheduler");
             if (Log.isLoggable(c2, 3)) {
                 Log.d(c2, String.format("Scheduling upload for context %s with jobId=%d in %dms(Backend next call timestamp %d). Attempt %d", objArr));
             }
@@ -623,7 +623,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
         String packageName = context2.getPackageName();
         String name = context2.getClass().getName();
         ap apVar = uk6.a;
-        raf.i(apVar, "Api must not be null");
+        saf.i(apVar, "Api must not be null");
         oq5 oq5Var = null;
         ptVar2.put(apVar, null);
         switch (apVar.a.a) {
@@ -652,7 +652,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
             }
         });
         boolean z2 = true;
-        raf.a("must call addApi() to add at least one API", !ptVar2.isEmpty());
+        saf.a("must call addApi() to add at least one API", !ptVar2.isEmpty());
         ewa ewaVar = ewa.a;
         ap apVar2 = rld.b;
         if (ptVar2.containsKey(apVar2)) {
@@ -990,7 +990,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
             ne4 ne4Var = (ne4) this.c;
             ne4Var.getClass();
             String simpleName = x65.class.getSimpleName();
-            raf.g(simpleName, "Listener type must not be empty");
+            saf.g(simpleName, "Listener type must not be empty");
             ne4Var.c(new df6(x65Var, simpleName), 2418).continueWith(qr3.c, mo7.e);
         }
     }
@@ -1002,7 +1002,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
             ne4 ne4Var = (ne4) this.c;
             ne4Var.getClass();
             String simpleName = x65.class.getSimpleName();
-            raf.g(simpleName, "Listener type must not be empty");
+            saf.g(simpleName, "Listener type must not be empty");
             ne4Var.c(new df6(x65Var, simpleName), 2418).continueWith(qr3.c, mo7.e);
         }
         x65 x65Var2 = new x65(mq5Var);
@@ -1229,7 +1229,7 @@ public final class ue3 implements v79, ILocationServiceProvider, ex5, cx4, gm1, 
             if (dt5Var != null) {
                 try {
                     Task task = dt5Var.c;
-                    raf.h(task);
+                    saf.h(task);
                     Bitmap bitmap = (Bitmap) Tasks.await(task, 5L, TimeUnit.SECONDS);
                     kx7Var.g(bitmap);
                     ex7 ex7Var = new ex7();

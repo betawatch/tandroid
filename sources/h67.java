@@ -52,7 +52,7 @@ import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h67 implements Runnable {
     public final /* synthetic */ byte a;
@@ -1789,7 +1789,7 @@ public final /* synthetic */ class h67 implements Runnable {
                 dr5 dr5Var = (dr5) this.e;
                 if (i57Var2.i()) {
                     c77Var.c.remove(g47Var2);
-                    hdf.a(dr5Var);
+                    idf.a(dr5Var);
                     return;
                 }
                 cf6 l = i57Var2.l(g47Var2);

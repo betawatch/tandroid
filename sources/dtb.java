@@ -9,15 +9,15 @@ import android.os.Build;
 import android.util.Log;
 import com.google.firebase.messaging.FirebaseMessaging;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class dtb extends BroadcastReceiver {
     public final /* synthetic */ byte a = 0;
     public Context b;
     public Object c;
 
-    public dtb(hif hifVar) {
-        this.c = hifVar;
+    public dtb(iif iifVar) {
+        this.c = iifVar;
     }
 
     public final void a() {
@@ -64,7 +64,7 @@ public final class dtb extends BroadcastReceiver {
             default:
                 Uri data = intent.getData();
                 if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
-                    ((hif) this.c).a();
+                    ((iif) this.c).a();
                     b();
                     break;
                 }

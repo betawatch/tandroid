@@ -12,7 +12,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class MediaTrack extends c4 implements ReflectedParcelable {
     public static final Parcelable.Creator<MediaTrack> CREATOR = new nzd(17);
@@ -117,19 +117,19 @@ public final class MediaTrack extends c4 implements ReflectedParcelable {
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.s;
         this.r = jSONObject == null ? null : jSONObject.toString();
-        int r = ucf.r(parcel, 20293);
-        ucf.q(parcel, 2, 8);
+        int r = vcf.r(parcel, 20293);
+        vcf.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        ucf.q(parcel, 3, 4);
+        vcf.q(parcel, 3, 4);
         parcel.writeInt(this.b);
-        ucf.l(parcel, 4, this.c);
-        ucf.l(parcel, 5, this.d);
-        ucf.l(parcel, 6, this.e);
-        ucf.l(parcel, 7, this.f);
-        ucf.q(parcel, 8, 4);
+        vcf.l(parcel, 4, this.c);
+        vcf.l(parcel, 5, this.d);
+        vcf.l(parcel, 6, this.e);
+        vcf.l(parcel, 7, this.f);
+        vcf.q(parcel, 8, 4);
         parcel.writeInt(this.h);
-        ucf.n(parcel, 9, this.n);
-        ucf.l(parcel, 10, this.r);
-        ucf.s(parcel, r);
+        vcf.n(parcel, 9, this.n);
+        vcf.l(parcel, 10, this.r);
+        vcf.s(parcel, r);
     }
 }

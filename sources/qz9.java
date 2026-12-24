@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.List;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qz9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -55,7 +55,7 @@ public final /* synthetic */ class qz9 implements Runnable {
                     c0aVar2.b.setTransform(c0aVar2.h);
                     b94 b94Var = new b94(c0aVar2.a);
                     int i = ctc.n0;
-                    uaf.p(!b94Var.A);
+                    vaf.p(!b94Var.A);
                     b94Var.C = false;
                     o94 a = b94Var.a();
                     c0aVar2.X = a;
@@ -69,7 +69,7 @@ public final /* synthetic */ class qz9 implements Runnable {
                     gk9 gk9Var = gk9.e;
                     i07 i07Var2 = new i07();
                     l07 l07Var = l07.d;
-                    uaf.p(g07Var.b == null || g07Var.a != null);
+                    vaf.p(g07Var.b == null || g07Var.a != null);
                     if (fromFile != null) {
                         c = 1;
                         i07Var = i07Var2;

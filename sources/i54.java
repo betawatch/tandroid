@@ -16,7 +16,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class i54 extends ai9 {
     public boolean E;
@@ -434,11 +434,11 @@ public final class i54 extends ai9 {
                 int i2 = p0c.xf;
                 r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
                 imageView.setTranslationY(-bm.M(24.0f));
-                kdVar.addView(imageView, n6f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
+                kdVar.addView(imageView, o6f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
                 TextView textView = new TextView(context);
                 ho4.u(16.0f, 2131747746, 1, textView, null);
                 r1c.X(textView, i2, k0cVar);
-                kdVar.addView(textView, n6f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
+                kdVar.addView(textView, o6f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
                 kdVar.setLayoutParams(new oi9(-1, -2));
                 view = kdVar;
                 break;

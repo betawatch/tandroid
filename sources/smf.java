@@ -1,30 +1,39 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class smf {
-    public final pmf a;
-    public final Integer b;
+public final class smf extends xxf {
+    private static final smf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-    public /* synthetic */ smf(zob zobVar) {
-        this.a = (pmf) zobVar.b;
-        this.b = (Integer) zobVar.c;
+    static {
+        smf smfVar = new smf();
+        zzb = smfVar;
+        xxf.e(smf.class, smfVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (!(obj instanceof smf)) {
-            return false;
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", bm2.s, "zzh"});
         }
-        smf smfVar = (smf) obj;
-        return o9f.a(this.a, smfVar.a) && o9f.a(this.b, smfVar.b) && o9f.a(null, null) && o9f.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        if (i2 == 3) {
+            return new smf();
+        }
+        if (i2 == 4) {
+            return new xre(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

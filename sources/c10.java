@@ -13,7 +13,7 @@ import j$.util.Objects;
 import java.util.HashSet;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class c10 {
     public static final gk9 e;
@@ -30,7 +30,7 @@ public final class c10 {
         e = u;
         f = new c10(lv5.u(b10.d), u, gk9.e);
         Object[] objArr = {2, 5, 6};
-        i9f.a(3, objArr);
+        j9f.a(3, objArr);
         g = lv5.o(3, objArr);
         kq kqVar = new kq(4);
         kqVar.x(5, 6);
@@ -96,7 +96,7 @@ public final class c10 {
             gk9 f2 = td.f(z00Var);
             f2.getClass();
             wv5Var.d(f2);
-            return new c10(a(o4f.e(wv5Var.g()), 10), b, list);
+            return new c10(a(p4f.e(wv5Var.g()), 10), b, list);
         }
         ContentResolver contentResolver = context.getContentResolver();
         boolean z = Settings.Global.getInt(contentResolver, "use_external_surround_sound_flag", 0) == 1;
@@ -111,15 +111,15 @@ public final class c10 {
             wv5Var.d(gk9Var);
         }
         if (intent == null || z || intent.getIntExtra("android.media.extra.AUDIO_PLUG_STATE", 0) != 1) {
-            return new c10(a(o4f.e(wv5Var.g()), 10), b, list);
+            return new c10(a(p4f.e(wv5Var.g()), 10), b, list);
         }
         int[] intArrayExtra = intent.getIntArrayExtra("android.media.extra.ENCODINGS");
         if (intArrayExtra != null) {
-            List a = o4f.a(intArrayExtra);
+            List a = p4f.a(intArrayExtra);
             a.getClass();
             wv5Var.d(a);
         }
-        return new c10(a(o4f.e(wv5Var.g()), intent.getIntExtra("android.media.extra.MAX_CHANNEL_COUNT", 10)), b, list);
+        return new c10(a(p4f.e(wv5Var.g()), intent.getIntExtra("android.media.extra.MAX_CHANNEL_COUNT", 10)), b, list);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:43:0x00ca, code lost:

@@ -5,7 +5,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public class ste implements Iterable, Serializable {
     public static final ste c = new ste(bwe.a);
@@ -66,7 +66,7 @@ public class ste implements Iterable, Serializable {
             if (i == 0 || i2 == 0 || i == i2) {
                 int k = k();
                 if (k > steVar.k()) {
-                    tsf.b(k, k());
+                    v3f.b(k, k());
                     return false;
                 }
                 if (k > steVar.k()) {
@@ -150,7 +150,7 @@ public class ste implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int k = k();
         if (k() <= 50) {
-            concat = olf.a(this);
+            concat = plf.a(this);
         } else {
             int n = n(0, 47, k());
             if (n == 0) {
@@ -158,7 +158,7 @@ public class ste implements Iterable, Serializable {
             } else {
                 bteVar = new bte(this.b, j(), n);
             }
-            concat = olf.a(bteVar).concat("...");
+            concat = plf.a(bteVar).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

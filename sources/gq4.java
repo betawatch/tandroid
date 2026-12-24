@@ -28,7 +28,7 @@ import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class gq4 {
     public final Rect A = new Rect();
@@ -240,9 +240,9 @@ public final class gq4 {
             r1c.x(bq4Var, animatedVectorDrawable2, i7, k0cVar, mode);
         }
         bq4Var.setOnClickListener(new wp4(this, (byte) 2));
-        frameLayout.addView(bq4Var, n6f.e(-2, -2, 19));
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 19, 56.0f, 0.0f, 0.0f, 0.0f));
-        frameLayout.addView(view2, n6f.a(-1.0f, f / bm.p, 55));
+        frameLayout.addView(bq4Var, o6f.e(-2, -2, 19));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 19, 56.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(view2, o6f.a(-1.0f, f / bm.p, 55));
         bq4Var.measure(0, 0);
         this.H = new Size(bq4Var.getMeasuredWidth(), bq4Var.getMeasuredHeight());
         this.g = new d1c(b, context, this);

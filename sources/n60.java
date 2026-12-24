@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class n60 extends c4 {
-    public static final Parcelable.Creator<n60> CREATOR = new ejf(2);
+    public static final Parcelable.Creator<n60> CREATOR = new fjf(2);
     public final lz a;
     public final Boolean b;
     public final voc c;
@@ -50,7 +50,7 @@ public final class n60 extends c4 {
             return false;
         }
         n60 n60Var = (n60) obj;
-        return o9f.a(this.a, n60Var.a) && o9f.a(this.b, n60Var.b) && o9f.a(this.c, n60Var.c) && o9f.a(b(), n60Var.b());
+        return p9f.a(this.a, n60Var.a) && p9f.a(this.b, n60Var.b) && p9f.a(this.c, n60Var.c) && p9f.a(b(), n60Var.b());
     }
 
     public final int hashCode() {
@@ -71,14 +71,14 @@ public final class n60 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = ucf.r(parcel, 20293);
+        int r = vcf.r(parcel, 20293);
         lz lzVar = this.a;
-        ucf.l(parcel, 2, lzVar == null ? null : lzVar.a);
-        ucf.a(parcel, 3, this.b);
+        vcf.l(parcel, 2, lzVar == null ? null : lzVar.a);
+        vcf.a(parcel, 3, this.b);
         voc vocVar = this.c;
-        ucf.l(parcel, 4, vocVar == null ? null : vocVar.a);
+        vcf.l(parcel, 4, vocVar == null ? null : vocVar.a);
         jo9 b = b();
-        ucf.l(parcel, 5, b != null ? b.a : null);
-        ucf.s(parcel, r);
+        vcf.l(parcel, 5, b != null ? b.a : null);
+        vcf.s(parcel, r);
     }
 }

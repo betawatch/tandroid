@@ -1,14 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public abstract class zjf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                hed.f(nu9.k(i2, "at index "));
-                return;
-            }
+public final class zjf implements sjf {
+    public final ArrayList a;
+
+    public zjf(Context context, njf njfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        njfVar.getClass();
+        arrayList.add(new wkf(context, njfVar));
+    }
+
+    @Override // sjf
+    public final void a(zob zobVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((sjf) obj).a(zobVar);
         }
     }
 }

@@ -20,7 +20,7 @@ import android.view.ViewConfiguration;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public abstract class tbb extends View {
     public LinearGradient E;
@@ -441,7 +441,7 @@ public abstract class tbb extends View {
                 return true;
             }
         } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (!this.l0 && motionEvent.getPointerId(0) == this.k0 && s7f.a(this.h0, this.i0, motionEvent.getX(), motionEvent.getY()) < bm.e && System.currentTimeMillis() - this.j0 <= ViewConfiguration.getTapTimeout() * 1.5f) {
+            if (!this.l0 && motionEvent.getPointerId(0) == this.k0 && t7f.a(this.h0, this.i0, motionEvent.getX(), motionEvent.getY()) < bm.e && System.currentTimeMillis() - this.j0 <= ViewConfiguration.getTapTimeout() * 1.5f) {
                 float x2 = motionEvent.getX();
                 motionEvent.getY();
                 if (!d(x2)) {

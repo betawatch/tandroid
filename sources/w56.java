@@ -9,7 +9,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class w56 extends LinearLayout {
     public final TextView a;
@@ -32,7 +32,7 @@ public final class w56 extends LinearLayout {
         setBackground(p0c.d0(p0c.u0(i, y46Var), 2, -1));
         v56 v56Var = new v56(this, context);
         this.b = v56Var;
-        addView(v56Var, n6f.t(-2, -2, 19, 16, 0, 16, 0));
+        addView(v56Var, o6f.t(-2, -2, 19, 16, 0, 16, 0));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
@@ -41,25 +41,25 @@ public final class w56 extends LinearLayout {
         int i2 = p0c.y8;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
         r1c.s(imageView2, i2, y46Var, mode);
-        v56Var.addView(this.c, n6f.e(-2, -2, 17));
+        v56Var.addView(this.c, o6f.e(-2, -2, 17));
         ImageView imageView3 = new ImageView(context);
         this.d = imageView3;
         imageView3.setScaleType(scaleType);
         r1c.s(this.d, i2, y46Var, mode);
         this.d.setVisibility(8);
-        v56Var.addView(this.d, n6f.e(-2, -2, 17));
+        v56Var.addView(this.d, o6f.e(-2, -2, 17));
         TextView textView = new TextView(context);
         this.a = textView;
         r1c.X(textView, i2, y46Var);
         textView.setTextSize(1, 16.0f);
-        addView(textView, n6f.t(-2, -2, 19, 0, 0, 16, 0));
+        addView(textView, o6f.t(-2, -2, 19, 0, 0, 16, 0));
         ImageView imageView4 = new ImageView(context);
         this.n = imageView4;
         imageView4.setImageResource(R.drawable.msg_text_check);
         imageView4.setScaleType(scaleType);
         r1c.s(imageView4, p0c.b7, y46Var, PorterDuff.Mode.MULTIPLY);
         imageView4.setVisibility(8);
-        addView(imageView4, n6f.o(50, -1));
+        addView(imageView4, o6f.o(50, -1));
     }
 
     public final void a(int i, boolean z, boolean z2) {

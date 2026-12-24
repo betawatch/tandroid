@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes3.dex */
 public final class tab extends LinearLayout implements tw7 {
     public long a;
@@ -35,7 +35,7 @@ public final class tab extends LinearLayout implements tw7 {
         xu2.p(13.0f, 1, 2131744636, textView, null);
         textView.setGravity(5);
         textView.setTypeface(bm.o());
-        addView(textView, n6f.r(-2, -2, 5));
+        addView(textView, o6f.r(-2, -2, 5));
         bj2 bj2Var = new bj2(this, context, context.getResources().getDrawable(R.drawable.star_small_inner).mutate());
         this.c = bj2Var;
         bj2Var.n = true;
@@ -45,7 +45,7 @@ public final class tab extends LinearLayout implements tw7 {
         bj2Var.setTextSize(bm.M(13.0f));
         bj2Var.setGravity(5);
         bj2Var.setPadding(bm.M(19.0f), 0, 0, 0);
-        addView(bj2Var, n6f.t(-2, 20, 5, 0, -2, 0, 0));
+        addView(bj2Var, o6f.t(-2, 20, 5, 0, -2, 0, 0));
         a(false);
         setPadding(bm.M(15.0f), bm.M(4.0f), bm.M(15.0f), bm.M(4.0f));
     }

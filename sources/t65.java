@@ -27,7 +27,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class t65 implements Handler.Callback {
     public static final Status F = new Status(4, "Sign-out occurred while this API call was in progress.", null, null);
@@ -67,7 +67,7 @@ public final class t65 implements Handler.Callback {
         PackageManager packageManager = context.getPackageManager();
         Boolean bool = twe.d;
         if (bool == null) {
-            bool = Boolean.valueOf(maf.a() && packageManager.hasSystemFeature("android.hardware.type.automotive"));
+            bool = Boolean.valueOf(naf.a() && packageManager.hasSystemFeature("android.hardware.type.automotive"));
             twe.d = bool;
         }
         if (bool.booleanValue()) {
@@ -103,7 +103,7 @@ public final class t65 implements Handler.Callback {
         synchronized (H) {
             t65Var = I;
             if (t65Var == null) {
-                Looper looper = lsf.a().getLooper();
+                Looper looper = msf.a().getLooper();
                 Context applicationContext = context.getApplicationContext();
                 Object obj = o65.d;
                 t65 t65Var2 = new t65(applicationContext, looper);
@@ -279,11 +279,11 @@ public final class t65 implements Handler.Callback {
                 return true;
             case 2:
                 message.obj.getClass();
-                gic.e();
+                xhc.e();
                 return false;
             case 3:
                 for (ykd ykdVar2 : concurrentHashMap.values()) {
-                    raf.d(ykdVar2.o.y);
+                    saf.d(ykdVar2.o.y);
                     ykdVar2.m = null;
                     ykdVar2.o();
                 }
@@ -375,7 +375,7 @@ public final class t65 implements Handler.Callback {
             case 9:
                 if (concurrentHashMap.containsKey(message.obj)) {
                     ykd ykdVar4 = (ykd) concurrentHashMap.get(message.obj);
-                    raf.d(ykdVar4.o.y);
+                    saf.d(ykdVar4.o.y);
                     if (ykdVar4.k) {
                         ykdVar4.o();
                         return true;
@@ -398,7 +398,7 @@ public final class t65 implements Handler.Callback {
                 if (concurrentHashMap.containsKey(message.obj)) {
                     ykd ykdVar6 = (ykd) concurrentHashMap.get(message.obj);
                     t65 t65Var = ykdVar6.o;
-                    raf.d(t65Var.y);
+                    saf.d(t65Var.y);
                     boolean z2 = ykdVar6.k;
                     if (z2) {
                         if (z2) {
@@ -417,7 +417,7 @@ public final class t65 implements Handler.Callback {
             case 12:
                 if (concurrentHashMap.containsKey(message.obj)) {
                     ykd ykdVar7 = (ykd) concurrentHashMap.get(message.obj);
-                    raf.d(ykdVar7.o.y);
+                    saf.d(ykdVar7.o.y);
                     k65 k65Var = ykdVar7.b;
                     if (k65Var.q() && ykdVar7.f.isEmpty()) {
                         zob zobVar = ykdVar7.d;
@@ -432,7 +432,7 @@ public final class t65 implements Handler.Callback {
                 return true;
             case 14:
                 message.obj.getClass();
-                gic.e();
+                xhc.e();
                 return false;
             case 15:
                 zkd zkdVar = (zkd) message.obj;
@@ -467,7 +467,7 @@ public final class t65 implements Handler.Callback {
                                     if (i5 >= length) {
                                         break;
                                     }
-                                    if (!o9f.a(f[i5], vb4Var)) {
+                                    if (!p9f.a(f[i5], vb4Var)) {
                                         i5++;
                                     } else if (i5 >= 0) {
                                         arrayList.add(bmdVar2);

@@ -11,7 +11,7 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class iy8 extends e implements tw7 {
     public final boolean E;
@@ -163,8 +163,8 @@ public final class iy8 extends e implements tw7 {
         this.c = hy8Var;
         bi9Var3.setAdapter(hy8Var);
         this.a.setVerticalScrollbarPosition(wi6.a0 ? 1 : 2);
-        frameLayout.addView(this.a, n6f.c(-1.0f, -1));
-        frameLayout.addView(this.d, n6f.c(-1.0f, -1));
+        frameLayout.addView(this.a, o6f.c(-1.0f, -1));
+        frameLayout.addView(this.d, o6f.c(-1.0f, -1));
         this.a.setOnItemClickListener(new wk4(this, (byte) 26));
         this.a.setOnItemLongClickListener(new gy8(this));
         if (z == 1) {

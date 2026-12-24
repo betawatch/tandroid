@@ -10,7 +10,7 @@ import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zhe extends Binder implements IInterface {
     public final /* synthetic */ byte a;
@@ -71,7 +71,7 @@ public final class zhe extends Binder implements IInterface {
                 if (dataAvail > 0) {
                     throw new BadParcelableException(nu9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
                 }
-                nef.a(createFromParcel, pendingIntent, this.b);
+                oef.a(createFromParcel, pendingIntent, this.b);
                 return true;
             case 1:
                 if (i > 16777215) {
@@ -88,7 +88,7 @@ public final class zhe extends Binder implements IInterface {
                 String readString = parcel.readString();
                 int dataAvail2 = parcel.dataAvail();
                 if (dataAvail2 <= 0) {
-                    nef.a(createFromParcel2, readString, this.b);
+                    oef.a(createFromParcel2, readString, this.b);
                     return true;
                 }
                 StringBuilder sb = new StringBuilder(String.valueOf(dataAvail2).length() + 45);
@@ -111,7 +111,7 @@ public final class zhe extends Binder implements IInterface {
                 if (dataAvail3 > 0) {
                     throw new BadParcelableException(nu9.k(dataAvail3, "Parcel data not fully consumed, unread size: "));
                 }
-                nef.a(createFromParcel3, null, this.b);
+                oef.a(createFromParcel3, null, this.b);
                 return true;
         }
     }

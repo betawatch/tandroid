@@ -3,7 +3,7 @@
 import java.io.File;
 import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class qa3 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
@@ -49,7 +49,7 @@ public final class qa3 extends lsb implements ow4 {
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x009b, code lost:
     
-        if (xaf.a(r5, r13, r12) == r0) goto L25;
+        if (yaf.a(r5, r13, r12) == r0) goto L25;
      */
     /* JADX WARN: Code restructure failed: missing block: B:50:0x0161, code lost:
     
@@ -85,7 +85,7 @@ public final class qa3 extends lsb implements ow4 {
                 j03 j03Var = j03.a;
                 byte b4 = this.b;
                 if (b4 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     kq4 kq4Var2 = (kq4) this.c;
                     this.c = kq4Var2;
                     this.b = (byte) 1;
@@ -98,12 +98,12 @@ public final class qa3 extends lsb implements ow4 {
                 }
                 if (b4 == 1) {
                     kq4 kq4Var3 = (kq4) this.c;
-                    icf.b(obj);
+                    jcf.b(obj);
                     kq4Var = kq4Var3;
                 } else {
                     if (b4 != 2) {
                         if (b4 == 3) {
-                            icf.b(obj);
+                            jcf.b(obj);
                             return emcVar;
                         }
                         cub.b("call to 'resume' before 'invoke' with coroutine");
@@ -111,7 +111,7 @@ public final class qa3 extends lsb implements ow4 {
                     }
                     obj2 = (a93) this.d;
                     kq4Var = (kq4) this.c;
-                    icf.b(obj);
+                    jcf.b(obj);
                     oq4 oq4Var = new oq4(new d65(new fn4(new xq4(new fn4(new ka3(eb3Var, nz2Var, b2), (ccb) eb3Var.h.b, b3), new la3(2, null, (byte) 0), b2), new ma3(obj2, nz2Var, b2), b)), new na3(eb3Var, (nz2) null));
                     this.c = null;
                     this.d = null;
@@ -155,7 +155,7 @@ public final class qa3 extends lsb implements ow4 {
                 j03 j03Var2 = j03.a;
                 byte b5 = this.b;
                 if (b5 == 0) {
-                    icf.b(obj);
+                    jcf.b(obj);
                     fz8Var = (fz8) this.c;
                     File file = (File) this.e;
                     tq7 tq7Var = new tq7(file, fz8Var, (byte) 0);
@@ -189,7 +189,7 @@ public final class qa3 extends lsb implements ow4 {
                 }
                 if (b5 != 1) {
                     if (b5 == 2) {
-                        icf.b(obj);
+                        jcf.b(obj);
                         return emc.a;
                     }
                     cub.b("call to 'resume' before 'invoke' with coroutine");
@@ -197,7 +197,7 @@ public final class qa3 extends lsb implements ow4 {
                 }
                 hl5Var = (hl5) this.d;
                 fz8Var = (fz8) this.c;
-                icf.b(obj);
+                jcf.b(obj);
                 yg4 yg4Var = new yg4(hl5Var, b3);
                 this.c = null;
                 this.d = null;

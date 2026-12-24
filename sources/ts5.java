@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class ts5 extends qdf {
+public final class ts5 extends rdf {
     public static final ad5 b = new ad5((byte) 2);
     public static final ad5 c = new ad5((byte) 3);
     public final rs5 a;
@@ -694,7 +694,7 @@ public final class ts5 extends qdf {
         return false;
     }
 
-    @Override // qdf
+    @Override // rdf
     public final pn7 b(rn7 rn7Var, ByteBuffer byteBuffer) {
         return c(byteBuffer.limit(), byteBuffer.array());
     }

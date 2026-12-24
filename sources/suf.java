@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class suf extends qnf {
+public final class suf extends rnf {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;
@@ -19,38 +19,38 @@ public final class suf extends qnf {
         this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // qnf
+    @Override // rnf
     public final ruf a(xuf xufVar) {
         return (ruf) this.d.getAndSet(xufVar, ruf.d);
     }
 
-    @Override // qnf
+    @Override // rnf
     public final vuf b(xuf xufVar) {
         return (vuf) this.c.getAndSet(xufVar, vuf.c);
     }
 
-    @Override // qnf
+    @Override // rnf
     public final void c(vuf vufVar, vuf vufVar2) {
         this.b.lazySet(vufVar, vufVar2);
     }
 
-    @Override // qnf
+    @Override // rnf
     public final void d(vuf vufVar, Thread thread) {
         this.a.lazySet(vufVar, thread);
     }
 
-    @Override // qnf
+    @Override // rnf
     public final boolean e(xuf xufVar, ruf rufVar, ruf rufVar2) {
-        return tnf.a(this.d, xufVar, rufVar, rufVar2);
+        return unf.a(this.d, xufVar, rufVar, rufVar2);
     }
 
-    @Override // qnf
+    @Override // rnf
     public final boolean f(xuf xufVar, Object obj, Object obj2) {
-        return tnf.a(this.e, xufVar, obj, obj2);
+        return unf.a(this.e, xufVar, obj, obj2);
     }
 
-    @Override // qnf
+    @Override // rnf
     public final boolean g(xuf xufVar, vuf vufVar, vuf vufVar2) {
-        return tnf.a(this.c, xufVar, vufVar, vufVar2);
+        return unf.a(this.c, xufVar, vufVar, vufVar2);
     }
 }

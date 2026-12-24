@@ -1,46 +1,46 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
-public final class u5f extends hid {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
+public final class u5f extends pkf {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u5f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public u5f(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // hid
-    public final void P(Status status, mw5 mw5Var) {
-        switch (this.b) {
-            case 0:
-                break;
-            default:
-                status.getClass();
-                nef.a(status, mw5Var, this.c);
-                break;
-        }
+    @Override // pkf
+    public final void a(bjf bjfVar, bjf bjfVar2) {
+        this.b.lazySet(bjfVar, bjfVar2);
     }
 
-    @Override // hid
-    public final void f(Status status, j84 j84Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                nef.a(status, j84Var, this.c);
-                break;
-        }
+    @Override // pkf
+    public final void b(bjf bjfVar, Thread thread) {
+        this.a.lazySet(bjfVar, thread);
     }
 
-    private final void T(Status status, j84 j84Var) {
+    @Override // pkf
+    public final boolean c(bof bofVar, ive iveVar, ive iveVar2) {
+        return fmf.a(this.d, bofVar, iveVar, iveVar2);
     }
 
-    private final void U(Status status, mw5 mw5Var) {
+    @Override // pkf
+    public final boolean d(bof bofVar, Object obj, Object obj2) {
+        return fmf.a(this.e, bofVar, obj, obj2);
+    }
+
+    @Override // pkf
+    public final boolean e(bof bofVar, bjf bjfVar, bjf bjfVar2) {
+        return fmf.a(this.c, bofVar, bjfVar, bjfVar2);
     }
 }

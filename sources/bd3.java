@@ -9,7 +9,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class bd3 implements ufc {
     public static final gk9 p = lv5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
@@ -802,7 +802,7 @@ public final class bd3 implements ufc {
                 z2 = true;
                 if (!z2) {
                     try {
-                        uaf.p(this.g > 0);
+                        vaf.p(this.g > 0);
                         try {
                             this.d.getClass();
                             long elapsedRealtime = SystemClock.elapsedRealtime();

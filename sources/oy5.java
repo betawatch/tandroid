@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.os.Looper;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class oy5 {
     public final /* synthetic */ byte a;
@@ -92,14 +92,14 @@ public final class oy5 {
                         looper.getClass();
                         eh4Var.getClass();
                         ((wo) obj).getClass();
-                        return new bjf(380, eh4Var, q65Var, r65Var, context, looper);
+                        return new cjf(380, eh4Var, q65Var, r65Var, context, looper);
                 }
             case 7:
                 return new cnd(context, looper, eh4Var, (bnd) obj, q65Var, r65Var);
             case 9:
                 return new dnd(context, looper, eh4Var, (GoogleSignInOptions) obj, q65Var, r65Var);
             case 10:
-                return new b6f(40, eh4Var, q65Var, r65Var, context, looper);
+                return new c6f(40, eh4Var, q65Var, r65Var, context, looper);
             case 12:
                 p2d p2dVar = (p2d) obj;
                 if (p2dVar == null) {
@@ -108,20 +108,20 @@ public final class oy5 {
                 return new zod(p2dVar.a, eh4Var, q65Var, r65Var, context, looper);
             case 13:
                 qe1 qe1Var = (qe1) obj;
-                raf.i(qe1Var, "Setting the API options is required.");
+                saf.i(qe1Var, "Setting the API options is required.");
                 return new n0g(context, looper, eh4Var, qe1Var.a, qe1Var.c, qe1Var.d, q65Var, r65Var);
             case 16:
                 qe1 qe1Var2 = (qe1) obj;
-                raf.i(qe1Var2, "Setting the API options is required.");
+                saf.i(qe1Var2, "Setting the API options is required.");
                 return new a0g(context, looper, eh4Var, qe1Var2.a, qe1Var2.b, qe1Var2.c, q65Var, r65Var);
             case 18:
                 return new l3f(eh4Var, q65Var, r65Var, context, looper);
             case 20:
-                return new gof(xw7.q2, eh4Var, q65Var, r65Var, context, looper);
+                return new hof(xw7.q2, eh4Var, q65Var, r65Var, context, looper);
             case 21:
                 return new spd(eh4Var, q65Var, r65Var, context, looper);
             case 22:
-                return new rqf(xw7.d2, eh4Var, q65Var, r65Var, context, looper);
+                return new sqf(xw7.d2, eh4Var, q65Var, r65Var, context, looper);
         }
     }
 }

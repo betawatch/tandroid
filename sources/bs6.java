@@ -16,7 +16,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class bs6 implements f9a {
     public static final bs6[] h = new bs6[4];
@@ -851,7 +851,7 @@ public final class bs6 implements f9a {
         String sb = m.toString();
         String str3 = (String) this.f;
         str3.getClass();
-        String str4 = sb + "\nJSON input: " + ((Object) c5f.b(i, str3));
+        String str4 = sb + "\nJSON input: " + ((Object) d5f.b(i, str3));
         if (i >= 0) {
             str4 = "Unexpected JSON token at offset " + i + ": " + str4;
         }
@@ -1062,7 +1062,7 @@ public final class bs6 implements f9a {
 
     public bs6(nl9[] nl9VarArr, aa4[] aa4VarArr, dfc dfcVar, xy4 xy4Var) {
         this.a = (byte) 1;
-        uaf.f(nl9VarArr.length == aa4VarArr.length);
+        vaf.f(nl9VarArr.length == aa4VarArr.length);
         this.c = nl9VarArr;
         this.d = (aa4[]) aa4VarArr.clone();
         this.e = dfcVar;

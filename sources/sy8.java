@@ -26,7 +26,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public abstract class sy8 extends FrameLayout implements VoIPService.StateListener {
     public float E;
@@ -84,7 +84,7 @@ public abstract class sy8 extends FrameLayout implements VoIPService.StateListen
         bm6 bm6Var = new bm6((byte) 14, context, bycVar);
         this.b = bm6Var;
         bm6Var.setClickable(true);
-        addView(bm6Var, n6f.c(-1.0f, -1));
+        addView(bm6Var, o6f.c(-1.0f, -1));
         c0d c0dVar = new c0d(context, false, false);
         this.f = c0dVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
@@ -95,7 +95,7 @@ public abstract class sy8 extends FrameLayout implements VoIPService.StateListen
         b0dVar.setAlpha(0.0f);
         b0dVar.setRotateTextureWithScreen(true);
         b0dVar.setUseCameraRotation(true);
-        addView(c0dVar, n6f.c(-1.0f, -1));
+        addView(c0dVar, o6f.c(-1.0f, -1));
         a aVar = new a(context, null);
         this.r = aVar;
         aVar.setBackButtonDrawable(new pe0(false));
@@ -122,18 +122,18 @@ public abstract class sy8 extends FrameLayout implements VoIPService.StateListen
         qy8Var.setForeground(p0c.h0(M, M, M, M, 0, p, p));
         qy8Var.setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
         qy8Var.setOnClickListener(new aw8(bycVar, (byte) 7));
-        addView(qy8Var, n6f.d(52, 52.0f, 81, 0.0f, 0.0f, 0.0f, 80.0f));
+        addView(qy8Var, o6f.d(52, 52.0f, 81, 0.0f, 0.0f, 0.0f, 80.0f));
         d1c d1cVar = new d1c((byte) 10, context, bycVar);
         this.d = d1cVar;
         d1cVar.setClipChildren(false);
-        addView(d1cVar, n6f.e(-1, 64, 80));
+        addView(d1cVar, o6f.e(-1, 64, 80));
         int i2 = 0;
         while (i2 < this.e.length) {
             String M0 = i2 == 0 ? wi6.M0(2131742732, null) : i2 == 1 ? wi6.M0(2131742878, null) : wi6.M0(2131742966, null);
             this.e[i2] = new n0d(context, M0);
             this.e[i2].setContentDescription(M0);
             this.e[i2].setPadding(bm.M(16.0f), 0, bm.M(10.0f), 0);
-            this.d.addView(this.e[i2], n6f.o(-2, -1));
+            this.d.addView(this.e[i2], o6f.o(-2, -1));
             this.e[i2].setOnClickListener(new w0(bycVar, i2, (byte) 20));
             i2++;
         }
@@ -150,7 +150,7 @@ public abstract class sy8 extends FrameLayout implements VoIPService.StateListen
         ImageView imageView = new ImageView(getContext());
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.screencast_big);
-        frameLayout.addView(imageView, n6f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
+        frameLayout.addView(imageView, o6f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
         TextView textView = new TextView(getContext());
         textView.setText(wi6.M0(2131742696, null));
         textView.setGravity(17);
@@ -158,7 +158,7 @@ public abstract class sy8 extends FrameLayout implements VoIPService.StateListen
         textView.setTextColor(-1);
         textView.setTextSize(1, 15.0f);
         textView.setTypeface(bm.o());
-        frameLayout.addView(textView, n6f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
+        frameLayout.addView(textView, o6f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
         frameLayout.setTag("screencast_stub");
         frameLayout.setVisibility(8);
         bm6Var2.addView(frameLayout);

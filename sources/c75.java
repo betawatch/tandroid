@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import android.os.RemoteException;
 import com.google.android.gms.maps.model.LatLng;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class c75 {
     public final at6 a;
@@ -26,7 +26,7 @@ public final class c75 {
             Q.recycle();
             return new xq5(createFromParcel.a, createFromParcel.b);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
             return null;
         }
     }
@@ -41,7 +41,7 @@ public final class c75 {
             xzd.b(R, latLng);
             t0gVar.V(R, 3);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 
@@ -54,7 +54,7 @@ public final class c75 {
             R.writeFloat(f);
             t0gVar.V(R, 22);
         } catch (RemoteException e) {
-            hed.g(e);
+            hed.f(e);
         }
     }
 }

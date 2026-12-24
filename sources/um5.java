@@ -3,7 +3,7 @@
 import android.util.Pair;
 import java.util.List;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class um5 implements za4 {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final class um5 implements za4 {
                 za4 za4Var3 = this.d;
                 if (za4Var3 == null) {
                     za4 za4Var4 = (tm5) za4Var2;
-                    uaf.p(za4Var3 == null);
+                    vaf.p(za4Var3 == null);
                     za4Var4.getClass();
                     if (za4Var4.c(ab4Var)) {
                         za4Var = za4Var4;
@@ -65,7 +65,7 @@ public final class um5 implements za4 {
                 za4 za4Var6 = this.d;
                 if (za4Var6 == null) {
                     za4 za4Var7 = (p36) za4Var2;
-                    uaf.p(za4Var6 == null);
+                    vaf.p(za4Var6 == null);
                     za4Var7.getClass();
                     if (za4Var7.c(ab4Var)) {
                         za4Var = za4Var7;

@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes.dex */
 public final class zzkd implements zzjt {
     public static final zzkd zza = new zzkd();
@@ -168,7 +168,7 @@ public final class zzkd implements zzjt {
             int length4 = bArr3.length;
             byte[] bArr4 = (byte[]) obj2;
             zzjs.zza(this, length4, bArr4.length);
-            fy5 a = tbf.a(0, length4);
+            fy5 a = ubf.a(0, length4);
             ArrayList arrayList15 = new ArrayList(eo2.c(a, 10));
             Iterator it = a.iterator();
             while (true) {
@@ -184,7 +184,7 @@ public final class zzkd implements zzjt {
             int length5 = sArr3.length;
             short[] sArr4 = (short[]) obj2;
             zzjs.zza(this, length5, sArr4.length);
-            fy5 a2 = tbf.a(0, length5);
+            fy5 a2 = ubf.a(0, length5);
             ArrayList arrayList16 = new ArrayList(eo2.c(a2, 10));
             Iterator it2 = a2.iterator();
             while (true) {
@@ -200,7 +200,7 @@ public final class zzkd implements zzjt {
             int length6 = iArr3.length;
             int[] iArr4 = (int[]) obj2;
             zzjs.zza(this, length6, iArr4.length);
-            fy5 a3 = tbf.a(0, length6);
+            fy5 a3 = ubf.a(0, length6);
             ArrayList arrayList17 = new ArrayList(eo2.c(a3, 10));
             Iterator it3 = a3.iterator();
             while (true) {
@@ -216,7 +216,7 @@ public final class zzkd implements zzjt {
             int length7 = jArr3.length;
             long[] jArr4 = (long[]) obj2;
             zzjs.zza(this, length7, jArr4.length);
-            fy5 a4 = tbf.a(0, length7);
+            fy5 a4 = ubf.a(0, length7);
             ArrayList arrayList18 = new ArrayList(eo2.c(a4, 10));
             Iterator it4 = a4.iterator();
             while (true) {
@@ -232,7 +232,7 @@ public final class zzkd implements zzjt {
             int length8 = fArr3.length;
             float[] fArr4 = (float[]) obj2;
             zzjs.zza(this, length8, fArr4.length);
-            fy5 a5 = tbf.a(0, length8);
+            fy5 a5 = ubf.a(0, length8);
             ArrayList arrayList19 = new ArrayList(eo2.c(a5, 10));
             Iterator it5 = a5.iterator();
             while (true) {
@@ -245,14 +245,14 @@ public final class zzkd implements zzjt {
             }
         } else {
             if (!z12 || !(obj2 instanceof double[])) {
-                hed.c(4, 5, null);
+                v3f.d(4, 5, null);
                 return null;
             }
             double[] dArr3 = (double[]) obj;
             int length9 = dArr3.length;
             double[] dArr4 = (double[]) obj2;
             zzjs.zza(this, length9, dArr4.length);
-            fy5 a6 = tbf.a(0, length9);
+            fy5 a6 = ubf.a(0, length9);
             ArrayList arrayList20 = new ArrayList(eo2.c(a6, 10));
             Iterator it6 = a6.iterator();
             while (true) {
@@ -269,7 +269,7 @@ public final class zzkd implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 2) {
-            hed.c(4, 3, null);
+            v3f.d(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -277,7 +277,7 @@ public final class zzkd implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -285,13 +285,13 @@ public final class zzkd implements zzjt {
             zza3 = null;
         }
         if (zza3 == null) {
-            hed.c(4, 5, null);
+            v3f.d(4, 5, null);
             return;
         }
         try {
             zzizVar.zzc().zze(i, zzb(zza2, zza3));
         } catch (ArithmeticException e) {
-            hed.c(4, 6, e);
+            v3f.d(4, 6, e);
         }
     }
 }

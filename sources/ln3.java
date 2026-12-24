@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* compiled from: r8-map-id-966ff092c166fcf646599837fc6418284695b081f7ae8b15f032729deb3f92b2 */
 /* loaded from: classes2.dex */
 public final class ln3 extends LinearLayout {
     public float a;
@@ -36,19 +36,19 @@ public final class ln3 extends LinearLayout {
         fd9 fd9Var = new fd9(context);
         this.f = fd9Var;
         fd9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(fd9Var, n6f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
+        addView(fd9Var, o6f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
         fd9Var.setOnClickListener(new th3(this, (byte) 3));
         TextView textView = new TextView(context);
         this.h = textView;
         xu2.s(textView, p0c.g9, null, 1, 20.0f);
         textView.setGravity(17);
-        addView(textView, n6f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
+        addView(textView, o6f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
         lzb lzbVar = new lzb(context);
         this.n = lzbVar;
         lzbVar.setFactory(new in3(context, (byte) 0));
         lzbVar.setInAnimation(context, R.anim.alpha_in);
         lzbVar.setOutAnimation(context, R.anim.alpha_out);
-        addView(lzbVar, n6f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+        addView(lzbVar, o6f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
     }
 
     public final void a(boolean z) {
